@@ -10,7 +10,7 @@
   gtag('config', '{{ . }}');
   (function(){
     var loaded = false;
-    var events = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+    var events = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
     function loadGA() {
       if (loaded) return;
       loaded = true;
@@ -20,11 +20,14 @@
       s.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
       document.head.appendChild(s);
     }
-    events.forEach(function(e){ addEventListener(e, loadGA, {once: true, passive: true}); });
+    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(e){
+      addEventListener(e, loadGA, {once: true, passive: true});
+    });
     addEventListener('load', function(){
+      addEventListener('scroll', loadGA, {once: true, passive: true});
       setTimeout(function(){
         if ('requestIdleCallback' in window) { requestIdleCallback(loadGA, {timeout: 2000}); } else { loadGA(); }
-      }, 3500);
+      }, 4500);
     });
   })();
 </script>
