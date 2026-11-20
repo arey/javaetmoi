@@ -1,0 +1,89 @@
+{{/*
+  Temporary override of themes/hugo-clarity/layouts/partials/image.html
+  Upstream PR: https://github.com/chipzoller/hugo-clarity/pull/535
+  Can be removed once chipzoller/hugo-clarity#535 is merged and the theme submodule is updated.
+*/}}
+{{- $file := .file -}}
+{{- $imagesDir := .Page.Site.Params.imagesDir -}}
+{{- $alt := .alt -}}
+{{- if not $alt -}}
+  {{- $alt = .Text -}}
+{{- end -}}
+{{- $cap := .cap -}}
+{{- $scratch := newScratch -}}
+{{- $scratch.Set "classes" "image_figure" -}}
+
+{{/* Add classes for image type */}}
+{{- $typeClass := "" -}}
+{{- with .type -}}
+  {{- $typeClass = printf "%s" . | printf "%s%s" " image_" | printf "%s" -}}
+{{- end -}}
+{{- $scratch.Add "classes" $typeClass -}}
+
+{{/* Determine if page bundles are set. */}}
+{{- $bundle := .Page.Site.Params.usePageBundles -}}
+{{- if eq .Page.Params.usePageBundles false -}}
+  {{- $bundle = false -}}
+{{- end -}}
+{{- if eq .Page.Params.usePageBundles true -}}
+  {{- $bundle = true -}}
+{{- end -}}
+
+{{/* Determine source of image and get attributes. */}}
+{{- $image := "" -}}
+{{- $svgContent := "" -}}
+{{- if strings.HasPrefix $file "http" -}}
+  {{- $scratch.Add "classes" " image_external" -}}
+  {{- $image = resources.GetRemote $file -}}
+  {{- with $image }}
+    {{- if eq $image.MediaType.MainType "image" -}}
+      {{- if eq $image.MediaType.SubType "svg" -}}
+        {{- $svgContent = $image.Content -}}
+        {{- $image = "" -}}
+        {{- $scratch.Add "classes" " image_svg" -}}
+      {{- else -}}
+        {{- $file = path.Join $imagesDir $image -}}
+        {{- $image = $image.Content | resources.FromString $file -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $image = "" -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $scratch.Add "classes" " image_internal" -}}
+  {{ $file = (path.Clean $file) }}
+  {{- if and (ne .Page.RelPermalink "/") (strings.HasPrefix $file .Page.RelPermalink) -}}
+    {{- $file = strings.TrimPrefix .Page.RelPermalink $file -}}
+  {{- end -}}
+  {{- if eq $bundle true -}}
+    {{ $image = .Page.Resources.GetMatch $file }}
+    {{- if $image -}}
+      {{- if eq $image.MediaType.SubType "svg" -}}
+        {{- $svgContent = $image.Content -}}
+        {{- $file = $image.RelPermalink -}}
+        {{- $image = "" -}}
+        {{- $bundle = false -}}
+        {{- $scratch.Add "classes" " image_svg" -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $bundle = false -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $diskPath := "" -}}
+{{- with $.Page.File -}}
+  {{- $diskPath = .Dir -}}
+{{- end -}}
+{{- partial "figure" (
+  dict
+    "file" $file
+    "image" $image
+    "svgContent" $svgContent
+    "diskPath" $diskPath
+    "webPath" $.Page.RelPermalink
+    "alt" $alt
+    "cap" $cap
+    "classes" ($scratch.Get "classes")
+    "bundle" $bundle
+) -}}
