@@ -1,0 +1,20 @@
+{{- $s := .Site.Params }}
+{{- $c := default .Site.Title .Site.Copyright  }}
+{{- if or .Params.enableMathNotation $s.enableMathNotation }}
+  {{ partialCached "math" . }}
+{{- end }}
+{{- $iconsDir := default "icons/" .Site.Params.iconsDir }}
+{{- $defaultFooterLogo := printf "%s%s" $iconsDir "apple-touch-icon.png"}}
+{{- $footerLogoPath := default $defaultFooterLogo $s.footerLogo }}
+{{- $footerLogoUrl := absURL $footerLogoPath }}
+{{- with partial "func/staticImage" $footerLogoPath }}
+  {{- $resized := .Resize "70x webp" }}
+  {{- $footerLogoUrl = $resized.Permalink }}
+{{- end }}
+<footer class="footer">
+  <div class="footer_inner wrap pale">
+    <img src='{{ $footerLogoUrl }}' class="icon icon_2 transparent" alt="{{ $c }}" width="35" height="35" loading="lazy" decoding="async">
+    <p>{{ T "copyright" | markdownify }}{{ with $s.since }}&nbsp;{{ . }}-{{ end }}&nbsp;<span class="year"></span>&nbsp;{{ upper $c }}. {{ T "all_rights" | markdownify }}</p>
+    {{- partialCached "top" .}}
+  </div>
+</footer>
