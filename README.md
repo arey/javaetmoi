@@ -69,6 +69,8 @@ Avant de mettre à jour, vérifier si Clarity a modifié les partials qu'on surc
 git -C themes/hugo-clarity diff HEAD origin/main -- \
   layouts/partials/header.html \
   layouts/partials/sidebar.html \
+  layouts/partials/footer.html \
+  layouts/partials/mode.html \
   layouts/partials/head.html \
   layouts/partials/analytics.html \
   layouts/partials/figure.html \
@@ -76,7 +78,9 @@ git -C themes/hugo-clarity diff HEAD origin/main -- \
   layouts/partials/func/getStylesBundle.html \
   layouts/partials/scripts/index.html \
   layouts/partials/search/scripts.html \
-  layouts/_default/_markup/render-image.html
+  layouts/_default/_markup/render-image.html \
+  assets/js/code.js \
+  assets/js/index.js
 ```
 
 Si un de ces fichiers a changé, **fusionner manuellement** les modifications de Clarity avec nos ajouts (voir section [Overrides locaux](#overrides-locaux) ci-dessous).
@@ -104,16 +108,22 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 |---|---|---|
 | `layouts/partials/header.html` | `themes/.../header.html` | Bannière au-dessus de la nav (+ `width`/`height` anti-CLS) |
 | `layouts/partials/sidebar.html` | `themes/.../sidebar.html` | Widgets Devoxx + Blogs Java, photo auteur redimensionnée en WebP |
-| `layouts/_default/_markup/render-image.html` | `themes/.../_markup/render-image.html` | Fix nil `Page.File` sur pages virtuelles + résolution des images de bundle depuis les résumés (home) |
-| `layouts/partials/figure.html` | `themes/.../figure.html` | Perf : variantes WebP responsives (`srcset`), image à la une en `eager`/`fetchpriority=high` |
-| `layouts/partials/head.html` | `themes/.../head.html` | Perf & a11y : suppression du preload du bundle JS, déblocage du zoom mobile (`viewport`) |
-| `layouts/partials/analytics.html` | `themes/.../analytics.html` | Perf : chargement différé de gtag.js (interaction ou idle après `load`) |
+| `layouts/partials/footer.html` | `themes/.../footer.html` | Perf : logo du footer redimensionné en WebP (`70×70`), dimensions `35×35` et `loading="lazy"` |
+| `layouts/partials/mode.html` | `themes/.../mode.html` | A11y : ajout d'un `aria-label` sur le commutateur clair/sombre (`input#mode`, [issue #310 C2](https://github.com/chipzoller/hugo-clarity/issues/310)) |
+| `layouts/_default/_markup/render-image.html` | `themes/.../_markup/render-image.html` | Fix nil `Page.File` sur pages virtuelles + résolution des images de bundle depuis les résumés (home) + transmission du contenu SVG *(temporaire — à supprimer après merge de [chipzoller/hugo-clarity#535](https://github.com/chipzoller/hugo-clarity/pull/535))* |
+| `layouts/partials/image.html` | `themes/.../image.html` | Fix nil `Page.File` sur pages virtuelles + résolution des chemins racine dans un bundle + transmission du contenu SVG *(temporaire — à supprimer après merge de [chipzoller/hugo-clarity#535](https://github.com/chipzoller/hugo-clarity/pull/535))* |
+| `layouts/partials/excerpt.html` | `themes/.../excerpt.html` | Préservation du contexte `.Page` de l'article lors du rendu Markdown du `summary` via `.RenderString` *(temporaire — à supprimer après merge de [chipzoller/hugo-clarity#535](https://github.com/chipzoller/hugo-clarity/pull/535))* |
+| `layouts/partials/figure.html` | `themes/.../figure.html` | Perf & CLS : variantes WebP responsives (`srcset`), dimensions explicites `width`/`height` extraites des SVG ([chipzoller/hugo-clarity#535](https://github.com/chipzoller/hugo-clarity/pull/535)), image à la une en `eager`/`fetchpriority=high` |
+| `layouts/partials/head.html` | `themes/.../head.html` | Perf & a11y : suppression du preload du bundle JS, déblocage du zoom mobile (`viewport`, [issue #310 C1](https://github.com/chipzoller/hugo-clarity/issues/310)) |
+| `layouts/partials/analytics.html` | `themes/.../analytics.html` | Perf : chargement différé de gtag.js (interaction explicite ou idle après `load`, sans déclenchement sur `mousemove` synthétique) |
 | `layouts/partials/func/getJavascriptBundle.html` | `themes/.../func/getJavascriptBundle.html` | Perf : minification du bundle JS *(temporaire — à supprimer après merge de [chipzoller/hugo-clarity#534](https://github.com/chipzoller/hugo-clarity/pull/534))* |
-| `layouts/partials/func/getStylesBundle.html` | `themes/.../func/getStylesBundle.html` | Perf & SRI : minification du bundle CSS avant `Fingerprint` (retire le BOM UTF-8 SASS — proposé sur [chipzoller/hugo-clarity#532 (comment)](https://github.com/chipzoller/hugo-clarity/pull/532#issuecomment-7024058615)) |
+| `layouts/partials/func/getStylesBundle.html` | `themes/.../func/getStylesBundle.html` | Perf & SRI : minification du bundle CSS avant `Fingerprint` (retire le BOM UTF-8 SASS — *temporaire, à supprimer après merge de [chipzoller/hugo-clarity#534](https://github.com/chipzoller/hugo-clarity/pull/534)*) |
 | `layouts/partials/scripts/index.html`, `layouts/partials/search/scripts.html` | `themes/.../scripts/index.html`, `themes/.../search/scripts.html` | Perf : scripts en `defer` |
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
-| `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky (pattern officiel Clarity) |
+| `assets/js/code.js` | `themes/.../js/code.js` | Perf : suppression des reflows synchrones forcés (*layout thrashing*) en séparant lectures (`offsetTop`, `offsetWidth`) et écritures DOM |
+| `assets/js/index.js` | `themes/.../js/index.js` | Perf & a11y : correction de l'invocation immédiate de `fileClosure()`, suppression du reflow forcé sur mobile dans `ifiOS()`, `aria-label` sur les ancres de titres ([issue #310 S2](https://github.com/chipzoller/hugo-clarity/issues/310)) |
+| `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, contraste WCAG AA sur `.button_translucent` ([issue #310 S1](https://github.com/chipzoller/hugo-clarity/issues/310)), soulignement des liens d'extraits, `content-visibility: auto` |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
 

@@ -22,10 +22,28 @@
   width: 100vw !important
   margin-left: calc(50% - 50vw)
 
-// Make markdown links visible in post excerpt summaries (but not the "Lire la suite" button)
+// Make markdown links visible and distinguishable in post excerpt summaries (but not the "Lire la suite" button)
 .pale
   a:not(.button)
     color: $theme
+    text-decoration: underline
+    text-underline-offset: 2px
+
+// Ensure WCAG AA (>= 4.5:1) color contrast on translucent tag buttons (hugo-clarity issue #310 S1)
+.button_translucent
+  color: darken($theme, 8%)
+
+html[data-mode="dim"] .button_translucent
+  color: lighten($theme, 25%)
+
+@media (prefers-color-scheme: dark)
+  html:not([data-mode="lit"]) .button_translucent
+    color: lighten($theme, 25%)
+
+// Skip initial layout/rendering work for below-the-fold post cards on list pages
+.post_item:nth-child(n+3)
+  content-visibility: auto
+  contain-intrinsic-size: auto 900px
 
 // Re-enable bullets/numbers in markdown lists rendered inside post excerpts
 .excerpt .pale
