@@ -22,23 +22,36 @@
   width: 100vw !important
   margin-left: calc(50% - 50vw)
 
-// Make markdown links visible and distinguishable in post excerpt summaries (but not the "Lire la suite" button)
-.pale
-  a:not(.button)
-    color: $theme
+// Temporary accessibility overrides — candidate for upstream PR to chipzoller/hugo-clarity (issue #310):
+// 1. Make prose links in post excerpts (.pale) and article content (.post_content) distinguishable
+//    from surrounding text via underline (WCAG 1.4.1 / Lighthouse link-in-text-block).
+// 2. Darken $theme by 5% in light mode so links meet WCAG AA (>= 4.5:1) contrast on both white cards
+//    (#ffffff, 6.19:1) and gray mobile/haze backgrounds (#f2f2f2, 5.53:1 vs 4.33:1 for raw $theme),
+//    and lighten $theme in dark mode.
+.pale, .post_content
+  a:not(.button):not(.link)
+    color: darken($theme, 5%)
     text-decoration: underline
     text-underline-offset: 2px
 
-// Ensure WCAG AA (>= 4.5:1) color contrast on translucent tag buttons (hugo-clarity issue #310 S1)
+// 3. Ensure WCAG AA (>= 4.5:1) color contrast on translucent tag buttons (hugo-clarity issue #310 S1)
 .button_translucent
   color: darken($theme, 8%)
 
-html[data-mode="dim"] .button_translucent
-  color: lighten($theme, 25%)
+html[data-mode="dim"]
+  .pale, .post_content
+    a:not(.button):not(.link)
+      color: lighten($theme, 25%)
+  .button_translucent
+    color: lighten($theme, 25%)
 
 @media (prefers-color-scheme: dark)
-  html:not([data-mode="lit"]) .button_translucent
-    color: lighten($theme, 25%)
+  html:not([data-mode="lit"])
+    .pale, .post_content
+      a:not(.button):not(.link)
+        color: lighten($theme, 25%)
+    .button_translucent
+      color: lighten($theme, 25%)
 
 // Skip initial layout/rendering work for below-the-fold post cards on list pages
 .post_item:nth-child(n+3)

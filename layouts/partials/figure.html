@@ -66,9 +66,9 @@
 
 {{- $fileWeb := .file -}}
 {{- if eq $bundle true -}}
-  {{ $fileWeb = path.Join $webPath $file }}
-  {{ if or (strings.HasPrefix $file "http") (strings.HasPrefix $file "/") }}
-    {{ $fileWeb = $file }}
+  {{- $fileWeb = path.Join $webPath $file -}}
+  {{- if or (strings.HasPrefix $file "http") (strings.HasPrefix $file "/") -}}
+    {{- $fileWeb = $file -}}
   {{- end -}}
 {{- end -}}
 

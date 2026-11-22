@@ -1,9 +1,11 @@
 <!-- styles definition-->
-{{ $options := (dict "targetPath" "css/styles.css" "outputStyle" "compressed" "enableSourceMap" "true") }}
-{{ $mainSassFile :=  "sass/main.sass" }}
-{{/* Temporary override: pipe through resources.Minify before Fingerprint so the UTF-8 BOM
-     emitted by Sass is stripped before computing the SHA-512 SRI integrity hash.
+{{/* Temporary override: omit "outputStyle" "compressed" from css.Sass and let resources.Minify
+     compress the stylesheet before Fingerprint. With "outputStyle" "compressed", LibSass replaces
+     @charset "UTF-8"; with a 3-byte UTF-8 BOM (\xEF\xBB\xBF) that hugo server strips when serving
+     from memory, breaking the SHA-512 Subresource Integrity check in browsers.
      TODO: Remove this override file once https://github.com/chipzoller/hugo-clarity/pull/534 is merged upstream. */}}
+{{ $options := (dict "targetPath" "css/styles.css" "enableSourceMap" "true") }}
+{{ $mainSassFile :=  "sass/main.sass" }}
 {{ $styles := resources.Get $mainSassFile | resources.ExecuteAsTemplate $mainSassFile . | css.Sass $options | resources.Minify | resources.Fingerprint "sha512" }}
 
 {{ return $styles }}

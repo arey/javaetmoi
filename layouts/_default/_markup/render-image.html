@@ -42,7 +42,7 @@
   {{- end -}}
 {{- else -}}
   {{- $scratch.Add "classes" " image_internal" -}}
-  {{ $file = (path.Clean $file) }}
+  {{- $file = (path.Clean $file) -}}
   {{/* If the file path starts with the page's RelPermalink (root-relative path into a page bundle),
        strip the prefix so GetMatch and sibling format lookup can resolve the relative resource. */}}
   {{- if and (ne $page.RelPermalink "/") (strings.HasPrefix $file $page.RelPermalink) -}}
@@ -62,12 +62,12 @@
     {{- end -}}
   {{- end -}}
   {{- if eq $bundle true -}}
-    {{ $image = $page.Resources.GetMatch $file }}
+    {{- $image = $page.Resources.GetMatch $file -}}
     {{- if and (not $image) $page.File -}}
-      {{ $joined := path.Join $page.RelPermalink $file }}
-      {{ $image = resources.Get $joined }}
+      {{- $joined := path.Join $page.RelPermalink $file -}}
+      {{- $image = resources.Get $joined -}}
       {{- if $image -}}
-        {{ $file = $joined }}
+        {{- $file = $joined -}}
       {{- end -}}
     {{- end -}}
     {{- if $image -}}
