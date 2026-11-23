@@ -230,7 +230,7 @@ function fileClosure(){
 
     images.forEach((image) => {
       let alt = image.alt;
-      const figure = image.parentNode.parentNode;
+      const figure = image.closest('figure') || image.parentNode.parentNode;
 
       // Image classes, including ::round
       const altArr = alt.split('::').map(x => x.trim())

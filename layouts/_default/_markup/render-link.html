@@ -1,0 +1,28 @@
+{{/*
+  Markdown link render hook (candidate for upstream PR to chipzoller/hugo-clarity).
+
+  Why this hook is needed:
+  - render-image.html renders Markdown images as a block-level <figure><picture>...</picture></figure>.
+  - When a Markdown image is wrapped in a Markdown link (e.g. [![alt](img.jpg)](url)),
+    Goldmark's default link renderer outputs <p><a href="url"><figure>...</figure></a></p>.
+  - Because HTML5 forbids <figure> inside <p>, the browser's HTML5 parser forcibly closes
+    <p> and <a> before <figure>, leaving an empty, 0x0 <p><a href="url"></a></p> element
+    in the DOM tab order (which fails Lighthouse Accessibility `link-name` and Agentic
+    Browsing `agent-accessibility-tree`), and then reconstructs a second <a> inside <figure>.
+  - By placing the <a> element directly inside <figure> whenever .Text contains a <figure>,
+    the HTML5 parser closes <p></p> before <figure> prior to opening <a>, eliminating the
+    broken empty link while preserving the clickable link around <picture>.
+*/}}
+{{- $text := .Text -}}
+{{- if strings.Contains $text "<figure>" -}}
+  {{- $openLink := printf `<a href="%s"` (.Destination | safeURL) -}}
+  {{- with .Title -}}
+    {{- $openLink = printf `%s title="%s"` $openLink (. | htmlEscape) -}}
+  {{- end -}}
+  {{- $openLink = printf `%s>` $openLink -}}
+  {{- $text = replace $text "<figure>" (printf "<figure>%s" $openLink) 1 -}}
+  {{- $text = replace $text "</figure>" "</a></figure>" 1 -}}
+  {{- $text | safeHTML -}}
+{{- else -}}
+  <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text | safeHTML }}</a>
+{{- end -}}
