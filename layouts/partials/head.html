@@ -10,9 +10,11 @@
 {{- end }}
 <title>{{ with $title }}{{ . }} {{ $separator }} {{ end }}{{ .Site.Title }}</title>
 <meta charset="utf-8">
-{{ if .Params.noindex }}
+{{- if .Params.noindex }}
 <meta name="robots" content="noindex" />
-{{ end }}
+{{- else if or (eq .Kind "taxonomy") (and (eq .Kind "term") (eq .Data.Plural "tags")) }}
+<meta name="robots" content="noindex, follow" />
+{{- end }}
 {{- with $params.ga_verify }}
   <meta name="google-site-verification" content="{{ . }}">
 {{- end }}
