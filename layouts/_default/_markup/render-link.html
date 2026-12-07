@@ -13,9 +13,18 @@
     the HTML5 parser closes <p></p> before <figure> prior to opening <a>, eliminating the
     broken empty link while preserving the clickable link around <picture>.
 */}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- if and (not $u.IsAbs) (not (strings.HasPrefix $dest "/")) (not (strings.HasPrefix $dest "#")) -}}
+  {{- with .Page.Resources.Get $u.Path -}}
+    {{- $dest = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{ $dest = printf "%s?%s" $dest . }}{{ end -}}
+    {{- with $u.Fragment }}{{ $dest = printf "%s#%s" $dest . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
 {{- $text := .Text -}}
 {{- if strings.Contains $text "<figure>" -}}
-  {{- $openLink := printf `<a href="%s"` (.Destination | safeURL) -}}
+  {{- $openLink := printf `<a href="%s"` ($dest | safeURL) -}}
   {{- with .Title -}}
     {{- $openLink = printf `%s title="%s"` $openLink (. | htmlEscape) -}}
   {{- end -}}
@@ -24,5 +33,5 @@
   {{- $text = replace $text "</figure>" "</a></figure>" 1 -}}
   {{- $text | safeHTML -}}
 {{- else -}}
-  <a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text | safeHTML }}</a>
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ $text | safeHTML }}</a>
 {{- end -}}
