@@ -72,7 +72,7 @@ Avant de plonger dans le code, prenons un peu de hauteur. Spring Modulith repose
 | **Actuator** | La sonde `/actuator/modulith` expose le graphe de modules applicatifs au runtime. |
 | **Observabilité** | L’artefact `spring-modulith-observability` instrumente automatiquement les beans exposés et génère des _spans_ Micrometer pour chaque interaction inter-modules. |
 
-La [documentation officielle de Spring Modulith](https:/docs.spring.io/spring-modulith/reference/index.html) est très complète. Je vous encourage à vous y référer. Dans les paragraphes qui suivent, nous allons voir concrètement comment chaque fonctionnalité a été intégrée dans [Spring Petclinic](https://github.com/spring-projects/spring-petclinic), ceci en 11 étapes. Pour rappel, cette application Spring Boot créée en 2003 met en scène une clinique vétérinaire avec ses propriétaires d'animaux, ses vétérinaires et la prise de rendez-vous.
+La [documentation officielle de Spring Modulith](https://docs.spring.io/spring-modulith/reference/index.html) est très complète. Je vous encourage à vous y référer. Dans les paragraphes qui suivent, nous allons voir concrètement comment chaque fonctionnalité a été intégrée dans [Spring Petclinic](https://github.com/spring-projects/spring-petclinic), ceci en 11 étapes. Pour rappel, cette application Spring Boot créée en 2003 met en scène une clinique vétérinaire avec ses propriétaires d'animaux, ses vétérinaires et la prise de rendez-vous.
 
 ### Étape 1 - Ajouter les dépendances Maven
 
@@ -553,5 +553,5 @@ Ayant encore peu d’expérience avec Spring Modulith, je suis ouvert à toute p
 - [Spring Modulith examples](https://github.com/spring-projects/spring-modulith/tree/main/spring-modulith-examples) : les exemples fournis par l'équipe Spring
 - [Guide to Modulith with Spring Boot](https://piotrminkowski.com/2023/10/13/guide-to-modulith-with-spring-boot/) : article de blog de Piotr Mińkowski datant de 2023
 - [spring-modulith-with-ddd](https://github.com/xsreality/spring-modulith-with-ddd) : code source d’une application Modular Monolith basée sur Spring Modulith et le Domain Driven Design
-- [Migrating to Modular Monolith using Spring Modulith and IntelliJ IDEA](https:/blog.jetbrains.com/idea/2026/02/migrating-to-modular-monolith-using-spring-modulith-and-intellij-idea)
+- [Migrating to Modular Monolith using Spring Modulith and IntelliJ IDEA](https://blog.jetbrains.com/idea/2026/02/migrating-to-modular-monolith-using-spring-modulith-and-intellij-idea)
 - [Monolith First](https://martinfowler.com/bliki/MonolithFirst.html) : article de Martin Fowler datant de 2015  

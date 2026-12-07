@@ -21,7 +21,7 @@ post_views_count: "15878"
 summary: |-
   ## Au-delà des simples chatbots
 
-  Conférence : [Devoxx France 2024](https://www.devoxx.fr/)<br>Date : 17 avril 2024<br>Speakers : [Abdellfetah Sghiouar](https://twitter.com/boredabdel) (Google), [Cédrick Lunven](https://twitter.com/clunven) (DataStax)<br>Format : Deep Dive (3h)<br>Slides : [https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf](_wp_link_placeholder)<br>Vidéo Youtube : [https://www.youtube.com/watch?v=6n8JysFyVA8](https://www.youtube.com/watch?v=6n8JysFyVA8)<br>Repo GitHub : [https://github.com/datastaxdevs/conference-2024-devoxx-france](https://github.com/datastaxdevs/conference-2024-devoxx-france)
+  Conférence : [Devoxx France 2024](https://www.devoxx.fr/)<br>Date : 17 avril 2024<br>Speakers : [Abdellfetah Sghiouar](https://twitter.com/boredabdel) (Google), [Cédrick Lunven](https://twitter.com/clunven) (DataStax)<br>Format : Deep Dive (3h)<br>Slides : [https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf)<br>Vidéo Youtube : [https://www.youtube.com/watch?v=6n8JysFyVA8](https://www.youtube.com/watch?v=6n8JysFyVA8)<br>Repo GitHub : [https://github.com/datastaxdevs/conference-2024-devoxx-france](https://github.com/datastaxdevs/conference-2024-devoxx-france)
 
   Dans ce Deep Dive de 3h (anciennement nommé Université à Devoxx France), Abdellfetah Sghiouar et Cédrick Lunven nous expliquent comment intégrer l'intelligence artificielle générative (la fameuse GenAI) dans nos applications Java, et ceci sans expertise en machine learning ou en Python (ce qui tombe bien). Après nous avoir initié aux Large Language Models (LLMs) et aux techniques de prompting, ils nous apprennent à coder en Java avec **LangChain4J** et **Spring AI** pour utiliser le **LLM Gemini** de Google dans nos projets Java.
 
@@ -55,7 +55,7 @@ Conférence : [Devoxx France 2024](https://www.devoxx.fr/)
 Date : 17 avril 2024  
 Speakers : [Abdellfetah Sghiouar](https://twitter.com/boredabdel) (Google), [Cédrick Lunven](https://twitter.com/clunven) (DataStax)  
 Format : Deep Dive (3h)  
-Slides : [https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf](_wp_link_placeholder)  
+Slides : [https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/slides.pdf)  
 Vidéo Youtube : [https://www.youtube.com/watch?v=6n8JysFyVA8](https://www.youtube.com/watch?v=6n8JysFyVA8)  
 Repo GitHub : [https://github.com/datastaxdevs/conference-2024-devoxx-france](https://github.com/datastaxdevs/conference-2024-devoxx-france)
 
