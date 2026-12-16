@@ -75,7 +75,7 @@ Comparée à son aînée, cette version présente de nombreux points d’intér�
 1. 3 implémentations de la couche de persistance : **Spring JDBC**, **Hibernate** et **Spring Data JPA**. Le choix se fait au démarrage de l’application web par l’usage d’un profile Spring.
 1. Des templates de pages et des composants graphiques avec **JSP**.
 1. L’usage de l'**AOP** avec l’aspect [`CallMonitoringAspect`](https://github.com/spring-petclinic/spring-framework-petclinic/blob/master/src/main/java/org/springframework/samples/petclinic/util/CallMonitoringAspect.java)
-1. Un support de **PostreSQL** en plus de MySQL et HSQLDB.
+1. Un support de **PostgreSQL** en plus de MySQL et HSQLDB.
 
 Le fichier [`README.MD`](https://github.com/spring-petclinic/spring-framework-petclinic/blob/master/readme.md) donne les points d’entrée vers les fichiers  de configurer et les classes Java les plus intéressantes.
 

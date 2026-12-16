@@ -20,7 +20,7 @@ summary: |-
   Ce billet vous en propose une 3ième : automatiser l’installation de base de données à l’aide de [**Docker**](https://www.docker.com/). Après **quelques lignes de commande** et un peu de **patience** le temps de l’import du dump PostgreSQL, vous pourrez vous connecter localement à la base musicale contenant des données à jour.
 tags:
   - docker
-  - postresql
+  - postgresql
 title: Docker file de la database MusicBrainz
 url: /2015/11/docker-file-database-musicbrainz/
 
