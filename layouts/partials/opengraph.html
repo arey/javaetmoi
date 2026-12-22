@@ -1,0 +1,315 @@
+{{- /*
+  Override of the hugo-clarity "opengraph" partial (SEO, Open Graph & Schema.org JSON-LD).
+
+  Differences with the theme version:
+  - Fixes author bug (theme used ":=" instead of "=", falling back to the site.Params.author map).
+  - Strips HTML and collapses whitespace from .Summary before truncating (fixes raw HTML in JSON-LD
+    and blank descriptions on posts starting with a <figure>).
+  - Provides fallback descriptions for category/section/taxonomy/404/search pages.
+  - Resolves OG images cleanly across page bundles and static/ (fixes 404 URLs when usePageBundles
+    is combined with static/logo/* paths), prefers shareImage > featureImage > raster thumbnail >
+    fallBackOgImage, skips unsupported SVG images for social cards, and emits og:image:width/height/alt.
+  - Preserves og:title verbatim (.Title) because Giscus uses giscusMapping = "og:title".
+  - Emits og:site_name, og:locale (fr_FR), twitter:description, twitter:image:alt, article:* tags
+    on blog posts only (website elsewhere), and valid https://schema.org JSON-LD (WebSite+Person on
+    home, ProfilePage on /about/, BlogPosting+BreadcrumbList on posts, BreadcrumbList on categories).
+*/ -}}
+{{- $s := .Site.Params }}
+{{- $p := .Params }}
+{{- $site := .Site.Title }}
+{{- $title := .Title }}
+{{- $permalink := .Permalink }}
+{{- $isPost := and .IsPage (eq .Section $s.blogDir) }}
+{{- $isNoindex := or $p.noindex (eq .Kind "404") (eq .Kind "taxonomy") (and (eq .Kind "term") (eq .Data.Plural "tags")) }}
+
+{{- /* Resolve plain-text meta description / summary */ -}}
+{{- $summary := "" }}
+{{- if $p.description }}
+  {{- $summary = $p.description | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}
+{{- else if .IsHome }}
+  {{- $summary = $s.description }}
+{{- else if eq .Kind "404" }}
+  {{- $summary = printf "Page introuvable sur %s." $site }}
+{{- else if $p.searchPage }}
+  {{- $summary = printf "Rechercher un article sur %s." $site }}
+{{- else if eq .Kind "term" }}
+  {{- if eq .Data.Plural "categories" }}
+    {{- $summary = printf "Tous les articles de la catégorie %s sur %s — retours d'expérience et guides Java & Spring par Antoine Rey." .Title $site }}
+  {{- else }}
+    {{- $summary = printf "Articles associés au tag %s sur %s." .Title $site }}
+  {{- end }}
+{{- else if eq .Kind "taxonomy" }}
+  {{- $taxName := default .Title (T (lower .Title)) }}
+  {{- $summary = printf "Parcourir l'ensemble des %s du blog %s." (lower $taxName) $site }}
+{{- else if eq .Kind "section" }}
+  {{- if eq .Section $s.blogDir }}
+    {{- $summary = printf "Tous les articles techniques du blog %s : Java, Spring, Maven, tests, ORM et conférences Devoxx." $site }}
+  {{- else }}
+    {{- $summary = printf "Pages du blog %s — %s" $site $s.description }}
+  {{- end }}
+{{- else }}
+  {{- $rawSummary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- if not $rawSummary }}
+    {{- $rawSummary = .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- end }}
+  {{- if $rawSummary }}
+    {{- $summary = truncate 160 $rawSummary }}
+  {{- else }}
+    {{- $summary = $s.description }}
+  {{- end }}
+{{- end }}
+
+{{- /* Resolve author name safely (handles site.Params.author map + page author string) */ -}}
+{{- $defaultAuthor := $s.author }}
+{{- if reflect.IsMap $defaultAuthor }}
+  {{- $defaultAuthor = $defaultAuthor.name }}
+{{- end }}
+{{- $author := $defaultAuthor }}
+{{- with $p.author }}
+  {{- $author = . }}
+{{- end }}
+
+{{- /* Resolve best raster Open Graph image: shareImage > featureImage > thumbnail > fallBackOgImage */ -}}
+{{- $candidates := slice }}
+{{- with $p.shareImage }}{{ $candidates = $candidates | append . }}{{ end }}
+{{- with $p.featureImage }}{{ $candidates = $candidates | append . }}{{ end }}
+{{- with $p.thumbnail }}{{ $candidates = $candidates | append . }}{{ end }}
+{{- with $s.fallBackOgImage }}{{ $candidates = $candidates | append . }}{{ end }}
+
+{{- $image := "" }}
+{{- $imageWidth := 0 }}
+{{- $imageHeight := 0 }}
+{{- range $cand := $candidates }}
+  {{- if and (not $image) $cand }}
+    {{- $ext := lower (path.Ext $cand) }}
+    {{- /* Social platforms (Open Graph / X / LinkedIn) do not render SVG images */ -}}
+    {{- if ne $ext ".svg" }}
+      {{- if or (strings.HasPrefix $cand "http://") (strings.HasPrefix $cand "https://") }}
+        {{- $image = $cand }}
+      {{- else }}
+        {{- $clean := strings.TrimPrefix "/" $cand }}
+        {{- $pageRes := $.Resources.Get $clean }}
+        {{- if not $pageRes }}
+          {{- $pageRes = $.Resources.Get $cand }}
+        {{- end }}
+        {{- if $pageRes }}
+          {{- $image = $pageRes.Permalink }}
+          {{- if in (slice "jpeg" "png" "webp" "gif") $pageRes.MediaType.SubType }}
+            {{- $imageWidth = $pageRes.Width }}
+            {{- $imageHeight = $pageRes.Height }}
+          {{- end }}
+        {{- else if fileExists (path.Join "static" $clean) }}
+          {{- $image = absURL $clean }}
+          {{- with partialCached "func/staticImage" $clean $clean }}
+            {{- $imageWidth = .Width }}
+            {{- $imageHeight = .Height }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if not $image }}
+  {{- $image = absURL $s.fallBackOgImage }}
+{{- end }}
+{{- $imageAlt := $title }}
+{{- with $p.featureImageAlt }}
+  {{- $imageAlt = . }}
+{{- end }}
+{{- if .IsHome }}
+  {{- $imageAlt = $site }}
+{{- end }}
+
+{{- $locale := .Lang }}
+{{- if eq .Lang "fr" }}
+  {{- $locale = "fr_FR" }}
+{{- end }}
+
+{{- $twitterCard := "summary" }}
+{{- if or $s.largeTwitterCard (and (ge $imageWidth 600) (ge $imageHeight 300)) }}
+  {{- $twitterCard = "summary_large_image" }}
+{{- end }}
+
+<meta property="og:locale" content="{{ $locale }}" />
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ .Lang }}" />
+{{- end }}
+<meta property="og:site_name" content="{{ $site }}" />
+{{- if $isPost }}
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+<meta property="article:author" content="{{ $author }}" />
+{{- else }}
+<meta property="og:type" content="website" />
+{{- end }}
+<meta name="description" content="{{ $summary }}" />
+<meta name="twitter:card" content="{{ $twitterCard }}" />
+{{- with $s.twitter }}
+<meta name="twitter:creator" content="{{ . }}" />
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $summary }}" />
+<meta name="twitter:image" content="{{ $image }}" />
+<meta name="twitter:image:alt" content="{{ $imageAlt }}" />
+<meta property="og:url" content="{{ $permalink }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $summary }}" />
+<meta property="og:image" content="{{ $image }}" />
+{{- if and $imageWidth $imageHeight }}
+<meta property="og:image:width" content="{{ $imageWidth }}" />
+<meta property="og:image:height" content="{{ $imageHeight }}" />
+{{- end }}
+<meta property="og:image:alt" content="{{ $imageAlt }}" />
+
+{{- $mergedKeywords := slice }}
+{{- with $s.keywords }}{{ range . }}{{ $mergedKeywords = $mergedKeywords | append . }}{{ end }}{{ end }}
+{{- with $p.keywords }}{{ range . }}{{ $mergedKeywords = $mergedKeywords | append . }}{{ end }}{{ end }}
+{{- with $s.tags }}{{ range . }}{{ $mergedKeywords = $mergedKeywords | append . }}{{ end }}{{ end }}
+{{- with $p.tags }}{{ range . }}{{ $mergedKeywords = $mergedKeywords | append . }}{{ end }}{{ end }}
+{{- $mergedKeywordsString := delimit $mergedKeywords "," }}
+{{- with $mergedKeywordsString }}
+<meta name="keywords" content="{{ . }}" />
+{{- end }}
+
+{{- /* Structured Data (Schema.org JSON-LD) */ -}}
+{{- if not $isNoindex }}
+  {{- $baseURL := .Site.BaseURL }}
+  {{- $logo := absURL $s.logo }}
+  {{- $aboutURL := absURL "about/" }}
+  {{- $authorPhoto := "" }}
+  {{- if and (reflect.IsMap $s.author) $s.author.photo }}
+    {{- $authorPhoto = absURL $s.author.photo }}
+  {{- end }}
+  {{- $sameAs := slice }}
+  {{- range .Site.Menus.social }}
+    {{- if or (strings.HasPrefix .URL "http://") (strings.HasPrefix .URL "https://") }}
+      {{- $sameAs = $sameAs | append .URL }}
+    {{- end }}
+  {{- end }}
+  {{- $personNode := dict "@type" "Person" "@id" (printf "%s#author" $baseURL) "name" "Antoine Rey" "url" $aboutURL }}
+  {{- with $authorPhoto }}
+    {{- $personNode = merge $personNode (dict "image" .) }}
+  {{- end }}
+  {{- with $sameAs }}
+    {{- $personNode = merge $personNode (dict "sameAs" .) }}
+  {{- end }}
+
+  {{- if .IsHome }}
+    {{- $websiteNode := dict
+      "@type" "WebSite"
+      "@id" (printf "%s#website" $baseURL)
+      "url" $baseURL
+      "name" $site
+      "description" $summary
+      "inLanguage" .Lang
+      "author" (dict "@id" (printf "%s#author" $baseURL))
+    }}
+    {{- $ld := dict "@context" "https://schema.org" "@graph" (slice $websiteNode $personNode) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+
+  {{- else if $isPost }}
+    {{- $categories := slice }}
+    {{- with $s.categories }}{{ range . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+    {{- with $p.categories }}{{ range . }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+
+    {{- $imageNode := dict "@type" "ImageObject" "url" $image }}
+    {{- if and $imageWidth $imageHeight }}
+      {{- $imageNode = merge $imageNode (dict "width" $imageWidth "height" $imageHeight) }}
+    {{- end }}
+
+    {{- $postAuthor := dict "@type" "Person" "name" $author "url" $aboutURL }}
+    {{- if eq $author "Antoine Rey" }}
+      {{- $postAuthor = $personNode }}
+    {{- end }}
+
+    {{- $blogPosting := dict
+      "@type" "BlogPosting"
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" $permalink)
+      "headline" $title
+      "description" $summary
+      "url" $permalink
+      "inLanguage" .Lang
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "wordCount" .WordCount
+      "author" $postAuthor
+      "image" $imageNode
+      "publisher" (dict
+        "@type" "Organization"
+        "name" $site
+        "logo" (dict "@type" "ImageObject" "url" $logo)
+      )
+    }}
+    {{- with $mergedKeywords }}
+      {{- $blogPosting = merge $blogPosting (dict "keywords" .) }}
+    {{- end }}
+    {{- with $categories }}
+      {{- $blogPosting = merge $blogPosting (dict "articleSection" .) }}
+    {{- end }}
+
+    {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL) }}
+    {{- $pos := 2 }}
+    {{- with first 1 (.GetTerms "categories") }}
+      {{- range . }}
+        {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .LinkTitle "item" .Permalink) }}
+        {{- $pos = add $pos 1 }}
+      {{- end }}
+    {{- end }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" $title "item" $permalink) }}
+    {{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs }}
+
+    {{- $ld := dict "@context" "https://schema.org" "@graph" (slice $blogPosting $breadcrumb) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+
+  {{- else if eq .RelPermalink "/about/" }}
+    {{- $profilePage := dict
+      "@type" "ProfilePage"
+      "url" $permalink
+      "name" $title
+      "description" $summary
+      "inLanguage" .Lang
+      "mainEntity" $personNode
+    }}
+    {{- $breadcrumb := dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 2 "name" $title "item" $permalink)
+      )
+    }}
+    {{- $ld := dict "@context" "https://schema.org" "@graph" (slice $profilePage $breadcrumb) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+
+  {{- else if and (eq .Kind "term") (eq .Data.Plural "categories") }}
+    {{- $breadcrumb := dict
+      "@context" "https://schema.org"
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 2 "name" .LinkTitle "item" $permalink)
+      )
+    }}
+<script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
+
+  {{- else if .IsPage }}
+    {{- $webPage := dict
+      "@type" "WebPage"
+      "url" $permalink
+      "name" $title
+      "description" $summary
+      "inLanguage" .Lang
+    }}
+    {{- $breadcrumb := dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 2 "name" $title "item" $permalink)
+      )
+    }}
+    {{- $ld := dict "@context" "https://schema.org" "@graph" (slice $webPage $breadcrumb) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+  {{- end }}
+{{- end }}

@@ -1,4 +1,4 @@
-description = "Développeur Java, Spring & co, et fier de l'être"
+description = "Blog d'Antoine Rey : retours d'expérience Java, Spring Boot, Maven, architecture logicielle, tests et prises de notes de conférences Devoxx."
 introDescription = "Développeur Java, Spring & co, et fier de l'être."
 introURL = "about/"
 enableSearch = true
@@ -16,6 +16,7 @@ logo = "images/banniere_java_et_moi_1260x240.png"
 fallBackOgImage = "images/banniere_java_et_moi_1260x240.png"
 centerLogo = true
 showShare = true
+twitter = "@rey_antoine"
 pinFeatured = false
 rss_summary = true
 rss_summary_read_more_link = true
