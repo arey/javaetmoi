@@ -4,7 +4,7 @@ author: Antoine Rey
 categories:
   - maven
 date: "2016-09-06T15:58:15+00:00"
-thumbnail: logo/logo-git
+thumbnail: /logo/logo-git.png
 usePageBundles: true
 guid: http://javaetmoi.com/?p=1630
 parent_post_id: null
