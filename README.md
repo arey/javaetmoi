@@ -73,6 +73,8 @@ git -C themes/hugo-clarity diff HEAD origin/master -- \
   layouts/partials/footer.html \
   layouts/partials/mode.html \
   layouts/partials/head.html \
+  layouts/partials/opengraph.html \
+  layouts/partials/favicon.html \
   layouts/partials/analytics.html \
   layouts/partials/figure.html \
   layouts/partials/scripts/index.html \
@@ -110,7 +112,11 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/mode.html` | `themes/.../mode.html` | A11y : ajout d'un `aria-label` sur le commutateur clair/sombre (`input#mode`, [issue #310 C2](https://github.com/chipzoller/hugo-clarity/issues/310)) |
 | `layouts/_default/_markup/render-link.html` | *(nouveau — candidat PR upstream)* | A11y & Agentic Browsing : place `<a>` à l'intérieur de `<figure>` sur les images liées (`[![alt](img)](url)`) pour éviter la création d'un lien `<a>` vide `0×0` par le parseur HTML5 (`link-name` et `agent-accessibility-tree`) |
 | `layouts/partials/figure.html` | `themes/.../figure.html` | Perf & CLS : variantes WebP responsives (`srcset`), image à la une en `eager`/`fetchpriority=high` (l'extraction des dimensions SVG est désormais intégrée dans le thème via [#535](https://github.com/chipzoller/hugo-clarity/pull/535)) |
-| `layouts/partials/head.html` | `themes/.../head.html` | Perf & a11y : suppression du preload du bundle JS, déblocage du zoom mobile (`viewport`, [issue #310 C1](https://github.com/chipzoller/hugo-clarity/issues/310)) |
+| `layouts/partials/head.html` | `themes/.../head.html` | Perf, a11y & SEO : suppression du preload du bundle JS, déblocage du zoom mobile (`viewport`, [issue #310 C1](https://github.com/chipzoller/hugo-clarity/issues/310)), `<title>` enrichi sur l'accueil, `noindex` sur `404.html` et suppression de `rel="canonical"` sur les pages `noindex` |
+| `layouts/partials/opengraph.html` | `themes/.../opengraph.html` | SEO & Open Graph : correction du bug `author` (`:=` → `=` + support map), `plainify` sur `description`/JSON-LD, descriptions de repli sur catégories/listes/404, résolution fiable des images OG (bundles + `static/`, exclusion SVG, `og:image:width`/`height`/`alt`), JSON-LD `https://schema.org` (`WebSite`/`Person`, `ProfilePage`, `BlogPosting`, `BreadcrumbList`) |
+| `layouts/partials/favicon.html` | `themes/.../favicon.html` | SEO & PWA : ajout de l'icône `192×192` (`android-chrome-192x192.png`) |
+| `static/icons/site.webmanifest` | `themes/.../site.webmanifest` | PWA : renseignement de `name` et `short_name` (`Java & Moi`) |
+| `layouts/robots.txt` | *(nouveau)* | SEO : déclaration explicite de `Sitemap: https://javaetmoi.com/sitemap.xml` |
 | `layouts/partials/analytics.html` | `themes/.../analytics.html` | Perf : chargement différé de gtag.js (interaction explicite ou idle après `load`, sans déclenchement sur `mousemove` synthétique) |
 | `layouts/partials/scripts/index.html`, `layouts/partials/search/scripts.html` | `themes/.../scripts/index.html`, `themes/.../search/scripts.html` | Perf : scripts en `defer` |
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
