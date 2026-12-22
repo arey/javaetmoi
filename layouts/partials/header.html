@@ -25,7 +25,7 @@
     {{- partialCached "logo" (dict "class" "nav_hide") }}
     <div class='nav_body nav_body_{{ default "left" $params.mobileNavigation }}'>
       {{ $context := . }}
-      {{ $menuData := .Site.Data.menu }}
+      {{ $menuData := hugo.Data.menu }}
       {{ with $menuData }}
         {{ partial "nav" (dict "context" $context "menu" $menuData) }}
       {{- else }}

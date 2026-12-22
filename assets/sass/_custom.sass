@@ -1,3 +1,6 @@
+@use "sass:color"
+@use "variables" as *
+
 // Banner above nav: stretch to full viewport width even inside the max-width centered body
 .site_banner_wrap
   display: block
@@ -30,28 +33,28 @@
 //    and lighten $theme in dark mode.
 .pale, .post_content
   a:not(.button):not(.link)
-    color: darken($theme, 5%)
+    color: color.adjust($theme, $lightness: -5%)
     text-decoration: underline
     text-underline-offset: 2px
 
 // 3. Ensure WCAG AA (>= 4.5:1) color contrast on translucent tag buttons (hugo-clarity issue #310 S1)
 .button_translucent
-  color: darken($theme, 8%)
+  color: color.adjust($theme, $lightness: -8%)
 
 html[data-mode="dim"]
   .pale, .post_content
     a:not(.button):not(.link)
-      color: lighten($theme, 25%)
+      color: color.adjust($theme, $lightness: 25%)
   .button_translucent
-    color: lighten($theme, 25%)
+    color: color.adjust($theme, $lightness: 25%)
 
 @media (prefers-color-scheme: dark)
   html:not([data-mode="lit"])
     .pale, .post_content
       a:not(.button):not(.link)
-        color: lighten($theme, 25%)
+        color: color.adjust($theme, $lightness: 25%)
     .button_translucent
-      color: lighten($theme, 25%)
+      color: color.adjust($theme, $lightness: 25%)
 
 // Skip initial layout/rendering work for below-the-fold post cards on list pages
 .post_item:nth-child(n+3)
@@ -103,13 +106,13 @@ figure figcaption.img_alt
 
 
 .slideshare-container
-  position: relative;
-  width: 100%;
-  padding-bottom: 67%;
+  position: relative
+  width: 100%
+  padding-bottom: 67%
 
 .slideshare-container iframe
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
+  position: absolute
+  inset: 0
+  width: 100%
+  height: 100%
+  border: 0
