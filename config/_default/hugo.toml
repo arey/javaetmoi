@@ -3,6 +3,7 @@ languageCode = "fr"
 title = "Java & Moi"
 theme = "hugo-clarity"
 DefaultContentLanguage = "fr"
+enableRobotsTXT = true
 
 [taxonomies]
 category = "categories"
