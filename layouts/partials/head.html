@@ -8,12 +8,20 @@
     {{- $title = .Title }}
   {{- end }}
 {{- end }}
+{{- if .IsHome }}
+<title>{{ .Site.Title }} {{ $separator }} Blog Java, Spring &amp; Architecture par Antoine Rey</title>
+{{- else }}
 <title>{{ with $title }}{{ . }} {{ $separator }} {{ end }}{{ .Site.Title }}</title>
+{{- end }}
 <meta charset="utf-8">
-{{- if .Params.noindex }}
-<meta name="robots" content="noindex" />
+{{- $robots := "" }}
+{{- if or .Params.noindex (eq .Kind "404") }}
+  {{- $robots = "noindex" }}
 {{- else if or (eq .Kind "taxonomy") (and (eq .Kind "term") (eq .Data.Plural "tags")) }}
-<meta name="robots" content="noindex, follow" />
+  {{- $robots = "noindex, follow" }}
+{{- end }}
+{{- with $robots }}
+<meta name="robots" content="{{ . }}" />
 {{- end }}
 {{- with $params.ga_verify }}
   <meta name="google-site-verification" content="{{ . }}">
@@ -25,7 +33,9 @@
 {{- end }}
 {{- partial "opengraph" . }}
 {{- partialCached "favicon" . }}
+{{- if not $robots }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
 {{ range .AlternativeOutputFormats -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
 {{ end -}}
