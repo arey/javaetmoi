@@ -20,7 +20,7 @@
 {{- end }}
 
 <header class="nav_header">
-  <nav class="nav">
+  <nav class="nav" aria-label="{{ T "main_navigation" | default "Main navigation" }}">
     {{/* Show site title as text in nav (no logo image) */}}
     {{- partialCached "logo" (dict "class" "nav_hide") }}
     <div class='nav_body nav_body_{{ default "left" $params.mobileNavigation }}'>
@@ -42,7 +42,7 @@
         </div>
       </div>
       {{- end }}
-      {{- partialCached "follow" . }}
+      {{- partialCached "follow" . .Lang }}
     </div>
   </nav>
 </header>

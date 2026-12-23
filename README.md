@@ -71,7 +71,6 @@ git -C themes/hugo-clarity diff HEAD origin/master -- \
   layouts/partials/header.html \
   layouts/partials/sidebar.html \
   layouts/partials/footer.html \
-  layouts/partials/mode.html \
   layouts/partials/head.html \
   layouts/partials/opengraph.html \
   layouts/partials/favicon.html \
@@ -109,10 +108,9 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/header.html` | `themes/.../header.html` | Bannière au-dessus de la nav (+ `width`/`height` anti-CLS) |
 | `layouts/partials/sidebar.html` | `themes/.../sidebar.html` | Widgets Devoxx + Blogs Java, photo auteur redimensionnée en WebP |
 | `layouts/partials/footer.html` | `themes/.../footer.html` | Perf : logo du footer redimensionné en WebP (`70×70`), dimensions `35×35` et `loading="lazy"` |
-| `layouts/partials/mode.html` | `themes/.../mode.html` | A11y : ajout d'un `aria-label` sur le commutateur clair/sombre (`input#mode`, [issue #310 C2](https://github.com/chipzoller/hugo-clarity/issues/310)) |
 | `layouts/_default/_markup/render-link.html` | *(nouveau — candidat PR upstream)* | A11y & Agentic Browsing : place `<a>` à l'intérieur de `<figure>` sur les images liées (`[![alt](img)](url)`) pour éviter la création d'un lien `<a>` vide `0×0` par le parseur HTML5 (`link-name` et `agent-accessibility-tree`) |
 | `layouts/partials/figure.html` | `themes/.../figure.html` | Perf & CLS : variantes WebP responsives (`srcset`), image à la une en `eager`/`fetchpriority=high` (l'extraction des dimensions SVG est désormais intégrée dans le thème via [#535](https://github.com/chipzoller/hugo-clarity/pull/535)) |
-| `layouts/partials/head.html` | `themes/.../head.html` | Perf, a11y & SEO : suppression du preload du bundle JS, déblocage du zoom mobile (`viewport`, [issue #310 C1](https://github.com/chipzoller/hugo-clarity/issues/310)), `<title>` enrichi sur l'accueil, `noindex` sur `404.html` et suppression de `rel="canonical"` sur les pages `noindex` |
+| `layouts/partials/head.html` | `themes/.../head.html` | Perf & SEO : suppression du preload du bundle JS, `<title>` enrichi sur l'accueil, `noindex` sur `404.html`/taxonomies et suppression de `rel="canonical"` sur les pages `noindex` (le déblocage du zoom mobile `viewport` est intégré dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/partials/opengraph.html` | `themes/.../opengraph.html` | SEO & Open Graph : correction du bug `author` (`:=` → `=` + support map), `plainify` sur `description`/JSON-LD, descriptions de repli sur catégories/listes/404, résolution fiable des images OG (bundles + `static/`, exclusion SVG, `og:image:width`/`height`/`alt`), JSON-LD `https://schema.org` (`WebSite`/`Person`, `ProfilePage`, `BlogPosting`, `BreadcrumbList`) |
 | `layouts/partials/favicon.html` | `themes/.../favicon.html` | SEO & PWA : ajout de l'icône `192×192` (`android-chrome-192x192.png`) |
 | `static/icons/site.webmanifest` | `themes/.../site.webmanifest` | PWA : renseignement de `name` et `short_name` (`Java & Moi`) |
@@ -122,8 +120,8 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
 | `assets/js/code.js` | `themes/.../js/code.js` | Perf : suppression des reflows synchrones forcés (*layout thrashing*) en séparant lectures (`offsetTop`, `offsetWidth`) et écritures DOM |
-| `assets/js/index.js` | `themes/.../js/index.js` | Perf & a11y : correction de l'invocation immédiate de `fileClosure()`, suppression du reflow forcé sur mobile dans `ifiOS()`, `aria-label` sur les ancres de titres ([issue #310 S2](https://github.com/chipzoller/hugo-clarity/issues/310)) |
-| `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, contraste WCAG AA sur `.button_translucent` ([issue #310 S1](https://github.com/chipzoller/hugo-clarity/issues/310)), soulignement des liens d'extraits, `content-visibility: auto` |
+| `assets/js/index.js` | `themes/.../js/index.js` | Perf & a11y : correction de l'invocation immédiate de `fileClosure()`, suppression du reflow forcé sur mobile dans `ifiOS()`, `image.complete && image.naturalWidth`, `image.closest('figure')` (l'`aria-label` et le fix `#hash` des ancres de titres sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
+| `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, listes dans les extraits, TOC en sidebar, `content-visibility: auto` (le contraste WCAG AA et le soulignement des liens sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
 

@@ -92,7 +92,7 @@ function fileClosure(){
   let headingNodes = [], results, link, icon, current, id,
   tags = ['h2', 'h3', 'h4', 'h5', 'h6'];
 
-  current = document.URL;
+  current = document.URL.split('#')[0];
 
   tags.forEach(function(tag){
     const article = elem('.post_content');
