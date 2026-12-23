@@ -1,5 +1,7 @@
 description = "Blog d'Antoine Rey : retours d'expérience Java, Spring Boot, Maven, architecture logicielle, tests et prises de notes de conférences Devoxx."
-introDescription = "Développeur Java, Spring & co, et fier de l'être."
+introDescription = "Développeur Craft Java & Spring. L'art de coder change, la passion reste."
+bannerTagline = "Développeur Craft Java & Spring"
+bannerSubtitle = "L’art de coder change, la passion reste."
 introURL = "about/"
 enableSearch = true
 mainSections = ["posts"]
@@ -12,7 +14,7 @@ numberOfRecentPosts = 10
 dateFormat = "2 January 2006"
 since = 2012
 comments = true
-logo = "images/banniere_java_et_moi_1260x240.png"
+logo = "images/og-cover.png"
 fallBackOgImage = "images/og-cover.png"
 centerLogo = true
 showShare = true

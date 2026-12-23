@@ -1,23 +1,28 @@
 {{- $params := .Site.Params }}
-{{ $logo := $params.logo }}
 
-{{/* Full-width site banner above the navigation bar */}}
-{{- with $logo }}
-{{- $logoWebP := replaceRE `\.(png|jpg|jpeg)$` ".webp" . }}
-{{- /* Explicit dimensions avoid layout shifts (CLS) while the banner loads. */}}
-{{- $dims := "" }}
-{{- with partialCached "func/staticImage" . . }}
-  {{- $dims = printf `width="%d" height="%d"` .Width .Height }}
-{{- end }}
+{{/* Full-width HTML/CSS site banner above the navigation bar (Retina-sharp typography + 2x WebP illustrations) */}}
 <div class="site_banner_wrap">
-  <a href='{{ absLangURL "" }}' title="{{ site.Title }}">
-    <picture>
-      <source srcset="{{ absURL $logoWebP }}" type="image/webp">
-      <img src="{{ absURL . }}" alt="{{ site.Title }}" class="site_banner_img" fetchpriority="high" {{ safeHTMLAttr $dims }}>
+  <a href='{{ absLangURL "" }}' class="site_banner" title="{{ site.Title }}">
+    <picture class="site_banner_art site_banner_art_left" aria-hidden="true">
+      <source srcset="{{ absURL "images/banner-mug.webp" }}" type="image/webp">
+      <img src="{{ absURL "images/banner-mug.png" }}" alt="" width="307" height="384" fetchpriority="high" decoding="async">
+    </picture>
+    <span class="site_banner_center">
+      <span class="site_banner_title">Java <span class="site_banner_amp">&amp;</span> Moi</span>
+      <span class="site_banner_rule" aria-hidden="true"><span class="site_banner_rule_blue"></span><span class="site_banner_rule_red"></span></span>
+      {{- if or $params.bannerTagline $params.bannerSubtitle }}
+      <span class="site_banner_baseline">
+        {{- with $params.bannerTagline }}<span class="site_banner_baseline_main">{{ . }}</span>{{- end }}
+        {{- with $params.bannerSubtitle }}<span class="site_banner_baseline_sub">{{ . }}</span>{{- end }}
+      </span>
+      {{- end }}
+    </span>
+    <picture class="site_banner_art site_banner_art_right" aria-hidden="true">
+      <source srcset="{{ absURL "images/banner-duke.webp" }}" type="image/webp">
+      <img src="{{ absURL "images/banner-duke.png" }}" alt="" width="437" height="408" fetchpriority="high" decoding="async">
     </picture>
   </a>
 </div>
-{{- end }}
 
 <header class="nav_header">
   <nav class="nav" aria-label="{{ T "main_navigation" | default "Main navigation" }}">

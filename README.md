@@ -105,7 +105,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 
 | Fichier projet | Surcharge | Raison |
 |---|---|---|
-| `layouts/partials/header.html` | `themes/.../header.html` | Bannière au-dessus de la nav (+ `width`/`height` anti-CLS) |
+| `layouts/partials/header.html` | `themes/.../header.html` | Bannière HTML/CSS au-dessus de la nav (typographie Metropolis nette en Retina + illustrations WebP 2× mug `</>` et Duke avec dimensions anti-CLS) |
 | `layouts/partials/sidebar.html` | `themes/.../sidebar.html` | Widgets Devoxx + Blogs Java, photo auteur redimensionnée en WebP |
 | `layouts/partials/footer.html` | `themes/.../footer.html` | Perf : logo du footer redimensionné en WebP (`70×70`), dimensions `35×35` et `loading="lazy"` |
 | `layouts/_default/_markup/render-link.html` | *(nouveau — candidat PR upstream)* | A11y & Agentic Browsing : place `<a>` à l'intérieur de `<figure>` sur les images liées (`[![alt](img)](url)`) pour éviter la création d'un lien `<a>` vide `0×0` par le parseur HTML5 (`link-name` et `agent-accessibility-tree`) |
