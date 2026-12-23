@@ -1,0 +1,45 @@
+{{- $posts := (where site.RegularPages "Section" site.Params.blogDir).ByDate.Reverse -}}
+{{- $recentCount := 20 -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Blog personnel francophone d'Antoine Rey (`@rey_antoine`), développeur Java depuis 1999, expert Spring depuis 2006 (2 certifications Spring) et mainteneur au sein de l'organisation GitHub [Spring Petclinic](https://github.com/spring-petclinic). Actif depuis {{ site.Params.since }}, le site rassemble {{ len $posts }} articles techniques couvrant les retours d'expérience de terrain, l'écosystème Java/JVM, Spring Boot & Framework, Maven, le software craftsmanship, l'architecture logicielle, les tests et les prises de notes de conférences (Devoxx France, Voxxed Days…).
+
+## Pages principales
+
+- [Accueil]({{ site.Home.Permalink }}): Page d'accueil et derniers articles publiés sur {{ site.Title }}
+- [À propos]({{ "about/" | absURL }}): Parcours d'Antoine Rey, domaines de compétence Java/Spring et histoire du blog
+- [Dossier Spring]({{ "spring/" | absURL }}): Sélection éditoriale des articles clés autour de Spring (Boot, Framework, Batch, MVC, Cloud, Petclinic et certifications)
+- [Flux RSS]({{ "feed.xml" | absURL }}): Flux RSS complet des articles
+- [Sitemap XML]({{ "sitemap.xml" | absURL }}): Liste complète des URLs indexables du site
+
+## Catégories
+{{- $catLabels := dict "retour-d'expérience" "Retour d'expérience" "orm" "ORM" }}
+{{ range site.Taxonomies.categories.ByCount }}
+{{- $label := cond (gt .Count 1) "articles" "article" }}
+{{- $catName := default (.Page.Title | plainify | htmlUnescape) (index $catLabels (lower .Name)) }}
+- [{{ $catName }}]({{ .Page.Permalink }}): {{ .Count }} {{ $label }}
+{{- end }}
+
+## Articles récents
+{{ range first $recentCount $posts }}
+{{- $title := .Title | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | replaceRE `\[` "\\[" | replaceRE `\]` "\\]" }}
+{{- $desc := "" }}
+{{- if .Params.description }}
+  {{- $desc = .Params.description | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 | htmlUnescape }}
+{{- else }}
+  {{- $raw := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- if not $raw }}
+    {{- $raw = .Plain | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- end }}
+  {{- $desc = truncate 160 $raw | htmlUnescape }}
+{{- end }}
+- [{{ $title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with $desc }}: {{ . }}{{ end }}
+{{- end }}
+
+## Optional
+{{ range after $recentCount $posts }}
+{{- $title := .Title | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | replaceRE `\[` "\\[" | replaceRE `\]` "\\]" }}
+- [{{ $title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }})
+{{- end }}

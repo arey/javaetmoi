@@ -10,11 +10,17 @@ category = "categories"
 tag = "tags"
 
 [outputs]
-home = ["HTML", "RSS", "JSON"]
+home = ["HTML", "RSS", "JSON", "LLMS"]
 
 [outputFormats.RSS]
 mediaType = "application/rss+xml"
 baseName = "feed"
+
+[outputFormats.LLMS]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
 
 [pagination]
 pagerSize = 10
