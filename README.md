@@ -79,8 +79,7 @@ git -C themes/hugo-clarity diff HEAD origin/master -- \
   layouts/partials/figure.html \
   layouts/partials/scripts/index.html \
   layouts/partials/search/scripts.html \
-  assets/js/code.js \
-  assets/js/index.js
+  assets/js/search.js
 ```
 
 Si un de ces fichiers a changé, **fusionner manuellement** les modifications de Clarity avec nos ajouts (voir section [Overrides locaux](#overrides-locaux) ci-dessous).
@@ -106,7 +105,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 
 | Fichier projet | Surcharge | Raison |
 |---|---|---|
-| `layouts/partials/header.html` | `themes/.../header.html` | Bannière HTML/CSS au-dessus de la nav (typographie Metropolis nette en Retina + illustrations WebP 2× mug `</>` et Duke avec dimensions anti-CLS) |
+| `layouts/partials/header.html` | `themes/.../header.html` | Bannière HTML/CSS au-dessus de la nav (typographie Metropolis nette en Retina + illustrations WebP 2× mug `</>` et Duke avec dimensions anti-CLS ; aligné sur `.Language.Label` de [#539](https://github.com/chipzoller/hugo-clarity/pull/539)) |
 | `layouts/partials/sidebar.html` | `themes/.../sidebar.html` | Widgets Devoxx + Blogs Java, photo auteur redimensionnée en WebP |
 | `layouts/partials/footer.html` | `themes/.../footer.html` | Perf : logo du footer redimensionné en WebP (`70×70`), dimensions `35×35` et `loading="lazy"` |
 | `layouts/_default/single.html` | `themes/.../single.html` | TOC déplacé en sidebar |
@@ -122,8 +121,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/scripts/index.html`, `layouts/partials/search/scripts.html` | `themes/.../scripts/index.html`, `themes/.../search/scripts.html` | Perf : scripts en `defer` |
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
-| `assets/js/code.js` | `themes/.../js/code.js` | Perf : suppression des reflows synchrones forcés (*layout thrashing*) en séparant lectures (`offsetTop`, `offsetWidth`) et écritures DOM |
-| `assets/js/index.js` | `themes/.../js/index.js` | Perf & a11y : correction de l'invocation immédiate de `fileClosure()`, suppression du reflow forcé sur mobile dans `ifiOS()`, `image.complete && image.naturalWidth`, `image.closest('figure')` (l'`aria-label` et le fix `#hash` des ancres de titres sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
+| `assets/js/search.js` | `themes/.../js/search.js` | Perf : chargement différé de `index.json` au focus/saisie sur le champ de recherche (les optimisations de `code.js` et `index.js` sont désormais intégrées dans le thème via [#538](https://github.com/chipzoller/hugo-clarity/pull/538)) |
 | `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, listes dans les extraits, TOC en sidebar, `content-visibility: auto` (le contraste WCAG AA et le soulignement des liens sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
