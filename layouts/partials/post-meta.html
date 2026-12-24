@@ -1,0 +1,53 @@
+{{- /* EcoIndex: only render .post_share on single article pages (where showShare=true is passed),
+       avoiding 18 hidden DOM nodes per post card on list/homepage views. */ -}}
+{{- $page := . }}
+{{- $allowShare := false }}
+{{- if reflect.IsMap . }}
+  {{- $page = .page }}
+  {{- $allowShare = default false .showShare }}
+{{- end }}
+{{- $showShare := and $allowShare (ne ($page.Param "showshare") false) }}
+{{- $showDate := ne ($page.Param "showdate") false }}
+{{- $showLastmod := default false ($page.Param "showLastmod") }}
+{{- $lastmodSeparator := default "/" ($page.Param "lastmodSeparator") }}
+{{- $showReadTime := ne ($page.Param "showreadtime") false }}
+{{- $showPostMeta := or ($showShare) ($showDate) ($showReadTime) (isset $page.Params "tags") }}
+{{- $scratch := newScratch }}
+{{- $scratch.Set "writeSeparator" false }}
+{{- if $showPostMeta }}
+  <div class="post_meta">
+{{- end }}
+  {{- if $showDate }}
+    <span>{{ partial "sprite" (dict "icon" "calendar") }}</span>
+    <span class="post_date">
+      {{ $page.Date.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) -}}
+      {{ if (and $showLastmod (ne $page.Date $page.Lastmod)) }}
+        {{ $lastmodSeparator }} <time datetime="{{ $page.Lastmod.Format "Mon Jan 10 17:13:38 2020 -0700" }}">
+        {{ $page.Lastmod.Format (default "Jan 2, 2006" $page.Site.Params.dateFormat) }}</time>
+      {{ end }}
+    </span>
+    {{- $scratch.Set "writeSeparator" true }}
+  {{- end }}
+  {{- if $showReadTime }}
+    <span class="post_time">{{ if ($scratch.Get "writeSeparator") }} · {{ end }}{{ T "reading_time" $page }}</span>
+    {{- $scratch.Set "writeSeparator" true }}
+  {{- end }}
+  {{- with $page.Params.tags -}}
+    <span>
+      {{- if ($scratch.Get "writeSeparator") }}&nbsp;· {{ end }}
+      {{- range . }}
+        {{- $tag := . -}}
+        <a href='{{ absLangURL (printf "tags") }}/{{ replace $tag "#" "%23" | urlize }}/' title="{{ . }}" class="post_tag button button_translucent">
+          {{- . }}
+        </a>
+      {{- end }}
+    </span>
+    {{- $scratch.Set "writeSeparator" true }}
+  {{- end }}
+  {{- if $showShare }}
+    <span class="page_only">{{ if ($scratch.Get "writeSeparator") }}&nbsp;·{{ end }}{{ partial "share" $page }}</span>
+    {{- $scratch.Set "writeSeparator" true }}
+  {{- end }}
+{{- if $showPostMeta }}
+  </div>
+{{- end }}
