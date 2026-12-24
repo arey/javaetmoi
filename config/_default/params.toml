@@ -23,8 +23,8 @@ pinFeatured = false
 rss_summary = true
 rss_summary_read_more_link = true
 
-# Google Analytics Id
-ga_analytics = "G-SH8Q845WZ2"
+# GoatCounter analytics (https://arey.goatcounter.com/)
+goatcounter = "https://arey.goatcounter.com/count"
 
 # Giscus comments (https://giscus.app/)
 giscus = true

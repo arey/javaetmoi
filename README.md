@@ -118,7 +118,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `static/icons/site.webmanifest` | `themes/.../site.webmanifest` | PWA : renseignement de `name` et `short_name` (`Java & Moi`) |
 | `layouts/robots.txt` | *(nouveau)* | SEO : déclaration explicite de `Sitemap: https://javaetmoi.com/sitemap.xml` |
 | `layouts/index.llms.txt` | *(nouveau)* | SEO / AI : génération dynamique de `/llms.txt` (format [llmstxt.org](https://llmstxt.org/)) via le format de sortie `LLMS` |
-| `layouts/partials/analytics.html` | `themes/.../analytics.html` | Perf : chargement différé de gtag.js (interaction explicite ou idle après `load`, sans déclenchement sur `mousemove` synthétique) |
+| `layouts/partials/analytics.html` | `themes/.../analytics.html` | Analytics : ajout du support GoatCounter (`params.goatcounter`, sans cookies, script léger en `async`) |
 | `layouts/partials/scripts/index.html`, `layouts/partials/search/scripts.html` | `themes/.../scripts/index.html`, `themes/.../search/scripts.html` | Perf : scripts en `defer` |
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |

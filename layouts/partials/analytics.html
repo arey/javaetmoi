@@ -1,35 +1,11 @@
 {{- $config := site.Params }}
 {{- with $config.ga_analytics }}
-{{- /* Override (performance): gtag.js (~170 KiB, long tasks on the main thread) is no longer
-       loaded during the page load. Events are queued in dataLayer right away, and the library
-       is injected on the first user interaction or once the browser is idle after "load". */}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', '{{ . }}');
-  (function(){
-    var loaded = false;
-    var events = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
-    function loadGA() {
-      if (loaded) return;
-      loaded = true;
-      events.forEach(function(e){ removeEventListener(e, loadGA); });
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
-      document.head.appendChild(s);
-    }
-    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(e){
-      addEventListener(e, loadGA, {once: true, passive: true});
-    });
-    addEventListener('load', function(){
-      addEventListener('scroll', loadGA, {once: true, passive: true});
-      setTimeout(function(){
-        if ('requestIdleCallback' in window) { requestIdleCallback(loadGA, {timeout: 2000}); } else { loadGA(); }
-      }, 4500);
-    });
-  })();
 </script>
 {{- end -}}
 
@@ -78,4 +54,8 @@ src='https://{{ default "plausible.io" $plausible.plausibleDomain }}/js/{{ defau
 
 {{- with $config.umami_data_website_id }}
 <script defer src="{{ $config.umami_script_url }}" data-website-id="{{ . }}"></script>
+{{- end }}
+
+{{- with $config.goatcounter }}
+<script data-goatcounter="{{ . }}" async src="https://gc.zgo.at/count.js"></script>
 {{- end }}
