@@ -3,10 +3,16 @@
 {{/* Full-width HTML/CSS site banner above the navigation bar (Retina-sharp typography + 2x WebP illustrations) */}}
 <div class="site_banner_wrap">
   <a href='{{ absLangURL "" }}' class="site_banner" title="{{ site.Title }}">
-    <picture class="site_banner_art site_banner_art_left" aria-hidden="true">
-      <source srcset="{{ absURL "images/banner-mug.webp" }}" type="image/webp">
-      <img src="{{ absURL "images/banner-mug.png" }}" alt="" width="307" height="384" fetchpriority="high" decoding="async">
-    </picture>
+    <span class="site_banner_art site_banner_art_left" aria-hidden="true">
+      <picture class="site_banner_img_light">
+        <source srcset="{{ absURL "images/banner-mug.webp" }}" type="image/webp">
+        <img src="{{ absURL "images/banner-mug.png" }}" alt="" width="307" height="384" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="site_banner_img_dark">
+        <source srcset="{{ absURL "images/banner-mug-dark.webp" }}" type="image/webp">
+        <img src="{{ absURL "images/banner-mug-dark.png" }}" alt="" width="307" height="384" loading="lazy" decoding="async">
+      </picture>
+    </span>
     <span class="site_banner_center">
       <span class="site_banner_title">Java <span class="site_banner_amp">&amp;</span> Moi</span>
       <span class="site_banner_rule" aria-hidden="true"><span class="site_banner_rule_blue"></span><span class="site_banner_rule_red"></span></span>
@@ -17,10 +23,16 @@
       </span>
       {{- end }}
     </span>
-    <picture class="site_banner_art site_banner_art_right" aria-hidden="true">
-      <source srcset="{{ absURL "images/banner-duke.webp" }}" type="image/webp">
-      <img src="{{ absURL "images/banner-duke.png" }}" alt="" width="437" height="408" fetchpriority="high" decoding="async">
-    </picture>
+    <span class="site_banner_art site_banner_art_right" aria-hidden="true">
+      <picture class="site_banner_img_light">
+        <source srcset="{{ absURL "images/banner-duke.webp" }}" type="image/webp">
+        <img src="{{ absURL "images/banner-duke.png" }}" alt="" width="437" height="408" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="site_banner_img_dark">
+        <source srcset="{{ absURL "images/banner-duke-dark.webp" }}" type="image/webp">
+        <img src="{{ absURL "images/banner-duke-dark.png" }}" alt="" width="437" height="408" loading="lazy" decoding="async">
+      </picture>
+    </span>
   </a>
 </div>
 

@@ -34,6 +34,9 @@
     &_right img
       height: 204px
 
+  &_img_dark
+    display: none
+
   &_center
     flex: 1
     min-width: 0
@@ -144,6 +147,48 @@
 
       &_sub
         font-size: 0.85rem
+
+// Dark mode banner (matches Clarity dark toggle + prefers-color-scheme)
+@mixin site-banner-dark
+  .site_banner_wrap
+    background: #002336
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08)
+
+  .site_banner
+    color: #f0f6fc
+
+    &_title
+      color: #f0f6fc
+
+    &_amp
+      color: #38b6ff
+
+    &_rule
+      &_blue
+        background: #38b6ff
+
+      &_red
+        background: #ef4444
+
+    &_baseline
+      &_main
+        color: #6ecbff
+
+      &_sub
+        color: #b8cddb
+
+    &_img_light
+      display: none
+
+    &_img_dark
+      display: block
+
+html[data-mode="dim"]
+  @include site-banner-dark
+
+@media (prefers-color-scheme: dark)
+  html:not([data-mode="lit"])
+    @include site-banner-dark
 
 // Move nav below banner by switching from fixed to sticky + full viewport width
 .nav_header
