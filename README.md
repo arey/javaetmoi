@@ -68,6 +68,7 @@ Avant de mettre à jour, vérifier si Clarity a modifié les partials qu'on surc
 
 ```bash
 git -C themes/hugo-clarity diff HEAD origin/master -- \
+  layouts/_default/single.html \
   layouts/partials/header.html \
   layouts/partials/sidebar.html \
   layouts/partials/footer.html \
@@ -108,6 +109,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/header.html` | `themes/.../header.html` | Bannière HTML/CSS au-dessus de la nav (typographie Metropolis nette en Retina + illustrations WebP 2× mug `</>` et Duke avec dimensions anti-CLS) |
 | `layouts/partials/sidebar.html` | `themes/.../sidebar.html` | Widgets Devoxx + Blogs Java, photo auteur redimensionnée en WebP |
 | `layouts/partials/footer.html` | `themes/.../footer.html` | Perf : logo du footer redimensionné en WebP (`70×70`), dimensions `35×35` et `loading="lazy"` |
+| `layouts/_default/single.html` | `themes/.../single.html` | TOC déplacé en sidebar |
 | `layouts/_default/_markup/render-link.html` | *(nouveau — candidat PR upstream)* | A11y & Agentic Browsing : place `<a>` à l'intérieur de `<figure>` sur les images liées (`[![alt](img)](url)`) pour éviter la création d'un lien `<a>` vide `0×0` par le parseur HTML5 (`link-name` et `agent-accessibility-tree`) |
 | `layouts/partials/figure.html` | `themes/.../figure.html` | Perf & CLS : variantes WebP responsives (`srcset`), image à la une en `eager`/`fetchpriority=high` (l'extraction des dimensions SVG est désormais intégrée dans le thème via [#535](https://github.com/chipzoller/hugo-clarity/pull/535)) |
 | `layouts/partials/head.html` | `themes/.../head.html` | Perf & SEO : suppression du preload du bundle JS, `<title>` enrichi sur l'accueil, `noindex` sur `404.html`/taxonomies et suppression de `rel="canonical"` sur les pages `noindex` (le déblocage du zoom mobile `viewport` est intégré dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
