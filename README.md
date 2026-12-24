@@ -78,8 +78,7 @@ git -C themes/hugo-clarity diff HEAD origin/master -- \
   layouts/partials/analytics.html \
   layouts/partials/figure.html \
   layouts/partials/scripts/index.html \
-  layouts/partials/search/scripts.html \
-  assets/js/search.js
+  layouts/partials/search/scripts.html
 ```
 
 Si un de ces fichiers a changé, **fusionner manuellement** les modifications de Clarity avec nos ajouts (voir section [Overrides locaux](#overrides-locaux) ci-dessous).
@@ -121,7 +120,6 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/scripts/index.html`, `layouts/partials/search/scripts.html` | `themes/.../scripts/index.html`, `themes/.../search/scripts.html` | Perf : scripts en `defer` |
 | `layouts/partials/hooks/head-end.html` | *(hook vide du thème)* | Mode sombre appliqué en inline (le JS est différé) + preload des polices |
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
-| `assets/js/search.js` | `themes/.../js/search.js` | Perf : chargement différé de `index.json` au focus/saisie sur le champ de recherche (les optimisations de `code.js` et `index.js` sont désormais intégrées dans le thème via [#538](https://github.com/chipzoller/hugo-clarity/pull/538)) |
 | `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, listes dans les extraits, TOC en sidebar, `content-visibility: auto` (le contraste WCAG AA et le soulignement des liens sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
