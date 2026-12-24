@@ -152,6 +152,10 @@
   width: 100vw !important
   margin-left: calc(50% - 50vw)
 
+// Since .nav_header is sticky (in flow) instead of fixed, remove the theme's 5rem fixed-nav top offset
+.content
+  padding-top: 1.5rem
+
 // Skip initial layout/rendering work for below-the-fold post cards on list pages
 .post_item:nth-child(n+3)
   content-visibility: auto
