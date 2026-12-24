@@ -1,8 +1,10 @@
 {{- $iconsDir := default "icons/" .Site.Params.iconsDir }}
-{{- $appleTouch := absURL (printf "%s%s" $iconsDir "apple-touch-icon.png") }}
-{{- $favicon32 := absURL (printf "%s%s" $iconsDir "favicon-32x32.png") }}
-{{- $favicon192 := absURL (printf "%s%s" $iconsDir "android-chrome-192x192.png") }}
-{{- $manifest := absURL (printf "%s%s" $iconsDir "site.webmanifest") }}
+{{- /* À incrémenter (ici et dans site.webmanifest) à chaque changement de logo : nginx met les images en cache 30 jours */ -}}
+{{- $iconsVersion := "2" }}
+{{- $appleTouch := absURL (printf "%s%s?v=%s" $iconsDir "apple-touch-icon.png" $iconsVersion) }}
+{{- $favicon32 := absURL (printf "%s%s?v=%s" $iconsDir "favicon-32x32.png" $iconsVersion) }}
+{{- $favicon192 := absURL (printf "%s%s?v=%s" $iconsDir "android-chrome-192x192.png" $iconsVersion) }}
+{{- $manifest := absURL (printf "%s%s?v=%s" $iconsDir "site.webmanifest" $iconsVersion) }}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $appleTouch }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon32 }}">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ $favicon192 }}">
