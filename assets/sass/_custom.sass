@@ -156,6 +156,15 @@
 .content
   padding-top: 1.5rem
 
+// Fix mobile drawer overlap: with sticky .nav_header below the banner, .nav_brand ("Java & Moi",
+// z-index: 999) painted above .nav_body and overlapped menu items when the drawer opened.
+@media screen and (max-width: 769px)
+  .nav_body
+    z-index: 1001
+
+  .jsopen .nav_parent:first-child
+    margin-top: 1.5rem
+
 // Skip initial layout/rendering work for below-the-fold post cards on list pages
 .post_item:nth-child(n+3)
   content-visibility: auto
