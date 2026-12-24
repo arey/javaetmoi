@@ -23,7 +23,7 @@ isPlainText = true
 notAlternative = true
 
 [pagination]
-pagerSize = 10
+pagerSize = 5
 
 [caches]
   [caches.images]
