@@ -1,0 +1,17 @@
+$fontsPath: '../fonts/' !default
+
+// EcoIndex (RWEB_0076): restrict Metropolis to Regular (400) and Bold (700)
+// to save 3 HTTP requests (~83 KB) while preserving the blog typography.
+@font-face
+  font-family: 'Metropolis'
+  font-style: normal
+  font-weight: 400
+  src: local('Metropolis Regular'), local('Metropolis-Regular'), url('#{$fontsPath}Metropolis-Regular.woff2') format('woff2')
+  font-display: swap
+
+@font-face
+  font-family: 'Metropolis'
+  font-style: normal
+  font-weight: 700
+  src: local('Metropolis Bold'), local('Metropolis-Bold'), url('#{$fontsPath}Metropolis-Bold.woff2') format('woff2')
+  font-display: swap
