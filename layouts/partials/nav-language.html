@@ -1,0 +1,14 @@
+{{- /* Small language switch in the nav bar: compact version of the Duke switch of translation-link.html.
+       - Translated articles: not rendered, they already have the switch under their title.
+       - Other pages: links to the same page in the other language when it exists, to that language's
+         home page otherwise. */ -}}
+{{- if not (and .IsPage .IsTranslated (eq .Section site.Params.blogDir)) }}
+{{- $isDefault := eq .Lang site.Sites.Default.Language.Lang }}
+{{- $target := index (.Translations | default .Site.Home.Translations) 0 }}
+{{- with $target }}
+{{- $label := .Site.Params.browseInLanguage | default .Language.Label }}
+<a href="{{ .Permalink }}" class="nav_lang{{ if not $isDefault }} nav_lang_on{{ end }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" title="{{ $label }}" aria-label="{{ $label }}">
+  <img src="{{ absURL "images/duke-avatar.webp" }}" alt="" width="24" height="24" decoding="async"><b>{{ upper .Lang }}</b>
+</a>
+{{- end }}
+{{- end }}

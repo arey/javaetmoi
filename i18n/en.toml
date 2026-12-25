@@ -1,6 +1,4 @@
 # Blog-specific texts (complements the theme's i18n/en.toml)
-[blog_language_menu]
-other = "Change language"
 [blog_home_title]
 other = "Java, Spring & Architecture blog by Antoine Rey"
 [blog_home]
