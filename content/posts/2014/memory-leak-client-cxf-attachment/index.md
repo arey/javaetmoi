@@ -13,9 +13,9 @@ parent_post_id: null
 post_id: "977"
 post_views_count: "7491"
 summary: |-
-  Les tests de charge d’une nouvelle fonctionnalité m’a récemment permis de détecter un comportement inattendu de **CXF** s’apparentant à une **fuite mémoire**. Fusion de Celtix et de XFire, le [framework CXF](http://cxf.apache.org/) propose une implémentation cliente et serveur de web services SOAP et REST. Le comportement suspect concerne la partie **cliente** d’un **web service SOAP** avec **pièce-jointes**.
+  Les tests de charge d’une nouvelle fonctionnalité m’ont récemment permis de détecter un comportement inattendu de **CXF** s’apparentant à une **fuite mémoire**. Fusion de Celtix et de XFire, le [framework CXF](http://cxf.apache.org/) propose une implémentation cliente et serveur de web services SOAP et REST. Le comportement suspect concerne la partie **cliente** d’un **web service SOAP** avec **pièces jointes**.
 
-  Les symptômes ont été observés dans les conditions suivantes. Un tir de charge avec JMeter simule l’upload de fichiers de 4 Mo. Trente utilisateurs connectés simultanément uploadent des fichiers PDF. D’une durée de 5mn, le scénario fonctionnel mettant en jeu l’upload de fichiers est réitéré pendant 3h. A l’issu du tir, aucune erreur technique ou fonctionnelle n’est remontée. Par contre, l’analyse de l’empreinte mémoire est suspecte : non seulement cette nouvelle fonctionnalité a nécessité davantage de mémoire que lors des tirs précédents, mais surtout : **la mémoire n’est jamais libérée**, même après l’expiration des sessions utilisateurs.
+  Les symptômes ont été observés dans les conditions suivantes. Un tir de charge avec JMeter simule l’upload de fichiers de 4 Mo. Trente utilisateurs connectés simultanément uploadent des fichiers PDF. D’une durée de 5mn, le scénario fonctionnel mettant en jeu l’upload de fichiers est réitéré pendant 3h. A l’issue du tir, aucune erreur technique ou fonctionnelle n’est remontée. Par contre, l’analyse de l’empreinte mémoire est suspecte : non seulement cette nouvelle fonctionnalité a nécessité davantage de mémoire que lors des tirs précédents, mais surtout : **la mémoire n’est jamais libérée**, même après l’expiration des sessions utilisateurs.
 
   ![2014-02-cxf-attachments-memory-leak-2](/2014/02/memory-leak-client-cxf-attachment/2014-02-cxf-attachments-memory-leak-2.jpg)
 tags:
@@ -27,20 +27,24 @@ title: Memory Leak du client CXF
 url: /2014/02/memory-leak-client-cxf-attachment/
 
 ---
-![logo Apache Software Foundation:right](/logo/logo-apache-software-foundation.svg)Les tests de charge d’une nouvelle fonctionnalité m’a récemment permis de détecter un comportement inattendu de **CXF** s’apparentant à une **fuite mémoire**. Fusion de Celtix et de XFire, le [framework CXF](http://cxf.apache.org/) propose une implémentation cliente et serveur de web services SOAP et REST. Le comportement suspect concerne la partie **cliente** d’un **web service SOAP** avec **pièce-jointes**.
+![logo Apache Software Foundation:right](/logo/logo-apache-software-foundation.svg)Les tests de charge d’une nouvelle fonctionnalité m’ont récemment permis de détecter un comportement inattendu de **CXF** s’apparentant à une **fuite mémoire**. Fusion de Celtix et de XFire, le [framework CXF](http://cxf.apache.org/) propose une implémentation cliente et serveur de web services SOAP et REST. Le comportement suspect concerne la partie **cliente** d’un **web service SOAP** avec **pièces jointes**.
 
-Les symptômes ont été observés dans les conditions suivantes. Un tir de charge avec JMeter simule l’upload de fichiers de 4 Mo. Trente utilisateurs connectés simultanément uploadent des fichiers PDF. D’une durée de 5mn, le scénario fonctionnel mettant en jeu l’upload de fichiers est réitéré pendant 3h. A l’issu du tir, aucune erreur technique ou fonctionnelle n’est remontée. Par contre, l’analyse de l’empreinte mémoire est suspecte : non seulement cette nouvelle fonctionnalité a nécessité davantage de mémoire que lors des tirs précédents, mais surtout : **la mémoire n’est jamais libérée**, même après l’expiration des sessions utilisateurs.
+Les symptômes ont été observés dans les conditions suivantes. Un tir de charge avec JMeter simule l’upload de fichiers de 4 Mo. Trente utilisateurs connectés simultanément uploadent des fichiers PDF. D’une durée de 5mn, le scénario fonctionnel mettant en jeu l’upload de fichiers est réitéré pendant 3h. A l’issue du tir, aucune erreur technique ou fonctionnelle n’est remontée. Par contre, l’analyse de l’empreinte mémoire est suspecte : non seulement cette nouvelle fonctionnalité a nécessité davantage de mémoire que lors des tirs précédents, mais surtout : **la mémoire n’est jamais libérée**, même après l’expiration des sessions utilisateurs.
 
 [![2014-02-cxf-attachments-memory-leak-2](2014-02-cxf-attachments-memory-leak-2.jpg)](2014-02-cxf-attachments-memory-leak-2.jpg)
 
 ## Origine du problème
 
-Un Heap Dump de la JVM a permis de déterminer le type d’objets résidents en mémoire et également de quelles classes ces objets ont été alloués. Dans mon cas, près de 300 Mo de tableaux de bytes occupaient la Heap. La plupart de ces tableaux occupaient 5 Mo.
+Un Heap Dump de la JVM a permis de déterminer le type d’objets résidents en mémoire et également par quelles classes ces objets ont été alloués. Dans mon cas, près de 300 Mo de tableaux de bytes occupaient la Heap. La plupart de ces tableaux occupaient 5 Mo.
 La pile d’appel ci-dessous montre que ces tableaux sont créés par le client CXF, et plus précisément par la classe [`AttachmentSerializer`](http://cxf.apache.org/javadoc/latest/org/apache/cxf/attachment/AttachmentSerializer.html) chargée de sérialiser en XML le [`SoapMessage`](https://cxf.apache.org/javadoc/latest/org/apache/cxf/binding/soap/SoapMessage.html) émis par le client CXF.
 
-[![2014-02-cxf-attachments-memory-leak-5](2014-02-cxf-attachments-memory-leak-5.jpg)](2014-02-cxf-attachments-memory-leak-5.jpg) Reproductible sur un poste de développement, le debugger d’Eclipse permet de diagnostique que les 5 Mo de tableau de bytes correspondent au message SOAP et sa pièce-jointe encodée en base 64 :
+[![2014-02-cxf-attachments-memory-leak-5](2014-02-cxf-attachments-memory-leak-5.jpg)](2014-02-cxf-attachments-memory-leak-5.jpg)
 
-[![2014-02-cxf-attachments-memory-leak-7](2014-02-cxf-attachments-memory-leak-7.jpg)](2014-02-cxf-attachments-memory-leak-7.jpg) En interne, la classe [`ClientImpl`](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.cxf/cxf-rt-core/2.4.0/org/apache/cxf/endpoint/ClientImpl.java) de CXF maintient une `Map` `requestcontext` associant un thread à un message SOAP.  Les derniers messages émis par le client CXF sont stockés dans cette `Map`. Au final, **plus le nombre de threads faisant appel au client CXF est élevé, plus CXF demandera de mémoire**.
+Reproductible sur un poste de développement, le debugger d’Eclipse permet de diagnostiquer que les 5 Mo de tableau de bytes correspondent au message SOAP et sa pièce jointe encodée en base 64 :
+
+[![2014-02-cxf-attachments-memory-leak-7](2014-02-cxf-attachments-memory-leak-7.jpg)](2014-02-cxf-attachments-memory-leak-7.jpg)
+
+En interne, la classe [`ClientImpl`](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.cxf/cxf-rt-core/2.4.0/org/apache/cxf/endpoint/ClientImpl.java) de CXF maintient une `Map` `requestcontext` associant un thread à un message SOAP.  Les derniers messages émis par le client CXF sont stockés dans cette `Map`. Au final, **plus le nombre de threads faisant appel au client CXF est élevé, plus CXF demandera de mémoire**.
 
 ## Correction
 
