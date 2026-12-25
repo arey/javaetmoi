@@ -74,6 +74,8 @@ Si vous ne disposez pas de votre propre clé API OpenAI ou ne souhaitez pas dép
 export OPENAI_API_KEY=demo
 ```
 
+_Mise à jour de décembre 2026 : la clé **demo** et son proxy [ont été retirés](https://github.com/langchain4j/langchain4j-examples/pull/216) par LangChain4j. Une clé API personnelle est désormais nécessaire._
+
 ## Déclarer les starters Spring Boot
 
 La [documentation Spring Boot Integration](https://docs.langchain4j.dev/tutorials/spring-boot-integration) de LangChain4j explique comment les starters Spring Boot aident à configurer l’usage des grands modèles de langage, des embedding models et des embedding stores par le biais de propriétés à déclarer dans le fichier `application.properties` (ou application.yaml).
