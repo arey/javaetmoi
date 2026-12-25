@@ -129,7 +129,7 @@ In version 1.0.0, the **_JavaBean marshaller_** project supports:
 - JDK 7 and 8
 - Collections
 - Maps
-- 1- and 2-dimensional arrays
+- 1- and 2-dimensional object arrays
 - Unidirectional and bidirectional relationships
 - Cyclic graphs
 - Many JDK types:
