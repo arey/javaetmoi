@@ -23,7 +23,7 @@ summary: |-
   
   Lucian commence par sonder son public. Fait notable, dans l’assistance, personne n’utilise un moteur de recherche qui ne serait pas basé sur [**Apache Lucene**](https://lucene.apache.org/), technologie à la base de milliers de moteurs de recherche et dont Lucian va nous retracer l’histoire.
   
-  Créé en 2001, Apache Lucene a aujourd’hui plus de 22 ans. C’est un projet Open Source de la fondation Apache toujours maintenu et même très actif. Chose assez rare dans le monde OSS qui voit passer de nombreux projets.
+  Entré à la fondation Apache en 2001, Apache Lucene a aujourd’hui plus de 22 ans. C’est un projet Open Source de la fondation Apache toujours maintenu et même très actif. Chose assez rare dans le monde OSS qui voit passer de nombreux projets.
   
   ![Lucian présentant Apache Lucene à Devoxx France 2024](/2024/04/apache-lucene-de-l-indexation-textuelle-a-l-ia/Lucian_at_DevoxxFr2024.jpeg)
 tags:
@@ -48,7 +48,7 @@ C’était il y a plus de 10 ans. Expert en moteur de recherche, je me souviens 
 Lucian commence par sonder son public. Fait notable, dans l’assistance, personne n’utilise un moteur de recherche qui ne serait pas basé sur [**Apache Lucene**](https://lucene.apache.org/),
 technologie à la base de milliers de moteurs de recherche et dont Lucian va nous retracer l’histoire.
 
-Créé en 2001, Apache Lucene a aujourd’hui plus de 22 ans. C’est un projet Open Source de la fondation Apache toujours maintenu et même très actif.
+Entré à la fondation Apache en 2001, Apache Lucene a aujourd’hui plus de 22 ans. C’est un projet Open Source de la fondation Apache toujours maintenu et même très actif.
 Chose assez rare dans le monde OSS qui voit passer de nombreux projets.
 
 Développé en Java, Lucian nous explique les raisons de la longévité de Lucene :
@@ -94,7 +94,7 @@ Ces phrases sont tokenisées en termes puis stockées dans un index dit inversé
 
 Des raffinements sont possibles : suppression des majuscules, stemming (gestion du singulier et du pluriel), stopwords (comme les articles) …
 
-![Illustration des raffinements du pipeline de tokenisation Lucene (stemming, stopwords)](word-image-2298-4.jpeg)
+![Illustration des raffinements du pipeline d’analyse Lucene : ASCII folding et passage en minuscules](word-image-2298-4.jpeg)
 
 Un index inversé est extrêmement performant, les recherches booléennes très rapides.   
 Cette toute première version de Lucene serait un bon exercice pour un candidat, un étudiant ou même ChatGPT.
@@ -111,7 +111,7 @@ Cette fonctionnalité a été ajoutée suite aux besoins de sites e-commerce.
 S’ensuivent de nouvelles fonctionnalités comme les facettes, les facettes imbriquées, les facettes avec intervalles ...
 **Lucene 4** : introduction d’un stockage en colonne avec les **DocValues**  
 Cela permet d’excellentes performances pour les tris ou bien encore les agrégations. Cas d’utilisation très populaires dans les outils de monitoring et d’observabilité.
-Lucene sait donc stocker les données en colonne comme le fait la base NoSQL Cassandra.
+Lucene sait donc stocker les données en colonne.
 
 Vient ensuite le besoin de faire des recherches sur des données spatiales. 
 Ce sujet est complexe si on veut être rapide. Nécessité de structures particulières : Type Geo Point, Geo Shape ...
@@ -124,7 +124,7 @@ Cela a poussé Lucene à introduire de la **recherche vectorielle**. La vectoris
 Lucene permet de classer des documents (textes ou images) dans une base vectorielle.   
 ![Illustration de la recherche vectorielle dans Lucene pour l'IA générative](word-image-2298-7.jpeg)
 
-![Schéma de la classification de documents dans une base vectorielle Lucene](word-image-2298-8.jpeg)
+![Vectorisation d’animaux dans un espace à 3 dimensions : taille, amabilité, intelligence](word-image-2298-8.jpeg)
 
 Lucene supporte plusieurs centaines de dimensions. Le Vector Search est désormais possible grâce à la représentation vectorielle d’un texte. Les mots « clémentine » et « mandarine » peuvent alors être positionnés au même endroit (plus besoin d’utiliser les synonymes).
 
@@ -152,7 +152,7 @@ Avec les User Query, on n’utilise plus du fulltext search.
 
 Le Hands-On Lab [RAGtime : Discuter avec vos propres données](https://www.devoxx.fr/en/schedule/talk/?id=29366) était consacré au buzzword de 2024.
 
-![Photo du Hands-On Lab RAGtime à Devoxx France 2024](word-image-2298-11.jpeg)
+![Slide « RAG time » : la question et les données métier alimentent le prompt envoyé au LLM](word-image-2298-11.jpeg)
 
 ## Ressources
 

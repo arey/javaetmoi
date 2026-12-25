@@ -19,7 +19,7 @@ parent_post_id: null
 post_id: "1826"
 post_views_count: "11157"
 summary: |-
-  L’intégralité des **vidéos** des **conférences** et **universités** présentées lors de **Devoxx France** **2018** sont disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+  L’intégralité des **vidéos** des **conférences** et **universités** présentées lors de **Devoxx France** **2018** est disponible sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 
   Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition **mes notes** prises au cours de ces 3 jours.
 
@@ -39,7 +39,7 @@ title: 15 prises de notes à Devoxx France 2018
 url: /2018/04/15-prises-de-notes-a-devoxx-france-2018/
 
 ---
-L’intégralité des **vidéos** des **conférences** et **universités** présentées lors de **Devoxx France** **2018** sont disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+L’intégralité des **vidéos** des **conférences** et **universités** présentées lors de **Devoxx France** **2018** est disponible sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 
 Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition **mes notes** prises au cours de ces 3 jours.
 

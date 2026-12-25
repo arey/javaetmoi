@@ -160,7 +160,7 @@ Il s’agit d’une fausse optimisation qui s’apparente à du code mort.
 José continue sa présentation en nous expliquant les bonnes pratiques à adopter lorsqu’on publie sur le `Downstream` :
 
 - Ne pas faire de test `isRejecting()` sur le `Downstream`
-- Privilégier l’usage de la méthode `allMath()` plus efficace que `takeWhile()`
+- Privilégier l’usage de la méthode `allMatch()` plus efficace que `takeWhile()`
 - Fermer les ressources si nécessaire. Lorsque le `Stream` agit sur un fichier, il faut fermer le fichier et ne pas oublier le try with resources
 
 Exemple exempté de bugs :
@@ -174,7 +174,7 @@ Exemple exempté de bugs :
 ```
 
 Un `Downstream` n’est **pas un objet thread-safe**. Il est donc nécessaire de ne pas générer d’effet de bord sur les données externes. Attention aux race conditions et plus particulièrement dans les **parallel streams**.   
-À ce titre, la méthode `Gatherer.oSequential()` permet de créer un Gatherer séquentiel (non parallélisable).
+À ce titre, la méthode `Gatherer.ofSequential()` permet de créer un Gatherer séquentiel (non parallélisable).
 
 L’élément **state** est un état mutable pouvant être utilisé par le Gatherer.
 En complément de l'`Integrator`, il est nécessaire de fournir à l’API de création d'un Gatherer un **Supplier** chargé d’initialiser l’état du state.
@@ -248,7 +248,7 @@ var gatherer = Gatherer.of(
         return state1;
     },
     (state, downstream) -> { // finisher
-        state.set.allMatch(downstream::push);
+        state.set.stream().allMatch(downstream::push);
     }
 );
 ```

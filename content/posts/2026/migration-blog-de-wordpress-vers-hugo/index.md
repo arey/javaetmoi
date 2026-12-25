@@ -225,9 +225,9 @@ L'URL du site était temporairement accessible sur [https://arey.github.io/javae
 
 La dernière étape a été de reconfigurer les enregistrements DNS du domaine `javaetmoi.com` hébergé chez OVH pour pointer vers GitHub Pages.
 
-Avant de pouvoir utiliser le nom de domaine `javaetmoi.com`, GitHub exige une vérification de propriété via un enregistrement **TXT** 
-dédié (`_github-pages-challenge-arey.javaetmoi.com`) généré depuis les paramètres du repository.
-Sans ce prérequis, GitHub refusera d'associer le domaine au site.
+Avant d'utiliser le nom de domaine `javaetmoi.com`, GitHub recommande une vérification de propriété via un enregistrement **TXT** 
+dédié (`_github-pages-challenge-arey.javaetmoi.com`) généré depuis les paramètres du compte GitHub.
+Cette vérification évite qu'un autre utilisateur GitHub ne détourne le domaine pour son propre site.
 
 Vient ensuite la configuration des enregistrements DNS.
 Un domaine apex (sans sous-domaine) comme `javaetmoi.com` ne peut pas utiliser un simple **CNAME**.

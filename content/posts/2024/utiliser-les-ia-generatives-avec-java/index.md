@@ -76,7 +76,7 @@ Abdel souligne le rôle prépondérant de Google dans le domaine de l’IA Gén�
 
 - La GenAI a émergé en 2017 avec l’invention du modèle **Transformer** par Google
 - En 2018, Google a créé le modèle de langage BERT qui a permis d’améliorer les performances en traitement automatique des langues (NLP en anglais).
-- En 2019, création de [AlphaFold](https://fr.wikipedia.org/wiki/AlphaFold) permettant de prédire comment une protéine se développe à partir de sa séquence en acides aminés. Là où un doctorant passe toutes ses études à prédire la structure d’une protéine, AlphaFold l’a fait pour toutes les protéines sur la terre
+- En 2019, création de [AlphaFold](https://fr.wikipedia.org/wiki/AlphaFold) permettant de prédire la structure 3D d’une protéine à partir de sa séquence en acides aminés. Là où un doctorant passe toutes ses études à prédire la structure d’une protéine, AlphaFold l’a fait pour toutes les protéines sur la terre
 - 2019 : Google ouvre en open source le modèle **text-to-text Transfer Transformer**.
 - 2021 : Google introduit **LaMDA**, un modèle de langage conçu spécifiquement pour améliorer les interactions conversationnelles entre les humains et les systèmes d'IA
 - 2022 : sortie du modèle de langage **PaLM**
@@ -101,8 +101,8 @@ Le site [https://lifearchitect.ai/models/](https://lifearchitect.ai/models/) ré
 
 ![LLM référencés sur lifearchitect.ai](word-image-2270-2.png "LLM référencés sur lifearchitect.ai")
 
-**PaLM 2** a été entrainé sur **340 milliards de paramètres** et, en ce mois d’avril 2024, bat tous les records.  
-Se référer à l’article [Pathways Language Model (PaLM): Scaling to 540 Billion Parameters for Breakthrough Performance](https://research.google/blog/pathways-language-model-palm-scaling-to-540-billion-parameters-for-breakthrough-performance/)
+**PaLM 2** compte **340 milliards de paramètres**.  
+Sur son prédécesseur PaLM, se référer à l’article [Pathways Language Model (PaLM): Scaling to 540 Billion Parameters for Breakthrough Performance](https://research.google/blog/pathways-language-model-palm-scaling-to-540-billion-parameters-for-breakthrough-performance/)
 
 D’après Abdel, les LLMs se sont démocratisés grâce à la disponibilité de cartes graphiques moins onéreuses et à la possibilité d’entrainer son modèle dans le Cloud.  
 Autre hypothèse formulée : les investisseurs croient désormais en l’IA !
@@ -118,7 +118,7 @@ Google propose de nombreuses offres regroupées dans le **portfolio Vertex AI** 
 
 ![Offres de Google Vertex AI](word-image-2270-3.png "Offres de Google Vertex AI")
 
-La première démo en Java de ce Deep Dive commence par l’utilisation de Vertex AI en ajoutant la dépendance maven `com.google.cloud:google-vertexai`
+La première démo en Java de ce Deep Dive commence par l’utilisation de Vertex AI en ajoutant la dépendance maven `com.google.cloud:google-cloud-vertexai`
 
 ![Using Vertex AI in Java](word-image-2270-4.png "Using Vertex AI in Java")
 
@@ -137,7 +137,7 @@ void testChat() throws Exception {
 }
 ```
 
-Une seconde démo demande au LLM multimodal gemini-vision-pro de décrire la photo d’un coucher de soleil. Le code envoie simultanément au LLM l’image et la question. Le code Java dépend du client Java Gemini et donc de Vertex AI.  
+Une seconde démo demande au LLM multimodal gemini-pro-vision de décrire la photo d’un coucher de soleil. Le code envoie simultanément au LLM l’image et la question. Le code Java dépend du client Java Gemini et donc de Vertex AI.  
 Extrait de la classe [Demo02\_VertexClientVisionPro](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/main/devoxx-genai-vertexai-client/src/test/java/devoxx/demo/gemini/Demo02_VertexClientVisionPro.java) :
 
 ```java
@@ -145,7 +145,9 @@ Extrait de la classe [Demo02\_VertexClientVisionPro](https://github.com/datastax
 void testVision() throws Exception {
   // Load the image
   byte[] imageBytes;// = Files.readAllBytes(Paths.get(imageName));
-  String resourcePath = "/img1.png"; // Resource path in the classpathtry (InputStream is = Demo02_VertexClientVisionPro.class.getResourceAsStream(resourcePath)) {
+  String resourcePath = "/img1.png"; // Resource path in the classpath
+
+  try (InputStream is = Demo02_VertexClientVisionPro.class.getResourceAsStream(resourcePath)) {
     assertThat(is).isNotNull();
     imageBytes = is.readAllBytes();
     System.out.println("Image bytes read successfully. Length: " + imageBytes.length);
@@ -167,7 +169,7 @@ void testVision() throws Exception {
 
 Gemini est le modèle d'IA le plus performant de Google DeepMind. C’est un modèle multimodal pouvant traiter à la fois du texte, des images et de la vidéo.  
 Une **version Nano** est en cours d’incorporation dans **Flutter** afin d’utiliser la carte graphique du **téléphone**.  
-Gemini 1.5 accepte en entrée un livre d’un million de mots. On est loin des premiers prompts limités à quelques centaines de mots.
+Gemini 1.5 accepte en entrée un million de tokens, soit un livre de plus de 700 000 mots. On est loin des premiers prompts limités à quelques centaines de mots.
 
 ![Gemini 1.5](word-image-2270-5.png "Gemini 1.5")
 
@@ -224,7 +226,7 @@ void talkWithGemma() {
 L'interface `ChatLanguageModel` vient de `langchain4j-core` et la classe `OllamaChatModel` vient de `langchain4j-ollama`.
 
 Langchain4j sait manipuler des images. La classe [\_14\_ImageModel\_GenerateTest](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/1a165925c1aca64548d0d86a9ca936653d61680d/devoxx-genai-langchain4j/src/test/java/devoxx/demo/_1_vertexai/_14_ImageModel_GenerateTest.java#L17) montre comment faire générer une photo d’un coucher de soleil sur une plage de Malibu au LLM Vertex AI.
-Cette fois-ci, on utilise la librairie `langchain4j-vertexai` avec le builder `VertexAiImageModel`.  
+Cette fois-ci, on utilise la librairie `langchain4j-vertex-ai` avec le builder `VertexAiImageModel`.  
 D’autres classes d’abstraction de langchain4j existent : `LanguageModel`, `ImageModel`
 
 [Langchain4j](https://github.com/langchain4j/langchain4j) est le leader fournissant le modèle théorique. Tous les fournisseurs de LLM implémentent le language model, créent une Pull Request et la soumettent à la communauté. Particulièrement doués en IA, les Chinois contribuent également.  
@@ -232,7 +234,7 @@ Voici les LLM supportés par Langchain4j :
 
 ![LLM supportés par Langchain4j en 2024](word-image-2270-7.png "LLM supportés par Langchain4j en 2024")
 
-Cédrick continue le talk par une démo utilisant `langchain4j-gemini` avec le modèle `StreamingChatLanguageModel` et l’appel au builder `VertexAiGeminiStreamingChatModel`.  
+Cédrick continue le talk par une démo utilisant `langchain4j-vertex-ai-gemini` avec le modèle `StreamingChatLanguageModel` et l’appel au builder `VertexAiGeminiStreamingChatModel`.  
 Se référer au test [\_10\_LanguageModelSayHello](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/1a165925c1aca64548d0d86a9ca936653d61680d/devoxx-genai-langchain4j-gemini/src/test/java/devoxx/demo/gemini/_1_vertexai/_10_LanguageModelSayHello.java)
 
 ## Spring AI
@@ -392,7 +394,7 @@ Il est représenté dans un espace à plusieurs dimensions.
 En fonction du modèle (vidéo, texte, image), on n’utilise pas la même dimension.  
 La longueur d’un vecteur s’appelle la norme et se calcule par la racine carrée de la somme des coefficients au carré.  
 Dans un espace en 3D, la sphère a pour norme \|v\|=1  
-Les composantes d’un vecteur sont appelées **Embeddings**.
+Le vecteur qui représente une donnée est appelé **Embedding**.
 
 Le Prompt est également transformé en vecteur.  
 On recherche des vecteurs qui sont proches les uns des autres. Cela nécessite de calculer une **similarité** entre 2 vecteurs.  
@@ -460,9 +462,9 @@ Le site [ann-benchmarks.com](https://ann-benchmarks.com/) compare les performanc
 Aujourd’hui, presque toutes les bases utilisent la technique du **HNSW** (pour Hierarchical Navigable Small World) avec des Vector Index stockés dans plusieurs couches : Lucene (Elastic, Solr, OpenSearch, MongoDB), Weaviate, Qdrant, PGVector.
 
 Lucene avait déjà implémenté l’algo HNSW. Cassandra l’a utilisé dans Cassandra. Un problème majeur à son utilisation est que Java utilise beaucoup de mémoire, notamment lorsque dataset et sharding augmentent. Les ingénieurs de Cassandra ont donc planché sur une autre solution.  
-Dans un premier temps, Cassandra a testé l’algo **DiskANN** (papier implémenté par Microsoft en C). Ils l’ont recodé en Java et l’ont baptisé [**jVector**](https://github.com/jbellis/jvector). Le projet jVector utilise Java 21 et la nouvelle API Vector du projet Panama permettant d’exploiter les instructions SIMD.
+Dans un premier temps, Cassandra a testé l’algo **DiskANN** (papier implémenté par Microsoft en C++). Ils l’ont recodé en Java et l’ont baptisé [**jVector**](https://github.com/jbellis/jvector). Le projet jVector utilise Java 21 et la nouvelle API Vector du projet Panama permettant d’exploiter les instructions SIMD.
 
-**Vanama** stocke le graphe sur un seul layer et crée plus de liens que nécessaire. Les distances sont précalculées lors de l’indexation. En mémoire, on ne monte plus les vecteurs en entier, mais des données plus petites, les **centroids**, et ceci par quantification. Au lieu de travailler avec un Vecteur, on utilise des **centroids**.
+**Vamana** stocke le graphe sur un seul layer et crée plus de liens que nécessaire. Les distances sont précalculées lors de l’indexation. En mémoire, on ne monte plus les vecteurs en entier, mais des données plus petites, les **centroids**, et ceci par quantification. Au lieu de travailler avec un Vecteur, on utilise des **centroids**.
 
 Le plus souvent, dans des cas métiers, une recherche par vecteur n’est pas suffisante. Il est nécessaire d’exploiter des métadonnées : date d’indexation, auteur, prise en compte des habilitations …  
 Lecture conseillée : [5 Hard Problems in Vector Search, and How Cassandra Solves Them](https://thenewstack.io/5-hard-problems-in-vector-search-and-how-cassandra-solves-them/)

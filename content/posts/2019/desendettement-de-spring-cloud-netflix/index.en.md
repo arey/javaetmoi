@@ -86,7 +86,7 @@ took shape in [Pull Request #125](https://github.com/spring-petclinic/spring-pet
    from spring-cloud-starter-netflix-zuul to **spring-cloud-starter-gateway**
 
 - The second step required migrating from Spring Web to **Spring Webflux**.
-  An extremely simple step, since it consists in removing the `spring-boot-starter-web` starter from the `pom.xml`.
+  An extremely simple step, since it just means removing the `spring-boot-starter-web` starter from the `pom.xml`.
   The Spring Webflux dependency is pulled in transitively by `spring-cloud-starter-gateway`
 - The `@EnableZuulProxy` annotation was **removed** from the main class
 - Following the migration to Spring Webflux, the _/static/index.html_ home page was no longer mapped to /  
@@ -152,7 +152,7 @@ It abstracts the use of a client-side load balancer and works with Spring RestTe
 Under the hood, Spring Cloud LoadBalancer relies on Ribbon when the latter is detected on the classpath and is not disabled.
 Otherwise, it **has its own load balancer implementation**.
 
-When upgrading to **Spring Cloud Hoxton**, a **warning** at application **startup** **invites you to stop using** **Ribbon**
+When upgrading to **Spring Cloud Hoxton**, a **warning** at application **startup** **advises you to stop using** **Ribbon**
 to orchestrate the distribution of calls, because Spring Cloud Ribbon is now in maintenance mode:
 
 ``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``

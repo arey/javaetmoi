@@ -71,8 +71,8 @@ A game in 2-player mode
 
 ## Technical specifications
 
-This game was developed in **Turbo Pascal 6**. Many of the interrupt handling and code optimization routines are written in **x86 assembly**.  
-The game weighs 2.7 MB. It can be compressed into a **ZIP archive of less than 1 MB**, which meant it could be distributed on a 1.44 MB floppy disk.  
+This game was developed in **Turbo Pascal 6**. Many interrupt handling and code optimization routines are written in **x86 assembly**.  
+The game weighs in at 2.7 MB. It can be compressed into a **ZIP archive of less than 1 MB**, which meant it could be distributed on a 1.44 MB floppy disk.  
 The takeoff video N1PLAIN.FLX alone weighs 1.2 MB.
 
 To run the game, I use [DOSBox](https://www.dosbox.com/).  
@@ -431,9 +431,9 @@ Note that, at the time, I was already distributing it with its source code.
 
 In 1995, the Internet was in its infancy. To **learn**, there were indeed a few chats and forums accessible via **BBS** and **Minitel** sites
 (Minitel was the French online service that predated the Web).
-In 10th grade, I was lucky enough to have a computer science **teacher** who taught me Turbo Pascal (a thought for Monsieur Canal).
+In 10th grade, I was lucky enough to have a computer science **teacher** who taught me Turbo Pascal (a nod to Monsieur Canal).
 I learned assembly from a paperback **book** and system programming from the famous
-[Bible PC by Michael Tischer](https://www.amazon.fr/BIBLE-PC-PROGRAMMATION-SYSTEME/dp/2742901442) (published in English as "PC System Programming").
+[Bible PC by Michael Tischer](https://www.amazon.fr/BIBLE-PC-PROGRAMMATION-SYSTEME/dp/2742901442) (published in English as "PC Intern: System Programming").
 My coder **friends** Patrick and Nicolas also taught me a lot.
 
 It feels somewhat strange to [publish on GitHub](https://github.com/arey/black-hell) code written 24 years ago, but why not?

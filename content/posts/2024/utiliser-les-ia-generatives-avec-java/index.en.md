@@ -82,7 +82,7 @@ Abdel highlights Google's leading role in the field of generative AI.
 
 - GenAI emerged in 2017 with Google's invention of the **Transformer** model
 - In 2018, Google created the BERT language model, which improved performance in natural language processing (NLP).
-- In 2019, creation of [AlphaFold](https://en.wikipedia.org/wiki/AlphaFold), which predicts how a protein develops from its amino acid sequence.
+- In 2019, creation of [AlphaFold](https://en.wikipedia.org/wiki/AlphaFold), which predicts the 3D structure of a protein from its amino acid sequence.
   Where a PhD student spends their entire studies predicting the structure of one protein, AlphaFold did it for every protein on Earth
 - 2019: Google open-sources the **text-to-text Transfer Transformer** model.
 - 2021: Google introduces **LaMDA**, a language model designed specifically to improve conversational interactions between humans and AI systems
@@ -108,8 +108,8 @@ The site [https://lifearchitect.ai/models/](https://lifearchitect.ai/models/) li
 
 ![LLMs listed on lifearchitect.ai](word-image-2270-2.png "LLMs listed on lifearchitect.ai")
 
-**PaLM 2** was trained on **340 billion parameters** and, as of April 2024, beats all the records.  
-See the article
+**PaLM 2** has **340 billion parameters**.  
+For its predecessor PaLM, see the article
 [Pathways Language Model (PaLM): Scaling to 540 Billion Parameters for Breakthrough Performance](https://research.google/blog/pathways-language-model-palm-scaling-to-540-billion-parameters-for-breakthrough-performance/)
 
 According to Abdel, LLMs have become widely accessible thanks to the availability of cheaper graphics cards
@@ -127,7 +127,7 @@ Google offers many products grouped together in the **Vertex AI portfolio**:
 
 ![Google Vertex AI products](word-image-2270-3.png "Google Vertex AI products")
 
-The first Java demo of this Deep Dive starts with using Vertex AI by adding the Maven dependency `com.google.cloud:google-vertexai`
+The first Java demo of this Deep Dive starts with using Vertex AI by adding the Maven dependency `com.google.cloud:google-cloud-vertexai`
 
 ![Using Vertex AI in Java](word-image-2270-4.png "Using Vertex AI in Java")
 
@@ -147,7 +147,7 @@ void testChat() throws Exception {
 }
 ```
 
-A second demo asks the multimodal LLM gemini-vision-pro to describe a photo of a sunset.
+A second demo asks the multimodal LLM gemini-pro-vision to describe a photo of a sunset.
 The code sends the image and the question to the LLM together.
 The Java code depends on the Gemini Java client, and therefore on Vertex AI.  
 Excerpt from the
@@ -159,7 +159,9 @@ class:
 void testVision() throws Exception {
   // Load the image
   byte[] imageBytes;// = Files.readAllBytes(Paths.get(imageName));
-  String resourcePath = "/img1.png"; // Resource path in the classpathtry (InputStream is = Demo02_VertexClientVisionPro.class.getResourceAsStream(resourcePath)) {
+  String resourcePath = "/img1.png"; // Resource path in the classpath
+
+  try (InputStream is = Demo02_VertexClientVisionPro.class.getResourceAsStream(resourcePath)) {
     assertThat(is).isNotNull();
     imageBytes = is.readAllBytes();
     System.out.println("Image bytes read successfully. Length: " + imageBytes.length);
@@ -181,7 +183,8 @@ void testVision() throws Exception {
 
 Gemini is Google DeepMind's most powerful AI model. It is a multimodal model that can process text, images and video.  
 A **Nano version** is being built into **Flutter** in order to use the **phone's** graphics card.  
-Gemini 1.5 accepts a one-million-word book as input. We have come a long way from the first prompts, limited to a few hundred words.
+Gemini 1.5 accepts one million tokens as input, i.e. a book of more than 700,000 words.
+We have come a long way from the first prompts, limited to a few hundred words.
 
 ![Gemini 1.5](word-image-2270-5.png "Gemini 1.5")
 
@@ -246,7 +249,7 @@ The `ChatLanguageModel` interface comes from `langchain4j-core` and the `OllamaC
 Langchain4j can handle images. The
 [\_14\_ImageModel\_GenerateTest](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/1a165925c1aca64548d0d86a9ca936653d61680d/devoxx-genai-langchain4j/src/test/java/devoxx/demo/_1_vertexai/_14_ImageModel_GenerateTest.java#L17)
 class shows how to have the Vertex AI LLM generate a photo of a sunset over a Malibu beach.
-This time, we use the `langchain4j-vertexai` library with the `VertexAiImageModel` builder.  
+This time, we use the `langchain4j-vertex-ai` library with the `VertexAiImageModel` builder.  
 Other langchain4j abstraction classes exist: `LanguageModel`, `ImageModel`
 
 [Langchain4j](https://github.com/langchain4j/langchain4j) is the leader providing the theoretical model.
@@ -256,7 +259,7 @@ Here are the LLMs supported by Langchain4j:
 
 ![LLMs supported by Langchain4j in 2024](word-image-2270-7.png "LLMs supported by Langchain4j in 2024")
 
-Cédrick continues the talk with a demo using `langchain4j-gemini` with the `StreamingChatLanguageModel` model
+Cédrick continues the talk with a demo using `langchain4j-vertex-ai-gemini` with the `StreamingChatLanguageModel` model
 and a call to the `VertexAiGeminiStreamingChatModel` builder.  
 See the test
 [\_10\_LanguageModelSayHello](https://github.com/datastaxdevs/conference-2024-devoxx-france/blob/1a165925c1aca64548d0d86a9ca936653d61680d/devoxx-genai-langchain4j-gemini/src/test/java/devoxx/demo/gemini/_1_vertexai/_10_LanguageModelSayHello.java)
@@ -424,7 +427,7 @@ It is represented in a multi-dimensional space.
 Depending on the model (video, text, image), the dimension used is not the same.  
 The length of a vector is called the norm and is calculated as the square root of the sum of the squared coefficients.  
 In a 3D space, the sphere has a norm of \|v\|=1  
-The components of a vector are called **Embeddings**.
+The vector that represents a piece of data is called an **Embedding**.
 
 The prompt is also turned into a vector.  
 We look for vectors that are close to each other. This requires computing a **similarity** between 2 vectors.  
@@ -505,11 +508,11 @@ Lucene (Elastic, Solr, OpenSearch, MongoDB), Weaviate, Qdrant, PGVector.
 Lucene had already implemented the HNSW algorithm. The Cassandra team used it in Cassandra.
 A major problem with using it is that Java consumes a lot of memory,
 especially as the dataset and sharding grow. The Cassandra engineers therefore worked on another solution.  
-As a first step, Cassandra tested the **DiskANN** algorithm (a paper implemented by Microsoft in C).
+As a first step, Cassandra tested the **DiskANN** algorithm (a paper implemented by Microsoft in C++).
 They rewrote it in Java and named it [**jVector**](https://github.com/jbellis/jvector).
 The jVector project uses Java 21 and the new Vector API from Project Panama, which makes it possible to take advantage of SIMD instructions.
 
-**Vanama** stores the graph in a single layer and creates more links than necessary. Distances are precomputed at indexing time.
+**Vamana** stores the graph in a single layer and creates more links than necessary. Distances are precomputed at indexing time.
 Whole vectors are no longer loaded into memory, but smaller pieces of data, the **centroids**, and this is done through quantization.
 Instead of working with a Vector, we use **centroids**.
 

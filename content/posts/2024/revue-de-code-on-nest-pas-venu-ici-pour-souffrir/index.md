@@ -96,7 +96,7 @@ poser les questions essentielles à la bonne délimitation de sa PR. Dans le tem
 des [Five W's](https://fr.wikipedia.org/wiki/QQOQCCP) mais également la référence à la User Story implémentée (ex : lien
 Jira).
 
-![Template de Pull Request avec les 5 questions essentielles (Five W's)](image.png)
+![Exemple de template de Pull Request : Why, How, User Story, Staging, How to test et Todos](image.png)
 
 ## Definition of Done de la PR
 
@@ -135,10 +135,12 @@ ne sait pas s’il s’agit d’une vraie question visant à progresser ou s’i
 Pour se prémunir de ces incompréhensions, il parait nécessaire de **standardiser les commentaires de revue de code** en
 utilisant, par exemple, l’approche des [**Conventional Comments**](https://conventionalcomments.org/) fortement inspirée
 des [Conventional Commits](https://www.conventionalcommits.org/).   
-Les conventional comments proposent **de formater ses commentaires** de commit en suivant ce formalisme :
+Les conventional comments proposent **de formater ses commentaires** de revue en suivant ce formalisme :
 
 ```text
-<label> [decorations]: <subject>[discussion]
+<label> [decorations]: <subject>
+
+[discussion]
 ```
 
 **Décorations** et **discussions** sont **optionnelles**.
@@ -157,14 +159,14 @@ L’utilisation de **libellés** (label) permet de donner son intention :
 
 Pauline et Anne-Laure nous invitent à sélectionner un **sous-ensemble** de ces libellés et même à les **personnaliser**.
 A titre d’exemple, elles-mêmes utilisent **applause** à la place de **praise**. Elles n’utilisent pas thought et chore
-mais ont introduit 2 autres notations : **todo** et **typo**.
+mais utilisent 2 autres libellés prévus par Conventional Comments : **todo** et **typo**.
 Pour standardiser les revues et faciliter la vie des nouveaux arrivants, elles mettent à disposition de leurs équipes un
 **markdown** avec les libellés et les emojis associés :   
-![Tableau markdown des libellés de revue de code avec emojis (applause, todo, typo)](word-image-2356-2.png)
+![Libellés de revue de code avec leurs emojis : applause, nitpick, suggestion, issue, question, todo et typo](word-image-2356-2.png)
 
-![Exemple de commentaire de revue de code avec notation structurée](word-image-2356-3.jpeg)
+![Source markdown des libellés de revue de code et de leurs emojis](word-image-2356-3.jpeg)
 
-Les **commentaires conventionnels de commit** permettent de moins souffrir grâce à :
+Les **commentaires conventionnels de revue** permettent de moins souffrir grâce à :
 
 - Une compréhension facilitée
 - Une meilleure lisibilité grâce aux labels

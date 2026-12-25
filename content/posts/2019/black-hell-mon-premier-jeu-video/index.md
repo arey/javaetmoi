@@ -86,7 +86,7 @@ Partie en mode 2 joueurs
 
 ## Caractéristiques techniques
 
-Ce jeu a été développé en **Turbo Pascal 6**. De nombreuses routines de manipulation d’interrupteurs et d’optimisation de code sont codées en **Assembleur x86**.  
+Ce jeu a été développé en **Turbo Pascal 6**. De nombreuses routines de manipulation d’interruptions et d’optimisation de code sont codées en **Assembleur x86**.  
 Le jeu pèse 2,7 Mo. Il peut être compressé en une **archive ZIP de moins d’1 Mo**, ce qui lui permettait d’être distribué sur une disquette de 1,44 Mo.  
 A elle seule, la vidéo de décollage N1PLAIN.FLX pèse 1,2 Mo.
 

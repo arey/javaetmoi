@@ -25,7 +25,8 @@ summary: |-
   [**Apache Lucene**](https://lucene.apache.org/), the technology behind thousands of search engines.
   Lucian is going to take us through its history.
 
-  Created in 2001, Apache Lucene is now more than 22 years old. It is an Open Source project of the Apache Foundation, still maintained and even very active.
+  Part of the Apache Foundation since 2001, Apache Lucene is now more than 22 years old.
+  It is an Open Source project of the Apache Foundation, still maintained and even very active.
   That is quite rare in the OSS world, where many projects come and go.
 
   ![Lucian presenting Apache Lucene at Devoxx France 2024](/2024/04/apache-lucene-de-l-indexation-textuelle-a-l-ia/Lucian_at_DevoxxFr2024.jpeg)
@@ -56,7 +57,8 @@ Lucian starts by polling the audience. Notably, nobody in the room uses a search
 [**Apache Lucene**](https://lucene.apache.org/), the technology behind thousands of search engines.
 Lucian is going to take us through its history.
 
-Created in 2001, Apache Lucene is now more than 22 years old. It is an Open Source project of the Apache Foundation, still maintained and even very active.
+Part of the Apache Foundation since 2001, Apache Lucene is now more than 22 years old.
+It is an Open Source project of the Apache Foundation, still maintained and even very active.
 That is quite rare in the OSS world, where many projects come and go.
 
 Lucian explains the reasons for the longevity of Lucene, which is developed in Java:
@@ -103,7 +105,7 @@ This index looks like a Map whose keys are the terms and whose values are all th
 
 Refinements are possible: removing uppercase letters, stemming (handling singular and plural), stopwords (such as articles)...
 
-![Illustration of the refinements in the Lucene tokenization pipeline (stemming, stopwords)](word-image-2298-4.jpeg)
+![Illustration of the refinements in the Lucene analysis pipeline: ASCII folding and lowercasing](word-image-2298-4.jpeg)
 
 An inverted index is extremely efficient, and boolean searches are very fast.  
 This very first version of Lucene would be a good exercise for a job candidate, a student or even ChatGPT.
@@ -121,7 +123,7 @@ This feature was added in response to the needs of e-commerce sites.
 New features followed, such as facets, nested facets, facets with ranges...
 **Lucene 4**: introduction of columnar storage with **DocValues**  
 This gives excellent performance for sorting and aggregations, which are very popular use cases in monitoring and observability tools.
-Lucene can therefore store data in columns, as the NoSQL database Cassandra does.
+Lucene can therefore store data in columns.
 
 Then came the need to search spatial data.
 This is a complex subject if you want to be fast. It requires special structures: Geo Point type, Geo Shape...
@@ -135,7 +137,7 @@ which makes them easier for algorithms to analyze and process. Each element in t
 Lucene can classify documents (text or images) in a vector database.  
 ![Illustration of vector search in Lucene for generative AI](word-image-2298-7.jpeg)
 
-![Diagram of document classification in a Lucene vector database](word-image-2298-8.jpeg)
+![Vectorization of animals in a 3-dimensional space: size, friendliness, intelligence](word-image-2298-8.jpeg)
 
 Lucene supports several hundred dimensions. Vector Search is now possible thanks to the vector representation of a text.
 The words "clementine" and "mandarin" can then be positioned in the same place (no more need for synonyms).
@@ -165,7 +167,7 @@ With User Queries, full-text search is no longer used.
 The Hands-On Lab [RAGtime : Discuter avec vos propres données](https://www.devoxx.fr/en/schedule/talk/?id=29366)
 (RAGtime: chatting with your own data) was devoted to the buzzword of 2024.
 
-![Photo of the RAGtime Hands-On Lab at Devoxx France 2024](word-image-2298-11.jpeg)
+![RAG time slide: the question and the business data feed the prompt sent to the LLM](word-image-2298-11.jpeg)
 
 ## Resources
 

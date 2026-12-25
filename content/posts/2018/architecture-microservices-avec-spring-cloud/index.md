@@ -64,8 +64,8 @@ Remarque : pour simplifier le diagramme, les flèches partant de customers-servi
 
 Vue d’ensemble des briques techniques :
 
-- En bleu, les **3 microservices back** exposent le fonctionnel de l’application au travers d’une API REST. Pour assurer la scalabilité horizontale et la tolérance aux pannes, plusieurs instances d’un même microservice peuvent être démarrées simultanément. Afin d’être autonome, chaque microservice dispose de sa propre base de données. Cependant, toutes les instances d’un même microservice partagent la même base de données (qui pourrait être clusterisée). Le front-end JavaScript n’attaque pas directement ces 3 microservices : il passe par le **microservice front** **API Gateway** qui s’occupe également de desservir les ressources statiques (code JavaScript, pages HTML et CSS).
-- En vert, on retrouve les **microservices d’infrastructures**:
+- En bleu, les **3 microservices back** exposent le fonctionnel de l’application au travers d’une API REST. Pour assurer la scalabilité horizontale et la tolérance aux pannes, plusieurs instances d’un même microservice peuvent être démarrées simultanément. Afin d’être autonome, chaque microservice dispose de sa propre base de données. Cependant, toutes les instances d’un même microservice partagent la même base de données (qui pourrait être clusterisée). Le front-end JavaScript n’attaque pas directement ces 3 microservices : il passe par le **microservice front** **API Gateway** qui s’occupe également de servir les ressources statiques (code JavaScript, pages HTML et CSS).
+- En vert, on retrouve les **microservices d’infrastructure** :
 
   - L'**annuaire de service Eureka** va permettre aux microservices de s’enregistrer puis de communiquer sans connaître par avance leurs adresses IP.
   - Les microservices (ainsi que les autres serveurs) vont charger leur configuration applicative depuis le **Serveur de Config**. Les fichiers de configuration sont versionnés sur le dépôt de code GitHub [spring-petclinic-microservices-config](https://github.com/spring-petclinic/spring-petclinic-microservices-config/).
@@ -194,7 +194,7 @@ Une fois démarré, le serveur de configuration met à disposition la configurat
 /{label}/{application}-{profile}.properties
 ```
 
-Pour en revenir à notre exemple, lors de son démarrage depuis un poste de dév (avec le profile « default » de Spring activé), l’application vets-service récupère sa configuration via un GET sur l’URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml)
+Pour en revenir à notre exemple, lors de son démarrage depuis un poste de dév (avec le profile « default » de Spring activé), l’application vets-service récupère sa configuration via un GET sur l’URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml).
 Un navigateur, une commande curl ou Postman renverrait la réponse suivante :
 
 ```yaml
@@ -250,7 +250,7 @@ Le démarrage de vets-service échoue quelques millisecondes plus tard. Sa confi
 
 ## Annuaire de service Eureka
 
-Pour communiquer, les microservices doivent savoir se co-localiser. Dans une architecture microservices hébergée dans le Cloud, nous pouvons difficilement anticiper le nombre d’instances d’un même microservice (dépendant de la charge) ni même où elles seront déployées (et donc sur quelle IP et quel port elles seront accessibles). C’est là où le **serveur Eureka** rentre en jeu : il va **mettre en relation les microservices**. Chaque microservice va :
+Pour communiquer, les microservices doivent savoir se co-localiser. Dans une architecture microservices hébergée dans le Cloud, nous pouvons difficilement anticiper le nombre d’instances d’un même microservice (dépendant de la charge) ni même où elles seront déployées (et donc sur quelle IP et quel port elles seront accessibles). C’est là que le **serveur Eureka** rentre en jeu : il va **mettre en relation les microservices**. Chaque microservice va :
 
 1. **S’enregistrer** au démarrage puis donner périodiquement signe de vie (heartbeat toutes les 30 secondes)
 1. **Récupérer l’adresse de ses adhérences** à partir d’un identifiant, en l’occurrence le nom de l’application déclaré via la propriété `application.name` (ex : vets-service) du `bootstrap.yml` (chargé avant le `application.properties`)
@@ -397,7 +397,7 @@ Développé par codecentric AG, [**Spring Boot Admin**](https://github.com/codec
 Parmi les fonctionnalités proposées par Spring Boot Admin, on peut lister :
 
 - La consultation du **statut** de chaque application
-- La récupération de différentes **métriques**: JVM, mémoire, Micrometer.io, pool de connections, cache …
+- La récupération de différentes **métriques**: JVM, mémoire, Micrometer.io, pool de connexions, cache …
 - La consultation des informations sur le **build**: date de création, sha1 du commit Git, GAV Maven …
 - La gestion des **logs**: téléchargement des fichiers de logs, modification à chaud du niveau de logs
 - La gestion des **heapdump**: consultation et téléchargement
@@ -405,7 +405,7 @@ Parmi les fonctionnalités proposées par Spring Boot Admin, on peut lister :
 
 Petclinic intègre Spring Boot Admin dans le module [spring-petclinic-admin-server](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-admin-server).
 
-Parti d’une application Spring Cloud rudimentaire, 2 dépendances Maven ont été ajoutées :
+À partir d’une application Spring Cloud rudimentaire, 2 dépendances Maven ont été ajoutées :
 
 ```xhtml
 <dependency>
@@ -449,7 +449,7 @@ Une fois démarré, Spring Boot Admin est accessible sur l’URL [http://localho
 
 [![Interface Spring Boot Admin avec la liste des microservices](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-1.png)](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-1.png)
 
-En sélectionnant une des 2 instances de customers-service, on accède aux différents outils d’administration, dont par exemple ici le suivi de la consommation de ressources (mémoire, thread, CPU) :
+En sélectionnant une des 2 instances de customers-service, on accède aux différents outils d’administration, dont par exemple ici le suivi de la consommation de ressources (mémoire, threads, CPU) :
 
 [![Spring Boot Admin : monitoring mémoire, threads et CPU d'une instance microservice](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-3.png)](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-3.png)
 
@@ -519,7 +519,7 @@ eureka:
 On remarque que :
 
 - Le port HTTP est hard-codé et fixé à 8081. En effet, le Docker Compose ne démarre qu’une seule instance de `customers-service`. Son numéro de port n’a pas besoin d’être alloué dynamiquement par Spring Boot.
-- L’URL du serveur Eureka et du serveur Zipkin référencent les paramètres **container\_name** et **ports** du [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml).
+- Les URL du serveur Eureka et du serveur Zipkin référencent les paramètres **container\_name** et **ports** du [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml).
 
 ## Conclusion
 

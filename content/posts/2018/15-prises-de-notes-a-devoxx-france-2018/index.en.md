@@ -16,7 +16,7 @@ summary: |-
 
   The topics are varied: the **Java language** of course, **frameworks** such as Spring and RxJS, **tooling** for your tests and builds,
   **infrastructure** with Docker and Kubernetes, **architecture** with DDD and OpenAPI,
-  not forgetting more peripheral topics such as the place of developers in companies or teaching children to code.
+  not to mention more peripheral topics such as the place of developers in companies or teaching children to code.
 
   [![Photo of the Devoxx France 2018 conference room](/2018/04/15-prises-de-notes-a-devoxx-france-2018/IMG_20180420_090935.jpg)](IMG_20180420_090935.jpg)
 tags:
@@ -41,7 +41,7 @@ I am making freely available **my notes**, taken over these 3 days. The notes ar
 
 The topics are varied: the **Java language** of course, **frameworks** such as Spring and RxJS, **tooling** for your tests and builds,
 **infrastructure** with Docker and Kubernetes, **architecture** with DDD and OpenAPI,
-not forgetting more peripheral topics such as the place of developers in companies or teaching children to code.
+not to mention more peripheral topics such as the place of developers in companies or teaching children to code.
 
 1. [Développeur, reprends le digital en main](208-04-20-Développeur-reprends-le-digital-en-main.pdf)
    (Developer, take back control of digital) - Alain Hélaïli
@@ -55,14 +55,14 @@ not forgetting more peripheral topics such as the place of developers in compani
    (Java in Docker) - Charles Sabourdin and Jean-Christophe Sirot
 1. [Migrer à Spring Boot 2 lorsqu'on a une "vraie" application](208-04-18-Tools-in-action-REX-Spring-Boot-2.pdf)
    (Migrating to Spring Boot 2 when you have a "real" application) - Julien Dubois
-1. [Spring Framework 5 : Feature Highlights & Hidden Gems](208-04-19-Spring-Framework-5.pdf) - Juergen Hoeller
+1. [Spring Framework 5: Feature Highlights & Hidden Gems](208-04-19-Spring-Framework-5.pdf) - Juergen Hoeller
 1. [DDD & Event Sourcing à la rescousse pour implémenter la GDPR](208-04-19-DDD-et-Event-Sourcing.pdf)
    (DDD & event sourcing to the rescue for implementing the GDPR) - Jérôme Avoustin and Guillaume Lours
 1. [En finir avec les problèmes de gestion de dépendance grâce à Gradle 5](208-04-19-Gradle-5.pdf)
    (Putting an end to dependency management problems with Gradle 5) - Cédric Champeau
 1. [Architecture hexagonale pour les nuls](208-04-19-Architecture-hexagonale-pour-les-nuls.pdf)
    (Hexagonal architecture for dummies) - Youen Chéné
-1. [Effective Java, Third Edition : Keepin' it Effective](208-04-19-Effective-Java.pdf) - Joshua Bloch
+1. [Effective Java, Third Edition: Keepin' it Effective](208-04-19-Effective-Java.pdf) - Joshua Bloch
 1. [Les Cookies HTTP #RetourAuxSources](208-04-19-Les-Cookies-HTTP.pdf)
    (HTTP cookies #BackToBasics) - Hubert Sablonnière
 1. [Nouvelle génération de tests pour projets Java](208-04-20-Nouvelle-génération-de-tests-pour-projets-Java.pdf)

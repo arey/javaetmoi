@@ -171,7 +171,7 @@ It is a false optimization that amounts to dead code.
 José goes on to explain the best practices to follow when publishing to the `Downstream`:
 
 - Do not test `isRejecting()` on the `Downstream`
-- Prefer the `allMath()` method, which is more efficient than `takeWhile()`
+- Prefer the `allMatch()` method, which is more efficient than `takeWhile()`
 - Close resources if necessary. When the `Stream` works on a file, you must close the file, so do not forget the try-with-resources
 
 A bug-free example:
@@ -186,7 +186,7 @@ A bug-free example:
 
 A `Downstream` is **not a thread-safe object**. You must therefore avoid causing side effects on external data.
 Watch out for race conditions, especially in **parallel streams**.  
-To this end, the `Gatherer.oSequential()` method creates a sequential (non-parallelizable) Gatherer.
+To this end, the `Gatherer.ofSequential()` method creates a sequential (non-parallelizable) Gatherer.
 
 The **state** element is a mutable state that the Gatherer can use.
 In addition to the `Integrator`, you must provide the Gatherer creation API with a **Supplier** in charge of initializing the state.
@@ -264,7 +264,7 @@ var gatherer = Gatherer.of(
         return state1;
     },
     (state, downstream) -> { // finisher
-        state.set.allMatch(downstream::push);
+        state.set.stream().allMatch(downstream::push);
     }
 );
 ```

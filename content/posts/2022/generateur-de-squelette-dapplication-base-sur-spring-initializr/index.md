@@ -102,7 +102,7 @@ Extrait d’une réponse à un appel GET :
                {
                   "id":"openapi",
                   "name":"OpenAPI",
-                  "description":"Configure the web application to expose a REST API designed with a contact-first OpenAPI Specification (OAS): \n - The openapi-generator-maven-plugin\n - SwaggerUI with Springdoc"
+                  "description":"Configure the web application to expose a REST API designed with a contract-first OpenAPI Specification (OAS): \n - The openapi-generator-maven-plugin\n - SwaggerUI with Springdoc"
                }
             ]
          },
@@ -179,7 +179,7 @@ initializr:
         - id: openapi
           name: OpenAPI
           starter: false
-          description: "Configure the web application to expose a REST API designed with a contact-first OpenAPI Specification (OAS): \n
+          description: "Configure the web application to expose a REST API designed with a contract-first OpenAPI Specification (OAS): \n
           - The openapi-generator-maven-plugin\n
           - SwaggerUI with Springdoc"
     - name: Spring
@@ -233,7 +233,7 @@ class CommonSpringBootConfiguration {
 
 ```
 
-La classe [`ApplicationYamlContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/common/ApplicationYamlContributor.java) hérite du contributeur [`SingleResourceProjectContributor`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator-spring/src/main/java/io/spring/initializr/generator/spring/code/MainSourceCodeProjectContributor.java) facilitant la création d’un unique fichier. A noter la redéfinition de la méthode `getOrder` pour que ce bean soit appelé prioritairement, ceci afin que le fichier `application.yml` existe pour les autres générateurs.
+La classe [`ApplicationYamlContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/common/ApplicationYamlContributor.java) hérite du contributeur [`SingleResourceProjectContributor`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/project/contributor/SingleResourceProjectContributor.java) facilitant la création d’un unique fichier. A noter la redéfinition de la méthode `getOrder` pour que ce bean soit appelé prioritairement, ceci afin que le fichier `application.yml` existe pour les autres générateurs.
 
 ```java
 class ApplicationYamlContributor extends SingleResourceProjectContributor {
@@ -350,7 +350,7 @@ La configuration Maven générée est la suivante :
     <inputSpec>${project.basedir}/src/main/resources/openapi/openapi.yaml</inputSpec>
     <generatorName>spring</generatorName>
     <library>spring-boot</library>
-    <modelNameSuffix>Api</modelNameSuffix>
+    <modelNameSuffix>Resource</modelNameSuffix>
     <apiPackage>com.javaetmoi.myapp.demo.rest.controller</apiPackage>
     <modelPackage>com.javaetmoi.myapp.demo.rest.model</modelPackage>
     <configOptions>
@@ -447,6 +447,8 @@ public class SwaggerController {
 
 ![Fichier hello.http généré par TestOpenApiContributor pour tester l'API REST depuis IntelliJ](image-2.png)
 
+**7.** La classe [`RemoveOpenAPIDependencyCustomizer`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/RemoveOpenAPIDependencyCustomizer.java) retire du build Maven la fausse dépendance OpenAPI :
+
 ```xml
 <dependency>
   <groupId>org.springframework.boot</groupId>
@@ -524,6 +526,7 @@ void should_openapi_dependency_generate_HelloController() {
         "}"
     );
     // @formatter:on
+}
 
 ```
 
@@ -531,7 +534,7 @@ void should_openapi_dependency_generate_HelloController() {
 
 Au travers de ce billet, nous aurons vu comment personnaliser Spring Initializr à partir d’un exemple concret. Si vous êtes familiers de l’écosystème Spring, la prise en main de l’API Java de cet outil devrait se faire relativement rapidement.
 
-Au cours de mes développements, je me suis aperçu de certaines limitations de l’API. J’avais par exemple besoin de générer dynamiquement de la configuration Java de Spring Security. L’ajout de l’annotation `@Override` ou d’un `throws Exception` n’était pas proposé par la classe [`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) :
+Au cours de mes développements, je me suis aperçu de certaines limitations de l’API. J’avais par exemple besoin de générer dynamiquement de la configuration Java de Spring Security. L’ajout d’un `throws Exception` n’était pas proposé par la classe [`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) :
 
 ```java
 @Override

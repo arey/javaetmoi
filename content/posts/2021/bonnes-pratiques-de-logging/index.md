@@ -84,7 +84,7 @@ Voici un exemple de log au format JSON :
   "@timestamp": "2021-01-10T12:47:41.234+01:00",
   "@version": 1,
   "message": "Contract created id=3d2b6902-d25d-4d98-b260-3733b880c2ea",
-  "loggerName": "com.mycompagny.myapp.web.ContractController",
+  "loggerName": "com.mycompany.myapp.web.ContractController",
   "threadName": "ajp-/127.0.0.14:8009-1",
   "level": "INFO",
   "levelValue": 20000,
@@ -92,10 +92,10 @@ Voici un exemple de log au format JSON :
   "req": {
     "method": "POST",
     "remoteHost": "10.152.34.13",
-    "requestURI": "/api/v1/contract",
+    "requestURI": "/api/v1/contract"
   },
   "user": "jdoe",
-  "transactionID": " a94fb8af-6587-4283-a8bf-69ba98d0da72",
+  "transactionID": "a94fb8af-6587-4283-a8bf-69ba98d0da72",
   "app": {
     "code": "MYAPP",
     "env": "Production"
@@ -188,7 +188,7 @@ Pour terminer ce billet, voici quelques autres bonnes pratiques que je vous reco
 - **Activer le logging des enveloppes SOAP / body REST jusqu'en recette** est pratique pour rejouer les flux posant souci. Pensez à exclure les appels contenant des flux binaires (ex : téléchargement de fichiers).
 - **Login utilisateur** : le login de l'utilisateur authentifié avec un framework de sécurité (ex: Spring Security) doit systématiquement être ajouté en tête / métadonnées de log. Cela nécessite généralement un développement spécifique (ex : utilisation de filtre de servlet, du [MDC](http://logback.qos.ch/manual/mdc.html) de SLF4J et d’un _[PatternLayoutEncoder](http://logback.qos.ch/manual/layouts.html)_ Logback). Dans l’exemple de log JSON précédent, on retrouve le login au niveau de la propriété `user`.
 - **Utiliser un identifiant de corrélation** : pouvoir lier des lignes de logs entre elles est une fonctionnalité très appréciable. Pour la mettre en œuvre, créer un identifiant de corrélation de type UUID au début d’une transaction métier et ajouter systématiquement cet UUID aux métadonnées de logs (comme le login). Pour aller plus loin, vous pouvez passer cet identifiant de système en système via un en-tête http ou JMS (ex : [X-Request-ID](https://doc.scalingo.com/platform/app/x-request-id)). Dans l’exemple de log JSON précédent, on retrouve cet identifiant au niveau de la propriété `transactionID`.
-- **Changement à chaud du niveau de logs** : lors d’un incident de prod, il est parfois nécessaire d’abaisser temporairement le niveau de logs afin de qualifier le problème. Changer à chaud ce niveau de logs sans redémarrer l’application est souvent nécessaire. Certaines stacks techniques comme [Spring Boot et son **actuator levels**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) le permettent facilement. L’utilisation de [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) en facilite l’usage. Pensez à sécuriser ces endpoints.
+- **Changement à chaud du niveau de logs** : lors d’un incident de prod, il est parfois nécessaire d’abaisser temporairement le niveau de logs afin de qualifier le problème. Changer à chaud ce niveau de logs sans redémarrer l’application est souvent nécessaire. Certaines stacks techniques comme [Spring Boot et son **actuator loggers**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) le permettent facilement. L’utilisation de [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) en facilite l’usage. Pensez à sécuriser ces endpoints.
 - **Se prémunir du log forging** : la vulnérabilité d’[injection de logs](https://owasp.org/www-community/attacks/Log_Injection) par ajout de caractères CRLF (\\r\\n) dans des paramètres HTTP loggés figure dans le Top 10 du classement 2017 des failles de sécurité de l’OWASP. La configuration de votre framework de logging permet de substituer ces caractères et ainsi de se prémunir de cette vulnérabilité : à l’aide d’un Pattern Layout avec Log4J 2 ou d’un conversionRule avec Logback.
 - **Maitriser la volumétrie des logs** : lorsque les logs sont consignés dans des fichiers de log, il est nécessaire de dimensionner le filesystem en regard de la volumétrie maximum des logs, sans quoi vous pourriez perdre des logs (sans espace disque, plus de logs). Pour diminuer la taille des logs, ces derniers peuvent être historisés tout en étant compressés (une archive d'un fichier de 10 Mo occupe généralement moins de 500 Ko). Lorsque les logs sont indexés dans un SIEM, les fichiers servent alors de tampons. Leur dimensionnement permet de pallier l'indisponibilité du SIEM. C'est la taille de l'index Elasticsearch ou Splunk qui conditionne la durée de rétention des logs.
 - **Configurer son IDE** pour déclarer rapidement le logger d’une classe, par exemple sous IntelliJ avec un [Live Template](https://medium.com/@motlin/intellij-live-templates-ca8082bedc3f).
@@ -203,7 +203,7 @@ Ressources :
 
 - [Le logging](https://www.jmdoudoux.fr/java/dej/chap-logging.htm) (Jean-Michel Doudoux)
 - [Comparatif de solutions SIEM : Splunk et ELK](https://maximepiazzola.wordpress.com/2018/01/19/introduction-aux-solutions-siem/) (Maxime Piazzola)
-- [Log tagging creates smarter application logs #awesomelogs](https://stackify.com/get-smarter-log-management-with-log-tags/) (Alexandra Altaver)
+- [Log tagging creates smarter application logs #awesomelogs](https://stackify.com/get-smarter-log-management-with-log-tags/) (Alexandra Altvater)
 - [Logging best practices in an app or add-on for Splunk Enterprise](https://dev.splunk.com/enterprise/docs/developapps/addsupport/logging/loggingbestpractices/)
 - [Changing the Logging Level at the Runtime for a Spring Boot Application](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) (Baeldung)
 - [Log Forging by CRLF Injection](https://www.srccodes.com/log-forging-by-crlf-log-injection-owasp-security-vulnerability-attacks-crlf) (Abhijit Ghosh)

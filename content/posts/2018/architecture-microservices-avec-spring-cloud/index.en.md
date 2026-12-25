@@ -246,7 +246,7 @@ Once started, the configuration server makes the configuration available through
 ```
 
 Back to our example: when it starts on a dev machine (with Spring's "default" profile active), the vets-service application
-fetches its configuration with a GET on the URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml)
+fetches its configuration with a GET on the URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml).
 A browser, a curl command or Postman would return the following response:
 
 ```yaml
@@ -506,7 +506,7 @@ for **monitoring** and **administering** **Spring Boot applications** deployed i
 Developed in Vue.js, the Spring Boot Admin UI calls Spring Boot's **Actuators** to find out the state of the applications.
 With its Spring Cloud support, it interfaces directly with Eureka to retrieve the list of Spring Boot applications.
 
-Among the features offered by Spring Boot Admin, we can list:
+The features offered by Spring Boot Admin include:
 
 - Viewing the **status** of each application
 - Retrieving various **metrics**: JVM, memory, Micrometer.io, connection pool, cache...

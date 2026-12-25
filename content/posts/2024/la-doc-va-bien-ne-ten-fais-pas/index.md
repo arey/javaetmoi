@@ -101,12 +101,12 @@ Exemple : vers les maquettes, les spécifications fonctionnelles
 
 Dans le projet fictif, OpenAPI est utilisé pour documenter les API REST.
 L’outil [**OpenAPI Generator**](https://openapi-generator.tech/) permet de générer la documentation AsciiDoc. L’équipe aurait pu également faire le choix de générer un site statique.   
-Pour documenter une API, Julien préfère l’outil [**ReDoc**](https://github.com/Redocly/redoc) : plus moderne, l’interface est plus pratique. Preuve en est, elle est utilisée nativement dans IntelliJ lors de l’édition d’une spécification OpenAPI.
+Pour documenter une API, Damien préfère l’outil [**ReDoc**](https://github.com/Redocly/redoc) : plus moderne, l’interface est plus pratique. Preuve en est, elle est utilisée nativement dans IntelliJ lors de l’édition d’une spécification OpenAPI.
 
-![Interface ReDoc pour la documentation d'une API REST OpenAPI dans IntelliJ](word-image-2335-2.png)
+![Démo en ligne de ReDoc affichant la documentation d'une API REST OpenAPI](word-image-2335-2.png)
 
 
-Ces 2 outils exploitent les informations du contrat d’interface. Julien rappelle la nécessité de documenter au maximum le contrat d’interface.   
+Ces 2 outils exploitent les informations du contrat d’interface. Damien rappelle la nécessité de documenter au maximum le contrat d’interface.   
 Lorsque l’approche API First n’est pas utilisée sur un projet, il reste possible de générer le contrat à partir du code avec des outils comme [**Springdoc**](http://springdoc.org/).
 
 ## 2\. Contraintes d’architecture
@@ -179,7 +179,7 @@ Exemple d’un diagramme de séquence généré avec **[Mermaid](https://mermaid
 
 ![sequence achat billet](sequence-achat-billet.png)
 
-Mermaid est très bien intégré dans GitLab et GitHub qui savent nativement afficher le rendu graphique des diagrammes, contrairement à **[PlantUML](https://plantuml.com/fr/)** qui nécessite l’installation de [GraphViz](https://plantuml.com/fr/graphviz-dot).
+Mermaid est très bien intégré dans GitLab et GitHub qui savent nativement afficher le rendu graphique des diagrammes, contrairement à **[PlantUML](https://plantuml.com/fr/)** qui nécessite l’installation de [GraphViz](https://plantuml.com/fr/graphviz-dot) pour certains diagrammes (classes, composants, états …).
 
 ## 7\. Vue déploiement
 
