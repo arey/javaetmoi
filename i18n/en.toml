@@ -1,0 +1,31 @@
+# Blog-specific texts (complements the theme's i18n/en.toml)
+[blog_language_menu]
+other = "Change language"
+[blog_home_title]
+other = "Java, Spring & Architecture blog by Antoine Rey"
+[blog_home]
+other = "Home"
+[blog_devoxx]
+other = "Every year, I catch up on tech news and meet friends at"
+[blog_java_blogs]
+other = "Java blogs"
+[blog_java_blogs_intro]
+other = "Bloggers I have met at work and as an open source contributor (mostly in French):"
+[blog_cast_codeurs_before]
+other = "I listen to and support"
+[blog_cast_codeurs_after]
+other = "the French-language Java podcast."
+[blog_desc_404]
+other = "Page not found on {{ .site }}."
+[blog_desc_search]
+other = "Search for an article on {{ .site }}."
+[blog_desc_category]
+other = "All articles in the {{ .name }} category on {{ .site }} - Java & Spring experience reports and guides by Antoine Rey."
+[blog_desc_tag]
+other = "Articles tagged {{ .name }} on {{ .site }}."
+[blog_desc_taxonomy]
+other = "Browse all {{ .name }} on the {{ .site }} blog."
+[blog_desc_posts]
+other = "All technical articles on the {{ .site }} blog: Java, Spring, Maven, testing, ORM and Devoxx conferences."
+[blog_desc_pages]
+other = "Pages of the {{ .site }} blog - {{ .name }}"

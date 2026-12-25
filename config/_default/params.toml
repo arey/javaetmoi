@@ -6,6 +6,7 @@ introURL = "about/"
 enableSearch = true
 mainSections = ["posts"]
 blogDir = "posts"
+languageMenuName = "🌐"
 usePageBundles = false
 codeMaxLines = 7
 codeLineNumbers = false

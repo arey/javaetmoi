@@ -50,11 +50,15 @@
       {{- end }}
       {{ if hugo.IsMultilingual }}
       <div class="nav_parent">
-        <a href="#" class="nav_item">{{ $params.languageMenuName }}</a>
+        <a href="#" class="nav_item" aria-label="{{ T "blog_language_menu" }}">{{ $params.languageMenuName }}</a>
         <div class="nav_sub">
           <span class="nav_child"></span>
+          {{- /* Link to the same page in the other language when it exists, to that language's home page otherwise */}}
+          {{ $page := . }}
           {{ range .Site.Home.AllTranslations }}
-          <a href="{{ .Permalink }}" class="nav_child nav_item">{{ .Language.Label }}</a>
+          {{ $target := . }}
+          {{ range where $page.AllTranslations "Lang" .Lang }}{{ $target = . }}{{ end }}
+          <a href="{{ $target.Permalink }}" class="nav_child nav_item" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Language.Label }}</a>
           {{ end }}
         </div>
       </div>

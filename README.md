@@ -98,6 +98,17 @@ git commit -m "chore: upgrade hugo-clarity theme to $(git -C themes/hugo-clarity
 
 ---
 
+## Traduire un article en anglais
+
+Le français reste la langue par défaut, à la racine du site. L'anglais est servi sous `/en/` (`config/_default/languages.toml`).
+
+1. Créer `index.en.md` à côté de `index.md` (les images du bundle sont partagées).
+2. Renseigner `url:` **sans `/` initial** (ex. `url: 2025/07/my-slug/`) : Hugo ajoute alors le préfixe `/en/`. Avec un `/` initial, une URL identique à celle de l'article français écrase la page française, sans erreur de build.
+
+Le lien sous le titre, le menu de langue et les balises `hreflang` sont générés automatiquement.
+
+---
+
 ## Overrides locaux du thème
 
 Hugo résout les templates dans cet ordre de priorité : **projet > thème**. Tous les fichiers ci-dessous surchargent leur équivalent dans `themes/hugo-clarity/` sans modifier le thème.
@@ -122,6 +133,8 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
 | `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, listes dans les extraits, TOC en sidebar, `content-visibility: auto` (le contraste WCAG AA et le soulignement des liens sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
+| `layouts/partials/translation-link.html` | *(nouveau)* | Lien discret sous le titre vers la traduction de l'article (absent si l'article n'est pas traduit) |
+| `i18n/fr.toml`, `i18n/en.toml` | *(complètent ceux du thème)* | Textes propres au blog (sidebar, descriptions SEO, titre d'accueil) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
 
 ### Fichiers SASS officiellement supportés pour l'override

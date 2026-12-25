@@ -9,7 +9,7 @@
   {{- end }}
 {{- end }}
 {{- if .IsHome }}
-<title>{{ .Site.Title }} {{ $separator }} Blog Java, Spring &amp; Architecture par Antoine Rey</title>
+<title>{{ .Site.Title }} {{ $separator }} {{ T "blog_home_title" }}</title>
 {{- else }}
 <title>{{ with $title }}{{ . }} {{ $separator }} {{ end }}{{ .Site.Title }}</title>
 {{- end }}
@@ -35,6 +35,12 @@
 {{- partialCached "favicon" . }}
 {{- if not $robots }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{- /* hreflang: every version lists itself and all the others, with absolute URLs */ -}}
+{{- if .IsTranslated }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
 {{- end }}
 {{ range .AlternativeOutputFormats -}}
   {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
