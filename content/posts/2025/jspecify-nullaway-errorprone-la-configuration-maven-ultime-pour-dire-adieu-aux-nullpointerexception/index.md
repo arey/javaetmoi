@@ -75,13 +75,14 @@ Pour faire échouer le build Maven dans le cas où un développeur ne respectera
      <arg>-XDaddTypeAnnotationsToSymbol=true</arg>
      <arg>-Xplugin:ErrorProne
        -XepOpt:NullAway:AnnotatedPackages=com.javaetmoi.myapp
-       -XepOpt:NullAway:UnannotatedSubPackages=com.javaetMoi.myapp.controller.api,com.javaetMoi.myapp.controller.dto
+       -XepOpt:NullAway:UnannotatedSubPackages=com.javaetmoi.myapp.controller.api,com.javaetmoi.myapp.controller.dto
        -XepOpt:NullAway:JSpecifyMode=true
        -XepDisableAllChecks
        -Xep:NullAway:ERROR
        -XepExcludedPaths:.*/src/test/java/.*
        -XepDisableWarningsInGeneratedCode
      </arg>
+   </compilerArgs>
    <annotationProcessorPaths>
      <path>
        <groupId>com.google.errorprone</groupId>
@@ -108,7 +109,7 @@ Pour faire échouer le build Maven dans le cas où un développeur ne respectera
 
 - L’option `-XepOpt:NullAway:AnnotatedPackages=com.javaetmoi.myapp` active NullAway sur le package Java racine de l’application métier. A noter que cette option peut être remplacer par `-XepOpt:NullAway:OnlyNullMarked` afin de ne scanner que les packages annotés avec `@NullMarked`.  
 
-- A contrario, l’option `-XepOpt:NullAway:UnannotatedSubPackages=com.javaetMoi.myapp.controller.api,com.javaetMoi.myapp.controller.dto` désactive NullAway sur une liste de sous-packages. Cela permet d’exclure le code généré par des plugins comme cxf-codegen-plugin ou MapStruct qui ne supportent pas encore JSpecify.  
+- A contrario, l’option `-XepOpt:NullAway:UnannotatedSubPackages=com.javaetmoi.myapp.controller.api,com.javaetmoi.myapp.controller.dto` désactive NullAway sur une liste de sous-packages. Cela permet d’exclure le code généré par des plugins comme cxf-codegen-plugin ou MapStruct qui ne supportent pas encore JSpecify.  
 
 - Dans le cadre d’utilisation de JSpecify dans un projet legacy, il peut-être intéressant d’exclure de l’analsyse les classes de tests avec l'option `-XepExcludedPaths:.*/src/test/java/.*`  
 
