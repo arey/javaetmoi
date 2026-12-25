@@ -39,7 +39,7 @@ For all of you who were not so lucky, this post is my way of sharing the day wit
 
 ![Elastic logo:left](logo-elastic.webp)
 As the creator of the Elasticsearch search engine, Shay Banon was the natural choice to open the day.
-It was an opportunity for Shay to look back on how this baby came into the world.
+It was an opportunity for Shay to look back on the origins of this brainchild.
 The story of Elasticsearch began 15 years ago with a **cooking application** called iCook, which Shay had developed for his wife.
 Built on Spring, Hibernate and Eclipse RCP, its central feature was the search bar located on the home page.
 Shay very quickly realized that SQL was not suited to full-text search, and therefore adapted the architecture to use Apache Lucene.
@@ -187,8 +187,8 @@ Following the example of **Metricsbeat**, new projects based on Beats will see t
 
 ### Extensions by Steve Mayzak
 
-Steve was introduced as a Solutions Architect Team Lead. The session presented various Elasticsearch extensions.
-They are commercial products, provided when you subscribe to ES support.
+Steve introduced himself as a Solutions Architect Team Lead. The session presented various Elasticsearch extensions.
+They are commercial products, included at no extra cost when you subscribe to ES support.
 
 A recurring need among customers was to secure their data. That is now possible with **Shield**:
 
@@ -253,7 +253,7 @@ the [YARN](http://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/YA
 
 Costin continued the talk with a slide showing an example of integrating Spark and ES with Scala.
 An [introduction to Spark](/2015/04/initiation-apache-spark-en-java-devoxx/) was needed to understand it.
-What I took away from it is that the `SparkContext` class (_org.elasticsearch.spark_ package) of ES-Spark provides 2 methods:
+What I took away from it is that importing the _org.elasticsearch.spark_ package of ES-Spark adds 2 methods to `SparkContext` and to RDDs:
 
 1. `esRDD` to load an RDD from ES
 1. `saveToEs` to write an RDD to ES
@@ -310,13 +310,13 @@ The performance on **ES 1.5** was obtained empirically, through several trials w
 
 Jean-Pierre Paris explained that the upgrade to Elasticsearch 2 will require revisiting these settings and running the benchmarks again.
 To be usable, the collection of test results demands rigor. Orange developed a tool specifically for its benchmarks.
-They hope to obtain a License Agreement from Elastic so that they can commit on GitHub (CCLA).
+They plan to obtain a License Agreement from Elastic so that they can commit on GitHub (CCLA).
 
 To finish, here are a few figures on indexing:
 
 - 1.2 billion documents to index
 - 4.2 TB of index
-- Indexing time of 2h45 (with their old system, it was 10 or 12 hours)
+- Indexing time of 2 hours 45 minutes (with their old system, it was 10 or 12 hours)
 
 ### Centralizing large volumes of logs at ErDF
 
@@ -362,7 +362,7 @@ Vladislav gave 3 pieces of advice about grok:
 
 - Unit test
 - Performance tests to fine-tune the regexes
-- Multiply the logs for horizontal scalability
+- Multiply the nodes for horizontal scalability
 
 Problems encountered:
 

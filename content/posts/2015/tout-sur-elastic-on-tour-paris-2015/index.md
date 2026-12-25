@@ -62,12 +62,12 @@ Aujourd’hui, la **Core Elastic Stack** est composée des 4 produits suivants :
 
 A cette stack s’ajoutent des **extensions**, parmi lesquelles des produits commerciaux comme **Marvel**.
 
-La keynote se termine par une liste de sociétés utilisatrices de solutions Elastic et dont la notoriété n’est plus à démonter :
+La keynote se termine par une liste de sociétés utilisatrices de solutions Elastic et dont la notoriété n’est plus à démontrer :
 
 - **Wikimedia**: Elasticsearch est la colonne vertébrale de Wikipedia
 - **Mozilla**: afin de détecter des menaces en termes de sécurité, la stack ELK permet d’analyser en temps réel 300 millions d’évènements par jour.
 - **NASA**: 30 000 messages et 100 000 documents envoyés 4 fois par jour par la sonde Mars Rover afin d’optimiser sa mission
-- **Verizon**: 500 bilions de documents pour analyse temps réel des logs
+- **Verizon**: 500 milliards de documents pour analyse temps réel des logs
 
 Bien connus des développeurs, des acteurs comme GitHub ou Stackoverflow n’ont pas été cités.
 
@@ -77,7 +77,7 @@ Team Leader d’Elasticsearch, Clinton Gormley a un background de **développeur
 
 Clinton commence son intervention par rappeler ce qu’est ES. C’est avant tout une couche d’abstraction permettant de **distribuer** les indexations et les requêtes sur plusieurs index Lucene. ES doit détecter les pannes. L’idée est de pouvoir utiliser ES de la même façon, que ce soit en local sur un poste de développement ou sur un cluster de 500 nœuds.
 Dès le départ, un gros effort a été réalisé sur l’API, ceci afin qu’elle soit facile à utiliser pour les développeurs, quel que soit leur langage de programmation. Un peu plus tard dans la journée, un développeur Java me confirmait qu’il donnait 5 étoiles à leur API.
-La recherche et l’analyse temps-réel est également une fonctionnalité centrale d’ES. Les agrégations ont été créées dans ce sens.
+La recherche et l’analyse temps réel sont également une fonctionnalité centrale d’ES. Les agrégations ont été créées dans ce sens.
 Clinton enchaine sur les nouveautés apportées par **Elasticsearch 2.0** sorti la semaine précédente :
 
 1. Amélioration de la **gestion des nœuds défaillants** et du temps de **restauration**.
@@ -112,7 +112,7 @@ Software Developer chez Elastic, Boaz précise que Kibana 4 est une réécriture
   - Ajout du support des agrégations
   - Nouvelles fonctions d’analyse
 - Robust Deployment
-  - Kibana est packagé avec un server backend (node.JS). Cela permet de ne plus avoir à exposer son cluster Elasticsearch sur Internet.
+  - Kibana est packagé avec un serveur backend (node.JS). Cela permet de ne plus avoir à exposer son cluster Elasticsearch sur Internet.
   - Niveau de sécurité affiné
 - Flexible Architecture
   - Design modulaire
@@ -123,12 +123,12 @@ Software Developer chez Elastic, Boaz précise que Kibana 4 est une réécriture
   - Formateurs de champs
   - Field formatters
 - Administration
-  - Page de status du serveur Kibana
+  - Page de statut du serveur Kibana
   - Niveau de logs configurable
 
 ### Ingest par Shay Banon
 
-Par le terme « **Ingest**», on entend extraire des données et les pousser dans ES.
+Par le terme « **Ingest** », on entend extraire des données et les pousser dans ES.
 
 La force de Logstash 1 venait du nombre de plugins existants, permettant de gérer de nombreux use cases.  En effet, plus de 200 plugins existent. Et de nouveaux sortent régulièrement : Kafka, JDBC, HTTP et Salesforce.
 
@@ -184,12 +184,12 @@ Prochainement, Shield améliorera son intégration avec une API de configuration
 - Redesigné afin de profiter de Kibana 4
 - Plus simple d’utilisation
 
-Future de Marvel : monitoring de Logstash, Kibana, Beats
+Futur de Marvel : monitoring de Logstash, Kibana, Beats
 
 De **prochaines extensions** sont d’ores et déjà inscrites à la roadmap d’Elastic :
 
 - API et IHM de graphe
-- Réplications de cluster sur plusieurs data center (ex d’usage : Disaster Recovery)
+- Réplications de cluster sur plusieurs data centers (ex d’usage : Disaster Recovery)
 - Utilisation d’ES pour du Machine learning
 
 ### Found : Elasticsearch as a Service par Morten Ingebrigtsen
@@ -214,7 +214,7 @@ Depuis ses prémices, Hadoop a beaucoup évolué.
 1. storage (HDFS)
 1. et framework Map / Reduce pour extraire et traiter les données de manière distribuée
 
-Hadoop est alors un produit difficile à prendre en main. Cascading et Hive ont été créées pour en simplifier l’usage.
+Hadoop est alors un produit difficile à prendre en main. Cascading et Hive ont été créés pour en simplifier l’usage.
 
 **Hadoop 2.x**:
 
@@ -222,7 +222,7 @@ Entre HDFS et Map / Reduce, l’introduction de la couche [YARN](http://hadoop.a
 
 **ES-Hadoop** est certifié pour fonctionner avec les principales distributions d’Hadoop : Cloudera, Hortonworks, MapR, Concurrent, Databricks.
 
-Costin continue son talk par un slide présentant un exemple d’intégration de Spark et d’ES avec Scala. Une [initiation à Spark](/2015/04/initiation-apache-spark-en-java-devoxx/) était nécessaire pour le comprendre. Ce que j’en ai retenu est que la classe `SparkContext` (package _org.elasticsearch.spark_) d’ES-Spark apporte 2 méthodes :
+Costin continue son talk par un slide présentant un exemple d’intégration de Spark et d’ES avec Scala. Une [initiation à Spark](/2015/04/initiation-apache-spark-en-java-devoxx/) était nécessaire pour le comprendre. Ce que j’en ai retenu est que l’import du package _org.elasticsearch.spark_ d’ES-Spark apporte 2 méthodes au `SparkContext` et aux RDD :
 
 1. `esRDD` pour charger un RDD depuis ES
 1. `saveToEs` pour écrire un RDD dans ES
@@ -242,7 +242,7 @@ L’après-midi a été consacrée à différents retours d’expérience de mis
 
 ### How Orange is moving its French web search engine to Elastic products
 
-Depuis 1996, Orange propose sur son portail un moteur de recherche destiné aux Internautes francophones. Le moteur propose des recherches thématiques. Derrière chaque recherche thématique, il y a une [technologie propriétaire différente.](https://www.elastic.co/blog/how-elasticsearch-helped-orange-to-build-out-their-website-search) Depuis 2013, [Orange migre peu à peu tous ces moteurs thématiques vers Elasticsearch](http://blog.lemoteur.fr/pourquoi-le-moteur-de-recherche-dorange-est-un-utilisateur-delasticsearch/).
+Depuis 1996, Orange propose sur son portail un moteur de recherche destiné aux internautes francophones. Le moteur propose des recherches thématiques. Derrière chaque recherche thématique, il y a une [technologie propriétaire différente.](https://www.elastic.co/blog/how-elasticsearch-helped-orange-to-build-out-their-website-search) Depuis 2013, [Orange migre peu à peu tous ces moteurs thématiques vers Elasticsearch](http://blog.lemoteur.fr/pourquoi-le-moteur-de-recherche-dorange-est-un-utilisateur-delasticsearch/).
 Le 1er moteur thématique a été mis en prod en 2014.
 Début 2016, les 1,2 milliard d’URL analysées par Orange le seront par Elasticsearch.
 
@@ -264,7 +264,7 @@ Les performances sur **ES 1.5** ont été obtenues de manière empirique en effe
 - Nombre d’ _processor_: pas réglé (ne sait pas si ce paramétrage est lié à l’usage de Docker ou non ?)
 - Parser JSON : librairie RapidJSON (C++)
 - Nombre de shards : 20. Deux shards par machine ont permis une utilisation efficiente du CPU.
-- Nombre de réplica : 0 (ne sert à rien de répliquer dans leur cas)
+- Nombre de réplicas : 0 (ne sert à rien de répliquer dans leur cas)
 - Volume de RAM : 48 Go. Le passage de 8 à 48 a augmenté les performances, sans les doubler. Possibilité de redescendre à 8 Go si besoin de libérer des ressources matérielles.
 - Agrégation en 2 requêtes : la 1re pour remonter les ID des documents, et la 2e pour récupérer les champs souhaités
 - Les 3 nœuds clients permettent de déterminer sur quel nœud data les documents doivent être indexés.
@@ -320,7 +320,7 @@ Vladislav donne 3 conseils sur grok :
 
 - Tester unitairement
 - Tests de performances afin d’affiner les regex
-- Multiplier les logs pour la scalabilité horizontale
+- Multiplier les nœuds pour la scalabilité horizontale
 
 Problèmes rencontrés :
 
@@ -407,7 +407,7 @@ Architecte Big Data à PSA Peugeot Citroën, Alexandre Fricker débute son inter
 En 2015, leur stack de développement a été open sourcée.
 De manière confidentielle, Elasticsearch est utilisé depuis 2011 pour la gestion des logs.
 En 2013, il a réalisé une démo d’Elasticsearch à 4 BU.
-Suite à sa démo, 20 projets ES ont été développés en 2014. L’utilisation d’ES couvre plusieurs domaines : logs centralisés, mesure de la qualité de service, géolocalisation par IP (identifier des tentatives de déni de services).
+Suite à sa démo, 20 projets ES ont été développés en 2014. L’utilisation d’ES couvre plusieurs domaines : logs centralisés, mesure de la qualité de service, géolocalisation par IP (identifier des tentatives de déni de service).
 En 2015, pas moins de 75 projets sont menés avec ES. Son usage se diversifie encore davantage : maintenance de la chaine de production de l’usine de Poissy, analyse des pannes.
 Une présentation d’Elasticsearch est faite au DSI et à la Direction Industrielle.
 En 2016-2017, est prévue la systématisation des usages démontrés en 2015.

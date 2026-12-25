@@ -68,10 +68,10 @@ used to create the data structure and import the dump of the MusicBrainz databas
 1. Creates the `musicbrainz` schema
 1. Creates the tables from the DDL scripts available on the MusicBrainz GitHub
 1. Downloads the database dump
-1. Imports the dump after downloading it over FTP
+1. Imports the dump after downloading it from ftp.musicbrainz.org
 1. Adds the indexes and primary keys
 
-The [source code of the arey/musicbrainz image is available on GitHub](https://github.com/arey/musicbrainz-database).
+The [source code of the arey/musicbrainz-database image is available on GitHub](https://github.com/arey/musicbrainz-database).
 
 ## Command lines
 
@@ -102,7 +102,7 @@ SELECT COUNT(*) FROM artist
 
 From a Java application, the JDBC connection string to use is the following: jdbc:postgresql://localhost:5432/musicbrainz
 The login and password are identical: musicbrainz / musicbrainz
-Windows or MacOSX users running boot2docker need to replace `localhost` with the IP address given by the `boot2docker ip` command.
+Windows or Mac OS X users running boot2docker need to replace `localhost` with the IP address given by the `boot2docker ip` command.
 
 ## Under the hood
 
@@ -131,7 +131,7 @@ RUN echo "listen_addresses='*'" >> /var/lib/postgresql/data/postgresql.conf
 ADD create-database.sh /create-database.sh
 ```
 
- **createdatabase.sh shell script**
+ **create-database.sh shell script**
 
 ```sh
 #!/bin/bash
@@ -190,7 +190,7 @@ rm CreateIndexes.sql
 ## Conclusion
 
 The shell script that creates the database took me more effort than the Dockerfile.
-Independent of any external script, it should remain stable over time.
+Independent of any external script apart from the MusicBrainz SQL scripts, it should remain stable over time.
 The image, on the other hand, will have to evolve over time, for example when upgrading PostgreSQL.
 
 The [arey/musicbrainz-database](https://hub.docker.com/r/arey/musicbrainz-database) image can be used with **docker-compose.**

@@ -42,10 +42,10 @@ Cette image vient avec le script shell [create-database.sh](https://github.com/a
 1. Crée le schéma `musicbrainz`
 1. Crée les tables à partir des scripts DDL présents sur le GitHub de MusicBrainz
 1. Télécharge le dump de la base de données
-1. Importe le dump après l’avoir téléchargé par FTP
+1. Importe le dump après l’avoir téléchargé depuis ftp.musicbrainz.org
 1. Ajoute les index et les clés primaires
 
-Le [code source de l’image arey/musicbrainz est disponible sur GitHub](https://github.com/arey/musicbrainz-database).
+Le [code source de l’image arey/musicbrainz-database est disponible sur GitHub](https://github.com/arey/musicbrainz-database).
 
 ## Lignes de commande
 
@@ -101,7 +101,7 @@ RUN echo "listen_addresses='*'" >> /var/lib/postgresql/data/postgresql.conf
 ADD create-database.sh /create-database.sh
 ```
 
- **Script shell createdatabase.sh**
+ **Script shell create-database.sh**
 
 ```sh
 #!/bin/bash
@@ -159,6 +159,6 @@ rm CreateIndexes.sql
 
 ## Conclusion
 
-Le script shell de création de la base m’aura demandé plus d’efforts que le Dockerfile. Indépendant de tout script externe, il devrait être stable dans le temps. L’image devra par contre évoluer au fil du temps, par exemple lors de montées de version de PostgreSQL.
+Le script shell de création de la base m’aura demandé plus d’efforts que le Dockerfile. Indépendant de tout script externe hormis les scripts SQL de MusicBrainz, il devrait être stable dans le temps. L’image devra par contre évoluer au fil du temps, par exemple lors de montées de version de PostgreSQL.
 
 L’image [arey/musicbrainz-database](https://hub.docker.com/r/arey/musicbrainz-database) peut être utilisée avec **docker-compose.** C’est désormais le cas sur le projet [musicbrainz-elasticsearch](https://github.com/arey/musicbrainz-elasticsearch/tree/master/docker) qui l’utilise pour démarrer la base de données MusicBrainz et un cluster Elasticsearch.
