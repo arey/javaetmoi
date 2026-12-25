@@ -7,7 +7,7 @@ thumbnail: /logo/logo-spring-framework.svg
 summary: |-
   You are familiar with the ecosystem of technologies supported by Spring.
   Inversion of control and dependency injection hold no more secrets for you.
-  The JDBC, JPA and Hibernate support is a reality for you.
+  JDBC, JPA and Hibernate support is a reality for you.
   You have been won over by the magic of Spring Data JPA.
   You have tried QueryDSL.
   So wait no longer!!
@@ -28,7 +28,7 @@ url: 2014/12/spring-workshop-testing-and-advanced-container-techniques/
 ![Spring Framework logo:right](/logo/logo-spring-framework.svg)
 You are familiar with the ecosystem of technologies supported by Spring.
 Inversion of control and dependency injection hold no more secrets for you.
-The JDBC, JPA and Hibernate support is a reality for you.
+JDBC, JPA and Hibernate support is a reality for you.
 You have been won over by the magic of Spring Data JPA.
 You have tried QueryDSL.
 So wait no longer!!

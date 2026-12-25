@@ -62,13 +62,13 @@ output {
 
 ## Le plugin exit
 
-Le plugin exit pour LogStash est écrit en **JRuby**. Il a été testé sous **LogStash 1.4.2**. Son code source est disponible dans le repo [https://github.com/arey/logstash-exit-plugin](https://github.com/arey/logstash-exit-plugin)
+Le plugin exit pour LogStash est écrit en **JRuby**. Il a été testé sous **LogStash 1.4.2**. Son code source est disponible dans le repo [https://github.com/arey/logstash-exit-plugin](https://github.com/arey/logstash-exit-plugin).
 
 Les commandes suivantes permettent de le récupérer et de le tester :
 
-1. git clone git://github.com/arey/logstash-exit-plugin.git
+1. git clone https://github.com/arey/logstash-exit-plugin.git
 1. cd logstash-exit-plugin
-1. set `LOGSTASH_HOME`=<your logstash installation directory>
+1. `set LOGSTASH_HOME=<your logstash installation directory>`
 1. `%LOGSTASH_HOME%\bin\logstash agent --pluginpath .\plugins -f exit-example.conf`
 
 Un effet de bord lié à l'implémentation de ce plugin est que la JVM s’arrête brutalement. Et ceci, alors que les plugins chargés d’écrire les messages ont peut-être encore des données à flusher. Le plugin permet de contourner ce problème en prévoyant une pause avant l’arrêt subit de la JVM (paramètre `pause_second`). Sans le garantir à 100%, une pause de 10 secondes devrait donner suffisamment de temps aux writers pour terminer leur job.
@@ -78,7 +78,24 @@ Un autre usage de ce plugin consiste à sortir de LogStash dès qu’une erreur 
 Pour les plus curieux, le code du plugin est des plus triviaux :
 
 ```ruby
-Extrait de la classe ruby Exit
+class LogStash::Outputs::Exit < LogStash::Outputs::Base
+  config_name 'exit'
+  milestone 1
+
+  config :pause_second, :validate => :number, :default => 0
+  config :exit_code, :validate => :number, :default => 0
+
+  # ...
+
+  public
+  def receive(event)
+    return unless output?(event)
+    # thread.raise(LogStash::ShutdownSignal)
+    sleep @pause_second
+    exit @exit_code
+  end
+
+end #class LogStash::Outputs::Exit
 ```
 
 ## Conclusion

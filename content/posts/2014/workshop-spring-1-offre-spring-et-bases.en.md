@@ -38,7 +38,7 @@ Here are the slides of the Spring workshop that I ran in November 2011 at my IT 
 
 On the workshop agenda:
 
-1. A closer look at the Spring Source / Pivotal portfolio
+1. A closer look at the SpringSource / Pivotal portfolio
    1. The core of the Spring framework: IoC, AOP and support
    1. The support offered by Spring: persistence, presentation, communication, testing, tools...
 1. The fundamentals

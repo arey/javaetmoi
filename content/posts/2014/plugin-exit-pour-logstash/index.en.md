@@ -64,13 +64,13 @@ output {
 ## The exit plugin
 
 The exit plugin for LogStash is written in **JRuby**. It has been tested with **LogStash 1.4.2**.
-Its source code is available in the [https://github.com/arey/logstash-exit-plugin](https://github.com/arey/logstash-exit-plugin) repo
+Its source code is available in the [https://github.com/arey/logstash-exit-plugin](https://github.com/arey/logstash-exit-plugin) repo.
 
 The following commands let you fetch it and test it:
 
-1. git clone git://github.com/arey/logstash-exit-plugin.git
+1. git clone https://github.com/arey/logstash-exit-plugin.git
 1. cd logstash-exit-plugin
-1. set `LOGSTASH_HOME`=<your logstash installation directory>
+1. `set LOGSTASH_HOME=<your logstash installation directory>`
 1. `%LOGSTASH_HOME%\bin\logstash agent --pluginpath .\plugins -f exit-example.conf`
 
 One side effect of the way this plugin is implemented is that the JVM stops abruptly.
@@ -84,7 +84,24 @@ The `exit_code` parameter lets you specify the error code returned by the JVM to
 For the more curious among you, the plugin code is as trivial as it gets:
 
 ```ruby
-Extract from the Exit Ruby class
+class LogStash::Outputs::Exit < LogStash::Outputs::Base
+  config_name 'exit'
+  milestone 1
+
+  config :pause_second, :validate => :number, :default => 0
+  config :exit_code, :validate => :number, :default => 0
+
+  # ...
+
+  public
+  def receive(event)
+    return unless output?(event)
+    # thread.raise(LogStash::ShutdownSignal)
+    sleep @pause_second
+    exit @exit_code
+  end
+
+end #class LogStash::Outputs::Exit
 ```
 
 ## Conclusion

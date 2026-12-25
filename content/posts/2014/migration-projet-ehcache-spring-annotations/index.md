@@ -20,7 +20,7 @@ summary: |-
 
   Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**.
   Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichie de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
-  Relativement court **, ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
+  Relativement court, **ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
 tags:
   - ehcache
   - spring-framework
@@ -36,7 +36,7 @@ url: /2014/12/migration-projet-ehcache-spring-annotations/
 
 Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**.
 Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichie de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
-Relativement court **, ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
+Relativement court, **ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
 
 ## Erreur rencontrée
 
@@ -52,7 +52,7 @@ Ce paragraphe dresse les étapes à suivre pour se désendetter du projet [`ehca
 
 ### Dépendances
 
-Dans le `pom.xml` , supprimer la dépendance vers ehcache-spring-annotations :
+Dans le `pom.xml`, supprimer la dépendance vers ehcache-spring-annotations :
 
 ```xhtml
 <dependency>
@@ -108,12 +108,22 @@ http://www.springframework.org/schema/cache http://www.springframework.org/schem
 
 3\. Modifier l’activation des annotations
 
-Source : <ehcache:annotation-driven />Cible : <cache:annotation-driven/>
+Source :
+
+```xhtml
+<ehcache:annotation-driven />
+```
+
+Cible :
+
+```xhtml
+<cache:annotation-driven/>
+```
 
 Si vous utilisez la configuration Java, vous pouvez utiliser à la place l’annotation `@EnableCaching`.
-Par défaut, `cacheManager` est le nom du bean gestionnaire de cache associé aux annotations.
+En configuration XML, `cacheManager` est par défaut le nom du bean gestionnaire de cache associé aux annotations.
 
-1. Ajouter le bean `cacheManager` référençant la fabrique de gestionnaire de cache :
+4\. Ajouter le bean `cacheManager` référençant la fabrique de gestionnaire de cache :
 
 ```xhtml
 <bean id="cacheManager"
@@ -126,7 +136,7 @@ La déclaration de la fabrique `ehcacheManagerFactory` ne bouge pas :
 
 ```xhtml
 <bean id="ehcacheManagerFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
-    <property name="configLocation" value="classpath:com/javaetmoi/demo/services/ ehcache.xml"/>
+    <property name="configLocation" value="classpath:com/javaetmoi/demo/services/ehcache.xml"/>
     <property name="shared" value="true"/>
 </bean>
 ```

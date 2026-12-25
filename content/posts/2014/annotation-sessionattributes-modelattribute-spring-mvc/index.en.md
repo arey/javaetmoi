@@ -65,7 +65,7 @@ class, which indirectly extends
 In this example, the instance returned by the call to the `findAccount` method is of type `Account`. The key is computed by naming convention through the
 [`org.springframework.core.Conventions`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-core/src/main/java/org/springframework/core/Conventions.java)
 class.
-It is of course possible to use the method model.addAttribute("account", accountManager.findAccount(number)); to specify a key.
+It is of course possible to use the `model.addAttribute("account", accountManager.findAccount(number));` method to specify a key.
 
 The model can also be enriched without touching the `Model` interface:
 
@@ -95,18 +95,21 @@ Note that several methods of the same controller can be annotated with `@ModelAt
 **Spring MVC calls all the `@ModelAttribute` methods before calling the `@RequestMapping` method** (also called the handler),
 which is in charge of processing the HTTP request by calling the business services.
 
-**The data added to the model in the `@ModelAttributes` methods is then accessible to the `@RequestMapping` method.**
+**The data added to the model in the `@ModelAttribute` methods is then accessible to the `@RequestMapping` method.**
 
 In the second example, the `addAccount` method returns an `Account` without touching the Model interface.
 **Spring MVC implicitly knows that the object returned by a `@ModelAttribute` method must be added to the model.**
-For the key, it uses the same naming conventions as the addAttribute(Object attributeValue) method.
-You can specify the key by using the @ModelAttribute("account") syntax.
+For the key, it uses the same naming conventions as the `addAttribute(Object attributeValue)` method.
+You can specify the key by using the `@ModelAttribute("account")` syntax.
 
 Once the `@RequestMapping` method has been called, and before the view is rendered, Spring MVC must make the model available to the view.
 By default, Spring MVC uses the request attributes. It all happens in the `exposeModelAsRequestAttributes` method of the
 [`AbstractView`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-webmvc/src/main/java/org/springframework/web/servlet/view/AbstractView.java)
 class. The model objects are added to the request attributes just as you could do with the Servlet API:
+
+```java
 request.setAttribute(modelName, modelValue);
+```
 
 When debug mode is enabled, the following trace is generated in the logs:
 
@@ -117,13 +120,16 @@ When debug mode is enabled, the following trace is generated in the logs:
 Here, the view is a JSP using the JSTL tags.
 
 In the body of the JSP page, you can then use an Expression Language (EL) expression that evaluates the model's properties:
+
+```html
 <c:out value="${account.number}" />
+```
 
-Watch out for performance
+**Watch out for performance**
 
-The `@ModelAttribute` annotation can cause performance problems if you do not master its call cycle in Spring MVC controllers.
+The `@ModelAttribute` annotation can cause performance problems if you do not fully understand its call cycle in Spring MVC controllers.
 
-Indeed, systematically calling the `@ModelAttribute` methods on every page refresh can degrade an application's performance
+Systematically calling the `@ModelAttribute` methods on every page refresh can degrade an application's performance
 when one or more web services and/or DAOs have to be called to build the model.
 
 **Using the `@SessionAttributes` annotation or an application cache helps put a stop to this kind of unpleasant surprise**.
@@ -134,10 +140,10 @@ The handlers of Spring MVC controllers (annotated with `@RequestMapping`) accept
 the `HttpSession` and `HttpServletRequest` interfaces are among them.
 A developer can therefore work directly with `HttpSession` to add to the session any model data they would like to keep across several HTTP requests.
 
-To simplify the code that accesses the web session, and still with the idea of avoiding handling the session directly, **Spring MVC offers the**
+To simplify the code that accesses the web session, and still with the aim of not handling the session directly, **Spring MVC offers the**
 [`@SessionAttributes`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/annotation/SessionAttributes.java)
 **annotation**. This annotation is declared at the level of the `@Controller` class.
-Its 2 properties value and _type_ let you list respectively the names of the models (the names of the keys) and/or the type of model
+Its 2 properties `value` and `types` let you list respectively the names of the models (the names of the keys) and/or the type of model
 to be transparently saved in the HTTP session.
 
 **Before the view is rendered, Spring MVC copies by reference the model attributes referenced by `@SessionAttributes` into the session**.
@@ -154,14 +160,14 @@ or [GemFire](http://www.vmware.com/products/vfabric-gemfire/overview)) or a NoSQ
 
 This extension point may soon be put to use by the [**new spring-session project**](https://github.com/spring-projects/spring-session).
 
-Another convenience brought by the `@SessionAttributes` annotation is that it **saves the developer from testing whether an object already exists
+Another convenience brought by the `@SessionAttributes` annotation is that it **saves the developer from having to test whether an object already exists
 in the session before instantiating it or retrieving it and then adding it to the session**.
-Indeed, before invoking the target `@RequestMapping` method, Spring MVC starts by initializing the controller's model
+Before invoking the target `@RequestMapping` method, Spring MVC starts by initializing the controller's model
 (_RequestMappingHandlerAdapter#invokeHandleMethod_ method).
-First, it **restores the model attributes that are in the session** (_ModelFactory# initModel_ method).
-Second, it iterates over the methods annotated with `@ModelAttributes` (_ModelFactory#invokeModelAttributeMethods_ method).
-**Before calling each `@ModelAttributes` method, it checks whether the returned attribute already exists in the model**
-(and therefore beforehand in the session).
+First, it **restores the model attributes that are in the session** (_ModelFactory#initModel_ method).
+Second, it iterates over the methods annotated with `@ModelAttribute` (_ModelFactory#invokeModelAttributeMethods_ method).
+**Before calling each `@ModelAttribute` method whose key is specified, it checks whether the returned attribute already exists in the model**
+(and therefore already in the session).
 
 The activity diagram below illustrates the complete mechanism:
 
@@ -172,7 +178,8 @@ The activity diagram below illustrates the complete mechanism:
 Now that we have seen how to add data to the session, let's learn how to remove it, still without touching the `HttpSession` interface.
 To do so, Spring MVC provides
 [the **`SessionStatus` interface**](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/support/SessionStatus.java).
-**The _setComplete()_ method removes from the session all the attributes referenced by the `@ModelAttributes` annotation of the controller where it is called.**
+**The _setComplete()_ method removes from the session all the attributes referenced by the `@SessionAttributes` annotation
+of the controller where it is called.**
 
 As shown by the code example taken from the [spring-mvc-toolkit project](https://github.com/arey/spring-mvc-toolkit),
 Spring MVC knows how to pass a `SessionStatus` instance to the handler:
@@ -186,7 +193,7 @@ public String endSessionHandlingMethod(SessionStatus status){
 ```
 
 When an attribute has been removed from the session ("`myBean1`" in the example below) and you try to initialize the model from the session data
-`@SessionAttributes("myBean1")`, Spring MVC throws an `HttpSessionRequiredException`:
+(`@SessionAttributes("myBean1")`) for a handler that has a `@ModelAttribute("myBean1")` parameter, Spring MVC throws an `HttpSessionRequiredException`:
 
 ```sh
 org.springframework.web.HttpSessionRequiredException: Expected session attribute 'myBean1'
@@ -212,7 +219,54 @@ Excerpt from the
 class:
 
 ```java
-Excerpt from the MyController.java class
+@Controller
+@SessionAttributes( value="myBean1", types={MyOtherBean.class} )
+public class MyController {
+
+    private static final Logger LOG = LoggerFactory.getLogger(MyController.class);
+
+    @ModelAttribute("myBean1")
+    public MyBean addMyBean1ToSessionScope() {
+        LOG.info("Inside of addMyBean1ToSessionScope");
+        return new MyBean("My Bean 1");
+    }
+
+    @ModelAttribute("myBean2")
+    public MyBean addMyBean2ToRequestScope() {
+        LOG.info("Inside of addMyBean2ToRequestScope");
+        return new MyBean("My Bean 2");
+    }
+
+    @ModelAttribute("myOtherBeanA")
+    public MyOtherBean addMyOtherBeanAToSessionScope() {
+        LOG.info("Inside of addMyOtherBeanAToSessionScope");
+        return new MyOtherBean("My Other Bean A");
+    }
+
+    @ModelAttribute("myOtherBeanB")
+    public MyOtherBean addMyOtherBeanBToSessionScope() {
+        LOG.info("Inside of addMyOtherBeanBToSessionScope");
+        return new MyOtherBean("My Other Bean B");
+    }
+
+    @RequestMapping("/dosomething")
+    public String doSomethingtHandlingMethod(Model model, HttpServletRequest request, HttpSession session) {
+        LOG.info("Inside of dosomething handler method");
+        printModel(model);
+        printRequest(request);
+        printSession(session);
+        return "sessionsattributepage";
+    }
+
+    @RequestMapping("/endsession")
+    public String endSessionHandlingMethod(SessionStatus status, Model model, HttpServletRequest request, HttpSession session){
+        status.setComplete();
+        printModel(model);
+        printRequest(request);
+        printSession(session);
+        return "sessionsattributepage";
+    }
+}
 ```
 
 Excerpt from the
@@ -220,17 +274,41 @@ Excerpt from the
 class:
 
 ```java
-Excerpt from the OtherController.java class
+@Controller
+@SessionAttributes({"myBean1", "myBean3"})
+public class OtherController {
+
+    private static final Logger LOG = LoggerFactory.getLogger(MyController.class);
+
+    @ModelAttribute("myBean3")
+    public MyBean addMyBean3ToSessionScope() {
+        LOG.info("Inside of addMyBean3ToSessionScope");
+        return new MyBean("My Bean 3");
+    }
+
+    @RequestMapping("/other")
+    public String otherHandlingMethod(Model model, HttpServletRequest request, HttpSession session, @ModelAttribute("myBean1") MyBean myBean) {
+        LOG.info("Inside of other handler method");
+        LOG.info(myBean.toString());
+
+        printModel(model);
+        printRequest(request);
+        printSession(session);
+
+        return "sessionsattributepage";
+    }
+}
 ```
 
 Here are the steps to follow to run the demo application. The prerequisites are to have Git, Java 6 or later
 and Maven 3 or later installed on your machine:
 
-1. git clone git://github.com/arey/spring-mvc-toolkit.git
-1. git checkout SessionAttributes
-1. mvn clean install
-1. cd spring-mvc-toolkit-demo
-1. mvn jetty:run-war
+1. `git clone https://github.com/arey/spring-mvc-toolkit.git`
+1. `cd spring-mvc-toolkit`
+1. `git checkout SessionAttributes`
+1. `mvn clean install`
+1. `cd spring-mvc-toolkit-demo`
+1. `mvn jetty:run-war`
 1. Browse to [http://localhost:8080/dosomething](http://localhost:8080/dosomething)
 
 We will now describe the traces displayed and the page content observed while navigating through the links.
@@ -263,7 +341,7 @@ Analysis:
 - The beans created by each of these methods are available in the model as soon as the `@RequestMapping` method is called.
 - When the `@RequestMapping` method is called, the HTTP request and session do not contain any attributes yet.
 - When the page is rendered, the 4 beans are present in the request.
-  However, only the 3 beans referenced by _the annotation @SessionAttributes( value="myBean1", types={MyOtherBean.class} )_ are present in the session.
+  However, only the 3 beans referenced by the annotation `@SessionAttributes( value="myBean1", types={MyOtherBean.class} )` are present in the session.
 
 ### First call to other
 
@@ -290,13 +368,13 @@ Analysis:
 
 - When the `@RequestMapping` method is called:
 
-  - the 2 beans referenced by the annotation @SessionAttributes({"myBean1", "myBean3"}) are available in the model,
+  - the 2 beans referenced by the annotation `@SessionAttributes({"myBean1", "myBean3"})` are available in the model,
   - the `myOtherBeanA` and `myOtherBeanB` beans are present in the session but not copied into the model
 - When the JSP page is rendered: the _myBean3_ bean created by the controller is added to the session, which now holds 4 beans
 
 ### Call to endsession
 
-Trace observed when clicking the "/endession" link:
+Trace observed when clicking the "/endsession" link:
 
 ```default
 Inside of addMyBean2ToRequestScope
@@ -318,7 +396,7 @@ Page displayed in the browser:
 [![2014-09-spring-mvc-sessionattributes-screenshot3](2014-09-spring-mvc-sessionattributes-screenshot3.jpg)](2014-09-spring-mvc-sessionattributes-screenshot3.jpg)
 Analysis:
 
-- The /endession URL is mapped to the `MyController` controller already used during the 1st access to the /dosomething URL
+- The /endsession URL is mapped to the `MyController` controller already used during the 1st access to the /dosomething URL
 - Only one of the 4 methods annotated with `@ModelAttribute` is called: _addMyBean2ToRequestScope_.
   The 3 other methods are not called because the beans they create are already present in the session.
 - Calling the _setComplete();_ method does not instantly remove the beans from the session but acts as a marker.
@@ -330,23 +408,47 @@ Analysis:
 [![2014-09-spring-mvc-sessionattributes-screenshot4](2014-09-spring-mvc-sessionattributes-screenshot4.jpg)](2014-09-spring-mvc-sessionattributes-screenshot4.jpg)
 
 Injected into the handler, the myBean1 bean is no longer available in the session.
+
+```java
 public String otherHandlingMethod(Model model, HttpServletRequest request, HttpSession session, @ModelAttribute("myBean1") MyBean myBean) {
+```
 
 ## Unit tests
 
 Writing unit tests or integration tests involving one or more controllers annotated with `@SessionAttributes` requires some extra work.
-Indeed, when a controller's handler relies on data that should be present in the session,
+When a controller's handler relies on data that should be present in the session,
 you need to use the `sessionAttr` method to pass the expected data to the controller.
-Moreover, between 2 handler calls, Spring Test does not keep the data saved in the session.
+Moreover, between 2 handler calls, Spring Test does not, by default, keep the data saved in the session.
 During the 2nd call, you therefore more or less have to reinject the data created during the first call. The
 [`MvcResult`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-test/src/main/java/org/springframework/test/web/servlet/MvcResult.java)
-class gives access to the result of the 1st call.
+interface gives access to the result of the 1st call.
 The unit test
 [`SessionAttributesTest`](https://github.com/arey/spring-mvc-toolkit/blob/SessionAttributes/spring-mvc-toolkit-demo/src/test/java/com/javaetmoi/core/mvc/demo/controller/SessionAttributesTest.java)
 shows an example of use:
 
 ```java
-Excerpt from the SessionAttributesTest.java class
+public class SessionAttributesTest {
+
+    private MockMvc mockMvc;
+
+    @Before
+    public void setup() {
+        this.mockMvc = MockMvcBuilders.standaloneSetup(new MyController(), new OtherController()).build();
+    }
+
+    @Test
+    public void reusingSessionBean() throws Exception {
+        MvcResult result = mockMvc.perform(get("/dosomething"))
+               .andDo(print())
+               .andExpect(model().attributeExists("myBean1"))
+               .andReturn();
+        MyBean myBean1 = (MyBean) result.getModelAndView().getModel().get("myBean1");
+        mockMvc.perform(get("/other")
+               .sessionAttr("myBean1", myBean1))
+               .andDo(print())
+               .andExpect(model().attributeExists("myBean3"));
+    }
+}
 ```
 
 ## Conclusion

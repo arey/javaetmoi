@@ -5,7 +5,7 @@ categories:
 date: "2014-11-21T06:14:42+00:00"
 thumbnail: /logo/logo-spring-framework.svg
 summary: |-
-  In the [1st workshop](http://javaetmoi.com/2014/11/workshop-spring-1-offre-spring-et-bases/ "The Spring portfolio and the basics"),
+  In the [1st workshop](http://javaetmoi.com/en/2014/11/spring-workshop-1-spring-portfolio-and-basics/ "The Spring portfolio and the basics"),
   I introduced you to the Spring ecosystem and the basics of the lightweight container.
   This second workshop focuses on a central layer of most enterprise applications: **data persistence**.
   You will see that Spring makes **exception handling** and **transactions** easier.
@@ -29,7 +29,7 @@ url: 2014/11/spring-workshop-data-persistence-jdbc-hibernate-jpa/
 
 ---
 ![Spring Framework logo:right](/logo/logo-spring-framework.svg)
-In the [1st workshop](/2014/11/workshop-spring-1-offre-spring-et-bases/ "The Spring portfolio and the basics"),
+In the [1st workshop](/en/2014/11/spring-workshop-1-spring-portfolio-and-basics/ "The Spring portfolio and the basics"),
 I introduced you to the Spring ecosystem and the basics of the lightweight container.
 This second workshop focuses on a central layer of most enterprise applications: **data persistence**.
 You will see that Spring makes **exception handling** and **transactions** easier.

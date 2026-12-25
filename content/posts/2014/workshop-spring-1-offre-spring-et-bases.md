@@ -40,10 +40,10 @@ Voici le support de présentation du workshop sur Spring que j'ai animé en nove
 
 Au sommaire du workshop :
 
-1. Zoom sur le portfolio Spring Source / Pivotal
+1. Zoom sur le portfolio SpringSource / Pivotal
    1. Le cœur du framework Spring : IoC, AOP et support
    1. Le support proposé par Spring : persistance, présentation, communication, test, outils …
 1. Les fondamentaux
-   1\. Fonctionnement du conteneur léger
-   2\. Les beans Spring
-   3\. Les design patterns rencontrés dans Spring
+   1. Fonctionnement du conteneur léger
+   1. Les beans Spring
+   1. Les design patterns rencontrés dans Spring

@@ -120,12 +120,22 @@ http://www.springframework.org/schema/cache http://www.springframework.org/schem
 
 3\. Change how the annotations are enabled
 
-Source: <ehcache:annotation-driven />Target: <cache:annotation-driven/>
+Source:
+
+```xhtml
+<ehcache:annotation-driven />
+```
+
+Target:
+
+```xhtml
+<cache:annotation-driven/>
+```
 
 If you use Java configuration, you can use the `@EnableCaching` annotation instead.
-By default, `cacheManager` is the name of the cache manager bean associated with the annotations.
+In XML configuration, `cacheManager` is by default the name of the cache manager bean associated with the annotations.
 
-1. Add the `cacheManager` bean, which references the cache manager factory:
+4\. Add the `cacheManager` bean, which references the cache manager factory:
 
 ```xhtml
 <bean id="cacheManager"
@@ -138,7 +148,7 @@ The declaration of the `ehcacheManagerFactory` factory does not change:
 
 ```xhtml
 <bean id="ehcacheManagerFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
-    <property name="configLocation" value="classpath:com/javaetmoi/demo/services/ ehcache.xml"/>
+    <property name="configLocation" value="classpath:com/javaetmoi/demo/services/ehcache.xml"/>
     <property name="shared" value="true"/>
 </bean>
 ```
