@@ -34,12 +34,12 @@ post_views_count: "12735"
 summary: |-
   Pour ce premier article de 2019, je vous propose un **voyage dans le temps**, au contenu plus personnel.
   J'ai récemment dîné avec mon vieil ami Nicolas Lidzborski qui travaille chez Google aux US et que je n'avais pas revu depuis une dizaine d'années.
-  Comme toute retrouvaille, nous nous sommes remémorés des souvenirs du Lycée, ses profs et son club IF.
-  De sa chambre d'ado, Nicolas a retrouvé une illustration que nous avions réalisé pendant le
+  Comme toute retrouvaille, nous nous sommes remémoré des souvenirs du Lycée, ses profs et son club IF.
+  De sa chambre d'ado, Nicolas a retrouvé une illustration que nous avions réalisée pendant le
   **[concours Soft la Nuit](ftp://shamash.lpi.ac-poitiers.fr/pub/soft-qui-peut/sqp.txt)** de 1996,
   un marathon de 24h pendant lequel 20 équipes de 4 jeunes devaient développer un logiciel.
-  Et oui, mon premier **hackaton** commence à dater.
-  Afin de pouvoir se qualifier, nous avions du présenter des projets personnels.
+  Et oui, mon premier **hackathon** commence à dater.
+  Afin de pouvoir se qualifier, nous avions dû présenter des projets personnels.
   Mon [jeu vidéo Black Hell](https://github.com/arey/black-hell) en faisait partie.
   Par curiosité, et avec un brin de nostalgie, je suis parti à la recherche d'un backup de disquette.
   J'en ai ressorti code source et binaire. Et surprise : avec l'émulateur [DOSBox](https://www.dosbox.com/),
@@ -57,14 +57,14 @@ url: /2019/02/black-hell-mon-premier-jeu-video/
 Pour ce premier article de 2019, je vous propose un **voyage dans le temps**, au contenu plus personnel.
 
 J’ai récemment dîné avec mon vieil ami Nicolas Lidzborski qui travaille chez Google aux US et que je n’avais pas revu depuis une dizaine d’années.
-Comme toute retrouvaille, nous nous sommes remémorés des souvenirs du Lycée, ses profs et son club IF. De sa chambre d’ado, Nicolas a retrouvé une illustration que nous avions réalisée pendant le [concours Soft la Nuit](ftp://shamash.lpi.ac-poitiers.fr/pub/soft-qui-peut/sqp.txt) de 1996, un marathon de 24h pendant lequel 20 équipes de 4 jeunes devaient développer un logiciel.
-Et oui, mon premier hackathon commence à dater. Afin de pouvoir se qualifier, nous avions du présenter des projets personnels. Mon [jeu vidéo Black Hell](https://github.com/arey/black-hell) en faisait partie.
+Comme toute retrouvaille, nous nous sommes remémoré des souvenirs du Lycée, ses profs et son club IF. De sa chambre d’ado, Nicolas a retrouvé une illustration que nous avions réalisée pendant le [concours Soft la Nuit](ftp://shamash.lpi.ac-poitiers.fr/pub/soft-qui-peut/sqp.txt) de 1996, un marathon de 24h pendant lequel 20 équipes de 4 jeunes devaient développer un logiciel.
+Et oui, mon premier hackathon commence à dater. Afin de pouvoir se qualifier, nous avions dû présenter des projets personnels. Mon [jeu vidéo Black Hell](https://github.com/arey/black-hell) en faisait partie.
 Par curiosité, et avec un brin de nostalgie, je suis parti à la recherche d’un backup de disquette. J’en ai ressorti code source et binaire.
 Et surprise : avec l’émulateur [DOSBox](https://www.dosbox.com/), j’ai réussi à le faire tourner, à la fois sous Windows 10 et MacOS.
 
 ## Présentation du jeu
 
-Blach Hell est un shoot’em up, ou plutôt 2 **shoot’em up** : le mode solo et le mode 2 joueurs (sur le même écran) n’ont rien à voir.
+Black Hell est un shoot’em up, ou plutôt 2 **shoot’em up** : le mode solo et le mode 2 joueurs (sur le même écran) n’ont rien à voir.
 
 Dans la lignée de Xenon 2, la **version solo** vous propose de prendre les commandes d’un avion de chasse nommé « Silicium ». Vous aurez à éliminer des vaisseaux et à éviter des mines avant de pouvoir détruire le Big Boss final. Un travelling vertical fait avancer le terrain en arrière-plan. 5 touches sont nécessaires : les flèches multidirectionnelles pour se déplacer et Ctrl pour tirer.
 
@@ -74,7 +74,7 @@ Dans la lignée de Xenon 2, la **version solo** vous propose de prendre les comm
 
 Partie en mode solo
 
-Dans le **mode 2 joueurs**, chaque joueur choisit un vaisseau parmi les 3 proposés. Ils rentrent ensuite dans une arène pour un combat à mort. Afin de se déplacer sur tout l’écran et viser leur adversaire, les vaisseaux peuvent tourner à 360 °. Des options à récupérer viennent pimenter les parties : vitesse doublée, soin, invincibilité emporaire, double canon, bombe …
+Dans le **mode 2 joueurs**, chaque joueur choisit un vaisseau parmi les 3 proposés. Ils rentrent ensuite dans une arène pour un combat à mort. Afin de se déplacer sur tout l’écran et viser leur adversaire, les vaisseaux peuvent tourner à 360 °. Des options à récupérer viennent pimenter les parties : vitesse doublée, soin, invincibilité temporaire, double canon, bombe …
 
 ![Screenshot du jeu Black Hell en mode 2 joueurs dans l'arène](2019-02-Black-Hell-Screenshot-2-players.png)
 
@@ -86,8 +86,8 @@ Partie en mode 2 joueurs
 
 ## Caractéristiques techniques
 
-Ce jeu a été développé en **Turbo Pascal 6**. De nombreuses routines de manipulation d’interrupteurs et d’optimisation de code sont codées en **Assembleur x86**.  
-Le jeu pèse 2,7 Mo. Il peut être compressé en une **archive ZIP de moins d’1 Mo**, ce qui lui permettait d’être distribué sur une disque de 1,44 Mo.  
+Ce jeu a été développé en **Turbo Pascal 6**. De nombreuses routines de manipulation d’interruptions et d’optimisation de code sont codées en **Assembleur x86**.  
+Le jeu pèse 2,7 Mo. Il peut être compressé en une **archive ZIP de moins d’1 Mo**, ce qui lui permettait d’être distribué sur une disquette de 1,44 Mo.  
 A elle seule, la vidéo de décollage N1PLAIN.FLX pèse 1,2 Mo.
 
 Pour faire fonctionner le jeu, j’utilise [DOSBox](https://www.dosbox.com/).  
@@ -97,7 +97,7 @@ Les instructions sont données dans le [`README.MD`](https://github.com/arey/bla
 
 Pour créer un jeu, il faut du code, mais également des ressources graphiques.   
 A l’époque, point d’Internet pour trouver une banque d’images prête à l’emploi.  
-Les vaisseaux ont été modélisés en 3D avec le logiciel 3D Studio. Les textures et certains sprites ont été dessinés pixels par pixels avec [Deluxe Paint Animation](https://en.wikipedia.org/wiki/Deluxe_Paint_Animation). Les paysages ont quant à eux été créés à l’aide de [VistaPro](https://en.wikipedia.org/wiki/VistaPro).
+Les vaisseaux ont été modélisés en 3D avec le logiciel 3D Studio. Les textures et certains sprites ont été dessinés pixel par pixel avec [Deluxe Paint Animation](https://en.wikipedia.org/wiki/Deluxe_Paint_Animation). Les paysages ont quant à eux été créés à l’aide de [VistaPro](https://en.wikipedia.org/wiki/VistaPro).
 
 La résolution VGA de 320x200 pixels avec 256 couleurs imposait que tous les fonds d’écran et sprites partagent la même palette de couleurs. C’est pourquoi, dans les binaires du jeu, les fichiers d’images (`.IMA`) et de palettes (`.PAL` et `.COD`) sont séparés.
 
@@ -111,8 +111,8 @@ Chaque partie commence par une animation en image de synthèse montrant le Silic
 
 En parcourant les **4 319 lignes** de code source de Black Hell, je suis tombé sur de bons souvenirs. En voici une sélection.
 
-Basculer la fenêtre ASCII de Ms DOS vers le **mode VGA 320x200** avec **256 couleurs** demande à déclencher **l’interruption 10h du BIOS avec 13h dans le registre AX**.  
-Ces 2 lignes de code assembleur se retrouvent à plusieurs fois :
+Basculer la fenêtre ASCII de Ms DOS vers le **mode VGA 320x200** avec **256 couleurs** demande de déclencher **l’interruption 10h du BIOS avec 13h dans le registre AX**.  
+Ces 2 lignes de code assembleur se retrouvent à plusieurs reprises :
 
 ```pascal
 ASM
@@ -123,7 +123,7 @@ END;
 
 A noter au passage l’interopérabilité très simple du Pascal avec l’Assembleur à l’aide du bloc de code ASM.
 
-Le mode VGA est relativement simple à programmer : on accède directement à la mémoire de la carte vidéo par un pointeur localisé à l'**adresse $A000:0000h**(segment:offset avec segment\*16 + offset = adresse physique). Un pixel est représenté par un seul octet (256 couleurs). La taille mémoire est de 320 x 200 x 1 = **64 000 octets**.
+Le mode VGA est relativement simple à programmer : on accède directement à la mémoire de la carte vidéo par un pointeur localisé à l'**adresse $A000:0000h** (segment:offset avec segment\*16 + offset = adresse physique). Un pixel est représenté par un seul octet (256 couleurs). La taille mémoire est de 320 x 200 x 1 = **64 000 octets**.
 
 Dans le code Pascal, on retrouve ce tableau de bytes (type Virtual) ainsi qu’un pointeur vers l’adresse de la mémoire vidéo (variable Screen) :
 
@@ -139,9 +139,9 @@ VAR Player1,Player2 : VirtualPtr;
 La boucle principale du jeu consiste à gérer les touches, calculer la position des vaisseaux, détecter les collisions, scroller le fond puis afficher le tout à l’écran. L’image affichée à l’écran est calculée dans l’espace mémoire référencé par le pointeur `Spr`.  
 Avant de recopier `Spr` vers la carte vidéo, on doit attendre que le moniteur ait fini d’afficher l’image précédente, ceci afin d’éviter de désagréables effets d’images coupées.
 
-Les **écrans CRT** utilisent des canons à électron pour afficher les pixels. Le faisceaux d’électron se déplace de gauche à droite et de haut en bas.  
+Les **écrans CRT** utilisent des canons à électrons pour afficher les pixels. Le faisceau d’électrons se déplace de gauche à droite et de haut en bas.  
 Le **signal VBL** indique que le faisceau a atteint le bas de l’écran et qu’il retourne en haut. Le **signal HBL** indique que le faisceau a atteint la fin de la ligne et qu’il revient au début de la ligne suivante.   
-Le code du jeu **s’aligne sur le balayage de l’écran entre 2 recopies d’image**:
+Le code du jeu **s’aligne sur le balayage de l’écran entre 2 recopies d’image** :
 
 ```pascal
 PROCEDURE Synchro;ASSEMBLER;
@@ -161,10 +161,10 @@ ASM
 END;
 
 Synchro;
-MOVE(Sp^,Screen,64000);
+MOVE(Spr^,Screen,64000);
 ```
 
-La **palette de couleurs** tient sur **768 octets** (3 x 256). Une couleur est représenté par 3 octets correspondant aux primitives RGB).
+La **palette de couleurs** tient sur **768 octets** (3 x 256). Une couleur est représentée par 3 octets correspondant aux primitives RGB.
 
 Le changement de palette de la carte vidéo nécessite davantage d’instructions :
 
@@ -230,7 +230,7 @@ END;
 ```
 
 Le DOS n’a pas été conçu pour exploiter plus d’1 Mo de RAM. Et seuls les premiers 640 Ko de mémoire conventionnelle pouvaient servir aux applications.   
-Pour charger ses images, Black Hell requière 1 Mo mémoire. Il fait donc appel à la **mémoire étendue** connue sous le nom de **XMS** (Extended Memory Specification) :
+Pour charger ses images, Black Hell requiert 1 Mo de mémoire. Il fait donc appel à la **mémoire étendue** connue sous le nom de **XMS** (Extended Memory Specification) :
 
 ```pascal
 VAR  XMSDrv     : POINTER;
@@ -268,7 +268,7 @@ BEGIN
 END;
 ```
 
-La détection des **frappes de touche** passe par l’usage du **PORT 60** et des codes du contrôleur clavier :
+La détection des **frappes de touche** passe par l’usage du **PORT 60h** et des codes du contrôleur clavier :
 
 ```pascal
 CASE PORT[$60] Of
@@ -279,14 +279,14 @@ CASE PORT[$60] Of
 END
 ```
 
-On retrouve même des cheat-code pour être invulnérable et debugger plus facilement le jeu (je vous laisse retrouver avec quelle touche)  :
+On retrouve même des cheat-codes pour être invulnérable et debugger plus facilement le jeu (je vous laisse retrouver avec quelle touche)  :
 
 ```pascal
 CONST TI = 23;
 If Inv and alt then If not Invulnerable then Invulnerable:=True Else Invulnerable:=False;
 ```
 
-L’effet de fade-out de fin de jeu est implémenté à l’aide de rechargements successifs de la palette graphiques. Entre chaque rechargement, les composantes RVB sont décrémentées de 1, ceci afin d’atteindre progressivement le 0 du noir :
+L’effet de fade-out de fin de jeu est implémenté à l’aide de rechargements successifs de la palette graphique. Entre chaque rechargement, les composantes RVB sont décrémentées de 1, ceci afin d’atteindre progressivement le 0 du noir :
 
 ```pascal
 PROCEDURE FADE_OUT;
@@ -307,7 +307,7 @@ BEGIN
 END;
 ```
 
-Le Turbo Pascal vient sans API de manipulation ni de chargement d’images. Pour lire des fichiers au format GIF, JPG ou PCX, il était nécessaire d’implémenter à la main l’algorithme de décompression. Ne disposant pas de leurs spécifications, j’ai utilisé un algorithme de compression / décompression très naïf, peu efficient mais qui a du faire gagner au total quelques centaines de Ko. Je vous laisse en juger :
+Le Turbo Pascal vient sans API de manipulation ni de chargement d’images. Pour lire des fichiers au format GIF, JPG ou PCX, il était nécessaire d’implémenter à la main l’algorithme de décompression. Ne disposant pas de leurs spécifications, j’ai utilisé un algorithme de compression / décompression très naïf, peu efficient mais qui a dû faire gagner au total quelques centaines de Ko. Je vous laisse en juger :
 
 ```pascal
 Decompact('N1Alien.ima',1);
@@ -367,9 +367,9 @@ BEGIN
 END;
 ```
 
-Au début du jeu, à des fins d’optimisation, **sont pré-calculés les tables de sinus et de cosinus** :
+Au début du jeu, à des fins d’optimisation, **sont pré-calculées les tables de sinus et de cosinus** :
 
-```batch
+```pascal
 For i:=1 to 360 do Sinus[i]:=Trunc(Round(Sin(i*Pi/180)*1024));
 For i:=1 to 360 do Cosinus[i]:=Trunc(Round(Cos(i*Pi/180)*1024));
 ```
@@ -425,9 +425,9 @@ END;
 
 Beaucoup de personnes **découvrent la programmation** au travers **le développement de jeux vidéo**. J’en fais partie. Et ce n’est pas sans fierté que j’ai redécouvert mon premier jeu grand public. A noter qu’à l’époque, je le distribuais déjà avec son code source.
 
-En 1995, Internet était balbutiant. Pour **se former**, il y’avait bien quelques chats et forums accessibles via **BBS** et sites **minitels**. En 2nde, j’ai eu la chance d’avoir un **prof** d’informatique qui m’enseigna le Turbo Pascal (une pensée pour Monsieur Canal). J’ai appris l’assembleur dans un **livre** de poche et la programmation système dans la fameuse [Bible PC de Michael Tischer](https://www.amazon.fr/BIBLE-PC-PROGRAMMATION-SYSTEME/dp/2742901442). Mes **amis** codeurs Patrick et Nicolas m’ont également beaucoup apportés.
+En 1995, Internet était balbutiant. Pour **se former**, il y avait bien quelques chats et forums accessibles via **BBS** et sites **minitels**. En 2nde, j’ai eu la chance d’avoir un **prof** d’informatique qui m’enseigna le Turbo Pascal (une pensée pour Monsieur Canal). J’ai appris l’assembleur dans un **livre** de poche et la programmation système dans la fameuse [Bible PC de Michael Tischer](https://www.amazon.fr/BIBLE-PC-PROGRAMMATION-SYSTEME/dp/2742901442). Mes **amis** codeurs Patrick et Nicolas m’ont également beaucoup apporté.
 
-C’est quelque peu étrange de [publier dans GitHub](https://github.com/arey/black-hell) du code écrit il y’a 24 ans, mais pourquoi pas ? Je serai a peu près sûr de le retrouver dans 20 ans pour mes petits-enfants.   
+C’est quelque peu étrange de [publier dans GitHub](https://github.com/arey/black-hell) du code écrit il y a 24 ans, mais pourquoi pas ? Je serai à peu près sûr de le retrouver dans 20 ans pour mes petits-enfants.   
 Pour conclure ce billet, ma plus grande fierté a été quand mon plus jeune fils de 5 ans me demanda d’échanger sa partie de Mario Kart contre une de Black Hell. **Vive le rétrogaming !**
 
 Pour le plaisir, voici quelques souvenirs d’un autre siècle :

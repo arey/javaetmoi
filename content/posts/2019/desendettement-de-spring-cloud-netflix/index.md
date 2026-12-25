@@ -56,10 +56,10 @@ J’espère qu’il vous sera utile si vous avez le même chemin à parcourir.
 ## Zuul 1 vers Spring Cloud Gateway
 
 Comme le souligne l’article [Rate Limiting In Spring Cloud Gateway With Redis](https://piotrminkowski.wordpress.com/2019/11/15/rate-limiting-in-spring-cloud-gateway-with-redis/), avec
-2028 étoiles (au 22/11/2019), **Spring Cloud Gateway** est le 2ième projet le plus populaire de la galaxie [Spring Cloud](https://github.com/spring-cloud) derrière
+2028 étoiles (au 22/11/2019), **Spring Cloud Gateway** est le 2e projet le plus populaire de la galaxie [Spring Cloud](https://github.com/spring-cloud) derrière
 Spring Cloud Netflix. Il a été conçu pour succéder au proxy Zuul et fait office
 d’API Gateway pour les architectures microservices. Bâti autour d’une
-architecture réactive, [Spring Cloud Gateway requière l’utilisation de Spring WebFlux, de Netty et du projet Reactor](https://cloud.spring.io/spring-cloud-static/spring-cloud-gateway/2.2.0.RC2/reference/html/).
+architecture réactive, [Spring Cloud Gateway requiert l’utilisation de Spring WebFlux, de Netty et du projet Reactor](https://cloud.spring.io/spring-cloud-static/spring-cloud-gateway/2.2.0.RC2/reference/html/).
 
 La migration de Spring Petclinic Microservices
 de Zuul 1 vers [Spring Cloud Gateway](https://spring.io/projects/spring-cloud-gateway) s’est
@@ -76,7 +76,7 @@ Request #125](https://github.com/spring-petclinic/spring-petclinic-microservices
  Une solution de contournement a nécessité de déclarer un Router. Se référer à l’ [issue Spring Boot #9785](https://github.com/spring-projects/spring-boot/issues/9785)
 - Enfin, les **règles** **de** **routage Zuul** déclarées dans le fichier application.yml ont dû être **transposées** vers Spring Cloud Gateway
 
-Configuration de depart Zuul :
+Configuration de départ Zuul :
 
 ```yaml
 zuul:
@@ -116,20 +116,20 @@ spring:
             - StripPrefix=2
 ```
 
-Le filtre **`SripPrefix`** accepte pour paramètre le nombre de parties du chemin à retirer de la requête HTTP avant d’être redirigée vers le microservice cible.  
+Le filtre **`StripPrefix`** accepte pour paramètre le nombre de parties du chemin à retirer de la requête HTTP avant d’être redirigée vers le microservice cible.  
 Exemple : lorsqu’une requête arrive sur la gateway avec l’URL [http://localhost:8080/api/customer/owners](http://localhost:8080/api/customer/owners), la requête `/owners` est transmise au microservice _customers-service_ (sans le `/api/customer`).
 
 A noter que la route `/api/gateway` servie par le contrôleur Rest [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) n’a plus besoin d’être déclarée.
 
 ## Ribbon vers Spring Cloud Reactive LoadBalancer
 
-**[Spring Cloud LoadBalancer](https://cloud.spring.io/spring-cloud-static/spring-cloud-commons/2.2.0.RC2/reference/html/#spring-cloud-loadbalancer)** a été [incubé](https://github.com/spring-cloud-incubator/spring-cloud-loadbalancer) avant d'avoir été intégré au projet **Spring Cloud Commons**. Il abstrait l’utilisation d’un répartiteur de charge (load-balancer) côté client et fonctionne avec Spring RestTemplate, Spring WebClient et Spring WebFlux WebCient. Sous le capot, Spring Cloud LoadBalancer s’appuie sur Ribbon lorsque ce dernier est détecté dans le classpath et n’est pas désactivé. Dans le cas contraire, il **dispose de sa propre implémentation de répartiteur de charge**.
+**[Spring Cloud LoadBalancer](https://cloud.spring.io/spring-cloud-static/spring-cloud-commons/2.2.0.RC2/reference/html/#spring-cloud-loadbalancer)** a été [incubé](https://github.com/spring-cloud-incubator/spring-cloud-loadbalancer) avant d'avoir été intégré au projet **Spring Cloud Commons**. Il abstrait l’utilisation d’un répartiteur de charge (load-balancer) côté client et fonctionne avec Spring RestTemplate, Spring WebClient et Spring WebFlux WebClient. Sous le capot, Spring Cloud LoadBalancer s’appuie sur Ribbon lorsque ce dernier est détecté dans le classpath et n’est pas désactivé. Dans le cas contraire, il **dispose de sa propre implémentation de répartiteur de charge**.
 
 Lors de la montée de version vers **Spring Cloud Hoxton**, un **avertissement**
 au **démarrage** de l’application **invite à ne plus utiliser** **Ribbon** pour orchestrer la répartition
 des appels, car Spring Cloud Ribbon est désormais en mode maintenance :
 
-``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
+``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BlockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
 
 L’utilisation du répartiteur de charge natif à Spring
 Cloud LoadBalancer a demandé l'**exclusion** de plusieurs **dépendances**
@@ -216,7 +216,7 @@ public WebClient.Builder loadBalancedWebClientBuilder() {
 }
 ```
 
-Le `@RestController` [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) exposant l’API REST _/owners/{ownerId}_ change de signature : il renvoie désormais un `Mono` _<OwnerDetails>_ à la place d’un _OwnerDetails_.
+Le `@RestController` [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) exposant l’API REST _/owners/{ownerId}_ change de signature : il renvoie désormais un `Mono<OwnerDetails>` à la place d’un _OwnerDetails_.
 
 L’utilisation du `WebClient.Builder` déclaré plus haut nécessite un peu d’entrainement lorsqu’il s’agit de chaîner les appels distants et d’enrichir une première réponse avec une seconde.  
 Voici un exemple d’appel simplifié :
@@ -234,7 +234,7 @@ public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
         .flatMap(owner ->
             webClientBuilder.build()
                 .get()
-                .uri("http://visits-service/ pets/visits?petId={petId}", joinIds(owner.getPetIds()))
+                .uri("http://visits-service/pets/visits?petId={petId}", joinIds(owner.getPetIds()))
                 .retrieve()
                 .bodyToMono(Visits.class)
                 .map(addVisitsToOwner(owner))
@@ -267,11 +267,11 @@ Si cela vous intéresse, vous pouvez regarder sa mise en œuvre dans la classe d
 
 A l’instar de Spring Cloud LoadBalancer, **Spring Cloud Circuit Breaker** fait
 partie du projet **Spring Cloud Commons**.
-Initié suite à la retraite d’Hystrix, Spring Cloud Circuit Breaker permet de **s’abstraire de l’implémentation d’un coupe**
-**circuit**. Il supporte 4 implémentations : Hystrix, Resilience4J,
+Initié suite à la retraite d’Hystrix, Spring Cloud Circuit Breaker permet de **s’abstraire de l’implémentation d’un
+coupe-circuit**. Il supporte 4 implémentations : Hystrix, Resilience4J,
 Sentinel et Spring Retry.
 
-**Resilience4J** est l’implémentation préconisée par Spring et c’est elle que j’ai donc mise en œuvre. Mais basculer sur une autre librairie est censée ne nécessiter qu’un peu de configuration.
+**Resilience4J** est l’implémentation préconisée par Spring et c’est elle que j’ai donc mise en œuvre. Mais basculer sur une autre librairie est censé ne nécessiter qu’un peu de configuration.
 
 La migration vers Spring Cloud Circuit Breaker commence par
 de la configuration Maven :
@@ -282,9 +282,9 @@ de la configuration Maven :
 1. Exclure spring-cloud-netflix-hystrix de l’artefact `spring-cloud-starter-netflix-eureka-client`
 1. Suppression de la dépendance `org.springframework.cloud:spring-cloud-starter-netflix-hystrix`
 
-L’annotation `EnableCircuitBreaker` n’est pas nécessaire pour  Resilience4j. Elle a été supprimée de la classe principale.
+L’annotation `@EnableCircuitBreaker` n’est pas nécessaire pour  Resilience4j. Elle a été supprimée de la classe principale.
 
-La déclaration du **bean** `defaultCustomizer` permet de spécifier la configuration par défaut de l’ensemble des circuit breaker Resilience4j utilisés dans l’application :
+La déclaration du **bean** `defaultCustomizer` permet de spécifier la configuration par défaut de l’ensemble des circuit breakers Resilience4j utilisés dans l’application :
 
 ```java
 /**
@@ -300,7 +300,7 @@ La déclaration du **bean** `defaultCustomizer` permet de spécifier la configur
 ```
 
 En déclarant d’autres beans Spring, il est possible de configurer
-spécifiquement certains circuits breaker par leur ID.
+spécifiquement certains circuit breakers par leur ID.
 
 L’utilisation d’un circuit breaker passe par l’utilisation de la fabrique **`ReactiveCircuitBreakerFactory`** créée par Spring Boot.
 La classe [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) a été adaptée : le `Mono<Visits>` renvoyé par le service `getVisitsForPets` subit une opération de transformation.
@@ -308,7 +308,9 @@ C’est le **`ReactiveCircuitBreaker`** `getOwnerDetails` qui est maintenant cha
 Dans notre cas, lorsque le service des visites est inaccessible ou trop lent, on considère que l’animal de compagnie n’a pas eu de visite.
 
 ```java
-private final ReactiveCircuitBreakerFactory cbFactory;@GetMapping(value = "owners/{ownerId}")
+private final ReactiveCircuitBreakerFactory cbFactory;
+
+@GetMapping(value = "owners/{ownerId}")
  public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
      return customersServiceClient.getOwner(ownerId)
          .flatMap(owner ->
@@ -376,12 +378,12 @@ class ApiGatewayControllerTest {
 }
 ```
 
-Suite à cette migration, le microservice exposant le Dashboard Hystrix a tout bonnement été supprimé. L’intégration de Micrometer / Prometheus / Grafana avait déjà été réalisée et expliquée dans un précédent billet : [Dashboard Grafana dockerizé](/2019/03/dashboard-grafana-docker/). Il restera à modifier le tableau de bord Grafana pour afficher les métriques remontées par Resilience4j.
+Suite à cette migration, le microservice exposant le Dashboard Hystrix a tout bonnement été supprimé. L’intégration de Micrometer / Prometheus / Grafana avait déjà été réalisée et expliquée dans un précédent billet : [Dashboard Grafana dockerisé](/2019/03/dashboard-grafana-docker/). Il restera à modifier le tableau de bord Grafana pour afficher les métriques remontées par Resilience4j.
 
 ## Conclusion
 
 Commencé sous Greenwich, le désendettement de Zuul, Ribbon et Hystrix a été achevé dans [Spring Petclinic Microservices](https://github.com/spring-petclinic/spring-petclinic-microservices) un an plus tard suite à la sortie de Spring Cloud Hoxton RC2.
-Fonctionnellement, rien n’a changé pour l’utilisateur. Mais techniquement, nous nous appuyons désormais sur une stack à jour et, je l’espère, promis à un bel avenir. Le code source de l’application est disponible pour tous les développeurs désirant s’inspirer d’une **mise en œuvre concrète de Spring Cloud Gateway, Spring Cloud Loadbalancer et Spring Cloud Circuit Breaker**.
+Fonctionnellement, rien n’a changé pour l’utilisateur. Mais techniquement, nous nous appuyons désormais sur une stack à jour et, je l’espère, promise à un bel avenir. Le code source de l’application est disponible pour tous les développeurs désirant s’inspirer d’une **mise en œuvre concrète de Spring Cloud Gateway, Spring Cloud Loadbalancer et Spring Cloud Circuit Breaker**.
 
 Références :
 
