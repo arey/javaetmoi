@@ -36,22 +36,36 @@ Les symptômes ont été observés dans les conditions suivantes. Un tir de char
 ## Origine du problème
 
 Un Heap Dump de la JVM a permis de déterminer le type d’objets résidents en mémoire et également par quelles classes ces objets ont été alloués. Dans mon cas, près de 300 Mo de tableaux de bytes occupaient la Heap. La plupart de ces tableaux occupaient 5 Mo.
-La pile d’appel ci-dessous montre que ces tableaux sont créés par le client CXF, et plus précisément par la classe [`AttachmentSerializer`](http://cxf.apache.org/javadoc/latest/org/apache/cxf/attachment/AttachmentSerializer.html) chargée de sérialiser en XML le [`SoapMessage`](https://cxf.apache.org/javadoc/latest/org/apache/cxf/binding/soap/SoapMessage.html) émis par le client CXF.
+La pile d’appel ci-dessous montre que ces tableaux sont créés par le client CXF, et plus précisément par la classe [`AttachmentSerializer`](http://cxf.apache.org/javadoc/latest/org/apache/cxf/attachment/AttachmentSerializer.html) chargée de sérialiser au format MIME multipart le [`SoapMessage`](https://cxf.apache.org/javadoc/latest/org/apache/cxf/binding/soap/SoapMessage.html) émis par le client CXF.
 
 [![2014-02-cxf-attachments-memory-leak-5](2014-02-cxf-attachments-memory-leak-5.jpg)](2014-02-cxf-attachments-memory-leak-5.jpg)
 
-Reproductible sur un poste de développement, le debugger d’Eclipse permet de diagnostiquer que les 5 Mo de tableau de bytes correspondent au message SOAP et sa pièce jointe encodée en base 64 :
+Reproductible sur un poste de développement, le debugger d’Eclipse permet de diagnostiquer que les 5 Mo de tableau de bytes correspondent au message SOAP et sa pièce jointe au format binaire :
 
 [![2014-02-cxf-attachments-memory-leak-7](2014-02-cxf-attachments-memory-leak-7.jpg)](2014-02-cxf-attachments-memory-leak-7.jpg)
 
-En interne, la classe [`ClientImpl`](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.cxf/cxf-rt-core/2.4.0/org/apache/cxf/endpoint/ClientImpl.java) de CXF maintient une `Map` `requestcontext` associant un thread à un message SOAP.  Les derniers messages émis par le client CXF sont stockés dans cette `Map`. Au final, **plus le nombre de threads faisant appel au client CXF est élevé, plus CXF demandera de mémoire**.
+En interne, la classe [`ClientImpl`](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.cxf/cxf-rt-core/2.4.0/org/apache/cxf/endpoint/ClientImpl.java) de CXF maintient une `Map` `responseContext` associant un thread à un message SOAP.  Les derniers messages émis par le client CXF sont stockés dans cette `Map`. Au final, **plus le nombre de threads faisant appel au client CXF est élevé, plus CXF demandera de mémoire**.
 
 ## Correction
 
 La correction mise en œuvre a été d’implémenter un **intercepteur CXF** chargé de déréférencer l’instance de [`AttachmentSerializer`](http://cxf.apache.org/javadoc/latest/org/apache/cxf/attachment/AttachmentSerializer.html) une fois le message SOAP envoyé. Le Garbage Collector peut alors libérer la mémoire. L’intercepteur est positionné sur la toute dernière [phase CXF](https://cxf.apache.org/docs/interceptors.html) : `SETUP_ENDING`.
 
 ```java
-Extrait de la classe ClearAttachmentsOutInterceptor.java
+/**
+ * Fix CXF memory leak by removing attachments once the SOAP message was sent.
+ */
+public class ClearAttachmentsOutInterceptor extends AbstractSoapInterceptor {
+
+    public ClearAttachmentsOutInterceptor() {
+        super(Phase.SETUP_ENDING);
+    }
+
+    @Override
+    public void handleMessage(SoapMessage message) throws Fault {
+        message.getExchange().getOutMessage().setContent(
+                org.apache.cxf.attachment.AttachmentSerializer.class, null);
+    }
+}
 ```
 
 Lors de la déclaration Spring d’un client CXF, l’intercepteur [`ClearAttachmentsOutInterceptor`](https://gist.github.com/arey/9119018) doit être positionné dans la balise `<jaxws:outInterceptors>`  :

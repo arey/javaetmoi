@@ -10,7 +10,7 @@ summary: |-
   At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
   Won over by this framework, I published [a write-up of that University session](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/) right here.
   Over the past year, I have continued learning it by coding a
-  [front end for Elasticsearch with Angular](http://javaetmoi.com/2014/02/developper-industrialiser-web-app-recherche-angularjs/).
+  [front end for Elasticsearch with Angular](http://javaetmoi.com/en/2014/02/developing-and-industrializing-a-web-app-with-angularjs/).
   When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the
   [**Hands-on Lab** **"Angular JS from scratch: understanding Angular by rebuilding it from zero"**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro)
   at [Devoxx France 2014](http://www.devoxx.fr/), I saw a now-or-never opportunity to deepen my knowledge
@@ -39,7 +39,7 @@ url: 2014/04/understanding-angularjs-by-recoding-it-at-devoxx-france-2014/
 At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
 Won over by this framework, I published [a write-up of that University session](/2013/04/angularjs-devoxx-france-2013/) right here.
 Over the past year, I have continued learning it by coding a
-[front end for Elasticsearch with Angular](/2014/02/developper-industrialiser-web-app-recherche-angularjs/).
+[front end for Elasticsearch with Angular](/en/2014/02/developing-and-industrializing-a-web-app-with-angularjs/).
 When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the
 [**Hands-on Lab** **"Angular JS from scratch: understanding Angular by rebuilding it from zero"**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro)
 at [Devoxx France 2014](http://www.devoxx.fr/), I saw a now-or-never opportunity to deepen my knowledge

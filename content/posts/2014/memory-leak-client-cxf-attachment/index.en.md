@@ -51,19 +51,19 @@ A heap dump of the JVM made it possible to determine the type of objects residin
 In my case, nearly 300 MB of byte arrays were sitting in the heap. Most of these arrays took up 5 MB.
 The call stack below shows that these arrays are created by the CXF client, and more precisely by the
 [`AttachmentSerializer`](http://cxf.apache.org/javadoc/latest/org/apache/cxf/attachment/AttachmentSerializer.html) class,
-which is responsible for serializing to XML
+which is responsible for serializing to MIME multipart format
 the [`SoapMessage`](https://cxf.apache.org/javadoc/latest/org/apache/cxf/binding/soap/SoapMessage.html) sent by the CXF client.
 
 [![Heap dump analysis: shortest paths to root of a byte array](2014-02-cxf-attachments-memory-leak-5.jpg)](2014-02-cxf-attachments-memory-leak-5.jpg)
 
 The problem can be reproduced on a development machine, and the Eclipse debugger shows that the 5 MB of byte arrays
-correspond to the SOAP message and its base64-encoded attachment:
+correspond to the SOAP message and its attachment in binary format:
 
 [![AttachmentSerializer content in the Eclipse debugger](2014-02-cxf-attachments-memory-leak-7.jpg)](2014-02-cxf-attachments-memory-leak-7.jpg)
 
 Internally, CXF's
 [`ClientImpl`](http://grepcode.com/file/repo1.maven.org/maven2/org.apache.cxf/cxf-rt-core/2.4.0/org/apache/cxf/endpoint/ClientImpl.java)
-class maintains a `requestcontext` `Map` that associates a thread with a SOAP message.
+class maintains a `responseContext` `Map` that associates a thread with a SOAP message.
 The last messages sent by the CXF client are stored in this `Map`.
 In the end, **the higher the number of threads calling the CXF client, the more memory CXF will require**.
 
@@ -75,7 +75,21 @@ once the SOAP message has been sent. The garbage collector can then free the mem
 The interceptor is positioned on the very last [CXF phase](https://cxf.apache.org/docs/interceptors.html): `SETUP_ENDING`.
 
 ```java
-Excerpt from the class ClearAttachmentsOutInterceptor.java
+/**
+ * Fix CXF memory leak by removing attachments once the SOAP message was sent.
+ */
+public class ClearAttachmentsOutInterceptor extends AbstractSoapInterceptor {
+
+    public ClearAttachmentsOutInterceptor() {
+        super(Phase.SETUP_ENDING);
+    }
+
+    @Override
+    public void handleMessage(SoapMessage message) throws Fault {
+        message.getExchange().getOutMessage().setContent(
+                org.apache.cxf.attachment.AttachmentSerializer.class, null);
+    }
+}
 ```
 
 When declaring a CXF client in Spring, the [`ClearAttachmentsOutInterceptor`](https://gist.github.com/arey/9119018) interceptor

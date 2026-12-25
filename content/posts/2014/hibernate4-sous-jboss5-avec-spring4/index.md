@@ -82,7 +82,7 @@ Caused by: java.lang.IllegalArgumentException: File [/C:/jboss-eap-5.1/server/de
 ## Solution
 
 Comme précisé en introduction, notre application utilise la fabrique de beans [`LocalContainerEntityManagerFactoryBean`](https://github.com/spring-projects/spring-framework/blob/v4.0.3.RELEASE/spring-orm/src/main/java/org/springframework/orm/jpa/LocalContainerEntityManagerFactoryBean.java) pour créer l’[`EntityManagerFactory`](http://docs.oracle.com/javaee/6/api/javax/persistence/EntityManagerFactory.html) de JPA. Lors de la configuration de ce bean, la méthode `setPackagesToScan` permet d’indiquer à Spring quel package Java il doit scanner au démarrage de l’application pour détecter les entités JPA. Spring utilise alors le même mécanisme d’auto-détection que pour les beans Spring et scanne tous les JAR du classpath.  
-Dans l’exemple ci-dessous, le package `com.javaetmoi.demo.model` ainsi que tous ses sous-packages sont scannés :
+Dans l’exemple ci-dessous, le package `com.javaetmoi.persistencedemo.model` ainsi que tous ses sous-packages sont scannés :
 
 ```java
 @Bean
@@ -91,19 +91,79 @@ public LocalContainerEntityManagerFactoryBean entityManagerFactoryBean() {
     em.setDataSource(dataSource());
     em.setPackagesToScan("com.javaetmoi.persistencedemo.model");
 
-    em.setJpaVendorAdapter(new HibernateJpaVendorAdapter(););
+    em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
     em.setJpaProperties(additionalProperties());
 
     return em;
 }
 ```
 
-Le support JPA proposé par Spring fait que le fichier `persistence.xml` n’a plus de raison d’être. Et vous l’aurez compris, le scan d’Hibernate est redondant à celui de Spring. Il peut donc être désactivé.
+Le support JPA proposé par Spring fait que le fichier `persistence.xml` n’a plus de raison d’être. Et vous l’aurez compris, le scan d’Hibernate est redondant avec celui de Spring. Il peut donc être désactivé.
 
 La classe **[`NopScanner`](https://gist.github.com/arey/10308277)** disponible sous forme de Gist permet de court-circuiter le scan d’Hibernate :
 
 ```java
-No-operation Hibernate Scanner
+/**
+ * No-operation Hibernate Scanner.
+ * 
+ * <p>
+ * Do not scan for any classes, packages or resources inside a persistence unit. Return an empty
+ * ScanResult. To use in conjunction with the Spring LocalContainerEntityManagerFactoryBean and its
+ * setPackagesToScan method.<br>
+ * A specific Hibernate properties has to be set: <code>
+ * hibernate.ejb.resource_scanner=com.javaetmoi.core.persistence.hibernate.NopScanner
+ * </code>
+ * 
+ */
+public class NopScanner extends AbstractScannerImpl {
+
+    public NopScanner() {
+        super(StandardArchiveDescriptorFactory.INSTANCE);
+    }
+
+    @Override
+    public ScanResult scan(PersistenceUnitDescriptor persistenceUnit, ScanOptions scanOptions) {
+        final ResultCollector resultCollector = new ResultCollector(scanOptions);
+        // Don't scan any archive
+        return ScanResultImpl.from(resultCollector);
+    }
+
+    private static class ScanResultImpl implements ScanResult {
+
+        private final Set<PackageDescriptor>     packageDescriptorSet;
+        private final Set<ClassDescriptor>       classDescriptorSet;
+        private final Set<MappingFileDescriptor> mappingFileSet;
+
+        private ScanResultImpl(Set<PackageDescriptor> packageDescriptorSet,
+                Set<ClassDescriptor> classDescriptorSet, Set<MappingFileDescriptor> mappingFileSet) {
+            this.packageDescriptorSet = packageDescriptorSet;
+            this.classDescriptorSet = classDescriptorSet;
+            this.mappingFileSet = mappingFileSet;
+        }
+
+        static ScanResult from(ResultCollector resultCollector) {
+            return new ScanResultImpl(
+                    Collections.unmodifiableSet(resultCollector.getPackageDescriptorSet()),
+                    Collections.unmodifiableSet(resultCollector.getClassDescriptorSet()),
+                    Collections.unmodifiableSet(resultCollector.getMappingFileSet()));
+        }
+
+        @Override
+        public Set<PackageDescriptor> getLocatedPackages() {
+            return packageDescriptorSet;
+        }
+
+        @Override
+        public Set<ClassDescriptor> getLocatedClasses() {
+            return classDescriptorSet;
+        }
+
+        @Override
+        public Set<MappingFileDescriptor> getLocatedMappingFiles() {
+            return mappingFileSet;
+        }
+    }
+}
 ```
 
 Indiquer à Hibernate d’utiliser la classe [`NopScanner`](https://gist.github.com/arey/10308277) revient à déclarer la propriété Hibernate suivante :

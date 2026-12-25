@@ -9,7 +9,7 @@ usePageBundles: true
 summary: |-
   This post should only interest Java developers or JBoss administrators in charge of configuring **JBoss Messaging**,
   the JMS broker built into versions 4.3 and 5.x of the JBoss EAP application server.
-  As a common thread, let's take the example of a Java EE application deployed in a JBoss pseudo-cluster where,
+  As a running example, let's take a Java EE application deployed in a JBoss pseudo-cluster where,
   as a technical architecture choice, **each JBoss server is autonomous**.
   As such, HTTP sessions are not shared between the different JBoss servers; the load balancer works with session affinity.
   In addition, each server has its own JMS queues (JBoss Messaging clustering is not used).
@@ -34,7 +34,7 @@ url: 2014/03/several-jboss-messaging-instances-on-the-same-database/
 ---
 ![JBoss logo:right](/logo/logo-jboss.svg)This post should only interest Java developers or JBoss administrators in charge of configuring
 **JBoss Messaging**, the JMS broker built into versions 4.3 and 5.x of the JBoss EAP application server.
-As a common thread, let's take the example of a Java EE application deployed in a JBoss pseudo-cluster where,
+As a running example, let's take a Java EE application deployed in a JBoss pseudo-cluster where,
 as a technical architecture choice, **each JBoss server is autonomous**.
 As such, HTTP sessions are not shared between the different JBoss servers; the load balancer works with session affinity.
 In addition, each server has its own JMS queues (JBoss Messaging clustering is not used).

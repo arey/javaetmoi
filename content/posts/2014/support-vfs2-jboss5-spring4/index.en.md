@@ -141,7 +141,7 @@ Example configuration of the `ContextLoaderListener` listener in the `web.xml`:
 ```xhtml
 <context-param>
   <param-name>contextClass</param-name>
-  <param-value> com.javaetmoi.core.spring.JBoss5XmlWebApplicationContext</param-value>
+  <param-value>com.javaetmoi.core.spring.JBoss5XmlWebApplicationContext</param-value>
 </context-param>
 <listener>
     <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>

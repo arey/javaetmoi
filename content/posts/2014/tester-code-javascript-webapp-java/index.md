@@ -51,7 +51,7 @@ Complet, Jasmine offre tout l’outillage nécessaire à l’écriture de tests 
 
 Vous expliquer ici comment écrire des tests avec Jasmine dépasse le cadre de cet article. Je vous renvoie à la [documentation officielle](http://jasmine.github.io/1.3/introduction.html) et au tutorial [Testing JavaScript using the Jasmine framework](http://www.htmlgoodies.com/beyond/javascript/testing-javascript-using-the-jasmine-framework.html).
 
-Dans la suite de cet article, les fichiers Player.js, Song.js, PlayerSpec.js et SpecHelper.js issus de la [version standalone de Jasmine](https://github.com/pivotal/jasmine/tree/master/dist) sont utilisés comme jeu d’exemple.
+Dans la suite de cet article, les fichiers Player.js, Song.js, PlayerSpec.js et SpecHelper.js issus de la [version standalone de Jasmine](https://github.com/pivotal/jasmine/tree/v2.0.0/dist) sont utilisés comme jeu d’exemple.
 Pour les adeptes de jQuery, le projet **[jasmine-jquery](https://github.com/velesin/jasmine-jquery)** étend Jasmine de 2 manières :
 
 1. Ajout de matchers liés au DOM : toBeSelected, toContainText, toHaveClass, toContainHtml, toBeVisible ...
@@ -61,7 +61,7 @@ Le fichier [PasswordSpec.js](https://github.com/arey/jasmine-test-webapp/blob/bi
 
 ## Intégration de Jasmine à maven
 
-Le plugin pour maven **[jasmine-maven-plugin](http://searls.github.com/jasmine-maven-plugin/)** permet d'**exécuter vos tests Jasmine** (aussi appelés **specs**) lors de la **phase de test** de votre **build maven**.
+Le plugin pour maven **[jasmine-maven-plugin](http://searls.github.io/jasmine-maven-plugin/)** permet d'**exécuter vos tests Jasmine** (aussi appelés **specs**) lors de la **phase de test** de votre **build maven**.
 
 [![tester-code-javascript-webapp-arbo](tester-code-javascript-webapp-arbo.png)](tester-code-javascript-webapp-arbo.png) Le **[pom.xml](https://github.com/arey/jasmine-test-webapp/blob/billet/pom.xml)** du projet **[jasmine-test-webapp](https://github.com/arey/jasmine-test-webapp)** donne un exemple de configuration du plugin. Pour mieux comprendre sa configuration, vous présenter l’organisation du projet est nécessaire.
 
@@ -72,10 +72,28 @@ Les librairies tierces comme ici jQuery sont placées dans un sous-répertoire _
 
 Les fichiers de tests JavaScript sont quant à eux placés dans le répertoire **_src/test/javascript_**. Pour utiliser l’extension jasmine-jquery dans les specs, la seule présence du fichier [jasmine-jquery.js](https://github.com/arey/jasmine-test-webapp/blob/master/src/test/javascript/jasmine-jquery.js) suffit.
 
-La configuration associée du **[jasmine-maven-plugin](http://searls.github.com/jasmine-maven-plugin/)** est la suivante :
+La configuration associée du **[jasmine-maven-plugin](http://searls.github.io/jasmine-maven-plugin/)** est la suivante :
 
-```java
-Configuration du jasmine-maven-plugin
+```xml
+<plugin>
+  <groupId>com.github.searls</groupId>
+  <artifactId>jasmine-maven-plugin</artifactId>
+  <version>1.3.1.4</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>test</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <jsSrcDir>${project.basedir}/src/main/webapp/static/js</jsSrcDir>
+    <jsTestSrcDir>${project.basedir}/src/test/javascript</jsTestSrcDir>
+    <preloadSources>
+      <source>/lib/jquery-2.1.0.min.js</source>
+    </preloadSources>
+  </configuration>
+</plugin>
 ```
 
 Remarque : afin que l’objet $ soit défini lors du chargement du script _Password.js_, la librairie jQuery est chargée en premier.
@@ -121,7 +139,7 @@ Results: 7 specs, 0 failures
 ```
 
 Mis à part l’installation de Java et de Maven, aucun prérequis n’est nécessaire. Magique, vous ne trouvez pas ? Mais alors, comment est interprété le code JavaScript ? Et qui met à disposition le DOM manipulé dans le JavaScript ?
-En plus de Jasmine, le jasmine-maven-plugin embarque **[HtmlUnitDriver](https://code.google.com/p/selenium/wiki/HtmlUnitDriver)**, une implémentation de Selenium WebDriver. En interne, HtmlUnitDriver s’appuie sur **[HtmlUnit](http://htmlunit.sourceforge.net/)** pour le DOM et sur Rhino pour le JavaScript. Tous les deux sont écrits en Java et sont Open Source. Initié par la fondation Mozilla, le moteur JavaScript **[Rhino](https://developer.mozilla.org/en-US/docs/Rhino)** a été intégré à Java 6.
+En plus de Jasmine, le jasmine-maven-plugin embarque **[HtmlUnitDriver](https://code.google.com/p/selenium/wiki/HtmlUnitDriver)**, une implémentation de Selenium WebDriver. En interne, HtmlUnitDriver s’appuie sur **[HtmlUnit](http://htmlunit.sourceforge.net/)** pour le DOM et sur Rhino pour le JavaScript. Tous les deux sont écrits en Java et sont Open Source. Initié par Netscape puis confié à Mozilla, le moteur JavaScript **[Rhino](https://developer.mozilla.org/en-US/docs/Rhino)** a été intégré à Java 6.
 Respectant le standard HTML, HtmlUnitDriver permet d’émuler des spécificités de certains navigateurs.
 Jasmine-maven-plugin permet de tirer parti de cette fonctionnalité. A sa configuration, il est possible d’ajouter la balise suivante : `<browserVersion>FIREFOX_17</browserVersion>`
 
@@ -141,8 +159,27 @@ Par la ligne de configuration suivante, on indique au jasmine-maven-plugin de ne
 
 La configuration du [saga-maven-plugin](http://timurstrekalov.github.io/saga/) est triviale et très [bien documentée](http://timurstrekalov.github.io/saga/) :
 
-```java
-Configuration du saga-maven-plugin
+```xml
+<plugin>
+  <groupId>com.github.timurstrekalov</groupId>
+  <artifactId>saga-maven-plugin</artifactId>
+  <version>1.5.2</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>coverage</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <baseDir>http://localhost:${jasmine.serverPort}</baseDir>
+    <outputDir>${project.build.directory}/coverage</outputDir>
+    <noInstrumentPatterns>
+      <pattern>.*/spec/.*</pattern> <!-- Don't instrument specs -->
+      <pattern>.*/lib/.*</pattern>  <!-- Don't instrument third librairies -->
+    </noInstrumentPatterns>
+  </configuration>
+</plugin>
 ```
 
 Des **rapports Cobertura** et **HTML** sont générés dans le sous-répertoire _target/coverage_ pendant la **phase verify** de maven :

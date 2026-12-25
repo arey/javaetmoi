@@ -7,10 +7,10 @@ toc: true
 thumbnail: logo-hibernate.png
 usePageBundles: true
 summary: |-
-  In my [previous post](http://javaetmoi.com/2014/04/support-vfs2-jboss5-spring4/ "JBoss 5 VFS 2 support in Spring 4"),
+  In my [previous post](http://javaetmoi.com/en/2014/04/jboss-5-vfs-2-support-in-spring-4/ "JBoss 5 VFS 2 support in Spring 4"),
   I explained how to reintroduce the VFS 2 support dropped in **Spring Framework 4.0**.
   The aim was to be able to deploy my application on the **JBoss 5.1 EAP** application server.<br>Besides this problem,
-  which occurs when Spring beans are detected in the classpath, upgrading from Spring 3.2 to Spring 4 revealed another problem
+  which occurs during the detection of Spring beans in the classpath, upgrading from Spring 3.2 to Spring 4 revealed another problem
   related to the JBoss VFS format. This time, it is the **Hibernate 4.3** framework that fails to detect the JPA entities in the classpath.
 
   Certified Java EE 5 compliant, JBoss 5.1 EAP uses Hibernate 3.3 as its JPA 1 implementation.
@@ -28,10 +28,10 @@ url: 2014/04/using-hibernate-4-3-on-jboss-5-with-spring-4/
 
 ---
 ![logo-hibernate:right](logo-hibernate.png)
-In my [previous post](/2014/04/support-vfs2-jboss5-spring4/ "JBoss 5 VFS 2 support in Spring 4"),
+In my [previous post](/en/2014/04/jboss-5-vfs-2-support-in-spring-4/ "JBoss 5 VFS 2 support in Spring 4"),
 I explained how to reintroduce the VFS 2 support dropped in **Spring Framework 4.0**.
 The aim was to be able to deploy my application on the **JBoss 5.1 EAP** application server.  
-Besides this problem, which occurs when Spring beans are detected in the classpath, upgrading from Spring 3.2 to Spring 4 revealed another problem
+Besides this problem, which occurs during the detection of Spring beans in the classpath, upgrading from Spring 3.2 to Spring 4 revealed another problem
 related to the JBoss VFS format. This time, it is the **Hibernate 4.3** framework that fails to detect the JPA entities in the classpath.
 
 Certified Java EE 5 compliant, JBoss 5.1 EAP uses Hibernate 3.3 as its JPA 1 implementation.
@@ -104,7 +104,7 @@ As mentioned in the introduction, our application uses the
 factory bean to create the JPA [`EntityManagerFactory`](http://docs.oracle.com/javaee/6/api/javax/persistence/EntityManagerFactory.html).
 When configuring this bean, the `setPackagesToScan` method tells Spring which Java package it must scan at application startup to detect the JPA entities.
 Spring then uses the same auto-detection mechanism as for Spring beans and scans all the JARs in the classpath.  
-In the example below, the `com.javaetmoi.demo.model` package and all its subpackages are scanned:
+In the example below, the `com.javaetmoi.persistencedemo.model` package and all its subpackages are scanned:
 
 ```java
 @Bean
@@ -113,7 +113,7 @@ public LocalContainerEntityManagerFactoryBean entityManagerFactoryBean() {
     em.setDataSource(dataSource());
     em.setPackagesToScan("com.javaetmoi.persistencedemo.model");
 
-    em.setJpaVendorAdapter(new HibernateJpaVendorAdapter(););
+    em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
     em.setJpaProperties(additionalProperties());
 
     return em;
@@ -126,13 +126,73 @@ And as you will have gathered, the Hibernate scan is redundant with Spring's. It
 The **[`NopScanner`](https://gist.github.com/arey/10308277)** class, available as a Gist, bypasses the Hibernate scan:
 
 ```java
-No-operation Hibernate Scanner
+/**
+ * No-operation Hibernate Scanner.
+ * 
+ * <p>
+ * Do not scan for any classes, packages or resources inside a persistence unit. Return an empty
+ * ScanResult. To use in conjunction with the Spring LocalContainerEntityManagerFactoryBean and its
+ * setPackagesToScan method.<br>
+ * A specific Hibernate properties has to be set: <code>
+ * hibernate.ejb.resource_scanner=com.javaetmoi.core.persistence.hibernate.NopScanner
+ * </code>
+ * 
+ */
+public class NopScanner extends AbstractScannerImpl {
+
+    public NopScanner() {
+        super(StandardArchiveDescriptorFactory.INSTANCE);
+    }
+
+    @Override
+    public ScanResult scan(PersistenceUnitDescriptor persistenceUnit, ScanOptions scanOptions) {
+        final ResultCollector resultCollector = new ResultCollector(scanOptions);
+        // Don't scan any archive
+        return ScanResultImpl.from(resultCollector);
+    }
+
+    private static class ScanResultImpl implements ScanResult {
+
+        private final Set<PackageDescriptor>     packageDescriptorSet;
+        private final Set<ClassDescriptor>       classDescriptorSet;
+        private final Set<MappingFileDescriptor> mappingFileSet;
+
+        private ScanResultImpl(Set<PackageDescriptor> packageDescriptorSet,
+                Set<ClassDescriptor> classDescriptorSet, Set<MappingFileDescriptor> mappingFileSet) {
+            this.packageDescriptorSet = packageDescriptorSet;
+            this.classDescriptorSet = classDescriptorSet;
+            this.mappingFileSet = mappingFileSet;
+        }
+
+        static ScanResult from(ResultCollector resultCollector) {
+            return new ScanResultImpl(
+                    Collections.unmodifiableSet(resultCollector.getPackageDescriptorSet()),
+                    Collections.unmodifiableSet(resultCollector.getClassDescriptorSet()),
+                    Collections.unmodifiableSet(resultCollector.getMappingFileSet()));
+        }
+
+        @Override
+        public Set<PackageDescriptor> getLocatedPackages() {
+            return packageDescriptorSet;
+        }
+
+        @Override
+        public Set<ClassDescriptor> getLocatedClasses() {
+            return classDescriptorSet;
+        }
+
+        @Override
+        public Set<MappingFileDescriptor> getLocatedMappingFiles() {
+            return mappingFileSet;
+        }
+    }
+}
 ```
 
 Telling Hibernate to use the [`NopScanner`](https://gist.github.com/arey/10308277) class comes down to declaring the following Hibernate property:
 `hibernate.ejb.resource_scanner=com.javaetmoi.core.persistence.hibernate.NopScanner`
 
-Using the Java syntax, this property can be added in the `additionalProperties()` method used when declaring
+Using Java syntax, this property can be added to the `additionalProperties()` method used when declaring
 the `LocalContainerEntityManagerFactoryBean` bean in the previous example:
 
 ```java

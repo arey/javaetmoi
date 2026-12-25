@@ -7,8 +7,8 @@ toc: true
 thumbnail: /logo/logo-angularjs.svg
 usePageBundles: true
 summary: |-
-  In the post [Elastifiez la base MusicBrainz sur OpenShift](https://github.com/angular/angular-seed/blob/master/README.md)
-  (Elastify the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
+  In the post [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/)
+  (Elasticize the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
   in **Elasticsearch** with **Spring Batch**. The index had then been deployed on RedHat's **OpenShift** Cloud.<br>
   An HTML 5 application was available to browse the music albums indexed this way.
   To help me with it, [Lucian Precup](https://twitter.com/lucianprecup) had allowed me to adapt the application they had built for the workshop
@@ -18,12 +18,12 @@ summary: |-
   In this article, I will show you how to:
 
   1. Set up an Angular project with **Angular Seed**, **Node.js** and **Bower**
-  2. Develop in full **AngularJS** and **Angular UI Bootstrap**
+  2. Develop entirely with **AngularJS** and **Angular UI Bootstrap**
   3. Use the **elasticsearch-js** framework
   4. **Internationalize** an Angular application
   5. Run unit and functional tests on a JS application with **Jasmine** and **Karma**
   6. Analyze JavaScript source code with **jshint**
-  7. Package the deliverable to deploy with **Grunt**
+  7. Use **Grunt** to package the deliverable to deploy
   8. Use the JavaScript **software factory** available in the Cloud: Travis CI, Coveralls.io and David
 
   The source code of the application is of course [available on GitHub](https://github.com/arey/angular-musicbrainz)
@@ -49,8 +49,8 @@ title: Developing and industrializing a web app with AngularJS
 url: 2014/02/developing-and-industrializing-a-web-app-with-angularjs/
 
 ---
-![AngularJS logo:right](/logo/logo-angularjs.svg)In the post [Elastifiez la base MusicBrainz sur OpenShift](https://github.com/angular/angular-seed/blob/master/README.md)
-(Elastify the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
+![AngularJS logo:right](/logo/logo-angularjs.svg)In the post [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/)
+(Elasticize the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
 in **Elasticsearch** with **Spring Batch**. The index had then been deployed on RedHat's **OpenShift** Cloud.  
 An HTML 5 application was available to browse the music albums indexed this way.
 To help me with it, [Lucian Precup](https://twitter.com/lucianprecup) had allowed me to adapt the application they had built for the workshop
@@ -60,12 +60,12 @@ It was an opportunity to adopt the best practices of the day: JavaScript MV\* fr
 In this article, I will show you how to:
 
 1. Set up an Angular project with **Angular Seed**, **Node.js** and **Bower**
-1. Develop in full **AngularJS** and **Angular UI Bootstrap**
+1. Develop entirely with **AngularJS** and **Angular UI Bootstrap**
 1. Use the **elasticsearch-js** framework
 1. **Internationalize** an Angular application
 1. Run unit and functional tests on a JS application with **Jasmine** and **Karma**
 1. Analyze JavaScript source code with **jshint**
-1. Package the deliverable to deploy with **Grunt**
+1. Use **Grunt** to package the deliverable to deploy
 1. Use the JavaScript **software factory** available in the Cloud: Travis CI, Coveralls.io and David
 
 The source code of the application is of course [available on GitHub](https://github.com/arey/angular-musicbrainz)
@@ -91,7 +91,7 @@ on a principle similar to Maven archetypes.
 
 ## Running the application
 
-Since the blank application provided by Angular Seed is a full HTML application, there is no need to deploy it
+Since the blank application provided by Angular Seed is a pure HTML application, there is no need to deploy it
 in a JEE application server or a web container. **A simple web server** such as Apache or Nginx is required.  
 **Firefox** users can even do without a web server and open the _app/index.html_ file directly from their disk.  
 As Chrome does not have this ability (Ajax requests that fetch a file from the disk are blocked),
@@ -110,7 +110,7 @@ Http Server running at http://localhost:8000/
 ```
 
 Enter the URL [http://localhost:8000/app/index.html](http://localhost:8000/app/index.html) in the browser of your choice.
-The HTTP requests appear on the console:
+The HTTP requests appear in the console:
 
 ```batch
 GET /app/index.html Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.63 Safari/537.36
@@ -146,13 +146,13 @@ The directory structure of the project follows that of Angular Seed. The table b
 | **angular-route/** | View routing based on the URL |
 | **angular-sanitize/** | Standard filters |
 | **angular-scenario/** | DSL for end-to-end test scenarios |
-| **angular-ui-boostrap-bower/** | Angular widgets based on Bootstrap |
+| **angular-ui-bootstrap-bower/** | Angular widgets based on Bootstrap |
 | **bootstrap/** | Page layout and visual style |
-| **elasticsearch-js/** | JavaScript client for Elasticsearch |
+| **elasticsearch/** | JavaScript client for Elasticsearch |
 | **jquery/** | DOM manipulation |
 | **partials/** | HTML templates of the application views |
 | **directives/** | HTML templates of the application directives |
-| **conf/** | Karma configuration of the unit and e2e tests |
+| **config/** | Karma configuration of the unit and e2e tests |
 | **dist/** | Destination directory of the production deliverable |
 | **node\_modules/** | NodeJS modules used by Grunt |
 | **scripts/** | Shell, JS and batch scripts used to run the tests and start a web server |
@@ -182,16 +182,16 @@ The `node_modules` subdirectory is populated with the modules declared in
 the [package.json](https://github.com/arey/angular-musicbrainz/blob/v1.0/package.json) file.
 
 Since Angular Seed does not configure Grunt, I drew on [various examples](http://gruntjs.com/sample-gruntfile)
-to put together the [Gruntfile.js script](https://github.com/arey/angular-musicbrainz/blob/v1.0/package.json).
+to put together the [Gruntfile.js script](https://github.com/arey/angular-musicbrainz/blob/v1.0/Gruntfile.js).
 
 Here are a few useful commands:
 
-- **grunt test**: runs the unit tests and then the end-to-end tests
+- **grunt test**: runs the unit tests
 - **grunt server**: starts a web server, opens the application page and, just like JRebel, hot-reloads the code modified from your IDE.
 - **grunt jshint**: checks the quality of the JavaScript production code
 - **grunt build**: builds the deliverable to install on the web server. The generated files are made available in the `dist` subdirectory.
-- **grunt karma:coverage**: generates the unit test coverage.
-  The report, in HTML format, is available in the _coverage\\PhantomJS 1.9.2 (Windows 7)\\lcov-report_ subdirectory
+- **grunt karma:coverage**: generates the unit test coverage report.
+  In HTML format, it is available in the _coverage\\PhantomJS 1.9.2 (Windows 7)\\lcov-report_ subdirectory
 
 During the development of the web application, for debugging purposes, the JavaScript code is not minified and is split into several files,
 and so are the CSS style sheets.  
@@ -200,8 +200,15 @@ the build step produces the lightest possible deliverable. Here are the operatio
 
 1. The JavaScript code and the CSS style sheets are concatenated and then minified. Example of a directive to place in the HTML code:  
 
-   ```default
-   build:js directive on the index.html page
+   ```html
+   <!-- build:js({.tmp,app}) scripts/application.js -->
+   <script src="js/app.js"></script>
+   <script src="js/routes.js"></script>
+   <script src="js/services.js"></script>
+   <script src="js/controllers.js"></script>
+   <script src="js/filters.js"></script>
+   <script src="js/directives.js"></script>
+   <!-- endbuild -->
    ```
 
 
@@ -246,7 +253,7 @@ From an application architecture point of view, this single page application is 
 The JavaScript code of the application is split along technical lines.
 Each technical layer (controllers, services, filters and directives) has its own JavaScript file and Angular module.  
 This simple organization is convenient for small applications.
-On larger applications, [a functional split is preferable](https://medium.com/opinionated-angularjs/9f01b594bf06s).
+On larger applications, [a functional split is preferable](https://medium.com/opinionated-angularjs/9f01b594bf06).
 
 ### Services
 
@@ -266,15 +273,15 @@ The HTML templates rely on 5 custom **filters**
 
 | Filter name | Usage | Rendering |
 |---|---|---|
-| **interpolate** | `{ 'v%VERSION%' \| interpolate }` | V1.0 |
+| **interpolate** | `{{ 'v%VERSION%' \| interpolate }}` | v1.0 |
 | **joinBy** | `{{hit._source.tags \| joinBy:' - '}}` | pop - rock - blues |
-| **reverse** | `ng-repeat="rating in facets.rating.entries \| reverse"` | [![Number of albums per rating, best rating first](angular-musicbrainz-rating.png)](angular-musicbrainz-rating.png) |
-| **artistTypeLabel** | `{{type.term \| artistTypeLabel}}` | Artiste (fr) or Artist (en) |
+| **reverse** | `ng-repeat="rating in searchResp.facets.album_rating.entries \| reverse"` | [![Number of albums per rating, best rating first](angular-musicbrainz-rating.png)](angular-musicbrainz-rating.png) |
+| **artistTypeLabel** | `{{type.term \| artistTypeLabel}}` | Groupe (fr) or Group (en) |
 | **yearFormat** | `{{range \| yearFormat}}` | Avant 1970 (fr) |
 
 For the implementation details, refer to the [filters.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/filters.js)
 source code and to the unit tests that document them:
-[filterSpecs.js.](https://github.com/arey/angular-musicbrainz/blob/v1.0/test/unit/filtersSpec.js)
+[filtersSpec.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/test/unit/filtersSpec.js).
 
 ### Directives
 
@@ -291,7 +298,7 @@ which makes it possible to adjust the shading of the stars down to the pixel.
 
 To make the code of the directives more readable and maintainable, the HTML templates of these 2 directives
 were moved out to dedicated HTML files.  
-Example [rating.xml](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html):
+Example [rating.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html):
 
 ```markup
 <span class="inline-rating">
@@ -314,10 +321,10 @@ The Karma unit test configuration had to be adjusted accordingly:
 ### Controllers
 
 Each view of the application has its own **controller**.
-The [controller.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html) file
+The [controllers.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/controllers.js) file
 therefore defines two of them: `SearchCtrl` and `InfoCtrl`.  
 The trivial `InfoCtrl` controller puts into the scope of the **_info_ view** the 2 URLs that are displayed and formatted
-with the Angular [ngLinky](http://docs.angularjs.org/api/ngSanitize.filter:linky) directive
+with the Angular [linky](http://docs.angularjs.org/api/ngSanitize.filter:linky) filter
 
 Controller:
 
@@ -367,7 +374,7 @@ and [promoted by Elasticsearch.org](http://www.elasticsearch.org/blog/client-for
 By creating [GitHub issues](https://github.com/elasticsearch/elasticsearch-js/issues/created_by/arey),
 I was lucky enough to contribute to the improvement of this young but already very mature library.
 
-The **esFactory module** lets you declare a JavaScript Elasticsearch client in a few lines. Here are the parameters I set:
+The **esFactory service** lets you declare a JavaScript Elasticsearch client in a few lines. Here are the parameters I set:
 
 ```java
 angular.module('musicAlbumApp.services', ['ngResource'])
@@ -388,7 +395,7 @@ angular.module('musicAlbumApp.services', ['ngResource'])
 
 I deliberately disabled the **sniffOnStart** feature.
 Indeed, I configured the Nginx reverse proxy to let only _\_search_ requests through.
-The HTTP HEAD requests sent by the client to determine the availability of the various cluster nodes were therefore rejected.
+The `GET /_cluster/nodes` HTTP requests sent by the client to discover the various cluster nodes were therefore rejected.
 
 Calling the Elasticsearch search service is also very simple.
 The `body` attribute of
@@ -463,10 +470,6 @@ function returns a promise of a response. To get the response returned by Elasti
 
 ```js
 searchService.fullTextSearch(from, $scope.pageSize.count, text).then(
-                function (resp) {
-                    $scope.searchResp = resp;
-                    $scope.totalItems = resp.hits.total;
-searchService.fullTextSearch(from, $scope.pageSize.count, text).then(
     function (resp) {
         $scope.searchResp = resp;
         $scope.totalItems = resp.hits.total;
@@ -486,7 +489,7 @@ That would have been too easy.
 The article
 [Detecting a Browser's Language in Javascript](http://blog.dansingerman.com/post/909213798/detecting-a-browsers-language-in-javascript)
 explains precisely why.  
-The **_Accept-Language_** HTTP header can only be read on the web server side. Yet the application had been full JavaScript until then.
+The **_Accept-Language_** HTTP header can only be read on the web server side. Yet the application had been pure JavaScript until then.
 Converting the _index.html_ page to a PHP or JSP page would have been simple.
 Nevertheless, I preferred to avoid any server-side installation.
 So I used the [http://ajaxhttpheaders.appspot.com](http://ajaxhttpheaders.appspot.com) service hosted on Google App Engine.
@@ -615,13 +618,6 @@ The main difficulty comes from the heavy configuration needed to stub the depend
 For example, here is how to test the `fullTextSearch` function of the `SearchCtrl` controller:
 
 ```javascript
-it('fullTextSearch should put the searchResp variable into the scope', function () {
-
-            expect(scope.searchResp).toBeUndefined();
-            expect(scope.isAvailableResults()).toBeFalsy();
-            expect(scope.isAtLeastOneResult()).toBeFalsy();
-
-            scope.fullTextSearch('U2', 1);
 it('fullTextSearch should put the searchResp variable into the scope', function () {
 
     expect(scope.searchResp).toBeUndefined();

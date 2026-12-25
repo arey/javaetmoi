@@ -10,7 +10,8 @@ usePageBundles: true
 summary: |-
   You are developing a **web application** in **Java**. The presentation layer is typically handled by a **server**-side **MVC framework**:
   Spring MVC, Struts 2, Tapestry or even JSF.
-  Your project is fully industrialized: Maven build infrastructure, continuous integration, unit tests, Selenium tests, code quality analysis with Sonar.
+  Your project has a full engineering toolchain: Maven build infrastructure, continuous integration, unit tests, Selenium tests,
+  code quality analysis with Sonar.
 
   On the face of it, you have no reason to envy the growing wealth of the JavaScript ecosystem, its tooling and its client-side MV\* frameworks.
   And yet, something is sorely missing.
@@ -39,7 +40,7 @@ url: 2014/03/testing-the-javascript-code-of-your-java-webapps/
 [![tester-code-javascript-webapp-logo:right](tester-code-javascript-webapp-logo.png)](tester-code-javascript-webapp-logo.png)
 You are developing a **web application** in **Java**. The presentation layer is typically handled by a **server**-side **MVC framework**:
 Spring MVC, Struts 2, Tapestry or even JSF.
-Your project is fully industrialized: Maven build infrastructure, continuous integration, unit tests, Selenium tests, code quality analysis with Sonar.
+Your project has a full engineering toolchain: Maven build infrastructure, continuous integration, unit tests, Selenium tests, code quality analysis with Sonar.
 
 On the face of it, you have no reason to envy the growing wealth of the JavaScript ecosystem, its tooling and its client-side MV\* frameworks.
 And yet, something is sorely missing.
@@ -72,7 +73,7 @@ I refer you to the [official documentation](http://jasmine.github.io/1.3/introdu
 [Testing JavaScript using the Jasmine framework](http://www.htmlgoodies.com/beyond/javascript/testing-javascript-using-the-jasmine-framework.html).
 
 In the rest of this article, the Player.js, Song.js, PlayerSpec.js and SpecHelper.js files from the
-[standalone version of Jasmine](https://github.com/pivotal/jasmine/tree/master/dist) are used as sample data.
+[standalone version of Jasmine](https://github.com/pivotal/jasmine/tree/v2.0.0/dist) are used as sample data.
 For jQuery fans, the **[jasmine-jquery](https://github.com/velesin/jasmine-jquery)** project extends Jasmine in 2 ways:
 
 1. Additional DOM-related matchers: toBeSelected, toContainText, toHaveClass, toContainHtml, toBeVisible ...
@@ -82,7 +83,7 @@ The [PasswordSpec.js](https://github.com/arey/jasmine-test-webapp/blob/billet/sr
 
 ## Integrating Jasmine with Maven
 
-The **[jasmine-maven-plugin](http://searls.github.com/jasmine-maven-plugin/)** for Maven lets you **run your Jasmine tests**
+The **[jasmine-maven-plugin](http://searls.github.io/jasmine-maven-plugin/)** for Maven lets you **run your Jasmine tests**
 (also called **specs**) during the **test phase** of your **Maven build**.
 
 [![tester-code-javascript-webapp-arbo](tester-code-javascript-webapp-arbo.png)](tester-code-javascript-webapp-arbo.png)
@@ -100,10 +101,28 @@ As for the JavaScript test files, they are placed in the **_src/test/javascript_
 To use the jasmine-jquery extension in the specs, all it takes is the presence of the
 [jasmine-jquery.js](https://github.com/arey/jasmine-test-webapp/blob/master/src/test/javascript/jasmine-jquery.js) file.
 
-The corresponding configuration of the **[jasmine-maven-plugin](http://searls.github.com/jasmine-maven-plugin/)** is as follows:
+The corresponding configuration of the **[jasmine-maven-plugin](http://searls.github.io/jasmine-maven-plugin/)** is as follows:
 
-```java
-Configuration of the jasmine-maven-plugin
+```xml
+<plugin>
+  <groupId>com.github.searls</groupId>
+  <artifactId>jasmine-maven-plugin</artifactId>
+  <version>1.3.1.4</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>test</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <jsSrcDir>${project.basedir}/src/main/webapp/static/js</jsSrcDir>
+    <jsTestSrcDir>${project.basedir}/src/test/javascript</jsTestSrcDir>
+    <preloadSources>
+      <source>/lib/jquery-2.1.0.min.js</source>
+    </preloadSources>
+  </configuration>
+</plugin>
 ```
 
 Note: so that the $ object is defined when the _Password.js_ script is loaded, the jQuery library is loaded first.
@@ -149,12 +168,12 @@ Results: 7 specs, 0 failures
 ```
 
 Apart from installing Java and Maven, there are no prerequisites. Magical, don't you think?
-But then, how is the JavaScript code interpreted? And who provides the DOM manipulated in the JavaScript?
+But then, how is the JavaScript code interpreted? And what provides the DOM manipulated in the JavaScript?
 In addition to Jasmine, the jasmine-maven-plugin embeds **[HtmlUnitDriver](https://code.google.com/p/selenium/wiki/HtmlUnitDriver)**,
 an implementation of Selenium WebDriver.
 Internally, HtmlUnitDriver relies on **[HtmlUnit](http://htmlunit.sourceforge.net/)** for the DOM and on Rhino for the JavaScript.
 Both are written in Java and are Open Source.
-Initiated by the Mozilla Foundation, the **[Rhino](https://developer.mozilla.org/en-US/docs/Rhino)** JavaScript engine was integrated into Java 6.
+Started by Netscape and then handed over to Mozilla, the **[Rhino](https://developer.mozilla.org/en-US/docs/Rhino)** JavaScript engine was integrated into Java 6.
 While complying with the HTML standard, HtmlUnitDriver can emulate the specifics of certain browsers.
 Jasmine-maven-plugin lets you take advantage of this feature.
 You can add the following tag to its configuration: `<browserVersion>FIREFOX_17</browserVersion>`
@@ -179,8 +198,27 @@ The following configuration line tells the jasmine-maven-plugin not to stop the 
 The configuration of the [saga-maven-plugin](http://timurstrekalov.github.io/saga/) is trivial
 and very [well documented](http://timurstrekalov.github.io/saga/):
 
-```java
-Configuration of the saga-maven-plugin
+```xml
+<plugin>
+  <groupId>com.github.timurstrekalov</groupId>
+  <artifactId>saga-maven-plugin</artifactId>
+  <version>1.5.2</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>coverage</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <baseDir>http://localhost:${jasmine.serverPort}</baseDir>
+    <outputDir>${project.build.directory}/coverage</outputDir>
+    <noInstrumentPatterns>
+      <pattern>.*/spec/.*</pattern> <!-- Don't instrument specs -->
+      <pattern>.*/lib/.*</pattern>  <!-- Don't instrument third librairies -->
+    </noInstrumentPatterns>
+  </configuration>
+</plugin>
 ```
 
 **Cobertura** and **HTML reports** are generated in the _target/coverage_ subdirectory during the Maven **verify phase**:
@@ -278,7 +316,7 @@ based on [Node.JS](http://nodejs.org/), such as [Grunt](http://gruntjs.com/) or 
 With the Jasmine plugin for Maven, your unit tests can test business functions just as well as functions that manipulate the browser DOM.
 Moreover, integrating PhantomJS guarantees that the tested JavaScript code will work on WebKit-based browsers.
 
-Your JavaScript unit tests can join your continuous integration platform right now.
+Your JavaScript unit tests can be added to your continuous integration platform right now.
 As proof, the unit tests of the [jasmine-test-webapp](https://github.com/arey/jasmine-test-webapp) project have been run by
 [Travis CI](https://travis-ci.org/arey/jasmine-test-webapp) and by the
 [CloudBees Jenkins](https://javaetmoi.ci.cloudbees.com/job/jasmine-test-webapp/1/).

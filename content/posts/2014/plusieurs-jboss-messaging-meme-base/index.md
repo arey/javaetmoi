@@ -18,7 +18,7 @@ summary: |-
   1. Utiliser un schéma Oracle différent pour chaque serveur JBoss du cluster
   2. **Utiliser le même schéma pour tous les serveurs JBoss du cluster**
 
-  JBoss Messaging supportant le **multi-tenancy**, cet article explique comment mettre en œuvre la 2ième solution.
+  JBoss Messaging supportant le **multi-tenancy**, cet article explique comment mettre en œuvre la 2e solution.
 
 
   ![Architecture JBoss Messaging](/2014/03/plusieurs-jboss-messaging-meme-base/2014-04-jboss-messaging-meme-schema.png)
@@ -37,7 +37,7 @@ Pour fil conducteur, prenons l’exemple d’une application Java EE déployée 
 1. Utiliser un schéma Oracle différent pour chaque serveur JBoss du cluster
 1. **Utiliser le même schéma pour tous les serveurs JBoss du cluster**
 
-JBoss Messaging supportant le **multi-tenancy**, cet article explique comment mettre en œuvre la 2ième solution.
+JBoss Messaging supportant le **multi-tenancy**, cet article explique comment mettre en œuvre la 2e solution.
 
 [![Architecture JBoss Messaging](2014-04-jboss-messaging-meme-schema.png)](2014-04-jboss-messaging-meme-schema.png)
 
