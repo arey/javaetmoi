@@ -94,7 +94,8 @@ you will need an [OpenAI developer account](https://platform.openai.com/docs/qui
 and a personal API key exported as the `OPENAI_API_KEY` environment variable.
 
 If you do not have your own OpenAI API key, or do not want to spend a single cent,
-you can temporarily use the demonstration key **demo** that OpenAI provides free of charge.
+you can temporarily use the demonstration key **demo** that LangChain4j provides free of charge,
+through its own proxy to OpenAI.
 Only the **gpt-4o-mini** model will then be available with this key, and the number of **tokens** will be **limited to 5000**.
 
 ```bash
@@ -134,7 +135,7 @@ and, among other things, gives access to the
 annotation, which we will use in a later step.
 
 The second starter, **langchain4j-open-ai-spring-boot-starter**, parses and binds the OpenAI-specific properties
-of the application.properties configuration file (e.g. `langchain4j.azure-open-ai.chat-model.api-key`).
+of the application.properties configuration file (e.g. `langchain4j.open-ai.chat-model.api-key`).
 It transitively pulls in the langchain4j-open-ai and dev.ai4j:openai4j artifacts.
 Internally, LangChain4j relies on [**openai4j**](https://github.com/ai-for-java/openai4j),
 an **unofficial Java client** that connects Java applications to the OpenAI API.
@@ -142,7 +143,7 @@ an **unofficial Java client** that connects Java applications to the OpenAI API.
 ## OpenAI configuration
 
 For a first version of the chatbot that does not use streaming yet, add the following 4 properties to the
-[application.properties](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/resources/application.properties) file:
+[application.properties](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/application.properties) file:
 
 ```properties
 langchain4j.open-ai.chat-model.api-key=${OPENAI_API_KEY}
@@ -153,10 +154,10 @@ langchain4j.open-ai.chat-model.log-responses=true
 
 More compact and cheaper than the **gpt-4o model** recommended for the demo, the **gpt-4o-mini** model can also be used.
 It is able to answer the sample questions suggested in the
-[readme.md](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/README.md).
+[readme.md](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/readme.md).
 
 Spring Boot determines which beans to instantiate based on the declared properties. For example, the
-[`AutoConfig`](https://github.com/langchain4j/langchain4j-spring/blob/main/langchain4j-open-ai-spring-boot-starter/src/main/java/dev/langchain4j/openai/spring/AutoConfig.java)
+[`AutoConfig`](https://github.com/langchain4j/langchain4j-spring/blob/0.35.0/langchain4j-open-ai-spring-boot-starter/src/main/java/dev/langchain4j/openai/spring/AutoConfig.java)
 class of the LangChain4j OpenAI starter for Spring Boot conditionally declares a bean of type
 [`OpenAiChatModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/OpenAiChatModel.java),
 implementing the vendor-neutral
@@ -172,17 +173,17 @@ implementing the `StreamingChatLanguageModel` interface.
 ## Declaring an AI Service
 
 In the rest of this article, the Java code for the chatbot lives in a dedicated package:
-[org.springframework.samples.petclinic.chat](https://github.com/spring-petclinic/spring-petclinic-langchain4j/tree/main/src/main/java/org/springframework/samples/petclinic/chat).
+[org.springframework.samples.petclinic.chat](https://github.com/spring-petclinic/spring-petclinic-langchain4j/tree/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat).
 
 In the business code, interaction with the LLM goes through a simple Java interface named
-[**Assistant**](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/java/org/springframework/samples/petclinic/chat/Assistant.java)
+[**Assistant**](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/Assistant.java)
 and annotated with `@AiService`.
 LangChain4j offers a mechanism similar to Spring Data and Square Retrofit: you declaratively define an interface that follows naming conventions and,
 at runtime, LangChain4j provides an implementation of that interface.
 See the [AI Services](https://docs.langchain4j.dev/tutorials/ai-services) documentation for further explanations.  
 The `Assistant` interface has one single method, `chat`. It accepts a question from the user and returns the LLM's response as a `String`.
 
-```typescript
+```java
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.spring.AiService;
 
@@ -201,7 +202,7 @@ The bean implementing this interface is made available by Spring and can be inje
 
 To answer the user, we **guide the behavior of the LLM** by defining a "**system message**" with the `@SystemMessage` annotation.
 The instructions are externalized in the text file
-[system.st](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/resources/prompts/system.st):
+[system.st](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/prompts/system.st):
 
 ```text
 You are a friendly AI assistant designed to help with the management of a veterinarian pet clinic called Spring Petclinic.
@@ -221,18 +222,18 @@ As Oded explains in his [blog post](https://spring.io/blog/2024/09/26/ai-meets-s
 the system context must be regularly enriched and optimized so that the answers are as accurate and reliable as possible.  
 For example, to let the LLM take the initiative without asking for the user's approval, the following instruction was recently added to the system message:
 
-```batch
+```text
 If you need access to pet owners or pet types, list and locate them without asking the user.
 ```
 
-Without this instruction, the LLM asks for permission to look up Betty's ID:
+Without this instruction, the LLM asks the user to provide Betty's ID:
 
-![The LLM asks for permission before looking up Betty's ID](chat0.png)
+![The LLM asks the user to provide Betty's ID](chat0.png)
 
 ## Declaring a REST controller
 
 The chatbot is called from the browser through a REST API. Declare a REST controller,
-[AssistantController](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/java/org/springframework/samples/petclinic/chat/AssistantController.java),
+[AssistantController](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/AssistantController.java),
 exposing the `/chat` endpoint:
 
 ```java
@@ -313,14 +314,17 @@ class AssistantConfiguration {
 Each user is associated with a dedicated `memoryId` and therefore has their own `ChatMemory`.
 
 The signature of the `chat` method of the `Assistant` interface now takes a second parameter named `memoryId`, of type UUID v4 and annotated with
-[**@MemoryId**](https://github.com/langchain4j/langchain4j/blob/main/langchain4j/src/main/java/dev/langchain4j/service/MemoryId.java).
+[**@MemoryId**](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/MemoryId.java).
 As for the `userMessage` parameter, it is annotated with
 [**@UserMessage**](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/UserMessage.java):
 
-```typescript
+```java
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
+import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.spring.AiService;
+
+import java.util.UUID;
 
 @AiService
 interface Assistant {
@@ -349,9 +353,9 @@ shows an example of the frontend side.
 The chat's **web interface** was
 [designed by Oded](https://spring.io/blog/2024/09/27/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part#implementing-the-ui).
 The HTML, JavaScript and CSS code can be found respectively in the files
-[layout.html](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/resources/templates/fragments/layout.html),
-[chat.js](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/resources/static/resources/js/chat.js)
-and [chat.css](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/resources/static/resources/css/chat.css).
+[layout.html](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/templates/fragments/layout.html),
+[chat.js](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/static/resources/js/chat.js)
+and [chat.css](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/static/resources/css/chat.css).
 
 Some of **OpenAI**'s responses are formatted in **Markdown**.  
 On the frontend, the [**MarkedJS**](https://marked.js.org/) library converts the Markdown into HTML.
@@ -392,7 +396,7 @@ objects from the signature of the annotated methods.
 When the LLM is called, the description of the functions made available to it is sent along.
 When the LLM decides to call a function, LangChain4j automatically executes the appropriate Java method and its return value is sent back to the LLM.
 Implemented as a simple Spring bean, the
-[**AssistantTool**](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/java/org/springframework/samples/petclinic/chat/AssistantTool.java)
+[**AssistantTool**](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/AssistantTool.java)
 class exposes the functions that the LLM can invoke to retrieve reference data, list the owners or even add a pet to the database.
 Let's start by declaring a function named `getAllOwners`:
 
@@ -420,7 +424,7 @@ record OwnersResponse(List<Owner> owners) {
 ```
 
 Internally, the `AssistantTool` class uses the application's own Spring Data JPA repository,
-[OwnerRepository](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/main/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java).  
+[OwnerRepository](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java).  
 Set on the `@Tool` annotation, **the description helps the LLM understand when to call the function**.  
 The `getAllOwners()` function takes no parameters. It returns the `OwnersResponse` record, which contains a list of `Owner`.
 The Owner class is an existing JPA entity, used by the UI. This example therefore demonstrates LangChain4j's ability to reuse existing code.  
@@ -459,8 +463,8 @@ Partial log of request #1:
     "content" : "You are a friendly AI assistant designed to help with the management of a veterinarian pet clinic called Spring Petclinic…"
   }, {
     "role" : "user",
-    "content" : "\"Please list the owners that come to the clinic.\"
-} ],
+    "content" : "\"Please list the owners that come to the clinic.\""
+  } ],
   "temperature" : 0.7,
   "tools" : [{
     "type" : "function",
@@ -481,7 +485,7 @@ As expected, OpenAI asks the application to call the `getAllOwners` function.
 Partial log of response #1:
 
 ```text
-status code: 200
+- status code: 200
 - headers: xxxx
 - body: {
   "id": "chatcmpl-AOqizmPVZnGZ9jAB2of6NhayYi2mY",
@@ -523,7 +527,7 @@ Partial log of request #2:
     "content" : "You are a friendly AI …"
   }, {
     "role" : "user",
-    "content" : "\"Please list the owners that come to the clinic"
+    "content" : "\"Please list the owners that come to the clinic.\""
   }, {
     "role" : "assistant",
     "tool_calls" : [ {
@@ -630,7 +634,7 @@ LangChain4j calls these 2 functions sequentially (parallelizing these calls woul
 
 Partial log of request #2:
 
-```json
+```text
   "tool_calls" : [ {
       "id" : "call_T0QYuwvX9NGD6kX9KxFLKrDm",
       "type" : "function",
@@ -649,7 +653,7 @@ Partial log of request #2:
   }, {
     "role" : "tool",
     "tool_call_id" : "call_T0QYuwvX9NGD6kX9KxFLKrDm",
-    "content" : "{\n  \"owners\": [\n    {\n      \"address\": \"638 Cardinal Ave.\",\n      \"city\": \"Sun Prairie\",\n      \"telephone\": \"6085551749\",\n      \"pets\": [\n        {\n          \"birthDate\": \"2012-08-06\",\n          \"type\": {\n            \"name\": \"hamster\",\n            \"id\": 6\n          },\n          \"visits\": [],\n          \"name\": \"Basil\",\n          \"id\": 2\n        }\n      ],\n      \"firstName\": \"Betty\",\n      \"lastName\": \"Davis\",\n      \"id\": 2\n    }, …\]\n}"
+    "content" : "{\n  \"owners\": [\n    {\n      \"address\": \"638 Cardinal Ave.\",\n      \"city\": \"Sun Prairie\",\n      \"telephone\": \"6085551749\",\n      \"pets\": [\n        {\n          \"birthDate\": \"2012-08-06\",\n          \"type\": {\n            \"name\": \"hamster\",\n            \"id\": 6\n          },\n          \"visits\": [],\n          \"name\": \"Basil\",\n          \"id\": 2\n        }\n      ],\n      \"firstName\": \"Betty\",\n      \"lastName\": \"Davis\",\n      \"id\": 2\n    }, …\n  ]\n}"
   }, {
     "role" : "tool",
     "tool_call_id" : "call_hRf3HX1yLDIU0DtAr5Sjmov5",
@@ -783,6 +787,7 @@ The data structure was communicated to the LLM beforehand, in the description of
 **The LLM structured the function call parameters as JSON**. LangChain4j's
 [DefaultToolExecutor](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/tool/DefaultToolExecutor.java)
 class takes care of unmarshalling the JSON data.
+Note that the inherited fields `name` and `id` are not part of the schema sent to the LLM, which nevertheless set them in the call above.
 Internally, it relies on a JSON library (eventually, Jackson is due to replace Google GSON).
 
 The results of the three function calls are sent back to OpenAI in a third and final request.
@@ -801,12 +806,12 @@ Most LLMs offer a way to **stream the response token by token** instead of waiti
 This improves the user experience: users do not have to wait for an unknown amount of time and can start reading the response almost immediately.
 LangChain4j natively supports this [**response streaming** feature](https://docs.langchain4j.dev/tutorials/ai-services#streaming).
 It can stream token by token, using the
-[TokenStream](https://github.com/langchain4j/langchain4j/blob/main/langchain4j/src/main/java/dev/langchain4j/service/TokenStream.java)
+[TokenStream](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/TokenStream.java)
 interface as the response type.
 The client can subscribe to the stream of tokens returned by the LLM and thus be notified when a new token is available.
 Let's change the signature of our method:
 
-```typescript
+```java
 interface Assistant {
 
     @SystemMessage(fromResource = "/prompts/system.st")
@@ -956,9 +961,9 @@ Next, we need to choose an embedding model. [LangChain4j supports more than 19 o
 I opted for an [in-process model](https://docs.langchain4j.dev/integrations/embedding-models/in-process)
 based on the [ONNX](https://onnxruntime.ai/docs/get-started/with-java.html) runtime.
 The advantage of this type of model is that it can run in the same JVM as Petclinic.  
-The [langchain4j-embeddings](https://github.com/langchain4j/langchain4j-embeddings) git repo offers a dozen artifacts (JARs),
+The [langchain4j-embeddings](https://github.com/langchain4j/langchain4j-embeddings/tree/0.35.0) git repo offers a dozen artifacts (JARs),
 each embedding a model in **.onnx format**. Among them is the
-[langchain4j-embeddings-all-minilm-l6-v2](https://github.com/langchain4j/langchain4j-embeddings/tree/main/langchain4j-embeddings-all-minilm-l6-v2) artifact.
+[langchain4j-embeddings-all-minilm-l6-v2](https://github.com/langchain4j/langchain4j-embeddings/tree/0.35.0/langchain4j-embeddings-all-minilm-l6-v2) artifact.
 
 The [**all-MiniLM-L6-v2**](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model is a language model based on the
 [MiniLM](https://github.com/microsoft/unilm/tree/master/minilm) family designed by Microsoft.
@@ -1077,7 +1082,7 @@ EmbeddingStoreIngestor  : Finished storing 33 text segments into the embedding s
 Now that all the veterinary data is stored in the vector database as embeddings,
 let's configure the application so that the chatbot uses this data in its dialogue with the LLM.
 
-To use the RAG features, the `@AiService` class
+To use the RAG features, the `@AiService` interface
 [Assistant](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/Assistant.java)
 goes through the [RetrievalAugmentor](https://docs.langchain4j.dev/tutorials/rag/#retrieval-augmentor) interface
 and [its default implementation](https://docs.langchain4j.dev/tutorials/rag/#default-retrieval-augmentor) provided by LangChain4j.
@@ -1086,7 +1091,7 @@ such as our in-memory vector store.
 For an overview of the components handled by the `RetrievalAugmentor`, I invite you to look at the
 [diagram in the Advanced RAG section](https://docs.langchain4j.dev/tutorials/rag/#advanced-rag) of the LangChain4j documentation.
 It shows the use of a [ContentRetriever](https://docs.langchain4j.dev/tutorials/rag/#content-retriever)
-to query a vector store, a search engine or even a SQL database.
+to query a vector store, a full-text search engine, a SQL database or even a web search engine.
 
 In Petclinic, we declare a ContentRetriever bean of type [EmbeddingStoreContentRetriever](https://docs.langchain4j.dev/tutorials/rag#embedding-store-content-retriever),
 in charge of retrieving veterinary data from our vector store:
@@ -1113,7 +1118,7 @@ by appending to the question the list of veterinarians from the vector store tha
     "content" : "You are a friendly AI assistant …"
   }, {
     "role" : "user",
-    "content" : "\"I'm looking for a veterinarian who specializes in both radiography and odontology for my pet \"\n\ content Answer using the following information:\n{\"id\":158,\"firstName\":\"Lauren\",\"lastName\":\"Wood\",\"new\":false,\"specialties\":[{\"id\":2,\"name\":\"surgery\",\"new\":false}]}\n{\"id\":159,\"firstName\":\"Gary\",\"lastName\":\"Coleman\",\"new\":false,\"specialties\":[{\"id\":1,\"name\":\"radiology\",\"new\":false},{\"id\":2,\"name\":\"surgery\",\"new\":false}]}\ …"
+    "content" : "\"I'm looking for a veterinarian who specializes in both radiography and odontology for my pet \"\n\nAnswer using the following information:\n{\"id\":158,\"firstName\":\"Lauren\",\"lastName\":\"Wood\",\"new\":false,\"specialties\":[{\"id\":2,\"name\":\"surgery\",\"new\":false}]}\n{\"id\":159,\"firstName\":\"Gary\",\"lastName\":\"Coleman\",\"new\":false,\"specialties\":[{\"id\":1,\"name\":\"radiology\",\"new\":false},{\"id\":2,\"name\":\"surgery\",\"new\":false}]}\n…"
   } ],
   "temperature" : 0.7, … }
 
@@ -1126,9 +1131,10 @@ Querying the vector store for every question is not necessarily worthwhile.
 Take, for example, a simple "Hello" or a question that is only about the owners.  
 As its name suggests, a Query Router is **responsible for routing a user query to the appropriate ContentRetriever(s)** **if necessary**.
 
-Implementing the
+LangChain4j provides the `DefaultQueryRouter` and `LanguageModelQueryRouter` implementations of the
 [QueryRouter](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/rag/query/router/QueryRouter.java)
-interface is up to the developer. To determine whether a user's question is about veterinarians, we could have simply searched for the string "vet".
+interface, but developers can also write their own, as we do here.
+To determine whether a user's question is about veterinarians, we could have simply searched for the string "vet".
 On the one hand, this would not have supported multiple languages and, on the other hand,
 we would have queried the vector store if the user had asked us an off-topic question about, say, veterans.
 **Who better than an LLM to determine the semantics of the question?**  
