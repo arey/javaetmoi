@@ -205,7 +205,7 @@ Contrairement à une application web accessible par plusieurs utilisateurs, une 
 TUI est mono-utilisateur. Elle peut donc conserver un **état global** dans un bean singleton.
 Lors de l'utilisation de l'application, un seul écran est actif. 
 C'est précisément le rôle de la classe [`AppState`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/AppState.java) : elle porte le contexte global de l'application 
-(écran courant, owner/pet sélectionné, mode lecture/édition).
+(écran courant, owner/pet sélectionné, mode création/modification).
 La navigation se fait par **mutation d'état** :
 
 ```java

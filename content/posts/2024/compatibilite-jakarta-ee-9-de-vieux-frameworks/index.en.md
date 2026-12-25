@@ -35,6 +35,8 @@ title: Jakarta EE 9 compatibility of legacy frameworks
 url: 2024/08/jakarta-ee-9-compatibility-of-legacy-frameworks/
 
 ---
+_Article published in August 2024 and updated in December 2026._
+
 ## From Java EE to Jakarta EE
 
 In **2017**, **Oracle** **donated the Java EE specification** (formerly known as J2EE) to the **Eclipse** Foundation.
