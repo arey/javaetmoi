@@ -12,11 +12,11 @@ parent_post_id: null
 post_id: "757"
 post_views_count: "7897"
 summary: |-
-  Lors du développement de **tests d’intégration**, j’ai récemment eu besoin de charger une base de données à l’aide de jeux de données. Pour écrire mon premier test, j’ai simplement commencé par écrire un fichier SQL. En un appel de méthode (`JdbcTestUtils::executeSqlScript`) ou une ligne de déclaration XML (`<jdbc:script location="" />), Spring m’aidait à charger mes données.<br>Pour tous ceux qui se sont déjà prêtés à l’exercice, maintenir des jeux de données est relativement fastidieux, qui plus en SQL. Cette solution n’était donc pas pérenne.
+  Lors du développement de **tests d’intégration**, j’ai récemment eu besoin de charger une base de données à l’aide de jeux de données. Pour écrire mon premier test, j’ai simplement commencé par écrire un fichier SQL. En un appel de méthode (`JdbcTestUtils::executeSqlScript`) ou une ligne de déclaration XML (`<jdbc:script location="" />`), Spring m’aidait à charger mes données.<br>Pour tous ceux qui se sont déjà prêtés à l’exercice, maintenir des jeux de données est relativement fastidieux, qui plus est en SQL. Cette solution n’était donc pas pérenne.
 
   Depuis une dizaine d’années, j’utilise régulièrement [DbUnit](http://www.dbunit.org/) pour tester la couche de persistance des applications Java sur lesquelles j’interviens, qu’elle soit développée avec JDBC, Hibernate ou bien encore JPA. Cette librairie open source est également très appréciable pour tester unitairement des procédures stockées manipulant des données par lot. Pour mon besoin, j’aurais donc pu naturellement me tourner vers cet outil qui a fait ses preuves et dont je suis familier.
 
-  Mais voilà, commençant à apprécier les avantages de la configuration en Java offerte par Spring et les **APIs fluides** des frameworks FestAssert ou ElasticSearch utilisés sur l’application, l’idée d'**écrire des jeux de données en Java** me plaisait bien. Et justement, il y’a quelques temps, l’argumentaire de l’article [Why use DbSetup?](http://dbsetup.ninja-squad.com/approach.html) ne m’avait pas laissé indifférent. C’était donc l’occasion d’utiliser cette jeune librairie développée par [les français de Ninja Squad](http://ninja-squad.fr/team) et qui mérite de se faire connaitre, j’ai nommé **[DbSetup](http://dbsetup.ninja-squad.com/)**.
+  Mais voilà, commençant à apprécier les avantages de la configuration en Java offerte par Spring et les **APIs fluides** des frameworks FestAssert ou ElasticSearch utilisés sur l’application, l’idée d'**écrire des jeux de données en Java** me plaisait bien. Et justement, il y a quelque temps, l’argumentaire de l’article [Why use DbSetup?](http://dbsetup.ninja-squad.com/approach.html) ne m’avait pas laissé indifférent. C’était donc l’occasion d’utiliser cette jeune librairie développée par [les Français de Ninja Squad](http://ninja-squad.fr/team) et qui mérite de se faire connaitre, j’ai nommé **[DbSetup](http://dbsetup.ninja-squad.com/)**.
 
   Le [guide utilisateur de DbSetup](http://dbsetup.ninja-squad.com/user-guide.html) étant particulièrement bien conçu, l'objectif de cet article n’est pas de vous en faire une simple traduction, mais de vous donner envie de l’essayer et de vous présenter la manière dont je l’ai mis en oeuvre. Celle-ci s’éloigne en effet quelque peu de celle présentée dans la documentation, la faute à mes vieux réflexes d’utilisateur de DbUnit et au bienheureux **[rollback pattern](http://xunitpatterns.com/Transaction%20Rollback%20Teardown.html)** de Spring.<br>
 
@@ -34,11 +34,11 @@ url: /2013/09/dbsetup-spring-test-vs-dbunit/
 ![test-database](test-database.jpg)
 
 Lors du développement de **tests d’intégration**, j’ai récemment eu besoin de charger une base de données à l’aide de jeux de données. Pour écrire mon premier test, j’ai simplement commencé par écrire un fichier SQL. En un appel de méthode (`JdbcTestUtils::executeSqlScript`) ou une ligne de déclaration XML (`<jdbc:script location="" />`), Spring m’aidait à charger mes données.  
-Pour tous ceux qui se sont déjà prêtés à l’exercice, maintenir des jeux de données est relativement fastidieux, qui plus en SQL. Cette solution n’était donc pas pérenne.
+Pour tous ceux qui se sont déjà prêtés à l’exercice, maintenir des jeux de données est relativement fastidieux, qui plus est en SQL. Cette solution n’était donc pas pérenne.
 
 Depuis une dizaine d’années, j’utilise régulièrement [DbUnit](http://www.dbunit.org/) pour tester la couche de persistance des applications Java sur lesquelles j’interviens, qu’elle soit développée avec JDBC, Hibernate ou bien encore JPA. Cette librairie open source est également très appréciable pour tester unitairement des procédures stockées manipulant des données par lot. Pour mon besoin, j’aurais donc pu naturellement me tourner vers cet outil qui a fait ses preuves et dont je suis familier.
 
-Mais voilà, commençant à apprécier les avantages de la configuration en Java offerte par Spring et les **APIs fluides** des frameworks FestAssert ou ElasticSearch utilisés sur l’application, l’idée d'**écrire des jeux de données en Java** me plaisait bien. Et justement, il y’a quelques temps, l’argumentaire de l’article [Why use DbSetup?](http://dbsetup.ninja-squad.com/approach.html) ne m’avait pas laissé indifférent. C’était donc l’occasion d’utiliser cette jeune librairie développée par [les français de Ninja Squad](http://ninja-squad.fr/team) et qui mérite de se faire connaitre, j’ai nommé **[DbSetup](http://dbsetup.ninja-squad.com/)**.
+Mais voilà, commençant à apprécier les avantages de la configuration en Java offerte par Spring et les **APIs fluides** des frameworks FestAssert ou ElasticSearch utilisés sur l’application, l’idée d'**écrire des jeux de données en Java** me plaisait bien. Et justement, il y a quelque temps, l’argumentaire de l’article [Why use DbSetup?](http://dbsetup.ninja-squad.com/approach.html) ne m’avait pas laissé indifférent. C’était donc l’occasion d’utiliser cette jeune librairie développée par [les Français de Ninja Squad](http://ninja-squad.fr/team) et qui mérite de se faire connaitre, j’ai nommé **[DbSetup](http://dbsetup.ninja-squad.com/)**.
 
 Le [guide utilisateur de DbSetup](http://dbsetup.ninja-squad.com/user-guide.html) étant particulièrement bien conçu, l'objectif de cet article n’est pas de vous en faire une simple traduction, mais de vous donner envie de l’essayer et de vous présenter la manière dont je l’ai mis en oeuvre. Celle-ci s’éloigne en effet quelque peu de celle présentée dans la documentation, la faute à mes vieux réflexes d’utilisateur de DbUnit et au bienheureux **[rollback pattern](http://xunitpatterns.com/Transaction%20Rollback%20Teardown.html)** de Spring.  
 
@@ -53,7 +53,7 @@ Spring :
 - Gestion de la source de données et des transactions
 - Assertions facilitées par l’exécution de requêtes SQL via JdbcTemplate
 
-Db Setup
+DbSetup :
 
 - Insertion des données de test dans les tables de la base de données
 
@@ -67,9 +67,9 @@ Pour que Spring Test puisse charger le contexte applicatif et initier le context
 public class TestSpringDbSetup { … }
 ```
 
-Le code source complet de la classe [`TestSpringDbSetup.java`](https://gist.github.com/arey/6460147) peut être consulté sur GitHub .
+Le code source complet de la classe [`TestSpringDbSetup.java`](https://gist.github.com/arey/6460147) peut être consulté sur GitHub.
 
-La configuration du contexte Spring est déclarée en java, dans une nested class du test. A noter que cette classe de configuration pourrait être externalisée afin d’être utilisée par toutes les classes de tests unitaires. Y sont déclarés : une source de données, un gestionnaire de transaction, une instance de `JdbcTemplate` pouvant être utilisées par les assertions et une `Destination` DbSetup.
+La configuration du contexte Spring est déclarée en java, dans une nested class du test. A noter que cette classe de configuration pourrait être externalisée afin d’être utilisée par toutes les classes de tests unitaires. Y sont déclarés : une source de données, un gestionnaire de transaction, une instance de `JdbcTemplate` pouvant être utilisée par les assertions et une `Destination` DbSetup.
 
 ```java
 @Configuration
@@ -100,7 +100,7 @@ static class Config {
 ```
 
 L’interface _Destination_ fournie par DbSetup permet à ce dernier d’accéder à une connexion JDBC. De base, DbSetup vient avec 2 implémentations : l’une pour récupérer une connexion depuis une `DataSource` et une autre pour la récupérer directement depuis le `DriverManager`.  
-Notre exemple utilise l’implémentation spécifique [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) dont le code source est disponible sous forme de Gist. Basé sur le proxy [`TransactionAwareDataSourceProxy`](http://static.springsource.org/spring/docs/3.2.4.RELEASE/javadoc-api/org/springframework/jdbc/datasource/TransactionAwareDataSourceProxy.html)  proposé par Spring, cette destination permet à DbSetup d’utiliser le contexte transactionnel géré par Sring pour récupérer et clôturer une connexion, commiter ou bien rollbacker. La classe [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) apporte une amélioration reportée dans la Jira [SPR-6441](https://jira.springsource.org/browse/SPR-6441).  
+Notre exemple utilise l’implémentation spécifique [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) dont le code source est disponible sous forme de Gist. Basé sur le proxy [`TransactionAwareDataSourceProxy`](http://static.springsource.org/spring/docs/3.2.4.RELEASE/javadoc-api/org/springframework/jdbc/datasource/TransactionAwareDataSourceProxy.html)  proposé par Spring, cette destination permet à DbSetup d’utiliser le contexte transactionnel géré par Spring pour récupérer et clôturer une connexion, commiter ou bien rollbacker. La classe [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) apporte une amélioration reportée dans la Jira [SPR-6441](https://jira.springsource.org/browse/SPR-6441).  
 Afin de pouvoir être utilisés dans les méthodes de test, les beans `JdbcTemplate` et `Destination` sont injectés en tant que propriétés de la classe `TestSpringDbSetup` :
 
 ```java
@@ -121,7 +121,7 @@ La configuration de notre classe de test est terminée. Mis à part une référe
 
 ## Utilisation de DbSetup
 
-Au travers de 2 méthodes de tests, nous allons voir quelles sont les **facilitées proposées par DbSetup** pour écrire des jeux de données. Attention, les scénarios de test proposés n’ont aucune valeur métier et permettent uniquement d’illustrer cet article.
+Au travers de 2 méthodes de tests, nous allons voir quelles sont les **facilités proposées par DbSetup** pour écrire des jeux de données. Attention, les scénarios de test proposés n’ont aucune valeur métier et permettent uniquement d’illustrer cet article.
 
 Notre **première méthode de test** insère en base de données 4 clients dont les prénoms ont une racine commune ou une casse différente :
 
@@ -149,13 +149,13 @@ public void indexCustomerWithSimilarName() throws SQLException {
 }
 ```
 
-Sans même connaitre l'API de DbSetup, la premier constat est que **le code est lisible** et reste donc maintenable par tout développeur Java.
+Sans même connaitre l'API de DbSetup, le premier constat est que **le code est lisible** et reste donc maintenable par tout développeur Java.
 
 L’identifiant de chaque client n’ayant pas d’importance dans notre scénario de test, un **générateur de valeurs séquentielles** est utilisé à l’aide de la classe utilitaire [`ValueGenerators`](http://dbsetup.ninja-squad.com/apidoc/1.0/com/ninja_squad/dbsetup/generator/ValueGenerators.html). Cette possibilité offerte par DbSetup est fort appréciable dans le cas où des colonnes non `null` doivent être valorisées alors que leurs valeurs n’ont pas d’impact sur le test.
 
 Si elle avait été plus longue, la liste de noms à insérer aurait pu être construite à partir d’une **boucle** parcourant une liste de valeurs. Merci Java.
 
-Une fois la méthode de test terminé, Spring Test rollback l’insertion de ces 4 clients.
+Une fois la méthode de test terminée, Spring Test rollback l’insertion de ces 4 clients.
 
 Notre **seconde méthode de test** utilise 2 autres fonctionnalités offertes par DbSetup et qui font défaut à DbUnit :
 
@@ -175,16 +175,16 @@ public void indexSingleCustomer() {
 }
 ```
 
-En effet, là où les fichiers XML de DbUnit sont limités à de simples chaînes de caractères, DbSetup permet d'**utiliser des valeurs typées** pour écrire des jeux de données. Dans l’exemple précédent, un `int` est utilisé pour renseigner la valeur de la colonne "ID". DbSetup supporte nativement de nombreux types Java. Le framework de test se charge de binder les types Java en type SQL (`java.sql.Types`). Il laisse néanmoins la possibilité d’étendre cette liste en implémentant l’interface [`BinderConfiguration`](http://dbsetup.ninja-squad.com/apidoc/1.0/com/ninja_squad/dbsetup/bind/BinderConfiguration.html) et/ou en créant ses propres [`Binder`](http://dbsetup.ninja-squad.com/apidoc/1.0/com/ninja_squad/dbsetup/bind/Binder.html).
+En effet, là où les fichiers XML de DbUnit sont limités à de simples chaînes de caractères, DbSetup permet d'**utiliser des valeurs typées** pour écrire des jeux de données. Dans l’exemple précédent, un `int` est utilisé pour renseigner la valeur de la colonne "ID". DbSetup supporte nativement de nombreux types Java. Le framework de test se charge de binder les types Java en types SQL (`java.sql.Types`). Il laisse néanmoins la possibilité d’étendre cette liste en implémentant l’interface [`BinderConfiguration`](http://dbsetup.ninja-squad.com/apidoc/1.0/com/ninja_squad/dbsetup/bind/BinderConfiguration.html) et/ou en créant ses propres [`Binder`](http://dbsetup.ninja-squad.com/apidoc/1.0/com/ninja_squad/dbsetup/bind/Binder.html).
 
 Déclarer ses jeux de données en Java permet d'**utiliser des constantes**, ici `CUSTOMER_1`. La même constante peut être réutilisée pour plusieurs jeux de données, utilisée lors des assertions ou lors de l’exécution du test. Le code en devient plus lisible. Les constantes sont particulièrement intéressantes avec les clés étrangères.  
-Ces 2 exemples ne mettent en pratique qu’une partie des fonctionnalités de DbSetup. Valeurs par défaut, exécution de requêtes SQL, chainage d’opération en sont d’autres.
+Ces 2 exemples ne mettent en pratique qu’une partie des fonctionnalités de DbSetup. Valeurs par défaut, exécution de requêtes SQL, chainage d’opérations en sont d’autres.
 
 ## Avantages et inconvénients
 
 Après avoir utilisé DbSetup pendant quelques semaines, j’en suis particulièrement satisfait. Voici les avantages et inconvénients que j’en retire :
 
-**Avantages****Faiblesses**
+**Avantages**
 
 - Un DbUnit like dopé aux bonnes pratiques contemporaines
 - Intégration possible à Spring Test
@@ -195,9 +195,11 @@ Après avoir utilisé DbSetup pendant quelques semaines, j’en suis particuliè
 - Légèreté, aucune dépendance tierce
 - Equipe ouverte aux améliorations
 
-- Fonctionnalité restreinte au chargement
+**Faiblesses**
+
+- Fonctionnalités restreintes au chargement
 - Aucun log pour le debug
-- Qui de la pérennité ?
+- Quid de la pérennité ?
 
 Pour les intéressés qui souhaiteraient migrer de DbUnit vers DbSetup, voici les fonctionnalités proposées par DbUnit mais non couvertes par DbSetup :
 
@@ -210,6 +212,6 @@ Pour les intéressés qui souhaiteraient migrer de DbUnit vers DbSetup, voici le
 ## Conclusion
 
 Retrouver du plaisir dans l’écriture de jeux de données n’était pas gagné d’avance. DbSetup remporte haut la main ce challenge. Est-ce l’attrait pour la nouveauté ? Il est trop tôt pour me prononcer.  
-Si vous souhaitez contribuer à ce projet open source, ses auteurs sont particulièrement ouverts à toute suggestion. Les 2 tickets que j’ai ouverts sur Github ont été traités dans les heures qui suivent, et de manière très professionnelle.
+Si vous souhaitez contribuer à ce projet open source, ses auteurs sont particulièrement ouverts à toute suggestion. Les 2 tickets que j’ai ouverts sur GitHub ont été traités dans les heures qui suivent, et de manière très professionnelle.
 
-Pour terminer, je me demande s’il ne serait pas possible d’étendre DbUnit afin lui apporter les facilités d’écriture de DbSetup. A quand une implémentation _JavaDataSet_ de l’interface _[IDataSet](http://dbunit.sourceforge.net/apidocs/org/dbunit/dataset/IDataSet.html)_?
+Pour terminer, je me demande s’il ne serait pas possible d’étendre DbUnit afin de lui apporter les facilités d’écriture de DbSetup. A quand une implémentation _JavaDataSet_ de l’interface _[IDataSet](http://dbunit.sourceforge.net/apidocs/org/dbunit/dataset/IDataSet.html)_?
