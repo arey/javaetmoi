@@ -240,7 +240,7 @@ Compare them before you take the plunge.
 **Resources**:
 
 - [Apache Tomcat migration tool for Jakarta EE](https://github.com/apache/tomcat-jakartaee-migration) (GitHub)
-- [Transition from Java EE to Jakarta EE](https://blogs.oracle.com/javamagazine/post/transition-from-java-ee-to-jakarta-ee) (Oracle Java Magazine)
+- [Transition from Java EE to Jakarta EE](https://web.archive.org/web/20200918085151/https://blogs.oracle.com/javamagazine/transition-from-java-ee-to-jakarta-ee) (Oracle Java Magazine)
 - [Javax to Jakarta Namespace Ecosystem Progress](https://jakarta.ee/blogs/javax-jakartaee-namespace-ecosystem-progress/) (Jakarta EE)
 - [Using IntelliJ IDEA's migration tool](https://www.jetbrains.com/guide/java/tutorials/migrating-javax-jakarta/use-migration-tool/) (JetBrains)
 - [Eclipse Transformer](https://github.com/eclipse/transformer) (GitHub)
