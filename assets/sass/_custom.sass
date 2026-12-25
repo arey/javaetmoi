@@ -183,12 +183,20 @@
     &_img_dark
       display: block
 
+@mixin footer-dark
+  .footer_logo_light
+    display: none
+  .footer_logo_dark
+    display: inline-flex
+
 html[data-mode="dim"]
   @include site-banner-dark
+  @include footer-dark
 
 @media (prefers-color-scheme: dark)
   html:not([data-mode="lit"])
     @include site-banner-dark
+    @include footer-dark
 
 // Move nav below banner by switching from fixed to sticky + full viewport width
 .nav_header
@@ -200,6 +208,32 @@ html[data-mode="dim"]
 // Since .nav_header is sticky (in flow) instead of fixed, remove the theme's 5rem fixed-nav top offset
 .content
   padding-top: 1.5rem
+  padding-bottom: 0.75rem
+
+// Reduce space between last post card and pagination bar
+.posts > .post_item:has(+ li .pagination)
+  margin-bottom: 1.5rem
+
+// Compact footer with transparent light/dark Duke logo
+.footer
+  margin-top: 0.5rem
+  padding: 0.65rem 1.5rem
+  @media screen and (min-width: 1441px)
+    padding: 0.65rem 0
+  &_inner
+    display: flex
+    align-items: center
+    gap: 0.75rem
+    .icon
+      margin: 0
+      flex-shrink: 0
+    p
+      padding: 0
+      margin: 0
+      line-height: 1.35
+
+.footer_logo_dark
+  display: none
 
 // Fix mobile drawer overlap: with sticky .nav_header below the banner, .nav_brand ("Java & Moi",
 // z-index: 999) painted above .nav_body and overlapped menu items when the drawer opened.
