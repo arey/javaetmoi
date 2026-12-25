@@ -161,7 +161,7 @@ Pour les tests unitaires, Quarkus recommande l’utilisation de **JUnit 5** déj
 
 Migrer des matchers Hamcrest vers les assertions AssertJ peut être facilité par la recette OpenRewrite [MigrateHamcrestToAssertJ](https://docs.openrewrite.org/recipes/java/testing/hamcrest/migratehamcresttoassertj). L’inverse n’est pas vrai. C’est là où GitHub Copilot ou Codeium facilitent la tâche. On migre un premier test, et l’IA vous assiste pour la suite.
 
-Exemple avec la méthode `shouldFindSingleOwnerWithPet()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
+Exemple avec la méthode `shouldFindSingleOwnerWithPet()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java) :
 
 Avant migration sous AssertJ :
 
@@ -199,7 +199,7 @@ Dans les classes de tests faisant appel à des Repositories, l’annotation `org
 par `io.quarkus.test.TestTransaction` du module `quarkus-test-common`.
 Ces annotations permettent de rollbacker la transaction à la fin de l’exécution d’une méthode de test, laissant ainsi la base de données inchangée pour le prochain test.
 
-Exemple avec la méthode `shouldInsertOwner()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
+Exemple avec la méthode `shouldInsertOwner()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java) :
 
 ```java
 @Test
@@ -279,7 +279,7 @@ public interface AppMessages {
 Le nom des clés des properties ne semble pas accepter le **caractère point** (ex : `@Message(key = "typeMismatch.birthDate")`).
 Certaines clés ont donc dû être renommées (ex : `typeMismatch.birthDate` vers `typeMismatch_birthDate`).
 
-Au runtime, l’usage du resource bundle Quarkus peut être utilisé dans un template Qute via le namespace du message bundle. Exemple :
+Au runtime, le resource bundle Quarkus peut être utilisé dans un template Qute via le namespace du message bundle. Exemple :
 
 ```html
  {#for err in errors}
@@ -320,9 +320,9 @@ Afin de se conformer aux conventions de Quarkus, les ressources statiques (fonts
 
 Les templates Thymeleaf de Spring Petclinic utilisent le mécanisme **de fragments Thymeleaf** à la fois pour le **gabarit** **des pages** (layout.html) et pour les **tags HTML** réutilisables (`inputField.html` et `selectField.html`).
 
-Une première étape a donc consisté à migrer ces fragments Thymeleaf vers une équivalence Qute. La syntaxe de ces deux moteurs de templating Java diffère beaucoup.
+Une première étape a donc consisté à migrer ces fragments Thymeleaf vers leur équivalent Qute. La syntaxe de ces deux moteurs de templating Java diffère beaucoup.
 À l’aide du [guide de référence de Qute](https://quarkus.io/guides/qute-reference), le gabarit des pages `layout.html` a été migré sans difficulté majeure.
-La gestion dynamique du menu est désormais gérée en JavaScript. Ce gabarit est référencé dans les autres templates Qute via la [section {#include fragments/layout}](https://quarkus.io/guides/qute-reference#include_helper).
+La gestion dynamique du menu est désormais assurée en JavaScript. Ce gabarit est référencé dans les autres templates Qute via la [section {#include fragments/layout}](https://quarkus.io/guides/qute-reference#include_helper).
 
 Template Thymeleaf de la page welcome originale :
 
@@ -532,13 +532,13 @@ public class OwnerTemplates {
 ```
 
 Les **paramètres** des méthodes correspondent au **modèle de données** requis lors **du rendu des templates Qute**.
-Lors du build, la classe `QuteProcessor` vérifie leur concordance. C’est la **magie de Quarkus**. Voici un exemple explicite d’erreur remontée si l’on omet le paramètre owners à la méthode `ownersList`:
+Lors du build, la classe `QuteProcessor` vérifie leur concordance. C’est la **magie de Quarkus**. Voici un exemple explicite d’erreur remontée si l’on omet le paramètre owners de la méthode `ownersList` :
 
 ```text
 io.quarkus.qute.TemplateException: owners/ownersList.html:20:36 - {owner.firstName}: Only type-safe expressions are allowed in the checked template defined via: org.springframework.samples.petclinic.owner.OwnerTemplates.ownersList(); an expression must be based on a checked template parameter [page, currentPage], or bound via a param declaration, or the requirement must be relaxed via @CheckedTemplate(requireTypeSafeExpressions = false)
 ```
 
-Au niveau de l’annotation @CheckedTemplate, l’attribut `basePath` permet de pointer sur le répertoire `templates/owners` et ne pas toucher à la localisation des fichiers de template html.
+Au niveau de l’annotation @CheckedTemplate, l’attribut `basePath` permet de pointer sur le répertoire `templates/owners` et de ne pas toucher à la localisation des fichiers de template html.
 Quarkus utilise le nom de la méthode pour retrouver le fichier html du même nom dans le répertoire `templates/owners`.
 
 ## Test des contrôleurs
@@ -619,7 +619,7 @@ La migration de cette classe vers Quarkus a consisté à utiliser l’interface 
 Le paragraphe [Parameter mapping](https://quarkus.io/guides/rest#parameter-mapping) du guide [Writing REST Services with Quarkus REST](https://quarkus.io/guides/rest) explique comment implémenter une telle classe et la mettre à disposition 
 via un provider implémentant l’interface `ParamConverterProvider`, ce qui a été fait à travers la classe [PetclinicParamConverterProvider](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/PetclinicParamConverterProvider.java).
 
-Exemple de la classe [PetTypeFormatter](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java):
+Exemple de la classe [PetTypeFormatter](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java) :
 
 ```java
 @Component
@@ -712,7 +712,7 @@ public TemplateInstance showVetList(@RequestParam(defaultValue = "1") int page) 
 
 ## Propriétés Spring Boot
 
-Déclarée pour la migration et toujours présente dans la version 3.21.0, l'[extension Quarkus for Spring Boot properties](https://quarkus.io/extensions/io.quarkus/quarkus-spring-boot-properties/) a permis d'identifier
+Déclarée le temps de la migration puis supprimée une fois celle-ci terminée (le tag `v3.21.0` la contient encore), l'[extension Quarkus for Spring Boot properties](https://quarkus.io/extensions/io.quarkus/quarkus-spring-boot-properties/) a permis d'identifier
 les clés Quarkus à convertir dans le fichier [application.properties](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties).
 C'est le cas par exemple de la **durée du cache des ressources statiques**, configurée par défaut à 24h dans Quarkus, ramenée à 12h dans Petclinic.
 

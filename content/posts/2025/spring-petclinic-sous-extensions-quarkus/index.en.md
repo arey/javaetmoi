@@ -324,7 +324,7 @@ Support for internationalization (**i18n** to its friends) is incomplete in Spri
 The [**messages**](https://github.com/arey/quarkus-spring-petclinic/tree/v3.21.0/src/main/resources/messages)
 **resource bundle** contains several translation properties files.
 The keys are used in some Thymeleaf templates (e.g. welcome) and for error messages (e.g. required, typeMismatch.birthDate).
-This resource bundle could be reused in the Quarkus version.
+I was able to reuse this resource bundle in the Quarkus version.
 
 Qute offers a [**type-safe resource bundle mechanism**](https://quarkus.io/guides/qute-reference#type-safe-message-bundles)
 based on the `@MessageBundle` annotation. The
@@ -558,7 +558,7 @@ Let's now see how to **validate the data** before inserting it into the database
 
 The [Validation with Hibernate Validator](https://quarkus.io/guides/validation#a-frontend) guide explains how to set up Bean Validation on a REST API.
 The `@jakarta.validation.Valid` annotation is supported by Quarkus. Even so, it could not be kept in Petclinic.
-Indeed, if you leave it in place, Quarkus validates the `Owner` data and, in case of an error, does not enter the `processCreationForm` method.
+If you leave it in place, Quarkus validates the `Owner` data and, in case of an error, does not enter the `processCreationForm` method.
 It directly returns a text stream containing the full error report. Example when submitting an empty form:
 
 ```text
@@ -662,11 +662,11 @@ targeting only the components related to the web layer, in order to test the HTT
 The `MockMvc` utility class lets Spring simulate HTTP requests and test Spring MVC controllers without starting a web server.
 
 Migrating the REST controller tests to Quarkus takes a bit of work.
-Indeed, Quarkus recommends the [**REST-assured**](https://rest-assured.io/) library.
+Quarkus recommends the [**REST-assured**](https://rest-assured.io/) library.
 It lets you test REST APIs by making it easy to send HTTP requests and check the responses in a smooth and intuitive way, thanks to a fluent API.
 
 Combined with the `@QuarkusTest` annotation, the `@TestHTTPEndpoint` annotation makes it possible to test a specific REST controller.
-Quarkus's support for Spring annotations requires a few adjustments. Indeed, the QuarkusTestExtension class calls the
+Quarkus's support for Spring annotations requires a few adjustments. The QuarkusTestExtension class calls the
 [SpringWebEndpointProvider](https://github.com/quarkusio/quarkus/blob/3.21.0/extensions/spring-web/core/runtime/src/main/java/io/quarkus/spring/web/runtime/SpringWebEndpointProvider.java)
 class, which expects the REST controller under test to carry a `@RequestMapping` annotation.
 To be testable, **the production code had to be refactored**:
@@ -857,11 +857,11 @@ public TemplateInstance showVetList(@RequestParam(defaultValue = "1") int page) 
 
 ## Spring Boot properties
 
-Declared for the migration and still present in version 3.21.0, the
+Declared during the migration and removed once it was complete (the `v3.21.0` tag still contains it), the
 [Quarkus extension for Spring Boot properties](https://quarkus.io/extensions/io.quarkus/quarkus-spring-boot-properties/)
 helped identify the Quarkus keys to convert in the
 [application.properties](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties) file.
-This is the case, for example, of the **cache duration of static resources**, set to 24h by default in Quarkus and reduced to 12h in Petclinic.
+One example is the **cache duration of static resources**, set to 24h by default in Quarkus and reduced to 12h in Petclinic.
 
 ```properties
 # Before
@@ -874,7 +874,7 @@ quarkus.http.static-resources.max-age=12h
 
 In addition to unit tests, Spring Petclinic uses [**Testcontainers**](https://testcontainers.com/)
 for its integration tests with the MySQL and PostgreSQL databases.
-This is the case, for example, of the `@SpringBootTest` test
+One example is the `@SpringBootTest` test
 [MySqlIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java), which starts a MySQL container.
 As for the
 [PostgresIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java)

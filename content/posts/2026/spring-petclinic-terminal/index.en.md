@@ -96,7 +96,7 @@ that were not reused.
 TamboUI is still young. Its ecosystem is even younger.
 To my knowledge, there is no official Spring Boot starter yet.
 During my research, I did come across the [tamboui-spring](https://github.com/KyleKreuter/tamboui-spring) OSS project.
-But since it had neither references nor releases, I preferred not to use it and went for a hand-made integration instead,
+But since it had neither references nor releases, I preferred not to use it and went for a manual integration instead,
 without any intermediate glue code beyond my control.
 
 In Spring Petclinic Terminal, all the code of the presentation layer (TUI) is centralized in the
@@ -428,7 +428,7 @@ public static FormFieldElement validated(String label, FormState form, String na
 ```
 
 Validators are composable. You can thus combine built-in `Validators` (required field, max
-length, regex) with home-made validators.
+length, regex) with homemade validators.
 The `Validators` class centralizes the validators provided by TamboUI.
 When the built-in validators are not enough, you can create your own.
 Example of a reusable ISO date validator:
@@ -556,8 +556,8 @@ public void run() {
 To test a Terminal UI end to end, TamboUI provides a *headless* driver
 that simulates keystrokes and inspects the state of the components: **Pilot**.
 
-Some of the Spring tests using MockMvc could thus be reproduced in the terminal with Pilot.
-This is the case of [`OwnerSearchScreenTest`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/test/java/org/springframework/samples/petclinic/terminal/owners/OwnerSearchScreenTest.java), which replays a **complete user journey**: search => list => owner details
+Some of the Spring tests using MockMvc were thus reproduced in the terminal with Pilot.
+This is the case for [`OwnerSearchScreenTest`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/test/java/org/springframework/samples/petclinic/terminal/owners/OwnerSearchScreenTest.java), which replays a **complete user journey**: search => list => owner details
 => adding a visit. All of this in a classic `@SpringBootTest`, with
 the `petclinic.tui.enabled=false` property so that the real TUI loop does not start (the Pilot test has its own dedicated loop).
 
@@ -626,7 +626,7 @@ there is little point in doing so.
 Fun, and assisted by GitHub Copilot, this exercise took me back to the 80s,
 the pre-Windows era when all business applications were developed in text mode.
 
-Now complete, this port answers the initial question: **yes, TamboUI holds its own on a
+Now complete, this port answers the initial question: **yes, TamboUI holds its own in a
 real application.** Beyond the demos, the framework offers everything a serious data entry
 application expects:
 - **forms with validation** and visual feedback for each field,

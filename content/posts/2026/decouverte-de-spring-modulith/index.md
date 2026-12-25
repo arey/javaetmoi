@@ -213,7 +213,7 @@ Dans un module applicatif, le développeur est libre d’organiser le code comme
 
 Pour illustrer ce mécanisme, j'ai ajouté à Spring Petclinic un nouveau cas d’utilisation métier : lorsqu'un rendez-vous est réservé, le système affecte automatiquement le vétérinaire le moins chargé.
 
-![Screenshot of the Veterinarians menu of the Spring Modulith version of Spring Petclinic](screenshot-spring-petclinic-modulith.png)
+![Capture d'écran du menu Veterinarians de la version Spring Modulith de Spring Petclinic](screenshot-spring-petclinic-modulith.png)
 
 Plutôt que d'injecter un bean du module `vet` dans le module `owner`, on remplace l'appel direct d’une méthode par la publication d’un événement applicatif. Lors de la réservation d’un rendez-vous, la classe [VisitScheduler](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/owner/application/VisitScheduler.java) utilise l'interface `ApplicationEventPublisher` de Spring Framework pour émettre l’évènement [VisitBooked](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/owner/VisitBooked.java).
 
@@ -258,7 +258,7 @@ class VetEventListener {
 }
 ```
 
-L'annotation `@ApplicationModuleListener` (source: `spring-modulith-events-api`) est un sucre syntaxique combinant trois annotations en une : `@Async` (source: `spring-context`), **`@Transactional`** (source: `spring-tx`) et **`@TransactionalEventListener`** (source: `spring-tx`). Ce listener s'exécute après le commit de la transaction émettrice, dans une nouvelle transaction, de façon asynchrone. Le module `owner` ne connaît pas le module `vet`. Le découplage est garanti par la structure des packages.
+L'annotation `@ApplicationModuleListener` (source : `spring-modulith-events-api`) est un sucre syntaxique combinant trois annotations en une : `@Async` (source : `spring-context`), **`@Transactional`** (source : `spring-tx`) et **`@TransactionalEventListener`** (source : `spring-tx`). Ce listener s'exécute après le commit de la transaction émettrice, dans une nouvelle transaction, de façon asynchrone. Le module `owner` ne connaît pas le module `vet`. Le découplage est garanti par la structure des packages.
 
 La mise à jour du tableau de garde des vétérinaires est assurée par le service [VetRoster](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/vet/internal/VetRoster.java). L'affectation est persistée dans une nouvelle table `visit_assignments` qui appartient conceptuellement au module `vet`. Voici son DDL PostgreSQL :
 
@@ -335,7 +335,7 @@ spring.modulith.events.completion-mode=DELETE
 spring.modulith.events.republish-outstanding-events-on-restart=true
 ```
 
-Spring Modulith intercepte chaque appel à `publishEvent()` et insère une ligne par listener transactionnel dans la table `event_publication` au sein de la transaction initiale. Si le listener s'exécute avec succès, l'entrée est supprimée (mode **`DELETE`**). Si le listener échoue ou si l'application crashe, l'entrée reste en base et sera rejouée au redémarrage de Petclinic. Cette garantie _at-least-once delivery_ fonctionne sans infrastructure externe : pas besoin de Kafka, de RabbitMQ ni de quelconque broker de messages. Un simple SGBD relationnel suffit.
+Spring Modulith intercepte chaque appel à `publishEvent()` et insère une ligne par listener transactionnel dans la table `event_publication` au sein de la transaction initiale. Si le listener s'exécute avec succès, l'entrée est supprimée (mode **`DELETE`**). Si le listener échoue ou si l'application crashe, l'entrée reste en base et sera rejouée au redémarrage de Petclinic. Cette garantie _at-least-once delivery_ fonctionne sans infrastructure externe : pas besoin de Kafka, de RabbitMQ ni d'un quelconque broker de messages. Un simple SGBD relationnel suffit.
 
 ### Étape 8 - Moments : les événements temporels
 
@@ -447,7 +447,7 @@ void writeDocumentation() {
 L'appel à `writeDocumentation()` produit dans le répertoire `target/spring-modulith-docs/` :
 
 1. Des **diagrammes C4 au format PlantUML** (_.puml_) représentant les relations entre modules
-1. Des **"modules Canvas" au format AsciiDoc** (_.adoc_) listant pour chaque module : les beans Spring exposés (non visible sur Petclinic) ainsi que les événements publiés et écoutés
+1. Des **"modules Canvas" au format AsciiDoc** (_.adoc_) listant pour chaque module : les beans Spring exposés (non visibles sur Petclinic) ainsi que les événements publiés et écoutés
 1. Un **document de synthèse** (_all-docs.adoc_) agrégeant l'ensemble des diagrammes et canvas
 
 Exemple de rendu du fichier `module-vet.puml` :
