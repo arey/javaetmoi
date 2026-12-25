@@ -46,7 +46,7 @@ This fix must now be carried over to the develop branch. In the meantime, 2 comm
 
 A first solution is to **cherry-pick** the `Fix spelling` commit.
 As a reminder, cherry-pick lets you carry over the differences between branches commit by commit.
-The risk is to forget a commit. And this solution can become laborious if many commits separate the 2 branches.
+The risk is forgetting a commit. And this solution can become laborious if many commits separate the 2 branches.
 
 A second solution is to **merge** the `release/1.0.x` branch into the develop branch.
 The conflict on the `pom.xml` version number mentioned in the introduction then appears:

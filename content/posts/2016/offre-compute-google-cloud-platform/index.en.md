@@ -9,7 +9,7 @@ featureImage: Didier-Girard-à-la-formation-Google.jpg
 featureImageAlt: "Didier Girard at the Google training course"
 usePageBundles: true
 summary: |-
-  I had the opportunity to attend a discovery day on Google's **Cloud** platform.
+  I had the opportunity to attend an introductory day on Google's **Cloud** platform.
   Held at Google's Paris offices, this one-day training course was led by **Didier Girard**, Google Developer Expert and Deputy CEO of Sfeir.
   It was a chance to discover the diversity of the services offered by the **Google Cloud Platform** and to compare them with the better-publicized ones
   from other web giants such as Amazon (AWS) and Microsoft (Azure).
@@ -34,7 +34,7 @@ title: The Google Cloud Platform Compute offering
 url: 2016/07/google-cloud-platform-compute-offering/
 
 ---
-I had the opportunity to attend a discovery day on Google's **Cloud** platform.
+I had the opportunity to attend an introductory day on Google's **Cloud** platform.
 Held at Google's Paris offices, this one-day training course was led by **Didier Girard**, Google Developer Expert and Deputy CEO of Sfeir.
 It was a chance to discover the diversity of the services offered by the **Google Cloud Platform** and to compare them with the better-publicized ones
 from other web giants such as Amazon (AWS) and Microsoft (Azure).
@@ -55,13 +55,13 @@ Although Docker put containerization technology in the spotlight 2 years ago, Go
 For example, Google App Engine has been based on **containers** since the beginning. Google does not use VMs.
 Google also has undeniable expertise in managing containers at scale.
 In its data centers, 2 billion containers are stopped and started every week.
-Known internally as [Borg](https://www.quora.com/What-is-Borg-at-Google), its container orchestration system
-has in fact been open sourced by Google: [**Kubernetes**](http://kubernetes.io/).
+Drawing on its internal system, [Borg](https://www.quora.com/What-is-Borg-at-Google), Google has in fact open sourced
+the [**Kubernetes**](http://kubernetes.io/) container orchestration system.
 
 Google's technical infrastructure is one of the most powerful in the world. It rests on 3 pillars:
 
 1. **Data Center**: among Cloud providers, Google does not have the most data centers. But it is going to drastically step up their construction.
-   In 2016, Google will build some in 12 new countries. A data center is planned in France for 2018.
+   By the end of 2017, Google will open more than 10 new regions. A data center is planned in France for 2018.
    Since 2015, the 2 infrastructures, internal and external, have been converging.
    So your application deployed on Google's Cloud will run on the same machines as, for example, Google Docs.
    Only Gmail will keep running on an internal infrastructure.
@@ -130,7 +130,7 @@ Container Engine is, in a way, the managed version of **Kubernetes**.
 Using Container Engine requires knowing the following architecture concepts:
 
 - **Container**: the basic unit
-- **Pod**: a coherent set of containers. This is what you manipulate with Kubernetes. A pod is not public.
+- **Pod**: a coherent set of containers. This is what you work with in Kubernetes. A pod is not public.
   You can expose it through a service (mapping a port to a pod).
 - **Node**: a Google Compute Engine instance
 - **Master**: supervises the operation of the nodes
@@ -140,13 +140,13 @@ Note that Google lets you host **private Docker images** through its **Google Co
 
 ## Google Compute
 
-**Google Compute** is Google's **IaaS** (bare-metal) solution. Machines are made to measure:
+**Google Compute** is Google's **IaaS** (virtual machines) solution. Machines are custom-built:
 
 - CPU
 - Boot image, either preinstalled (Ubuntu, Windows ...) or customized
 - Preemptible or not: Google can take it back from you at any time in exchange for a better price.
 - Disk size (64 TB max) and type: Standard, SSD, local SSD
-- Deletion or not of the disk at boot. This feature was used during a demo to create an image of the disk with an Apache server installed
+- Deletion or not of the boot disk along with the instance. This feature was used during a demo to create an image of the disk with an Apache server installed
 - Disk shareable between several machines
 
 There are many features:

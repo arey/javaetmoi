@@ -52,11 +52,11 @@ Bien que la technologie de conteneurisation ait été placée sur le devant de l
 À titre d’exemple, Google App Engine est basée sur des **containers** depuis son début. Google n’utilise pas de VM.
 Google a également une expertise indéniable dans la gestion à grande échelle de containers.
 Dans ses Data Centers, chaque semaine, 2 milliards de containers sont arrêtés et démarrés.
-Connu en interne sous le nom de [Borg](https://www.quora.com/What-is-Borg-at-Google), Google a d’ailleurs open sourcé son système d’orchestration de containers [**Kubernetes**](http://kubernetes.io/).
+S’inspirant de son système interne [Borg](https://www.quora.com/What-is-Borg-at-Google), Google a d’ailleurs open sourcé le système d’orchestration de containers [**Kubernetes**](http://kubernetes.io/).
 
 L’infrastructure technique de Google est l’une des plus puissantes au monde. Elle repose sur 3 piliers :
 
-1. **Data Center**: parmi les Cloud Providers, Google n’a pas le plus de Data Centers. Mais il va drastiquement augmenter leur création. En 2016, Google va en construire dans 12 nouveaux pays. Un Data Center est prévu en France pour 2018. Depuis 2015, les 2 infrastructures internes et externes convergent. Ainsi, votre application déployée sur le Cloud de Google s’exécutera sur les mêmes machines que, par exemple, Google Docs. Seul Gmail continuera à fonctionner sur une infra interne.
+1. **Data Center**: parmi les Cloud Providers, Google n’a pas le plus de Data Centers. Mais il va drastiquement augmenter leur création. D’ici fin 2017, Google va ouvrir plus de 10 nouvelles régions. Un Data Center est prévu en France pour 2018. Depuis 2015, les 2 infrastructures internes et externes convergent. Ainsi, votre application déployée sur le Cloud de Google s’exécutera sur les mêmes machines que, par exemple, Google Docs. Seul Gmail continuera à fonctionner sur une infra interne.
 2. **Backbone**: depuis 2008, Google cofinance le déploiement du réseau Internet sur la planète. Tous les Data Centers de Google sont reliés par fibre optique.
 3. **Edge Caching**: pour ses services, Google a besoin de nombreux « points de présence ». Des systèmes de cache sont mis en place sur les points de présence (il s’agit de CDN). Ce cache est mis à disposition gratuitement sur App Engine et Compute Engine.
 
@@ -111,13 +111,13 @@ L’utilisation de Container Engine demande comme prérequis de connaître les c
 
 ## Google Compute
 
- **Google Compute** est la solution **IaaS** (bare-metal) de Google. La création d’une machine se fait sur mesure :
+ **Google Compute** est la solution **IaaS** (machines virtuelles) de Google. La création d’une machine se fait sur mesure :
 
 - CPU
 - Image de Boot avec une image préinstallée (Ubuntu, Windows ...) ou personnalisée
 - Préemptible ou non : Google peut vous la reprendre à tout moment en échange d’un meilleur tarif.
 - Taille du disque (max de 64 To) et type : Standard, SSD, local SSD
-- Suppression ou non du disque au boot. Cette fonctionnalité a été utilisée au cours d’une démo pour créer une image du disque avec un serveur Apache installé
+- Suppression ou non du disque de boot avec l’instance. Cette fonctionnalité a été utilisée au cours d’une démo pour créer une image du disque avec un serveur Apache installé
 - Disque partageable entre plusieurs machines
 
 Les fonctionnalités sont nombreuses :

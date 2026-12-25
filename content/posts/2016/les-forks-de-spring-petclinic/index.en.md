@@ -84,11 +84,11 @@ Taking over the reins, Dave Syer immediately left their mark on the
 
 This last **architecture change** is the most striking one. What a break from 15 years of Controller -> Service -> DAO layering!
 To avoid circular dependencies between Java packages, the object design is, in a way, denormalized.
-The [`Visit`](https://github.com/spring-projects/spring-petclinic/blob/master/src/main/java/org/springframework/samples/petclinic/visit/Visit.java) class
+The [`Visit`](https://github.com/spring-projects/spring-petclinic/blob/0f840cd50bdff41206dd6f3ae8aebdbb09bac8b3/src/main/java/org/springframework/samples/petclinic/visit/Visit.java) class
 no longer references the `Pet` class, but only its identifier.
 
 Maintained by the **Pivotal** team, this **"canonical" version of Spring Petclinic** is the one from which forks can be created.
-Finally, note that it is the **Spring Boot** version that is put forward.
+Finally, note that it is the **Spring Boot** version that is being promoted.
 This implies that, in most cases, a new Spring application should start with Spring Boot.
 
 ## Spring Framework Petclinic
@@ -115,12 +115,12 @@ to the most interesting configuration files and Java classes.
 ## Spring Petclinic AngularJS
 
 The [spring-petclinic/spring-petclinic-angular1](https://github.com/spring-petclinic/spring-petclinic-angular1) fork was created
-from the angular branch of the reference application, just before that branch was deleted.
+from the angularjs branch of the reference application, just before that branch was deleted.
 [Liu Dapeng](https://www.verydapeng.com/), Michael Isvy and I are its main contributors.
 
-The main interest of this fork is to provide a **full JavaScript front end**.
+The main benefit of this fork is that it provides a **full JavaScript front end**.
 The **Angular JS 1.5** code talks to the backend through a **REST API** powered by Spring MVC.
-Its secondary interest is to prove that the JavaScript and Java worlds can coexist perfectly well.
+Its secondary benefit is proving that the JavaScript and Java worlds can coexist perfectly well.
 Downloading and running the **gulp**, **bower**, **npm** and **node** front-end tools is driven by Maven
 with the help of the [frontend-maven-plugin](https://github.com/eirslett/frontend-maven-plugin).
 
@@ -140,7 +140,7 @@ then run the build phase with Gulp (see `gulpfile.js`).
 The target/dist directory built by Gulp and the JS libraries are finally packaged by Maven as a webjar.
 Note that Gulp is configured to generate CSS from Petclinic's LESS files and to minify JS and CSS.
 The AngularJS code is centralized in the
-[spring-petclinic-client/src/scripts/.](https://github.com/spring-petclinic/spring-petclinic-angular1/tree/master/spring-petclinic-client/src/scripts) directory.
+[spring-petclinic-client/src/scripts/](https://github.com/spring-petclinic/spring-petclinic-angular1/tree/master/spring-petclinic-client/src/scripts) directory.
 The Angular application is bootstrapped in the
 [`app.js`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/app.js) file.
 The external `ui-router` module is responsible for navigation between views. Every view is organized along the same lines.
@@ -152,7 +152,7 @@ As an example, here is the one listing the veterinarians:
    definition of the `VetListController` controller, in charge of making a REST call to retrieve the JSON object representing the list of veterinarians.
 1. [`vet-list.js`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/vet-list/vet-list.js):
    `ui-router` configuration linking the /vets URL to the `vet-list` template
-1. [`vet-list.template.js`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/vet-list/vet-list.template.html):
+1. [`vet-list.template.html`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/vet-list/vet-list.template.html):
    HTML template containing Angular directives
 
 Spring Petclinic AngularJS also demonstrates the use of **DevTools**.
@@ -171,7 +171,7 @@ In your IDE, add the option below to the JVM startup options: `-Dspring.profiles
 
 The [spring-petclinic/spring-petclinic-reactjs](https://github.com/spring-petclinic/spring-petclinic-reactjs) project is the 2nd port
 of the Spring Petclinic application to a **full JavaScript front end** of the **SPA** (Single Page Application) kind,
-based here on [ReactJS](https://facebook.github.io/react/) (a JavaScript MVC framework developed by Facebook)
+based here on [ReactJS](https://facebook.github.io/react/) (a JavaScript UI library developed by Facebook)
 and [TypeScript](https://www.typescriptlang.org/) (a superset of ES6 developed by Microsoft).
 This fork was developed by [Nils Hartmann](http://nilshartmann.net/), co-author of a [book in German about React](https://reactbuch.de/)
 and a Spring Boot pro. Nils started from the Spring Boot version of Spring Petclinic.
@@ -184,7 +184,7 @@ Besides the TypeScript (TS) code and the static resources, you will find the con
 
 - **NPM** pulls the dependencies
 - **Webpack** makes it possible to modularize the JavaScript code
-- During development, **Babel** transpiles the TS code to JS on the fly
+- During development, **TypeScript** then **Babel** transpile the TS code to JS on the fly
 - **TSlint** is used to check the quality of the TS code
 - TS definitions are downloaded with **Typings**
 
@@ -197,10 +197,10 @@ Most of the application code is thus found in the
 [`client/src/components`](https://github.com/spring-petclinic/spring-petclinic-reactjs/tree/master/client/src/components) directory dedicated to components.
 
 The **server** part is close to the AngularJS one. The only major difference: the **data** sent by the client is **validated**. See the
-[`InvalidRequestException`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/master/src/main/java/org/springframework/samples/petclinic/web/api/InvalidRequestException.java),
-[`ApiExceptionHandler`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/master/src/main/java/org/springframework/samples/petclinic/web/api/ApiExceptionHandler.java),
-[`ErrorResource`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/master/src/main/java/org/springframework/samples/petclinic/web/api/ErrorResource.java)
-and [`FieldErrorResource`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/master/src/main/java/org/springframework/samples/petclinic/web/api/FieldErrorResource.java) classes.
+[`InvalidRequestException`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/e60a64dc344bda1dd6e63aaed4bff68dffb08231/src/main/java/org/springframework/samples/petclinic/web/api/InvalidRequestException.java),
+[`ApiExceptionHandler`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/e60a64dc344bda1dd6e63aaed4bff68dffb08231/src/main/java/org/springframework/samples/petclinic/web/api/ApiExceptionHandler.java),
+[`ErrorResource`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/e60a64dc344bda1dd6e63aaed4bff68dffb08231/src/main/java/org/springframework/samples/petclinic/web/api/ErrorResource.java)
+and [`FieldErrorResource`](https://github.com/spring-petclinic/spring-petclinic-reactjs/blob/e60a64dc344bda1dd6e63aaed4bff68dffb08231/src/main/java/org/springframework/samples/petclinic/web/api/FieldErrorResource.java) classes.
 Being well designed, this validation layer could be carried over to the AngularJS version
 (see [issue 7](https://github.com/spring-petclinic/spring-petclinic-angular1/issues/7)).
 
@@ -210,7 +210,7 @@ Founded by Maciej Szarliński, the **microservices** version of Spring Petclinic
 [spring-petclinic/spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices).
 A large number of modules from the **Spring Cloud** stack are put to work in it.
 
-This fork of the AngularJS version of Spring Petclinic has been broken down into **3 functional microservices**: **customers**, **vets** and **visits**.
+This fork of the AngularJS version of Spring Petclinic has been broken down into **3 business microservices**: **customers**, **vets** and **visits**.
 Being autonomous, these microservices do not communicate with each other. At startup, they fetch their configuration from the **config server**
 ([`spring-petclinic-config-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-config-server) module).
 By default, the config server retrieves the configuration from the
@@ -221,7 +221,7 @@ The 3 microservices register with the **service registry**
 ([`spring-petclinic-discovery-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-discovery-server) module)
 based on **Eureka**. They can thus be accessed by their service name
 (e.g. [http://customers-service/owners/{ownerId}](http://customers-service/owners/%7BownerId%7D)). Their name is set in the
-[`bootstrap.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-customers-service/src/main/resources/bootstrap.yml) file,
+[`bootstrap.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/d64a46b301b9d31ccceeba9504d741bd0bb8a88f/spring-petclinic-customers-service/src/main/resources/bootstrap.yml) file,
 alongside the config server URL.
 
 The Angular front end does not call the 3 microservices directly. It goes through an **API Gateway** whose routing mechanism is provided by **Zuul**
@@ -245,11 +245,11 @@ The table below lists the different versions of Spring Petclinic that are, in my
 
 | **Name** | **Description** |
 | --- | --- |
-| **[Spring Petclinic](https://github.com/spring-petclinic)** | Reference version of Spring Petclinic. Implemented with Spring Boot and Thymeleaf. |
+| **[Spring Petclinic](https://github.com/spring-projects/spring-petclinic)** | Reference version of Spring Petclinic. Implemented with Spring Boot and Thymeleaf. |
 | **[Spring Framework Petclinic](https://github.com/spring-petclinic/spring-framework-petclinic)** | XML and Java configuration of Spring Framework. Front end implemented in JSP. 3 persistence technologies: JDBC, JPA and Spring Data JPA. |
 | [**Spring Petclinic AngularJS**](https://github.com/spring-petclinic/spring-petclinic-angular1) | Angular 1 front end embedded in a webjar. Use of DevTools. |
 | **[Spring Petclinic ReactJS](https://github.com/spring-petclinic/spring-petclinic-reactjs)** | ReactJS front end served by a NodeJS server and calling the REST API of the backend implemented in Spring Boot. |
-| [**Spring Petclinic Microservices**](spring-petclinic-microservices) | Distributed version of Spring Petclinic implemented with Spring Cloud: Spring Config server, service registry with Eureka, log management with Zipkin and Sleuth, API Gateway with Zuul, Docker compose... |
+| [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices) | Distributed version of Spring Petclinic implemented with Spring Cloud: Spring Config server, service registry with Eureka, log management with Zipkin and Sleuth, API Gateway with Zuul, Docker compose... |
 
 ## Conclusion
 
@@ -261,7 +261,7 @@ and a more legacy version that does not use Spring Boot but XML or Java configur
 The Spring Petclinic organization is eager to grow, either with a new fork
 (e.g. on [Angular 2](https://github.com/spring-petclinic/spring-petclinic-angular1/issues/6)) or through contributions to the existing ones.
 Anyone interested can ask to join via the
-[Spring Petclinic Organization](https://github.com/spring-projects/spring-petclinic/issues/203) issue. So: to your keyboards!!
+[Spring Petclinic Organization](https://github.com/spring-projects/spring-petclinic/issues/203) issue. So: get coding!!
 
 Resources:
 

@@ -49,7 +49,7 @@ La solution que j’ai finalement retenue n’est pas basée sur le mécanisme p
 Disponible sur la plateforme `spring.io`, le guide [Starting Guide Spring Boot With Docker](https://spring.io/guides/gs/spring-boot-docker/) explique pas à pas comment créer une image Docker d’une application Spring Boot.
 
 Sur Petclinic, la configuration du `docker-maven-plugin` a été adaptée afin de faciliter la publication de l’image sur Docker Hub.
-Voici un extrait du [pom.xml](https://github.com/spring-projects/spring-petclinic/blob/angularjs/pom.xml) du module `springboot-petclinic-server` :
+Voici un extrait du [pom.xml](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/f715431541c88bc548798bce0bbb5b677d68483c/springboot-petclinic-server/pom.xml) du module `springboot-petclinic-server` :
 
 ```xhtml
 <plugin>
@@ -115,7 +115,7 @@ Pour être opérationnelle, l’image Docker de SpringBoot Petclinic nécessite 
 
 L’ [image Docker basée sur OpenJDK](https://hub.docker.com/_/openjdk/) couvre les 2 premiers besoins. La version basée sur le projet [Alpine Linux](https://alpinelinux.org/) permet d’utiliser une image de base très réduite (environ 5 Mo).
 
-Au final, voici le [Dockerfile](https://github.com/spring-petclinic/spring-petclinic-angularjs/blob/master/springboot-petclinic-server/src/main/docker/Dockerfile) de SpringBoot Petclinic :
+Au final, voici le [Dockerfile](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/f715431541c88bc548798bce0bbb5b677d68483c/springboot-petclinic-server/src/main/docker/Dockerfile) de SpringBoot Petclinic :
 
 ```sh
 FROM openjdk:alpine
@@ -134,7 +134,7 @@ Pointue, l’utilisation du répertoire `/tmp`, du `touch` et du `urandom` est d
 
 La construction de l’image Docker passe par **une unique commande Maven** :
 
-```xhtml
+```sh
 mvn docker:build
 ```
 
@@ -145,7 +145,7 @@ Au préalable, il est nécessaire de **démarrer Docker**. Dans le cas contraire
 nov. 04, 2016 8:47:21 AM org.apache.http.impl.execchain.RetryExec execute
 INFOS: I/O exception (java.io.IOException) caught when processing request to {}->unix://localhost:80: No such file or directory
 …
-ERROR] Failed to execute goal com.spotify:docker-maven-plugin:0.4.13:build (default-cli) on project springboot-petclinic-server: Exception caught: java.util.concurrent.ExecutionException: com.spotify.docker.client.shaded.javax.ws.rs.ProcessingException: java.io.IOException: No such file or directory
+[ERROR] Failed to execute goal com.spotify:docker-maven-plugin:0.4.13:build (default-cli) on project springboot-petclinic-server: Exception caught: java.util.concurrent.ExecutionException: com.spotify.docker.client.shaded.javax.ws.rs.ProcessingException: java.io.IOException: No such file or directory
 ```
 
 Techniquement, le plugin Maven dialogue avec Docker par l’intermédiaire d’un [client Java Docker](https://github.com/spotify/docker-client) également développé par Spotify. Les échanges se font en REST / JSON.
@@ -154,8 +154,8 @@ Une fois la commande `mvn docker:build` exécutée, les étapes de construction 
 
 ```sh
 [INFO] --- docker-maven-plugin:0.4.13:build (default-cli) @ springboot-petclinic-server ---
-[INFO] Copying /Users/arey/dev/github/spring-petclinic /springboot-petclinic-server/target/petclinic.jar -> /Users/arey/dev/github/spring-petclinic/springboot-petclinic-server/target/docker/petclinic.jar
-[INFO] Copying src/main/docker/Dockerfile -> /Users/arey/dev/ github/spring-petclinic /springboot-petclinic-server/target/docker/Dockerfile
+[INFO] Copying /Users/arey/dev/github/spring-petclinic/springboot-petclinic-server/target/petclinic.jar -> /Users/arey/dev/github/spring-petclinic/springboot-petclinic-server/target/docker/petclinic.jar
+[INFO] Copying src/main/docker/Dockerfile -> /Users/arey/dev/github/spring-petclinic/springboot-petclinic-server/target/docker/Dockerfile
 [INFO] Building image arey/springboot-petclinic
 Step 1 : FROM openjdk:alpine
  ---> f1da3c7976d0
@@ -187,9 +187,8 @@ L'**image Docker arey/springboot-petclinic** est construite et est disponible lo
 Pour tester par vous-même la création de l’image Docker de Spring Boot Petclinic, exécuter les commandes suivantes :
 
 ```sh
-git clone https://github.com/spring-projects/spring-petclinic
-cd spring-petclinic
-git checkout angularjs
+git clone https://github.com/spring-petclinic/spring-petclinic-angular1
+cd spring-petclinic-angular1
 mvn clean install
 cd spring-petclinic-server
 mvn docker:build
@@ -214,7 +213,7 @@ docker run -e "SPRING_PROFILES_ACTIVE=prod" -p 8080:8080 -t --name springboot-pe
 
 L’application web est alors disponible sur l’URL http://DOCKER\_HOST:8080/
 
-Le profile Spring de prod permet d’activer la mise en cache et le versioning des ressources statiques (cf. [`application-prod.properties`](https://github.com/spring-petclinic/spring-petclinic-angularjs/blob/master/springboot-petclinic-server/src/main/resources/application-prod.properties)).
+Le profile Spring de prod permet d’activer la mise en cache et le versioning des ressources statiques (cf. [`application-prod.properties`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/f715431541c88bc548798bce0bbb5b677d68483c/springboot-petclinic-server/src/main/resources/application-prod.properties)).
 
 Pour arrêter le conteneur, utiliser la commande :
 

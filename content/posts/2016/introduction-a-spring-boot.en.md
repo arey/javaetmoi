@@ -5,7 +5,7 @@ categories:
 date: "2016-10-05T16:06:55+00:00"
 thumbnail: logo/logo-spring-boot.webp
 summary: |-
-  In [my previous article on Spring Boot](http://javaetmoi.com/2016/08/migrer-vers-spring-boot/), I detailed the migration path
+  In [my previous article on Spring Boot](http://javaetmoi.com/en/2016/08/migrating-to-spring-boot/), I detailed the migration path
   of the [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) demo application to Spring Boot.
   Today, let's look at the fundamentals: **what is Spring Boot? And how does it work?** You will find some answers in the following presentation.
   In it, I describe the main principles of Spring Boot. Then I try to demystify **how auto-configuration works**.
@@ -18,7 +18,7 @@ title: Introduction to Spring Boot
 url: 2016/10/introduction-to-spring-boot/
 
 ---
-In [my previous article on Spring Boot](/2016/08/migrer-vers-spring-boot/), I detailed the migration path
+In [my previous article on Spring Boot](/en/2016/08/migrating-to-spring-boot/), I detailed the migration path
 of the [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) demo application to Spring Boot.
 Today, let's look at the fundamentals: **what is Spring Boot? And how does it work?** You will find some answers in the following presentation.
 In it, I describe the main principles of Spring Boot. Then I try to demystify **how auto-configuration works**.

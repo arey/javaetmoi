@@ -95,7 +95,7 @@ pom.xml merge=pommerge
 
 Remarque : alternativement, on peut également ajouter cette ligne dans le fichier `.gitattributes` situé dans le répertoire racine du repo Git. Tous les développeurs de l'application en profitent alors.
 
-On relance la commande de merge. Cette fois-ci, le script détecte un conflit sur le numéro de version du `pom.xml` et décide de garder celui de la branche courante, à savoir `1.1.0-SNAPHSOT` :
+On relance la commande de merge. Cette fois-ci, le script détecte un conflit sur le numéro de version du `pom.xml` et décide de garder celui de la branche courante, à savoir `1.1.0-SNAPSHOT` :
 
 ```sh
 git merge release/1.0.x

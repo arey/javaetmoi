@@ -31,7 +31,7 @@ Récemment, nous avons mis à disposition une branche basée sur **Spring Boot 1
 
 ## Stack technique existante
 
-Techniquement, la [branche master](https://github.com/spring-projects/spring-petclinic/) à partir de laquelle a été créée la [**branche springboot**](https://github.com/spring-projects/spring-petclinic/tree/springboot) est relativement à jour. Elle s’appuie sur le BOM 2.0.7 de la plateforme [spring.io](https://spring.io/).
+Techniquement, la [branche master](https://github.com/spring-projects/spring-petclinic/tree/e5254156eca3a8461fa758f17dc5fae27e738ab5) à partir de laquelle a été créée la [**branche springboot**](https://github.com/spring-projects/spring-petclinic/tree/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2) est relativement à jour. Elle s’appuie sur le BOM 2.0.7 de la plateforme [spring.io](https://spring.io/).
 Spring MVC 4.2, JSP, Dandelion, jQuery 2 et Bootstrap 3.3 sont utilisés pour la couche de présentation.
 La couche de persistance propose 3 implémentations différentes : Spring Data JPA 1.9, JPA/Hibernate 4.3 et JDBC. Un profil Spring permet de choisir quelle implémentation utiliser au démarrage de l’application.
 
@@ -52,7 +52,7 @@ Non pris en compte par Spring Data JPA, l’aspect [`CallMonitoringAspect`](http
 
 ## Configuration Maven
 
-La migration vers Spring Boot a simplifié le [`pom.xml`](https://github.com/spring-projects/spring-petclinic/blob/springboot/pom.xml) qui est passé de 461 à 357 lignes XML.
+La migration vers Spring Boot a simplifié le [`pom.xml`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/pom.xml) qui est passé de 461 à 357 lignes XML.
 Voici les changements apportés :
 
 1. Ajout d’un POM Parent : `org.springframework.boot:spring-boot-starter-parent`
@@ -70,15 +70,15 @@ La configuration Spring Boot est écrite en Java : 76 lignes de code Java sont v
 
 Voici le détail des changements :
 
-1. Création d’une classe principale [`PetClinicApplication`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) implémentant la classe abstraite `SpringBootServletInitializer` et annotée avec l’annotation `@SpringBootApplication`
-1. Centralisation de la configuration de la servlet et des filtres Dandelion dans la classe de configuration [`DandelionConfig`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/java/org/springframework/samples/petclinic/config/DandelionConfig.java)
-1. Introduction de la classe de configuration [`CacheConfig`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/java/org/springframework/samples/petclinic/config/CacheConfig.java) permettant de n’activer ehcache qu’en production
+1. Création d’une classe principale [`PetClinicApplication`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) étendant la classe abstraite `SpringBootServletInitializer` et annotée avec l’annotation `@SpringBootApplication`
+1. Centralisation de la configuration de la servlet et des filtres Dandelion dans la classe de configuration [`DandelionConfig`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/java/org/springframework/samples/petclinic/config/DandelionConfig.java)
+1. Introduction de la classe de configuration [`CacheConfig`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/java/org/springframework/samples/petclinic/config/CacheConfig.java) permettant de n’activer ehcache qu’en production
 1. Suppression du `web.xml`
 1. Suppression de 5 fichiers de configuration Spring
 
 ## Paramétrage
 
-Initialement réparti dans différents fichiers, le paramétrage applicatif a été centralisé dans le fichier [`application.properties`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/resources/application.properties).
+Initialement réparti dans différents fichiers, le paramétrage applicatif a été centralisé dans le fichier [`application.properties`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/resources/application.properties).
 Les fichiers `data-access.properties` et `logback.xml` ont été supprimés.
 Par convention, le fichier de configuration `ehcache.xml` a été déplacé à la racine du classpath.
 
@@ -92,20 +92,20 @@ Nul besoin désormais de faire appel explicitement à la méthode `Mockito::mock
 
 En fonction de la couche applicative à laquelle la classe testée appartient, la configuration Spring du test associé peut être auto-détectée.
 Ainsi, pour la couche web Spring MVC, l’annotation `@WebMvcTest` détecte tous les beans annotés avec `@Controller`, `@ControllerAdvice` et `@JsonComponent` puis configure l’instance de `MockMvc`.
-La classe de test [`OwnerControllerTests`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/test/java/org/springframework/samples/petclinic/web/OwnerControllerTests.java) la montre en action.
+La classe de test [`OwnerControllerTests`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/test/java/org/springframework/samples/petclinic/web/OwnerControllerTests.java) la montre en action.
 
 ## Autres changements
 
 D’autres changements mineurs ont été nécessaires :
 
-- Le contrôleur Spring MVC [`WelcomeController`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/java/org/springframework/samples/petclinic/web/WelcomeController.java) a été ajouté. Il a pour rôle d’afficher la page d’accueil de l’application.
-- Le [`PetTypeFormatter`](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java) s’est vu transformé en bean Spring (ajout de l’annotation `@Component`).
-- Le fichier [**txt**](https://github.com/spring-projects/spring-petclinic/blob/springboot/src/main/resources/banner.txt) a été ajouté afin de personnaliser le logo Ascii-art affiché lors du démarrage de l’application.
+- Le contrôleur Spring MVC [`WelcomeController`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/java/org/springframework/samples/petclinic/web/WelcomeController.java) a été ajouté. Il a pour rôle d’afficher la page d’accueil de l’application.
+- Le [`PetTypeFormatter`](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/java/org/springframework/samples/petclinic/web/PetTypeFormatter.java) s’est vu transformé en bean Spring (ajout de l’annotation `@Component`).
+- Le fichier [**`banner.txt`**](https://github.com/spring-projects/spring-petclinic/blob/864580702f8ef4d2cdfd7fe4497fb8c9e86018d2/src/main/resources/banner.txt) a été ajouté afin de personnaliser le logo Ascii-art affiché lors du démarrage de l’application.
 - Suite à un problème avec Dandelion, les inclusions de JSP ont été remplacées par des tags JSP.
 
 ## Conclusion
 
 Le portage vers Spring Boot n’aura demandé que quelques heures de développement.
 Au final, la configuration Spring est simplifiée à l’extrême. Et mis à part la configuration Maven, Petclinic ne contient plus une seule ligne de XML.
-En bonus, l’application s’est automatiquement vu enrichie d’une API de management accessible à la fois en REST et en JMX.
+En bonus, l’application s’est automatiquement vue enrichie d’une API de management accessible à la fois en REST et en JMX.
 Petclinic est packagé sous forme de war auto-exécutable. Une limitation du support des pages JSP par Spring Boot fait qu’il n’est pas (encore ?) possible de le jarjariser.
