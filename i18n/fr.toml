@@ -1,6 +1,4 @@
 # Textes propres au blog (complète le fichier i18n/fr.toml du thème)
-[blog_language_menu]
-other = "Changer de langue"
 [blog_home_title]
 other = "Blog Java, Spring & Architecture par Antoine Rey"
 [blog_home]

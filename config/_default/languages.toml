@@ -5,6 +5,7 @@ weight = 1
 
 [fr.params]
 readInLanguage = "Lire cet article en français"
+browseInLanguage = "Voir le blog en français"
 
 [en]
 label = "English"
@@ -17,6 +18,7 @@ home = ["HTML", "RSS", "JSON"]
 
 [en.params]
 readInLanguage = "Read this article in English"
+browseInLanguage = "Browse the blog in English"
 description = "Antoine Rey's blog: hands-on experience with Java, Spring Boot, Maven, software architecture and testing."
 introDescription = "Java & Spring craft developer. The art of coding changes, the passion remains."
 bannerTagline = "Java & Spring craft developer"
