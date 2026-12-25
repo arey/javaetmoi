@@ -7,7 +7,7 @@ usePageBundles: true
 date: "2017-11-22T07:40:41+00:00"
 toc: true
 summary: |-
-  To conclude [my previous post](http://javaetmoi.com/2017/09/migrez-application-java-spring-boot-vers-kotlin/), I suggested **migrating the
+  To conclude [my previous post](http://javaetmoi.com/en/2017/09/discover-kotlin-by-migrating-a-spring-boot-webapp/), I suggested **migrating the
   [Maven build](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/c66b152b83be2cdf8c28ca4e3e8869158b47a40b/pom.xml)
   of a Spring Boot 2 web application to a Gradle build based on the Kotlin language**.
   That is now done. But although Gradle now **favors** the **Kotlin** **DSL** over **Groovy**,
@@ -26,7 +26,7 @@ title: Gradle build in Kotlin for a Spring Boot webapp
 url: 2017/11/gradle-build-with-kotlin-dsl-for-a-spring-boot-webapp/
 
 ---
-[![Gradle logo:right](gradle-logo.png)](gradle-logo.png) To conclude [my previous post](/2017/09/migrez-application-java-spring-boot-vers-kotlin/), I suggested **migrating the
+[![Gradle logo:right](gradle-logo.png)](gradle-logo.png) To conclude [my previous post](/en/2017/09/discover-kotlin-by-migrating-a-spring-boot-webapp/), I suggested **migrating the
 [Maven build](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/c66b152b83be2cdf8c28ca4e3e8869158b47a40b/pom.xml)
 of a Spring Boot 2 web application to a Gradle build based on the Kotlin language**.
 That is now done. But although Gradle now **favors** the **Kotlin** **DSL** over **Groovy**,
@@ -124,8 +124,8 @@ dependencies {
 
 ## A few explanations
 
-The **Kotlin DSL for Gradle** has made declaring plugins easier by introducing the
-[`plugins {}` block](https://github.com/gradle/kotlin-dsl/blob/master/doc/getting-started/Configuring-Plugins.md).
+The **Kotlin DSL for Gradle** makes declaring plugins easier by relying on the
+[`plugins {}` block](https://github.com/gradle/kotlin-dsl/blob/v0.12.3/doc/getting-started/Configuring-Plugins.md).
 For example, the plugin that compiles the application's Kotlin source code is declared in this block.
 Because of [a JUnit 5 bug](https://github.com/junit-team/junit5/issues/768), the `junit-platform-gradle-plugin` plugin had to stay declared
 in the `buildscript {}` block. A workaround exists, but it does not work properly when plugins are pulled from several Maven repositories,
@@ -140,7 +140,7 @@ The Spring Boot plugin for Gradle, `org.springframework.boot`, plays a triple ro
 Let's dwell for a moment on dependency management. Working hand in hand with the
 [Dependency Management plugin](https://github.com/spring-gradle-plugins/dependency-management-plugin/) `io.spring.dependency-management`,
 the Spring Boot plugin saves you from declaring the version of the dependencies declared in the `dependencies {}` block;
-at least, those declared in the `spring-boot-starter-parent` Maven BOM that it imports.
+at least, those declared in the `spring-boot-dependencies` Maven BOM that it imports.
 
 Centralizing the versions that are not declared in the BOM is done with the `extra` property, declared as a Kotlin extension.
 It is a pity, though, that `extra` is not visible from the `plugins {}` block.

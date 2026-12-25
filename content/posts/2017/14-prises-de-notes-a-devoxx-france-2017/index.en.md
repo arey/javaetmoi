@@ -10,7 +10,7 @@ summary: |-
   The **videos of the talks** given at the **2017** edition of the **Devoxx France** conference are already available
   on the [Devoxx FR YouTube channel](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
   If you don't have time to watch them all, if you want to form an opinion before watching them,
-  or if you want to keep a written record of what you learned there, I am making freely available some of **my notes**. The notes are in French.
+  or if you want to keep a written record of what you learned there, I am making some of **my notes** freely available. The notes are in French.
   There is something for everyone: hardcore Java, frameworks with Spring, front end with Vue.js, containers with Docker Swarm mode,
   new development approaches with reactive programming, architecture patterns with microservices, CQRS and Event Sourcing,
   trendy legacy with logs, and Big Data with Elasticsearch.
@@ -33,7 +33,7 @@ url: 2017/04/14-sets-of-notes-from-devoxx-france-2017/
 The **videos of the talks** given at the **2017** edition of the **Devoxx France** conference are already available
 on the [Devoxx FR YouTube channel](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 If you don't have time to watch them all, if you want to form an opinion before watching them,
-or if you want to keep a written record of what you learned there, I am making freely available some of **my notes**. The notes are in French.
+or if you want to keep a written record of what you learned there, I am making some of **my notes** freely available. The notes are in French.
 There is something for everyone: hardcore Java, frameworks with Spring, front end with Vue.js, containers with Docker Swarm mode,
 new development approaches with reactive programming, architecture patterns with microservices, CQRS and Event Sourcing,
 trendy legacy with logs, and Big Data with Elasticsearch.

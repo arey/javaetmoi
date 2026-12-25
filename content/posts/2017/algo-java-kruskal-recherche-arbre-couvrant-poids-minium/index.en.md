@@ -12,10 +12,10 @@ summary: |-
   A practical application of Kruskal's algorithm is connecting all the computers of a local network with an optimal length of optical fiber.
 
   In this post, you will find a Java implementation of this algorithm.
-  It helped me solve the [Fibre Optique (optical fiber) problem set in the final of the Meilleur Dev de France 2017 contest](https://www.masterdevfrance.com/)
+  It helped me solve the [Fibre Optique (optical fiber) problem given in the final of the Meilleur Dev de France 2017 contest](https://www.masterdevfrance.com/)
   (Best Developer in France).
 
-  [![Minimum spanning tree](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)](300px-Minimum_spanning_tree.svg_.png)
+  [![Minimum spanning tree](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)
 tags:
   - algorithme
   - java
@@ -24,7 +24,7 @@ title: Java implementation of Kruskal's algorithm
 url: 2017/09/kruskal-algorithm-in-java-minimum-spanning-tree/
 
 ---
-[![Minimum spanning tree:left](300px-Minimum_spanning_tree.svg_.png)](300px-Minimum_spanning_tree.svg_.png)
+[![Minimum spanning tree:left](300px-Minimum_spanning_tree.svg_.png)](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)
 
 Part of the family of [graph theory algorithms](https://en.wikipedia.org/wiki/Category:Graph_algorithms "Category:Graph algorithms"),
 [Kruskal's algorithm](https://en.wikipedia.org/wiki/Kruskal%27s_algorithm) finds a minimum spanning tree.
@@ -32,7 +32,7 @@ Part of the family of [graph theory algorithms](https://en.wikipedia.org/wiki/Ca
 A practical application of Kruskal's algorithm is connecting all the computers of a local network with an optimal length of optical fiber.
 
 In this post, you will find a Java implementation of this algorithm.
-It helped me solve the [Fibre Optique (optical fiber) problem set in the final of the Meilleur Dev de France 2017 contest](https://www.isograd.com/FR/solutionconcours.php)
+It helped me solve the [Fibre Optique (optical fiber) problem given in the final of the Meilleur Dev de France 2017 contest](https://www.isograd.com/FR/solutionconcours.php)
 (Best Developer in France).
 
 ```java
@@ -72,7 +72,7 @@ public class KruskalAlgo {
             Edge edge = allEdges.get(i++);
             int id1 = edge.u.clusterId;
             int id2 = edge.v.clusterId;
-            // The edge is added to the compute if its 2 vertices do not belong to the same network
+            // The edge is added to the graph if its 2 vertices do not belong to the same network
             if (id1 != id2) {
                 graph.add(edge);
                 // Merges the vertices of the 2 networks that have just been connected

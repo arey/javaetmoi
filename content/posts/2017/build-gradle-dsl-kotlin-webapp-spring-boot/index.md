@@ -124,7 +124,7 @@ dependencies {
 
 ## Quelques explications
 
-Le **DSL Kotlin pour Gradle** a facilité la déclaration des plugins en introduisant le [bloc `plugins {}`](https://github.com/gradle/kotlin-dsl/blob/master/doc/getting-started/Configuring-Plugins.md). Par exemple, le plugin de compilation du code source Kotlin de l’application est déclaré dans ce bloc.
+Le **DSL Kotlin pour Gradle** facilite la déclaration des plugins en s’appuyant sur le [bloc `plugins {}`](https://github.com/gradle/kotlin-dsl/blob/v0.12.3/doc/getting-started/Configuring-Plugins.md). Par exemple, le plugin de compilation du code source Kotlin de l’application est déclaré dans ce bloc.
 Suite à [un bug JUnit 5](https://github.com/junit-team/junit5/issues/768), le plugin `junit-platform-gradle-plugin` a dû rester déclaré dans le bloc `buildscript {}`. Un contournement existe, mais il ne fonctionne pas correctement lorsque les plugins sont tirés de plusieurs repos Maven, ce qui est le cas du plugin `spring-boot-gradle-plugin` en version Milestone 2.0.0.M6 qui n’est pas encore publié dans Maven Central.
 
 Le plugin Spring Boot pour Gradle `org.springframework.boot` joue un triple rôle :
@@ -133,7 +133,7 @@ Le plugin Spring Boot pour Gradle `org.springframework.boot` joue un triple rôl
 1. L'**exécution** de la webapp via la ligne de commande `gradle bootRun`
 1. La **gestion des dépendances**
 
-Attardons-nous un moment sur la gestion des dépendances. Fonctionnant de concert avec le [plugin Dependency Management](https://github.com/spring-gradle-plugins/dependency-management-plugin/) `io.spring.dependency-management`, le plugin Spring Boot permet d’éviter de déclarer la version des dépendances déclarées dans le bloc `dependencies {}` ; du moins, celles déclarées dans le BOM Maven `spring-boot-starter-parent` qu’il importe.
+Attardons-nous un moment sur la gestion des dépendances. Fonctionnant de concert avec le [plugin Dependency Management](https://github.com/spring-gradle-plugins/dependency-management-plugin/) `io.spring.dependency-management`, le plugin Spring Boot permet d’éviter de déclarer la version des dépendances déclarées dans le bloc `dependencies {}` ; du moins, celles déclarées dans le BOM Maven `spring-boot-dependencies` qu’il importe.
 
 La centralisation des versions non déclarées dans le BOM passe par l’usage de la propriété `extra` déclarée sous forme d’extension Kotlin. Il est toutefois regrettable qu’`extra` ne soit pas visible du bloc `plugins {}`.
 

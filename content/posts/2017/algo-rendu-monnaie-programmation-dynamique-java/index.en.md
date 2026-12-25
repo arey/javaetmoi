@@ -9,7 +9,7 @@ summary: |-
   In this post, I felt like sharing with you my Java implementation of the very famous
   [change-making problem](https://en.wikipedia.org/wiki/Change-making_problem), which is stated as follows:
   given a coin system, how can you give a certain amount of change optimally, that is, with the minimum number of coins and bills?
-  For example, in the Euro system, the most optimal way to give 6 euros in change is one €5 bill and one €1 coin,
+  For example, in the euro system, the most optimal way to give 6 euros in change is one €5 bill and one €1 coin,
   even though other combinations exist (e.g. 3 x €2 or 6 x €1).
 
   With a non-canonical coin system, using a [greedy algorithm](https://en.wikipedia.org/wiki/Greedy_algorithm) will not necessarily give an optimal result.
@@ -28,7 +28,7 @@ url: 2017/07/change-making-problem-dynamic-programming-in-java/
 In this post, I felt like sharing with you my Java implementation of the very famous
 [change-making problem](https://en.wikipedia.org/wiki/Change-making_problem), which is stated as follows:
 given a coin system, how can you give a certain amount of change optimally, that is, with the minimum number of coins and bills?
-For example, in the Euro system, the most optimal way to give 6 euros in change is one €5 bill and one €1 coin,
+For example, in the euro system, the most optimal way to give 6 euros in change is one €5 bill and one €1 coin,
 even though other combinations exist (e.g. 3 x €2 or 6 x €1).
 
 With a non-canonical coin system, using a [greedy algorithm](https://en.wikipedia.org/wiki/Greedy_algorithm) will not necessarily give an optimal result.
@@ -48,7 +48,7 @@ import java.util.Map;
 public class AlgoRenduMonnaie {
 
     /**
-     * Coin system (example for the Euro: [1, 2, 5, 10, 20, 50, 100, 200, 500])
+     * Coin system (example for the euro: [1, 2, 5, 10, 20, 50, 100, 200, 500])
      */
     private long[] pieces;
 
@@ -79,7 +79,7 @@ public class AlgoRenduMonnaie {
      */
     public RenduMonnaie calculerRenduMonnaieOptimal(long montant) {
         initResultatsIntermediaires();
-        return calculeMonnaie(montant);
+        return montant == 0 ? new RenduMonnaie() : calculeMonnaie(montant);
     }
 
     /**
@@ -179,8 +179,9 @@ public class AlgoRenduMonnaie {
             long nouveauMontant = montant - pieces[indexPiece];
             resultatsIntermediaires.putIfAbsent(nouveauMontant, new HashMap<>());
             RenduMonnaie renduOptimal = resultatsIntermediaires.get(nouveauMontant).get(indexPiece);
-            if (renduOptimal == null) {
+            if (!resultatsIntermediaires.get(nouveauMontant).containsKey(indexPiece)) {
                 renduOptimal = calculeMonnaie(nouveauMontant);
+                resultatsIntermediaires.get(nouveauMontant).put(indexPiece, renduOptimal);
             }
             if (renduOptimal != null) {
                 if ((meilleurRendu == null) || (meilleurRendu.nbPieces() > renduOptimal.nbPieces())) {
@@ -198,12 +199,11 @@ public class AlgoRenduMonnaie {
 }
 ```
 
-The associated JUnit test validates various test cases and documents how to use it:
+The associated JUnit unit test validates various test cases and documents how to use it:
 
 ```java
 package com.javaetmoi.algo;
 
-import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -241,7 +241,6 @@ public class MonnaieTest {
     }
 
     @Test
-    @Ignore
     public void monnaie_1_2_5_10_20_50_100_200_500_montant_1989() {
         calculerMonnaie(new long[]{1, 2, 5, 10, 20, 50, 100, 200, 500}, 1989L, 11);
     }
@@ -268,8 +267,8 @@ public class MonnaieTest {
 }
 ```
 
-The denser the coin system and the higher the amount of change to give, the more likely the recursion is to cause call stack overflows
-(I invite you to try the test annotated with `@Ignore`).
+The higher the amount of change to give relative to the largest coin in the system, the more likely the recursion is to cause call stack overflows
+(I invite you to try an amount of 100,000 with the coin system `{1, 2}`).
 Switching to an iterative implementation would solve this problem.
 
 To make the problem more complex, we could take into account the number of coins available in the cash register and adapt the change given accordingly.

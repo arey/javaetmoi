@@ -12,11 +12,11 @@ parent_post_id: null
 post_id: "1699"
 post_views_count: "3581"
 summary: |-
-  Les **vidéos des présentations** données lors de l’édition **2017** de la conférence **Devoxx France** sont d’ores et déjà disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+  Les **vidéos des présentations** données lors de l’édition **2017** de la conférence **Devoxx France** sont d’ores et déjà disponibles sur la [chaîne Devoxx FR de YouTube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
   Si vous n’avez pas le temps de toutes les visionner, si vous souhaitez vous faire un avis avant de les regarder ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition quelques-unes de **mes notes**.
   Il y en a pour tous les goûts : du Java pur et dur, du framework avec Spring, du front avec Vue.js, des conteneurs avec Docker Swarm mode, des nouvelles approches de développement avec la programmation réactive, des patterns d’architecture avec les microservices, CQRS et l’Event-Sourcing, du legacy tendance avec les logs, et du Big Data avec Elasticsearch.
 
-  [![Couverture de l'article : 14 prises de notes à Devoxx France 2017](/2017/04/14-prises-de-notes-a-devoxx-france-2017/2017-04-14-prises-de-notes-à-Devoxx-France-2017.jpg)](2017-04-14-prises-de-notes-à-Devoxx-France-2017.jpg)
+  [![Couverture de l'article : 14 prises de notes à Devoxx France 2017](/2017/04/14-prises-de-notes-a-devoxx-france-2017/2017-04-14-prises-de-notes-à-Devoxx-France-2017.jpg)](/2017/04/14-prises-de-notes-a-devoxx-france-2017/2017-04-14-prises-de-notes-à-Devoxx-France-2017.jpg)
 tags:
   - cloud
   - cqrs
@@ -30,7 +30,7 @@ title: 14 prises de notes à Devoxx France 2017
 url: /2017/04/14-prises-de-notes-a-devoxx-france-2017/
 
 ---
-Les **vidéos des présentations** données lors de l’édition **2017** de la conférence **Devoxx France** sont d’ores et déjà disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+Les **vidéos des présentations** données lors de l’édition **2017** de la conférence **Devoxx France** sont d’ores et déjà disponibles sur la [chaîne Devoxx FR de YouTube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 Si vous n’avez pas le temps de toutes les visionner, si vous souhaitez vous faire un avis avant de les regarder ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition quelques-unes de **mes notes**.
 Il y en a pour tous les goûts : du Java pur et dur, du framework avec Spring, du front avec Vue.js, des conteneurs avec Docker Swarm mode, des nouvelles approches de développement avec la programmation réactive, des patterns d’architecture avec les microservices, CQRS et l’Event-Sourcing, du legacy tendance avec les logs, et du Big Data avec Elasticsearch.
 

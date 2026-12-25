@@ -17,13 +17,13 @@ url: 2017/04/whats-new-at-devoxx-france-2017/
 summary: |-
   Here is the presentation I used to share with my colleagues the **various topics that made an impression on me**
   at this **2017 edition of Devoxx France**.
-  On the agenda: **Java 9** **and** **10** (Java modules, but not only), **Microservices**, **Docker** and orchestrators,
-  **Spring Framework 5**, **reactive programming**, **Vue.js** and, last but not least, good old **logs**.
+  On the agenda: **Java 9** **and** **10** (Java modules, but not just those), **Microservices**, **Docker** and orchestrators,
+  **Spring Framework 5**, **reactive programming**, **Vue.js** and, finally, good old **logs**.
 
 ---
 Here is the presentation I used to share with my colleagues the **various topics that made an impression on me**
 at this **2017 edition of Devoxx France**.
-On the agenda: **Java 9** **and** **10** (Java modules, but not only), **Microservices**, **Docker** and orchestrators,
-**Spring Framework 5**, **reactive programming**, **Vue.js** and, last but not least, good old **logs**.
+On the agenda: **Java 9** **and** **10** (Java modules, but not just those), **Microservices**, **Docker** and orchestrators,
+**Spring Framework 5**, **reactive programming**, **Vue.js** and, finally, good old **logs**.
 
 {{< slideshare src="https://www.slideshare.net/slideshow/embed_code/key/1TGK843dywp8SP" >}}
