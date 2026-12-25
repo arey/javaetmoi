@@ -133,7 +133,7 @@ spring:
             - StripPrefix=2
 ```
 
-The **`SripPrefix`** filter takes as its parameter the number of path parts to strip from the HTTP request
+The **`StripPrefix`** filter takes as its parameter the number of path parts to strip from the HTTP request
 before it is forwarded to the target microservice.  
 Example: when a request reaches the gateway with the URL
 [http://localhost:8080/api/customer/owners](http://localhost:8080/api/customer/owners),
@@ -155,7 +155,7 @@ Otherwise, it **has its own load balancer implementation**.
 When upgrading to **Spring Cloud Hoxton**, a **warning** at application **startup** **advises you to stop using** **Ribbon**
 to orchestrate the distribution of calls, because Spring Cloud Ribbon is now in maintenance mode:
 
-``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
+``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BlockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
 
 Using Spring Cloud LoadBalancer's native load balancer required **excluding** several **Ribbon**-related **dependencies**:
 
@@ -245,7 +245,7 @@ public WebClient.Builder loadBalancedWebClientBuilder() {
 The
 [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java)
 `@RestController` exposing the _/owners/{ownerId}_ REST API changes its signature:
-it now returns a `Mono` _<OwnerDetails>_ instead of an _OwnerDetails_.
+it now returns a `Mono<OwnerDetails>` instead of an _OwnerDetails_.
 
 Using the `WebClient.Builder` declared above takes a little practice when it comes to chaining remote calls
 and enriching a first response with a second one.  
@@ -264,7 +264,7 @@ public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
         .flatMap(owner ->
             webClientBuilder.build()
                 .get()
-                .uri("http://visits-service/ pets/visits?petId={petId}", joinIds(owner.getPetIds()))
+                .uri("http://visits-service/pets/visits?petId={petId}", joinIds(owner.getPetIds()))
                 .retrieve()
                 .bodyToMono(Visits.class)
                 .map(addVisitsToOwner(owner))
@@ -313,7 +313,7 @@ The migration to Spring Cloud Circuit Breaker starts with some Maven configurati
 1. Exclude spring-cloud-netflix-hystrix from the `spring-cloud-starter-netflix-eureka-client` artifact
 1. Remove the `org.springframework.cloud:spring-cloud-starter-netflix-hystrix` dependency
 
-The `EnableCircuitBreaker` annotation is not needed for Resilience4j. It was removed from the main class.
+The `@EnableCircuitBreaker` annotation is not needed for Resilience4j. It was removed from the main class.
 
 Declaring the `defaultCustomizer` **bean** lets you specify the default configuration
 for all the Resilience4j circuit breakers used in the application:
@@ -341,7 +341,9 @@ and handling application exceptions or timeouts, in which case it routes to a **
 In our case, when the visits service is unreachable or too slow, we consider that the pet has had no visits.
 
 ```java
-private final ReactiveCircuitBreakerFactory cbFactory;@GetMapping(value = "owners/{ownerId}")
+private final ReactiveCircuitBreakerFactory cbFactory;
+
+@GetMapping(value = "owners/{ownerId}")
  public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
      return customersServiceClient.getOwner(ownerId)
          .flatMap(owner ->
@@ -412,7 +414,7 @@ class ApiGatewayControllerTest {
 
 Following this migration, the microservice exposing the Hystrix Dashboard was simply deleted.
 The Micrometer / Prometheus / Grafana integration had already been done and explained in a previous post:
-[Dockerized Grafana dashboard](/2019/03/dashboard-grafana-docker/).
+[Dockerized Grafana dashboard](/en/2019/03/dockerized-grafana-dashboard/).
 What remains is to modify the Grafana dashboard to display the metrics reported by Resilience4j.
 
 ## Conclusion

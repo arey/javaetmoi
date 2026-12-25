@@ -161,7 +161,7 @@ ASM
 END;
 
 Synchro;
-MOVE(Sp^,Screen,64000);
+MOVE(Spr^,Screen,64000);
 ```
 
 La **palette de couleurs** tient sur **768 octets** (3 x 256). Une couleur est représentée par 3 octets correspondant aux primitives RGB.
@@ -268,7 +268,7 @@ BEGIN
 END;
 ```
 
-La détection des **frappes de touche** passe par l’usage du **PORT 60** et des codes du contrôleur clavier :
+La détection des **frappes de touche** passe par l’usage du **PORT 60h** et des codes du contrôleur clavier :
 
 ```pascal
 CASE PORT[$60] Of
@@ -369,7 +369,7 @@ END;
 
 Au début du jeu, à des fins d’optimisation, **sont pré-calculées les tables de sinus et de cosinus** :
 
-```batch
+```pascal
 For i:=1 to 360 do Sinus[i]:=Trunc(Round(Sin(i*Pi/180)*1024));
 For i:=1 to 360 do Cosinus[i]:=Trunc(Round(Cos(i*Pi/180)*1024));
 ```

@@ -25,7 +25,7 @@ summary: |-
 
   Les sujets sont variés : le **langage Java** bien évidemment, des **frameworks** comme Spring et RxJS, de l'**outillage** pour vos tests et vos builds, de l'**infrastructure** avec Docker et Kubernetes, de l'**architecture** avec DDD et OpenAPI, sans oublier des sujets plus connexes tels que la place du développeur en entreprise ou bien l’apprentissage du code aux enfants.
 
-  [![Photo de la salle de conférence Devoxx France 2018](/2018/04/15-prises-de-notes-a-devoxx-france-2018/IMG_20180420_090935.jpg)](IMG_20180420_090935.jpg)
+  [![Photo de la salle de conférence Devoxx France 2018](/2018/04/15-prises-de-notes-a-devoxx-france-2018/photo-devoxx-france-2018.jpg)](/2018/04/15-prises-de-notes-a-devoxx-france-2018/photo-devoxx-france-2018.jpg)
 tags:
   - ddd
   - devoxx

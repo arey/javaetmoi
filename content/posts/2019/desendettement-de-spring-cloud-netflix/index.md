@@ -116,7 +116,7 @@ spring:
             - StripPrefix=2
 ```
 
-Le filtre **`SripPrefix`** accepte pour paramètre le nombre de parties du chemin à retirer de la requête HTTP avant d’être redirigée vers le microservice cible.  
+Le filtre **`StripPrefix`** accepte pour paramètre le nombre de parties du chemin à retirer de la requête HTTP avant d’être redirigée vers le microservice cible.  
 Exemple : lorsqu’une requête arrive sur la gateway avec l’URL [http://localhost:8080/api/customer/owners](http://localhost:8080/api/customer/owners), la requête `/owners` est transmise au microservice _customers-service_ (sans le `/api/customer`).
 
 A noter que la route `/api/gateway` servie par le contrôleur Rest [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) n’a plus besoin d’être déclarée.
@@ -129,7 +129,7 @@ Lors de la montée de version vers **Spring Cloud Hoxton**, un **avertissement**
 au **démarrage** de l’application **invite à ne plus utiliser** **Ribbon** pour orchestrer la répartition
 des appels, car Spring Cloud Ribbon est désormais en mode maintenance :
 
-``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
+``2019-11-13 18:32:41.670  WARN [api-gateway,,,] 79015 --- [  restartedMain] BlockingLoadBalancerClientRibbonWarnLogger : You already have RibbonLoadBalancerClient on your classpath. It will be used by default. As Spring Cloud Ribbon is in maintenance mode. We recommend switching to BlockingLoadBalancerClient instead. In order to use it, set the value of `spring.cloud.loadbalancer.ribbon.enabled` to `false` or remove spring-cloud-starter-netflix-ribbon from your project.``
 
 L’utilisation du répartiteur de charge natif à Spring
 Cloud LoadBalancer a demandé l'**exclusion** de plusieurs **dépendances**
@@ -216,7 +216,7 @@ public WebClient.Builder loadBalancedWebClientBuilder() {
 }
 ```
 
-Le `@RestController` [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) exposant l’API REST _/owners/{ownerId}_ change de signature : il renvoie désormais un `Mono` _<OwnerDetails>_ à la place d’un _OwnerDetails_.
+Le `@RestController` [ApiGatewayController](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java) exposant l’API REST _/owners/{ownerId}_ change de signature : il renvoie désormais un `Mono<OwnerDetails>` à la place d’un _OwnerDetails_.
 
 L’utilisation du `WebClient.Builder` déclaré plus haut nécessite un peu d’entrainement lorsqu’il s’agit de chaîner les appels distants et d’enrichir une première réponse avec une seconde.  
 Voici un exemple d’appel simplifié :
@@ -234,7 +234,7 @@ public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
         .flatMap(owner ->
             webClientBuilder.build()
                 .get()
-                .uri("http://visits-service/ pets/visits?petId={petId}", joinIds(owner.getPetIds()))
+                .uri("http://visits-service/pets/visits?petId={petId}", joinIds(owner.getPetIds()))
                 .retrieve()
                 .bodyToMono(Visits.class)
                 .map(addVisitsToOwner(owner))
@@ -282,7 +282,7 @@ de la configuration Maven :
 1. Exclure spring-cloud-netflix-hystrix de l’artefact `spring-cloud-starter-netflix-eureka-client`
 1. Suppression de la dépendance `org.springframework.cloud:spring-cloud-starter-netflix-hystrix`
 
-L’annotation `EnableCircuitBreaker` n’est pas nécessaire pour  Resilience4j. Elle a été supprimée de la classe principale.
+L’annotation `@EnableCircuitBreaker` n’est pas nécessaire pour  Resilience4j. Elle a été supprimée de la classe principale.
 
 La déclaration du **bean** `defaultCustomizer` permet de spécifier la configuration par défaut de l’ensemble des circuit breakers Resilience4j utilisés dans l’application :
 
@@ -308,7 +308,9 @@ C’est le **`ReactiveCircuitBreaker`** `getOwnerDetails` qui est maintenant cha
 Dans notre cas, lorsque le service des visites est inaccessible ou trop lent, on considère que l’animal de compagnie n’a pas eu de visite.
 
 ```java
-private final ReactiveCircuitBreakerFactory cbFactory;@GetMapping(value = "owners/{ownerId}")
+private final ReactiveCircuitBreakerFactory cbFactory;
+
+@GetMapping(value = "owners/{ownerId}")
  public Mono<OwnerDetails> getOwnerDetails(final @PathVariable int ownerId) {
      return customersServiceClient.getOwner(ownerId)
          .flatMap(owner ->

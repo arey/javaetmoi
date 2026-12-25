@@ -154,7 +154,7 @@ ASM
 END;
 
 Synchro;
-MOVE(Sp^,Screen,64000);
+MOVE(Spr^,Screen,64000);
 ```
 
 The **color palette** fits in **768 bytes** (3 x 256). A color is represented by 3 bytes corresponding to the RGB primaries.
@@ -263,7 +263,7 @@ BEGIN
 END;
 ```
 
-**Keystroke** detection goes through **PORT 60** and the keyboard controller codes
+**Keystroke** detection goes through **PORT 60h** and the keyboard controller codes
 (`Haut`, `Bas`, `Gauche` and `Droite` mean up, down, left and right):
 
 ```pascal
@@ -369,7 +369,7 @@ END;
 
 At the start of the game, for optimization purposes, **the sine and cosine tables are precomputed**:
 
-```batch
+```pascal
 For i:=1 to 360 do Sinus[i]:=Trunc(Round(Sin(i*Pi/180)*1024));
 For i:=1 to 360 do Cosinus[i]:=Trunc(Round(Cos(i*Pi/180)*1024));
 ```

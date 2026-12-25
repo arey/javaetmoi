@@ -32,7 +32,7 @@ summary: |-
 
   Pour fonctionner, les différents microservices composant l’application Petclinic reposent sur différentes briques techniques matérialisées sur le diagramme d’architecture ci-dessous :
 
-  [![Diagramme d'architecture microservices Spring Petclinic avec Spring Cloud](/2018/10/architecture-microservices-avec-spring-cloud/2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)](Diapositive1.jpg)
+  [![Diagramme d'architecture microservices Spring Petclinic avec Spring Cloud](/2018/10/architecture-microservices-avec-spring-cloud/2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)](/2018/10/architecture-microservices-avec-spring-cloud/2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)
 
 tags:
   - eureka
@@ -58,7 +58,7 @@ Ces microservices sont tous écrits en **Java**. Mais on aurait pu utiliser **Ko
 
 Pour fonctionner, les différents microservices composant l’application Petclinic reposent sur différentes briques techniques matérialisées sur le diagramme d’architecture ci-dessous :
 
-[![Diagramme d'architecture microservices Spring Petclinic avec Spring Cloud](2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)](Diapositive1.jpg)
+[![Diagramme d'architecture microservices Spring Petclinic avec Spring Cloud](2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)](2018-08-24-Architecture-microservices-avec-Spring-Cloud.jpg)
 
 Remarque : pour simplifier le diagramme, les flèches partant de customers-service et visits-service peuvent être transposées aux « xxx-services » homologues.
 
@@ -109,6 +109,7 @@ Intégrer ces différentes fonctionnalités Spring Cloud dans une application Sp
             <type>pom</type>
             <scope>import</scope>
         </dependency>
+    </dependencies>
 </dependencyManagement>
 ```
 
@@ -156,9 +157,9 @@ Le serveur de config est packagé sous forme d’un JAR Spring Cloud. Pour crée
 </dependency>
 ```
 
-1. Ajouter l’annotation `@EnableConfigServer` sur la classe main.
+3. Ajouter l’annotation `@EnableConfigServer` sur la classe main.
 
-Dans son fichier de configuration [bootstrap.yml](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-config-server/src/main/resources/bootstrap.yml), on retrouve le port 8888 utilisé précédemment, mais surtout l’URL du repo Git hébergeant les fichiers de configuration :
+Dans son fichier de configuration [bootstrap.yml](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-config-server/src/main/resources/bootstrap.yml), on retrouve le port 8888 utilisé précédemment, mais surtout l’URL du repo Git hébergeant les fichiers de configuration :
 
 ```yaml
 server.port: 8888
@@ -180,7 +181,7 @@ spring:
 
 Pendant la phase de développement, pour tester ses changements de configuration, il n’est pas nécessaire de les pousser sur le dépôt Git distant. Le profile Spring « local » permet d’aller chercher les fichiers dans un dépôt Git local au poste de dév en passant ces 2 paramètres à la JVM :
 
-`-Dspring.profiles.active=local -DGIT\_REPO=/projects/spring-petclinic-microservices-config
+`-Dspring.profiles.active=local -DGIT_REPO=/projects/spring-petclinic-microservices-config`
 
 Par simplicité, ni l’accès au dépôt, ni l’accès au serveur de configuration n’ont été sécurisés. C’est bien entendu nécessaire en entreprise. Le contenu des fichiers de configuration (comme les mots de passe) peut également être chiffré. Je vous renvoie à la [documentation](https://cloud.spring.io/spring-cloud-config/single/spring-cloud-config.html) pour consulter toutes les options possibles.
 
@@ -253,7 +254,7 @@ Le démarrage de vets-service échoue quelques millisecondes plus tard. Sa confi
 Pour communiquer, les microservices doivent savoir se co-localiser. Dans une architecture microservices hébergée dans le Cloud, nous pouvons difficilement anticiper le nombre d’instances d’un même microservice (dépendant de la charge) ni même où elles seront déployées (et donc sur quelle IP et quel port elles seront accessibles). C’est là que le **serveur Eureka** rentre en jeu : il va **mettre en relation les microservices**. Chaque microservice va :
 
 1. **S’enregistrer** au démarrage puis donner périodiquement signe de vie (heartbeat toutes les 30 secondes)
-1. **Récupérer l’adresse de ses adhérences** à partir d’un identifiant, en l’occurrence le nom de l’application déclaré via la propriété `application.name` (ex : vets-service) du `bootstrap.yml` (chargé avant le `application.properties`)
+1. **Récupérer l’adresse de ses adhérences** à partir d’un identifiant, en l’occurrence le nom de l’application déclaré via la propriété `spring.application.name` (ex : vets-service) du `bootstrap.yml` (chargé avant le `application.properties`)
 
 Eureka fait partie des projets OSS de Netflix supportés par Spring Cloud.
 A l’instar de ce qui a été fait pour le serveur de configuration, il est nécessaire de mettre en œuvre un serveur Eureka (module [spring-petclinic-discovery-server](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-discovery-server)). Cela se fait très simplement :
@@ -334,7 +335,7 @@ public class CustomersServiceClient {
 ```
 
 Le host de l’URL a une particularité : ce n’est ni un nom de domaine, ni un nom de serveur, ni même une adresse IP. Ici, on utilise l’ID du microservice, celui utilisé pour s’enregistrer auprès du serveur Eureka.
-L’autre particularité concerne le nom donné à l’instance du bean implémentant l’interface Spring MVC [RestTemplate](https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/client/RestTemplate.java) : `loadBalancedRestTemplate`.
+L’autre particularité concerne le nom donné à l’instance du bean de type [RestTemplate](https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/client/RestTemplate.java) (classe de Spring Web) : `loadBalancedRestTemplate`.
 
 Dans la configuration Spring du microservice [ApiGatewayApplication](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/387f824fd9f4ce6e1693b43eec9fc35867fc9f3e/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java), le bean RestTemplate est annoté avec l’annotation Spring Cloud [@LoadBalanced](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/LoadBalanced.java) :
 
@@ -363,7 +364,7 @@ List<ServiceInstance> instances = discoveryClient.getInstances("customers-servic
 
 Le microservice front API Gateway centralise les appels du navigateur. Bien qu’il puisse jouer un rôle d’agrégateur, la plupart des appels sont directement destinés aux microservices back : on a du 1 pour 1. Développer des contrôleurs REST chargés d’aiguiller la requête aux back n’a que peu d’intérêt.
 
-Pour éviter tout boilerplate code, Spring Cloud Netflix propose d’utiliser le **proxy Zuul**. Activable via l’annotation [**@EnableZuulProxy**](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-zuul/src/main/java/org/springframework/cloud/netflix/zuul/EnableZuulProxy.java), Zuul va permettre de forwarder les requêtes reçues par l’API Gateway vers les microservices back. Il fait office de **reverse proxy** (comme le ferait un Apache ou un Nginx).
+Pour éviter tout boilerplate code, Spring Cloud Netflix propose d’utiliser le **proxy Zuul**. Activable via l’annotation [**@EnableZuulProxy**](https://github.com/spring-cloud/spring-cloud-netflix/blob/v2.0.0.RELEASE/spring-cloud-netflix-zuul/src/main/java/org/springframework/cloud/netflix/zuul/EnableZuulProxy.java), Zuul va permettre de forwarder les requêtes reçues par l’API Gateway vers les microservices back. Il fait office de **reverse proxy** (comme le ferait un Apache ou un Nginx).
 
 Pour bénéficier de Zuul, il est nécessaire d’ajouter au module spring-petclinic-api-gateway le starter `spring-cloud-starter-netflix-zuul` :
 
@@ -387,7 +388,7 @@ zuul:
     api-gateway: /gateway/**
 ```
 
-La requête [http://localhost:8080/api/vet/vets](http://localhost:8080/api/vet/vets%20s) est automatiquement routée par Zuul vers [http://vets-service/vets](http://vets-service/vets). En interne, le proxy utilise Eureka pour localiser les instances de `vets-service`.
+La requête [http://localhost:8080/api/vet/vets](http://localhost:8080/api/vet/vets) est automatiquement routée par Zuul vers [http://vets-service/vets](http://vets-service/vets). En interne, le proxy utilise Eureka pour localiser les instances de `vets-service`.
 
 ## Console d’administration
 
@@ -494,10 +495,10 @@ EXPOSE ${EXPOSED_PORT}
 ENTRYPOINT ["java", "-XX:+UnlockExperimentalVMOptions", "-XX:+UseCGroupMemoryLimitForHeap", "-Djava.security.egd=file:/dev/./urandom","-jar","/app.jar"]
 ```
 
-Introduits depuis Java 8 update 131, les flags **UnlockExperimentalVMOptions** et **UseCGroupMemoryLimitForHeap** ordonnent à la JVM d'**utiliser ¼ de la mémoire allouée à l’OS** (si Xmx non spécifié). Ils fonctionnent de pair avec le paramètre **mem\_limit** spécifié dans le [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml) pour chaque image Docker.
+Introduit avec Java 8 update 131, le flag expérimental **UseCGroupMemoryLimitForHeap** (à débloquer avec **UnlockExperimentalVMOptions**) ordonne à la JVM de **limiter son heap à ¼ de la mémoire allouée au conteneur** (si Xmx non spécifié). Il fonctionne de pair avec le paramètre **mem\_limit** spécifié dans le [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml) pour chaque image Docker.
 
 Une autre spécificité du Dockerfile concerne l’utilisation du script [**wait-for-it.sh**](https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh). En effet, **l’ordre de démarrage des microservices est important** : le serveur de Configuration doit être démarré en premier, suivi de l’annuaire de Services et du serveur Zipkin. Les autres microservices peuvent ensuite être démarrés simultanément. Le script [wait-for-it.sh](https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh) permet de se mettre en attente de la disponibilité d’une application web. Dans le [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml), l’entrypoint du container _discovery-server_ attend que le _config-server_ soit démarré avant de démarrer sa JVM :
-entrypoint: `\["./wait-for-it.sh","discovery-server:8761","--timeout=60","--","java", …\]
+entrypoint: `["./wait-for-it.sh","config-server:8888","--timeout=60","--","java", …]`
 
 Les applications Spring Boot démarrent avec le **profile Spring docker**. Dans le fichier de configuration Spring Cloud de chaque microservice, ce profile écrase des valeurs par défaut utilisées pour un déploiement hors container.
 Si l’on prend comme exemple un extrait du fichier de configuration [`customers-service.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices-config/blob/master/customers-service.yml) :

@@ -18,7 +18,7 @@ summary: |-
   **infrastructure** with Docker and Kubernetes, **architecture** with DDD and OpenAPI,
   not to mention more peripheral topics such as the place of developers in companies or teaching children to code.
 
-  [![Photo of the Devoxx France 2018 conference room](/2018/04/15-prises-de-notes-a-devoxx-france-2018/IMG_20180420_090935.jpg)](IMG_20180420_090935.jpg)
+  [![Photo of the Devoxx France 2018 conference room](/2018/04/15-prises-de-notes-a-devoxx-france-2018/photo-devoxx-france-2018.jpg)](/2018/04/15-prises-de-notes-a-devoxx-france-2018/photo-devoxx-france-2018.jpg)
 tags:
   - ddd
   - devoxx

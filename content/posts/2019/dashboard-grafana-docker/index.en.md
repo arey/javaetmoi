@@ -10,7 +10,7 @@ date: "2019-03-28T17:27:32+00:00"
 toc: true
 summary: |-
   Just like SLF4J for logs, **[Micrometer](https://micrometer.io/)** is the **metrics export facade** used by Spring Boot and its Actuators.
-  Micrometer supports a dozen monitoring systems: Datalog, Netflix Atlas, New Relic, JMX, CloudWatch, InfluxDB and Prometheus.
+  Micrometer supports a dozen monitoring systems: Datadog, Netflix Atlas, New Relic, JMX, CloudWatch, InfluxDB and Prometheus.
 
   I recently continued the work started by Kevin Crawley to integrate **Prometheus** and **Grafana**
   into the microservices version of Spring Petclinic.
@@ -20,7 +20,7 @@ summary: |-
   I took advantage of this change to improve Grafana's **Docker** packaging and make it easier to access.
   To open the custom dashboard showing how the number of pets and owners changes over time, all you need now is a `docker-compose up`
   followed by a click on the [dashboard URL](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics).<br>**This post presents the Docker and Grafana configurations I put in place**.
-  [![Spring Petclinic Metrics Grafana dashboard](/2019/03/dashboard-grafana-docker/2019-03-Dashboard-Grafana-dockerisé-grafana.png)](2019-03-Dashboard-Grafana-dockerisé-grafana.png)
+  [![Spring Petclinic Metrics Grafana dashboard](/2019/03/dashboard-grafana-docker/2019-03-Dashboard-Grafana-dockerisé-grafana.png)](/2019/03/dashboard-grafana-docker/2019-03-Dashboard-Grafana-dockerisé-grafana.png)
 tags:
   - docker
   - grafana
@@ -32,7 +32,7 @@ url: 2019/03/dockerized-grafana-dashboard/
 
 ---
 Just like SLF4J for logs, **[Micrometer](https://micrometer.io/)** is the **metrics export facade** used by Spring Boot and its Actuators.
-Micrometer supports a dozen monitoring systems: Datalog, Netflix Atlas, New Relic, JMX, CloudWatch, InfluxDB and Prometheus.
+Micrometer supports a dozen monitoring systems: Datadog, Netflix Atlas, New Relic, JMX, CloudWatch, InfluxDB and Prometheus.
 
 I recently continued the work started by Kevin Crawley to integrate **Prometheus** and **Grafana**
 into the microservices version of Spring Petclinic.
@@ -142,14 +142,14 @@ Handy as it is, the metrics UI provided by Prometheus does not let you build nic
 That is why [the authors of Prometheus recommend using Grafana](https://prometheus.io/docs/visualization/grafana/).
 
 The Grafana [Dockerfile](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker/grafana/Dockerfile)
-is based on the official Grafana 5.2.4 image, to which it adds 2 directories, /provisioning and /dashboard,
+is based on the official Grafana 5.2.4 image, to which it adds 2 directories, /provisioning and /dashboards,
 and the grafana.ini configuration file:
 
 ```dockerfile
 FROM grafana/grafana:5.2.4
 ADD ./provisioning /etc/grafana/provisioning
 ADD ./grafana.ini /etc/grafana/grafana.ini
-ADD ./dashboards `/var/lib/grafana/dashboards`
+ADD ./dashboards /var/lib/grafana/dashboards
 ```
 
 The Grafana image ships with a grafana.ini file in which all the options are commented out with their default values.
@@ -195,9 +195,9 @@ datasources:
 - name: Prometheus
   type: prometheus
   access: proxy
-  org_id: 1
+  orgId: 1
   url: http://prometheus-server:9090
-  is_default: true
+  isDefault: true
   version: 1
   editable: true
 ```
@@ -220,7 +220,7 @@ providers:
   disableDeletion: false
   updateIntervalSeconds: 10
   options:
-    path: `/var/lib/grafana/dashboards`
+    path: /var/lib/grafana/dashboards
 ```
 
 The configuration file of the _Spring Petclinic Metrics_ dashboard,
@@ -255,7 +255,7 @@ This article has shown how to build a Grafana Docker image for your demos.
 When Grafana starts, the Prometheus data source is preconfigured.
 The _Spring Petclinic Metrics_ dashboard uses this data source to retrieve the Spring Boot and Petclinic metrics recorded by Prometheus.  
 Access to the dashboard is public. The URL is known:
-[http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics.)
+[http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics)
 
 The instructions for starting the Docker images can be found in the
 [README.md](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/README.md) of the

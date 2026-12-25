@@ -55,9 +55,9 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring Cloud
 
-1. [Microservices architecture with Spring Cloud](/2018/10/architecture-microservices-avec-spring-cloud/): discover how to build
+1. [Microservices architecture with Spring Cloud](/en/2018/10/microservices-architecture-with-spring-cloud/): discover how to build
    a microservices architecture with Spring Cloud, Netflix OSS, Zipkin and Docker.
-1. [Moving off Spring Cloud Netflix](/2019/11/desendettement-de-spring-cloud-netflix/): lessons learned from paying down the
+1. [Moving off Spring Cloud Netflix](/en/2019/11/paying-off-spring-cloud-netflix-technical-debt/): lessons learned from paying down the
    technical debt of Spring Cloud Netflix, migrating from Zuul 1 to Spring Cloud Gateway, from Ribbon to Spring Cloud LoadBalancer
    and from Hystrix to Spring Cloud Circuit Breaker / Resilience4j.
 
