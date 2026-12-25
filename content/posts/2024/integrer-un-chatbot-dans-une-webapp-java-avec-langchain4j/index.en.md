@@ -102,6 +102,9 @@ Only the **gpt-4o-mini** model will then be available with this key, and the num
 export OPENAI_API_KEY=demo
 ```
 
+_December 2026 update: LangChain4j [has retired](https://github.com/langchain4j/langchain4j-examples/pull/216) the **demo** key and its proxy.
+You now need your own API key._
+
 ## Declaring the Spring Boot starters
 
 LangChain4j's [Spring Boot Integration documentation](https://docs.langchain4j.dev/tutorials/spring-boot-integration) explains how the Spring Boot starters
