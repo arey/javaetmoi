@@ -139,9 +139,9 @@ Excerpt from a response to a GET call:
 
 ```
 
-## Common thread
+## Running example
 
-As the common thread of this post, I suggest we build the **[javaetmoi-initializr](https://github.com/arey/javaetmoi-initializr)** initializr,
+As the running example for this post, I suggest we build the **[javaetmoi-initializr](https://github.com/arey/javaetmoi-initializr)** initializr,
 in charge of generating the configuration of a **Spring MVC web application** that exposes a contract-first **REST API** in OpenAPI 3 format.
 The generator configures the **[openapi-generator-maven-plugin](https://openapi-generator.tech/docs/plugins/)** plugin
 as well as **Springdoc**, to get access to **Swagger UI**. This is precisely the type of architecture implemented in the
@@ -233,11 +233,11 @@ you can fetch the latest version of:
 
 ## Customizing the generation
 
-By adding the **initializr-web** and **initializr-generator-spring** dependencies, your initializr reproduces the behavior of Spring Boot initializr
-and can therefore generate a main class, its test class, an `application.properties` file...
+Adding the **initializr-web** and **initializr-generator-spring** dependencies makes your initializr reproduce the behavior
+of Spring Boot initializr, so it can generate a main class, its test class, an `application.properties` file...
 
 To adapt this behavior to your needs, you can declare Spring beans by grouping them in configuration classes annotated with
-**[@ProjectGenerationConfiguration](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/project/ProjectGenerationConfiguration.java)**  
+**[@ProjectGenerationConfiguration](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/project/ProjectGenerationConfiguration.java)**.  
 These classes must be registered in the **[META-INF/spring.factories](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/resources/META-INF/spring.factories)** file.
 Here is an example registering 2 configuration classes: the first one is cross-cutting,
 and the second one is only activated when the OpenAPI dependency has been selected:
@@ -493,7 +493,7 @@ public class HelloController implements HelloApi {
 ```
 
 **5.** The [`SwaggerControllerContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/SwaggerControllerContributor.java) class
-generates a Spring MVC controller that redirects users to the Swagger UI when they browse to [http://localhost:8080](http://localhost:8080)
+generates a Spring MVC controller that redirects users to the Swagger UI when they browse to [http://localhost:8080](http://localhost:8080):
 
 ```java
 @Controller
@@ -605,8 +605,8 @@ In this post, we have seen how to customize Spring Initializr through a concrete
 If you are familiar with the Spring ecosystem, getting to grips with this tool's Java API should be fairly quick.
 
 During my development work, I came across some limitations of the API. For example, I needed to generate Spring Security Java configuration dynamically.
-Adding the `@Override` annotation or a `throws Exception` was not offered by the
-[`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) class:
+The [`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) class
+offered no way to add the `@Override` annotation or a `throws Exception` clause:
 
 ```java
 @Override

@@ -204,7 +204,7 @@ The cost of a storage account is based on the storage capacity, the replication 
 
 **Internet of Things**
 
-- Azure IoT Central: SaaS solution for building demos around the IoT: data collection, monitoring, reporting.
+- Azure IoT Central: SaaS solution for building demos around IoT: data collection, monitoring, reporting.
 - Azure IoT Hub: used to ingest data. Uses two-way communication between the IoT application and the devices.
 
 **Big data and analytics**
@@ -319,16 +319,16 @@ Security shared by Microsoft and the customer
 
 **Azure Policy**
 
-- Application of a company's strategy
+- Enforcement of a company's policy
 - The administrator sets up policies to restrict what can be done:
-  - Ex. 1: a strategy of only storing data in French data centers
+  - Ex. 1: a policy of only storing data in French data centers
   - Ex. 2: developers only work with PaaS services
   - Ex. 3: limiting user permissions
 
 **Implementing Azure Policy**
 
 - Create a policy definition -> assign the definition to resources -> review the evaluation effects
-- Detects the resources that are not aligned with the strategy
+- Detects the resources that are not aligned with the policy
 
 **Resource locks**
 
@@ -336,14 +336,14 @@ Security shared by Microsoft and the customer
   - CanNotDelete: Read, Update (no deletion)
   - ReadOnly: Read
 
-A lock can be applied to a subscription, a resource group or a resource. CanNotDelete is systematically set on the subscription.
+A lock can be applied to a subscription, a resource group or a resource. CanNotDelete is always set on the subscription.
 It protects Azure resources from accidental deletion.
 
 In Azure, the Admin role can be delegated or transferred
 
 **Azure Blueprints**
 
-- Lets you create a template of Azure policies to reuse it on other environments
+- Lets you create a template of Azure policies to reuse it in other environments
 
 **Subscription governance**
 
@@ -384,13 +384,13 @@ In the other clouds, you need to add Log Analytics agents
 **Monitoring applications and services**
 
 - Azure Application Insights: similar to Google Analytics, intended for web applications
-- Azure Alerts: a good practice to apply systematically. Example: if there is a problem on a VM, you can send an email, stop a VM...:
+- Azure Alerts: a good practice that should always be applied. Example: if there is a problem on a VM, you can send an email, stop a VM...:
   for the actions, you can use Logic Apps, Azure Functions or PowerShell
 - Visualization: you can use Power BI (data visualization tool)
 
 **Trust Center**
 
-- Page independent from Azure that explains how privacy is managed
+- Page independent of Azure that explains how privacy is managed
 
 **Compliance terms and requirements**
 
@@ -399,7 +399,7 @@ In the other clouds, you need to add Log Analytics agents
 
 **Microsoft privacy statement**
 
-Document signed between the customer and Microsoft
+Document signed by the customer and Microsoft
 
 **Compliance Manager**
 

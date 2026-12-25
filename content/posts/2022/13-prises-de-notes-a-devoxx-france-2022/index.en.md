@@ -23,7 +23,7 @@ summary: |-
   But I promise I will try to make up for it in 2023 :-)
   Notably, this 2022 edition did not make room for any new hyped tech.
   You may remember Quarkus in 2019, Kafka in 2016 or AngularJS in 2013.
-  This 10th edition was the one of maturity: **experience reports**, **architecture**, **state of the art**, **securing code**
+  This 10th edition was all about maturity: **experience reports**, **architecture**, **state of the art**, **securing code**
   and **a deeper look at how the Java platform works** were all on the program.
 
   ![13 sets of notes from Devoxx France 2022](/2022/04/13-prises-de-notes-a-devoxx-france-2022/2022-04-21-10-ans-Devoxx-France.jpg)
@@ -62,7 +62,7 @@ But I promise I will try to make up for it in 2023 :-)
 
 Notably, this 2022 edition did not make room for any new hyped tech.
 You may remember Quarkus in 2019, Kafka in 2016 or AngularJS in 2013.
-This 10th edition was the one of maturity: **experience reports**, **architecture**, **state of the art**, **securing code**
+This 10th edition was all about maturity: **experience reports**, **architecture**, **state of the art**, **securing code**
 and **a deeper look at how the Java platform works** were all on the program.
 
 My notes, in order of preference:

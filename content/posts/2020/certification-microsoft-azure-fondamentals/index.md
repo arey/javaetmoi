@@ -202,7 +202,7 @@ Le coût d’un Storage est calculé en fonction de la capacité de stockage, du
 
 - Azure Machine Learning service : environnement PaaS pour faire de l’IA : développer des algorithmes, entraîner, tester, déployer, manager
 - Azure Machine Learning studio : environnement collaboratif permettant de faire du drag and drop de fonctionnalités déjà développées
-- Data Bricks : service permettant de préparer des données en vue du machine learning
+- Databricks : service permettant de préparer des données en vue du machine learning
 
 **Serverless computing**
 
@@ -237,7 +237,7 @@ Le coût d’un Storage est calculé en fonction de la capacité de stockage, du
 
 **Azure advisor**
 
-- Donne des recommandations sur le HA, la sécurité, les performances et le coût.
+- Donne des recommandations sur la HA, la sécurité, les performances et le coût.
 - Identifie les opportunités de diminuer les coûts en arrêtant / supprimant des VM non utilisées
 
 ### Module 3 – Security, privacy
@@ -264,7 +264,7 @@ Sécurité partagée par Microsoft et le client
 **Authentication and authorization**
 
 - Authentification : on vérifie que la personne fait partie de l’annuaire
-- Authorization : on vérifie les droits
+- Autorisation : on vérifie les droits
 
 **Azure Active Directory (AD)**
 
@@ -411,7 +411,7 @@ Document signé entre le client et Microsoft
   - Lorsqu’on dépense ce quota, la VM est bloquée
 - Offre EA
   - Generali est un client tiers 1
-  - Les clients tiers 2 passent par des partenaires (ex: Cap Gemini)
+  - Les clients tiers 2 passent par des partenaires (ex: Capgemini)
 
 **Management groups**
 
@@ -474,7 +474,7 @@ Recommandations :
 - MSDN Azure forums
 - Stack Overflow
 - …
-- Knowledge center : base de connaissance
+- Knowledge center : base de connaissances
 
 **Service Level Agreement**
 

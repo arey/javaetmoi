@@ -47,7 +47,7 @@ Les logs applicatifs sont utiles à divers moments du cycle de vie d'une applica
 
 1. En phase de **développement**, les logs sont complémentaires au **debugger** et permettent **de comprendre le fonctionnement d’une application** en suivant pas à pas le fil d'exécution de différentes fonctions critiques.
 1. En phase d'**intégration** et de **recette**, ils permettent de **faciliter l'analyse des anomalies remontées par la QA.**
-1. Enfin, en phase d' **exploitation**, les logs peuvent permettre de **diagnostiquer des problèmes de prod** remontés par le service utilisateur ou l’équipe MCO. De manière proactive, il est également possible de configurer des alertes sur des patterns d’erreur détectés dans les logs.
+1. Enfin, en phase d'**exploitation**, les logs peuvent permettre de **diagnostiquer des problèmes de prod** remontés par le service utilisateur ou l’équipe MCO. De manière proactive, il est également possible de configurer des alertes sur des patterns d’erreur détectés dans les logs.
 
 ## Centraliser les logs
 
@@ -55,9 +55,9 @@ Sur le poste de dév, logger dans la console ou dans un fichier est courant. En 
 Sur les autres environnements, il est recommandé d’utiliser un système centralisé de collecte de logs, chargé de les indexer et proposant une IHM et une API REST de recherche. En cas d’incident, cela évite de se connecter en SSH sur les 15 nœuds de votre cluster pour trouver le fichier qui vous intéresse.
 
 ![Logo Splunk:left](logo-splunk.jpg)  
-Depuis une dizaine d’années, ont émergé de nombreux systèmes de collecte appelés **SIEM** (Security Information and Event Management). **Splunk** est un système propriétaire. La stack Elasticsearch / Logstash - Beats / Kibana ( **ELK**) est Open Source.
+Depuis une dizaine d’années, ont émergé de nombreux systèmes de collecte appelés **SIEM** (Security Information and Event Management). **Splunk** est un système propriétaire. La stack Elasticsearch / Logstash - Beats / Kibana (**ELK**) est Open Source.
 
-Les logs générés par les applicatifs sont soit directement envoyés à ces systèmes par le réseau (risque de perte de logs en cas d’indisponibilité du SIEM), soit générés temporairement sur le système de fichier puis ingérés via un collecteur préalablement installé sur l’hôte.
+Les logs générés par les applicatifs sont soit directement envoyés à ces systèmes par le réseau (risque de perte de logs en cas d’indisponibilité du SIEM), soit générés temporairement sur le système de fichiers puis ingérés via un collecteur préalablement installé sur l’hôte.
 ![Logo Elastic:right](logo-elastic.png)  
 La collecte des logs n’est pas l’apanage des applications back. Une **application front** basée sur Angular peut par exemple envoyer ses logs au SIEM ou à son Backend for Frontend via un framework comme [NGX Logger](https://www.npmjs.com/package/ngx-logger).
 
@@ -106,7 +106,7 @@ Voici un exemple de log au format JSON :
 
 ## De l'importance du niveau de log
 
-Générer des logs a un **impact** sur les **performances** de l'application, le **trafic réseau** si un SIEM est utilisé, et l' **espace disque** nécessaire à leur rétention.  
+Générer des logs a un **impact** sur les **performances** de l'application, le **trafic réseau** si un SIEM est utilisé, et l'**espace disque** nécessaire à leur rétention.  
 Il y a un compromis à trouver entre verbosité des logs et espace disque : trop de logs noient les logs importants et saturent le système (leur durée de rétention est alors plus faible), trop peu de logs nuit à l'exploitabilité de l'application.  
 Les niveaux de logs permettent d'adresser cette problématique. En effet, en fonction de l'environnement, la charge est différente : sur l'environnement de dév, le développeur est seul alors qu'en prod il peut y avoir des milliers/millions d'utilisateurs. **Une bonne pratique consiste à configurer les niveaux de logs différemment d'un environnement à l'autre.**
 
@@ -182,14 +182,14 @@ Un autre exemple consiste à tagger les logs remontant des problèmes de perform
 
 Pour terminer ce billet, voici quelques autres bonnes pratiques que je vous recommande d’adopter :
 
-- **Ne pas logger 2x la même erreur** : d'une manière générale, ne pas logger l'erreur lorsque l’exception interceptée est propagée ( `throw` dans un `catch`). L'exception doit être loggée en haut de la pile d'appel, en général dans un handler d'exceptions générique.
+- **Ne pas logger 2x la même erreur** : d'une manière générale, ne pas logger l'erreur lorsque l’exception interceptée est propagée (`throw` dans un `catch`). L'exception doit être loggée en haut de la pile d'appel, en général dans un handler d'exceptions générique.
 - **Pertinence des messages des logs** : un log de niveau info sans information contextuelle ne peut pas être exploité en production (ex: "Contrat émis"). Le message doit être contextualisé (ex: "Contrat émis id=123").
 - **Pertinence des messages des erreurs** : lorsqu'on encapsule une exception, le message doit apporter des informations supplémentaires sur le contexte d'appel (ex: numéro de client, étape de traitement ...)
 - **Activer le logging des enveloppes SOAP / body REST jusqu'en recette** est pratique pour rejouer les flux posant souci. Pensez à exclure les appels contenant des flux binaires (ex : téléchargement de fichiers).
 - **Login utilisateur** : le login de l'utilisateur authentifié avec un framework de sécurité (ex: Spring Security) doit systématiquement être ajouté en tête / métadonnées de log. Cela nécessite généralement un développement spécifique (ex : utilisation de filtre de servlet, du [MDC](http://logback.qos.ch/manual/mdc.html) de SLF4J et d’un _[PatternLayoutEncoder](http://logback.qos.ch/manual/layouts.html)_ Logback). Dans l’exemple de log JSON précédent, on retrouve le login au niveau de la propriété `user`.
 - **Utiliser un identifiant de corrélation** : pouvoir lier des lignes de logs entre elles est une fonctionnalité très appréciable. Pour la mettre en œuvre, créer un identifiant de corrélation de type UUID au début d’une transaction métier et ajouter systématiquement cet UUID aux métadonnées de logs (comme le login). Pour aller plus loin, vous pouvez passer cet identifiant de système en système via un en-tête http ou JMS (ex : [X-Request-ID](https://doc.scalingo.com/platform/app/x-request-id)). Dans l’exemple de log JSON précédent, on retrouve cet identifiant au niveau de la propriété `transactionID`.
 - **Changement à chaud du niveau de logs** : lors d’un incident de prod, il est parfois nécessaire d’abaisser temporairement le niveau de logs afin de qualifier le problème. Changer à chaud ce niveau de logs sans redémarrer l’application est souvent nécessaire. Certaines stacks techniques comme [Spring Boot et son **actuator levels**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) le permettent facilement. L’utilisation de [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) en facilite l’usage. Pensez à sécuriser ces endpoints.
-- **Se prémunir du log forging**: la vulnérabilité d’ [injection de logs](https://owasp.org/www-community/attacks/Log_Injection) par ajout de caractères CRLF (\\r\\n) dans des paramètres HTTP loggés figure dans le Top 10 du classement 2017 des failles de sécurité de l’OWASP. La configuration de votre framework de logging permet de substituer ces caractères et ainsi de se prémunir de cette vulnérabilité : à l’aide d’un Pattern Layout avec Log4J 2 ou d’un conversionRule avec Logback.
+- **Se prémunir du log forging** : la vulnérabilité d’[injection de logs](https://owasp.org/www-community/attacks/Log_Injection) par ajout de caractères CRLF (\\r\\n) dans des paramètres HTTP loggés figure dans le Top 10 du classement 2017 des failles de sécurité de l’OWASP. La configuration de votre framework de logging permet de substituer ces caractères et ainsi de se prémunir de cette vulnérabilité : à l’aide d’un Pattern Layout avec Log4J 2 ou d’un conversionRule avec Logback.
 - **Maitriser la volumétrie des logs** : lorsque les logs sont consignés dans des fichiers de log, il est nécessaire de dimensionner le filesystem en regard de la volumétrie maximum des logs, sans quoi vous pourriez perdre des logs (sans espace disque, plus de logs). Pour diminuer la taille des logs, ces derniers peuvent être historisés tout en étant compressés (une archive d'un fichier de 10 Mo occupe généralement moins de 500 Ko). Lorsque les logs sont indexés dans un SIEM, les fichiers servent alors de tampons. Leur dimensionnement permet de pallier l'indisponibilité du SIEM. C'est la taille de l'index Elasticsearch ou Splunk qui conditionne la durée de rétention des logs.
 - **Configurer son IDE** pour déclarer rapidement le logger d’une classe, par exemple sous IntelliJ avec un [Live Template](https://medium.com/@motlin/intellij-live-templates-ca8082bedc3f).
 

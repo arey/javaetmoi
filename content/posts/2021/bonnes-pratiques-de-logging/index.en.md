@@ -97,7 +97,7 @@ Other data can enrich these logs and make later searches easier: **login** of th
 name of the **server**, **correlation ID**, name of the **thread**...
 
 From one application to another, it is worth using the **same log pattern** in order to simplify the ingestion of log lines
-by a Splunk collector or a Logstash.
+by a Splunk collector or by Logstash.
 
 To go one step further, I recommend that you **standardize the output format**.
 Using **JSON** and **standardized field names** (e.g. _"level"_ for the log level) lets you index your logs directly into Splunk or Elasticsearch indexes,
@@ -143,7 +143,7 @@ Here is an example of a log in JSON format:
 Generating logs has an **impact** on application **performance**, on **network traffic** if a SIEM is used, and on the **disk space** needed to retain them.  
 There is a trade-off to be found between log verbosity and disk space: too many logs drown out the important ones and saturate the system
 (their retention period is then shorter), while too few logs make the application harder to operate.  
-Log levels address this problem. The load does differ from one environment to another: in the dev environment the developer is alone,
+Log levels address this problem. The load differs from one environment to another: in the dev environment the developer is alone,
 whereas in production there may be thousands or millions of users.
 **A best practice is to configure log levels differently from one environment to the next.**
 
@@ -160,7 +160,7 @@ Logging only WARN and ERROR would hide the preceding logs, which can be useful f
 INFO logs that are too verbose should be lowered to DEBUG. The log level of frameworks such as Spring and Hibernate can also be set to INFO.
 The log level of very verbose frameworks is raised to WARN or ERROR (e.g. Atomikos).  
 In integration and acceptance testing, the DEBUG level is often relevant.
-It saves you from having to restart the application server (e.g. a JBoss) to lower the log level,
+It saves you from having to restart the application server (e.g. JBoss) to lower the log level,
 or from calling the _/actuator/loggers_ actuator of a Spring Boot application at runtime.  
 On a dev workstation, you can alternate between INFO, DEBUG or TRACE depending on what you are working on.
 
@@ -234,7 +234,7 @@ Another example is to tag the logs that report performance problems (long calls 
 To finish this post, here are a few other best practices I recommend you adopt:
 
 - **Do not log the same error twice**: as a general rule, do not log the error when the caught exception is propagated (`throw` in a `catch`).
-  The exception should be logged at the top of the call stack, generally in a generic exception handler.
+  The exception must be logged at the top of the call stack, generally in a generic exception handler.
 - **Relevance of log messages**: an info-level log without contextual information is unusable in production (e.g. "Contract issued").
   The message must be contextualized (e.g. "Contract issued id=123").
 - **Relevance of error messages**: when you wrap an exception, the message must provide additional information about the call context
@@ -274,7 +274,7 @@ In this article, I have presented logging best practices to apply or adapt to yo
 
 Having relevant and useful logs takes sustained work. You can rarely get it right the first time. Logs are reworked and refined over several iterations.
 Analyzing acceptance testing and production logs lets you improve the existing logs by completing them or adding context.
-Production incidents are also a way to check whether your logs are usable and to adjust your aim if need be.
+Production incidents are also a way to check whether your logs are usable and to adjust course if need be.
 
 Resources:
 

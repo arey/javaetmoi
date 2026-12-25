@@ -192,7 +192,7 @@ initializr:
 
 Pour une configuration complète, référez-vous au fichier [`application.yml`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/resources/application.yml) du repo git.
 
-Dans cet exemple, la version de Spring Boot à utiliser est codée en dur. Il est recommandé d’aller chercher dynamiquement la ou les versions proposées à l’utilisateur en déclarant un bean Spring implémentant l’interface [`InitializrMetadataUpdateStrategy`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-web/src/main/java/io/spring/initializr/web/support/InitializrMetadataUpdateStrategy.java) ou en utilisant la classe [`SaganInitializrMetadataUpdateStrategy`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-web/src/main/java/io/spring/initializr/web/support/SaganInitializrMetadataUpdateStrategy.java) clé en main.  
+Dans cet exemple, la version de Spring Boot à utiliser est codée en dur. Il est recommandé d’aller chercher dynamiquement la ou les versions proposées à l’utilisateur en déclarant un bean Spring implémentant l’interface [`InitializrMetadataUpdateStrategy`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-web/src/main/java/io/spring/initializr/web/support/InitializrMetadataUpdateStrategy.java) ou en utilisant la classe [`SaganInitializrMetadataUpdateStrategy`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-web/src/main/java/io/spring/initializr/web/support/SaganInitializrMetadataUpdateStrategy.java) clés en main.  
 Non présent dans l’exemple, en attaquant l’API REST des différents composants de l’Usine de Dév (ex : Nexus, GitLab, ACR), on peut aller chercher la dernière version :
 
 - du POM Parent d’entreprise
@@ -204,7 +204,7 @@ Non présent dans l’exemple, en attaquant l’API REST des différents composa
 
 L’ajout des dépendances **initializr-web** et **initializr-generator-spring** fait que votre initializr reproduit le fonctionnement de Spring Boot initializr et permet de facto de générer une classe main, sa classe de test, un fichier `application.properties` ….
 
-Pour adapter ce comportement à votre besoin, il est possible de déclarer des beans Spring en les regroupant dans des classes de configuration annotées par **[@ProjectGenerationConfiguration](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/project/ProjectGenerationConfiguration.java)**  
+Pour adapter ce comportement à votre besoin, il est possible de déclarer des beans Spring en les regroupant dans des classes de configuration annotées par **[@ProjectGenerationConfiguration](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/project/ProjectGenerationConfiguration.java)**.  
 Ces classes doivent être enregistrées dans le fichier **[META-INF/spring.factories](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/resources/META-INF/spring.factories)**. Voici un exemple enregistrant 2 classes de configuration : une première transverse et une seconde ne s’activant que lorsque la dépendance OpenAPI a été sélectionnée :
 
 ```properties
@@ -338,7 +338,7 @@ class OpenAPIPluginCustomizer implements BuildCustomizer<MavenBuild> {
 
 ```
 
-A noter l’usage de lambda de type `Consumer` dans l’API de Spring Initializr.  
+A noter l’usage de lambdas de type `Consumer` dans l’API de Spring Initializr.  
 La configuration Maven générée est la suivante :
 
 ```xml
@@ -429,7 +429,7 @@ public class HelloController implements HelloApi {
 
 ```
 
-**5.** La classe [`SwaggerControllerContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/SwaggerControllerContributor.java) génère un contrôleur Spring MVC redirigeant l’utilisateur sur l’IHM de Swagger UI lorsqu’il navigue sur [http://localhost:8080](http://localhost:8080)
+**5.** La classe [`SwaggerControllerContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/SwaggerControllerContributor.java) génère un contrôleur Spring MVC redirigeant l’utilisateur sur l’IHM de Swagger UI lorsqu’il navigue sur [http://localhost:8080](http://localhost:8080) :
 
 ```java
 @Controller

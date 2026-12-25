@@ -41,7 +41,7 @@ Most of these articles are written in French. Their titles are translated here t
    from Spring Framework to Spring Boot.
 1. [Migrating from Spring MVC to Spring WebFlux](/2017/12/migration-spring-web-mvc-vers-spring-webflux/): a case study on migrating
    a demo application based on Spring Boot 2.
-1. [An application skeleton generator based on Spring Initializr](/2022/07/generateur-de-squelette-dapplication-base-sur-spring-initializr/):
+1. [An application skeleton generator based on Spring Initializr](/en/2022/07/application-skeleton-generator-based-on-spring-initializr/):
    how to create a specialized version of Spring Initializr, using the configuration of the openapi-generator-maven-plugin as an example.
 
 ## Spring MVC

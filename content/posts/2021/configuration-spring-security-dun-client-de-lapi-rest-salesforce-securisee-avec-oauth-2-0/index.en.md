@@ -10,7 +10,7 @@ usePageBundles: true
 summary: |-
   Nowadays, it is common to have to **consume** a **REST API secured** with the **OAuth 2.0** standard
   or with **OpenID Connect** (OIDC), the layer built on top of it. <br>
-  Schematically, the consumer generates an opaque or JWT **token** by calling an authorization server
+  Put simply, the consumer generates an opaque or JWT **token** by calling an authorization server
   then, on each REST API call, sends it as a bearer token via the **Authorization** **HTTP header**.
   This token often has a **lifetime**, which the authorization server provides via the **expires\_in** property.
   
@@ -30,9 +30,9 @@ tags:
   - oauth-2.0
   - salesforce
   - spring-security
-title: Spring Security configuration of a Salesforce REST API client secured with OAuth 2.0
+title: Spring Security configuration of a client for the Salesforce REST API secured with OAuth 2.0
 # No leading slash: Hugo then adds the /en/ prefix. With a leading slash, a URL shared with the French page would overwrite it.
-url: 2021/11/spring-security-configuration-of-a-salesforce-rest-api-client-secured-with-oauth-2-0/
+url: 2021/11/spring-security-configuration-of-a-client-for-the-salesforce-rest-api-secured-with-oauth-2-0/
 
 ---
 ## Context
@@ -41,7 +41,7 @@ url: 2021/11/spring-security-configuration-of-a-salesforce-rest-api-client-secur
 
 Nowadays, it is common to have to **consume** a **REST API secured** with the **OAuth 2.0** standard
 or with **OpenID Connect** (OIDC), the layer built on top of it.  
-Schematically, the consumer generates an opaque or JWT **token** by calling an authorization server
+Put simply, the consumer generates an opaque or JWT **token** by calling an authorization server
 then, on each REST API call, sends it as a bearer token via the **Authorization** **HTTP header**.
 This token often has a **lifetime**, which the authorization server provides via the **expires\_in** property.
 
@@ -64,7 +64,7 @@ GitHub repository.
 Calling an API secured with OAuth 2.0 from a Java application based on Spring Boot can be implemented in several ways:
 home-made authentication using good old Apache HttpClient or Spring RestTemplate, a third-party library
 (e.g. [MITREid](https://github.com/mitreid-connect/OpenID-Connect-Java-Spring-Server/tree/master/openid-connect-client)
-or [Nimbus](https://connect2id.com/products/nimbus-oauth-openid-connect-sdk)), or even **Spring Security**.
+or [Nimbus](https://connect2id.com/products/nimbus-oauth-openid-connect-sdk)), or **Spring Security**.
 Spring Security was the natural choice because it integrates perfectly with the existing technical stack
 and was already used in the application to secure its own APIs.
 

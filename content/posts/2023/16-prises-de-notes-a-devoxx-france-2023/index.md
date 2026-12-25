@@ -14,7 +14,7 @@ post_views_count: "27483"
 summary: |-
   En attendant de pouvoir tester les 2 étages du Palais des Congrès du 17 au 19 avril 2024, je consigne dans ce billet **16 notes** prises au cours de ces 3 jours toujours aussi riches.
 
-  D'ici quelques jours / semaines, après un repos bien mérité des organisateurs, **l’intégralité des vidéos des keynotes, conférences et universités présentées lors de Devoxx France** **2023** seront disponibles sur Youtube sur la [**chaîne Devoxx FR**](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos). Mes notes pourront vous aider à vous faire rapidement un aperçu de leur contenu avant de les visionner.
+  D'ici quelques jours / semaines, après un repos bien mérité des organisateurs, **l’intégralité des vidéos des keynotes, conférences et universités présentées lors de Devoxx France** **2023** sera disponible sur Youtube sur la [**chaîne Devoxx FR**](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos). Mes notes pourront vous aider à vous faire rapidement un aperçu de leur contenu avant de les visionner.
 
   Tout comme lors de l’édition précédente, je n’y suis pas allé pour découvrir les dernières technologies hype en 2023. Paradoxalement, il m'a semblé y avoir plus de conférences sur le SQL que sur le NoSQL. Kubernetes, les applications natives, le Craft et Docker auront été au rendez-vous de cette 11ᵉ édition.
 
@@ -39,7 +39,7 @@ url: /2023/04/16-prises-de-notes-a-devoxx-france-2023/
 En attendant de pouvoir tester les 2 étages du Palais des Congrès du 17 au 19 avril 2024, je consigne dans ce billet **16 notes** prises au cours de ces trois jours toujours aussi riches.
 
 D'ici quelques jours / semaines, après un repos bien mérité des organisateurs, **l’intégralité des vidéos des keynotes, conférences et universités présentées
-lors de Devoxx France** **2023** seront disponibles sur Youtube sur la [**chaîne Devoxx FR**](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos). Mes notes pourront vous aider à vous faire rapidement 
+lors de Devoxx France** **2023** sera disponible sur Youtube sur la [**chaîne Devoxx FR**](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos). Mes notes pourront vous aider à vous faire rapidement 
 un aperçu de leur contenu avant de les visionner.
 
 Tout comme lors de l’édition précédente, je n’y suis pas allé pour découvrir les dernières technologies hype en 2023.
@@ -50,7 +50,7 @@ Mes notes classées par ordre de préférence :
 1. [Value Types et Pattern Matching](2023-04-12-Value-Types-et-Pattern-Matching.pdf) \- José Paumard et Rémi Forax
 1. [Loi de Conway : lorsque les bonnes pratiques ne suffisent plus](2023-04-13-Loi-de-Conway.pdf) \- Julien Topçu
 1. [Gestion de la dette d’architecture dans le contexte d’hypercroissance](2023-04-13-Dette-darchitecture.pdf) \- Cyril Beslay
-1. [CRAC vs GraalVM, pour un démarrage plus rapide](2023-04-13-CRAC-vs-GraalVM.pdf)\- Lilian Benoit
+1. [CRAC vs GraalVM, pour un démarrage plus rapide](2023-04-13-CRAC-vs-GraalVM.pdf) \- Lilian Benoit
 1. [Voyage au centre de la Veille](2023-04-14-Voyage-au-centre-de-la-Veille.pdf) \- Fabien Hiegel et David Franck
 1. [Avoir un journal de codeur / codeuse](2023-04-13-Avoir-un-journal-de-codeur.pdf) \- Sandrine Banas
 1. [Bootiful Spring Boot 3](2023-04-14-Bootiful-Spring-Boot-3.pdf) \- Josh Long
@@ -60,6 +60,6 @@ Mes notes classées par ordre de préférence :
 1. [From Dallas to Happy days : Tips to positively hack your life](2023-04-13-From-Dallas-to-Happy-days.pdf) \- Emmanuel Bernard
 1. [Docker au service du DevSecOps](2023-04-14-Docker-au-service-du-DevSecOps.pdf) \- Carmen Piciorus
 1. [Le Cache HTTP](2023-04-13-Le-cache-HTTP.pdf) \- Hubert Sablonnière
-1. [Le Guide du Maitre du Donjon : Maitriser la cybersécurité en créant des challenges CTF](2023-04-14-Le-Guide-du-Maitre-du-Donjon.pdf)\- Adam Bertrand
+1. [Le Guide du Maitre du Donjon : Maitriser la cybersécurité en créant des challenges CTF](2023-04-14-Le-Guide-du-Maitre-du-Donjon.pdf) \- Adam Bertrand
 1. [Comment être condamné par la CNIL ?](2023-04-13-CNIL.pdf) \- Juliette Audema
 1. [Clean as You Code your projects](2023-04-14-Clean-as-You-Code-your-projects.pdf) \- Nolwenn Cadic et Marco Comi
