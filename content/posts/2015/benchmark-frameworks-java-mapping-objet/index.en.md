@@ -7,7 +7,7 @@ toc: true
 thumbnail: logo-java-performance.png
 usePageBundles: true
 summary: |-
-  This post grew out of a comment on [my previous post](http://javaetmoi.com/2015/08/check-list-revue-code-et-architecture-java/),
+  This post grew out of a comment on [my previous post](http://javaetmoi.com/en/2015/08/java-code-and-architecture-review-checklist/),
   in which Laurent asked for **hands-on feedback** on using **Java object-to-object mapping frameworks**
   such as [Dozer](https://github.com/DozerMapper/dozer) or [ModelMapper](http://modelmapper.org/).
 
@@ -40,7 +40,7 @@ url: 2015/09/benchmark-of-java-object-mapping-frameworks/
 
 ---
 [![logo-java-performance:left](logo-java-performance.png)](logo-java-performance.png)
-This post grew out of a comment on [my previous post](/2015/08/check-list-revue-code-et-architecture-java/),
+This post grew out of a comment on [my previous post](/en/2015/08/java-code-and-architecture-review-checklist/),
 in which Laurent asked for **hands-on feedback** on using **Java object-to-object mapping frameworks**
 such as [Dozer](https://github.com/DozerMapper/dozer) or [ModelMapper](http://modelmapper.org/).
 
@@ -67,7 +67,7 @@ Taken from **real project experience**, the table below lists the pros and cons 
 It is up to you to weigh each pro / con according to your requirements.
 | | **Dozer** | **Java** |
 |---|---|---|
-| **Pros** | - Readable XML for mapping fields: depth of the property path, decoupling between the source/destination mapping and the transformation rule, implicit conversion based on the source and destination types<br>- Code reuse: reusable transformations<br>- Gives structure to the development of mappings<br>- The same mapping can be used both to create a new object and to complete an existing one<br>- Bidirectional mapping for free | - Simplicity<br>- Clear call stack when debugging<br>- Type safe |
+| **Pros** | - Readable XML for mapping fields: depth of the property path, decoupling between the source/destination mapping and the transformation rule, implicit conversion based on the source and destination types<br>- Code reuse: reusable transformations<br>- Gives structure to the development of mappings<br>- The same mapping can be used both to create a new object and to populate an existing one<br>- Bidirectional mapping for free | - Simplicity<br>- Clear call stack when debugging<br>- Type safe |
 | **Cons** | - Poor performance<br>- Mapping is not compiled: no completion in the IDE, refactoring requires searching through the XML<br>- Converters needed to handle complicated cases (and to avoid calling Java code after the Dozer mapping).<br>- Learning the framework and its best practices | - Verbose Java code for null checks and instantiation |
 
 Depending on your expertise, this table could be adapted to other frameworks.
@@ -79,7 +79,7 @@ Since they cannot be automated, these tests unfortunately turn out to be long an
 
 As I could not find any recent comparison of mapping framework performance,
 I created the [java-object-mapper-benchmark](http://github.com/arey/java-object-mapper-benchmark) project on GitHub.
-It uses **[JMH](https://github.com/openjdk/jmh)** (Java Microbenchmarking Harness) to run a micro-benchmark
+It uses **[JMH](https://github.com/openjdk/jmh)** (Java Microbenchmark Harness) to run a micro-benchmark
 between Dozer, Selma, ModelMapper, Orika, MapStruct and a hand-written mapping.
 
 The chart below shows the results obtained with the following configuration:
@@ -95,12 +95,13 @@ As you might expect, hand-written code performs best.
 Selma and MapStruct come closest to the performance of hand-written code.
 This is because they generate the source code using the **Annotation Processor** introduced in Java 6 (JSR-269).
 Based on code **introspection**, Dozer and ModelMapper perform poorly.
-Between these 2 categories comes Orika, which uses the **Java Compiler** API at runtime to generate the mapping code.
+Between these 2 categories comes Orika, which uses the **Javassist** library at runtime to generate the mapping bytecode.
 
-To run the benchmark yourself, all you need is Maven, a JDK and 3 command lines:
+To run the benchmark yourself, all you need is Maven, a JDK and 4 command lines:
 
 ```sh
-git clone git://github.com/arey/java-object-mapper-benchmark.git
+git clone https://github.com/arey/java-object-mapper-benchmark.git
+cd java-object-mapper-benchmark
 mvn clean install
 java -jar target/benchmarks.jar
 ```

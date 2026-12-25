@@ -91,12 +91,12 @@ Voici quelques explications :
 
 Créé dans le **sous-répertoire `site`**, le Dockerfile suivant permet de construire une image personnalisée Docker à partir de l’image officielle **php:5.6-apache**:
 
-```yaml
+```dockerfile
 FROM php:5.6-apache
 
 # Install PDO MySQL driver
 # See https://github.com/docker-library/php/issues/62
-RUN docker-php-ext-install pdo mysql
+RUN docker-php-ext-install pdo pdo_mysql mysql
 RUN docker-php-ext-install pdo mysqli
 
 # Workaround for write permission on write to MacOS X volumes
@@ -108,17 +108,18 @@ RUN a2enmod rewrite
 ```
 
 Les commentaires sont suffisamment explicites.
-Si besoin, la commande RUN a2emod permet d’activer d’autres modules Apache.
+Si besoin, la commande RUN a2enmod permet d’activer d’autres modules Apache.
 
 ## Démarrer les conteneurs
 
 Sur MacOSX, l’utilisation de Docker passe par la VM [Boot2Docker](http://boot2docker.io/). L’installation de [VirtualBox](https://www.virtualbox.org/) est un pré-requis à l’utilisation de boot2docker.
 
-Le gestionnaire de package [Homebrew](http://brew.sh/) permet d’installer Docker et boot2docker en quelques lignes :
+Le gestionnaire de package [Homebrew](http://brew.sh/) permet d’installer Docker, boot2docker et Docker Compose en quelques lignes :
 
 ```sh
 brew install boot2docker
 brew install docker
+brew install docker-compose
 ```
 
 La commande **boot2docker init** permet de télécharger et d’installer la VM `boot2docker-vm`.
@@ -152,8 +153,8 @@ docker run -v /Users/arey/dev/mysite/sql:/sql --link mysite_database_1:mysql -it
 
 Voici quelques explications :
 
-- Le répertoire _/Users/arey/dev/mysite/sql_ contient le script _sql_
-- `mysite_database_1` correspond au nom de l’image docker attribué par docker-compose
+- Le répertoire _/Users/arey/dev/mysite/sql_ contient le script _export.sql_
+- `mysite_database_1` correspond au nom du conteneur docker attribué par docker-compose
 - L’image [arey/mysql-client](https://registry.hub.docker.com/u/arey/mysql-client/) est publiée sur Docker Hub. Je l’ai créée spécifiquement pour ce type de besoin. Son [code source](https://github.com/arey/mysql-client) est sur GitHub.
 
 ## Conclusion

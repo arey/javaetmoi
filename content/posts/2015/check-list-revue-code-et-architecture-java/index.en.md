@@ -12,10 +12,10 @@ summary: |-
   The developer walks me through their latest changes, justifies their choices and explains the difficulties they ran into.
   Depending on their experience on the project, the frequency of the reviews varies from once a day to twice a month.
   Improvements are either made on the spot in pair programming or recorded directly in the code with a TODO.
-  I take advantage of these special moments to explain and/or discuss coding and software architecture rules.
+  I make the most of this valuable time together to explain and/or discuss coding and software architecture rules.
 
-  When the **development** of an application is **outsourced**, code reviews are done differently.
-  Indeed, the code is often delivered after a long tunnel with no visibility.
+  When the **development** of an application is **outsourced**, code reviews are done differently,
+  because the code is often delivered after a long stretch with no visibility.
   Developers must know what I expect right from the start of development.
   The purpose of this post is to set out these expectations concisely.
 title: Java code review checklist
@@ -35,10 +35,10 @@ Generally speaking, they **take place at the developer's workstation**.
 The developer walks me through their latest changes, justifies their choices and explains the difficulties they ran into.
 Depending on their experience on the project, the frequency of the reviews varies from once a day to twice a month.
 Improvements are either made on the spot in pair programming or recorded directly in the code with a TODO.
-I take advantage of these special moments to explain and/or discuss coding and software architecture rules.
+I make the most of this valuable time together to explain and/or discuss coding and software architecture rules.
 
-When the **development** of an application is **outsourced**, code reviews are done differently.
-Indeed, the code is often delivered after a long tunnel with no visibility.
+When the **development** of an application is **outsourced**, code reviews are done differently,
+because the code is often delivered after a long stretch with no visibility.
 Developers must know what I expect right from the start of development.
 The purpose of this post is to set out these expectations concisely.
 
@@ -75,7 +75,7 @@ The others come from best practices, the state of the art and experience.
 | **Quality** | Follow the rules of SonarQube's "Sonar way" profile |
 | **Code readability** | Elegant, easy-to-read code.<br>Classes and methods must be relatively small (classes < 300 lines and methods < 20).<br>Conditions must be understandable.<br>Consistent code: naming rules, package structure...<br>No dead code and no commented-out code.<br>Appropriate names (they must reveal intent; do not truncate or abbreviate them) |
 | **Simplicity** | KISS principle. No over-design<br>Justified use of design patterns<br>Minimal dependencies on other classes |
-| **Reuse** | Prefer open source frameworks to in-house code.<br>Factored code. Avoid duplicated code.<br>Appropriate use of inheritance and composition |
+| **Reuse** | Prefer open source frameworks to in-house code.<br>Factor out common code. Avoid duplicated code.<br>Appropriate use of inheritance and composition |
 | **Comments** | Javadoc adds value and must help with the maintenance of the application. Public interfaces, classes, properties and methods must have Javadoc.<br>Comments in the code must be limited to explanations (the why). |
 | **Configuration** | Variables likely to change from one environment to another must be externalized and parameterized per environment.<br>The text and labels of JSP pages are externalized in message bundles (.properties) |
 
@@ -87,7 +87,7 @@ The others come from best practices, the state of the art and experience.
 | **Spring configuration** | Prefer Spring annotations to XML configuration (less verbose). XML or Java configuration is reserved for infrastructure beans and for configuring the application architecture. |
 | **Decoupling** | Use dependency inversion (Spring IoC).<br>Use abstract types or interfaces.<br>Avoid static method calls. |
 | **Thread safety** | Resources shared between 2 HTTP requests must be synchronized.<br>Watch out for stateful Spring beans with singleton and prototype scopes. |
-| **Exception handling** | Use checked exceptions for recoverable functional errors.<br>Use unchecked exceptions (`RuntimeException`) for unrecoverable technical errors.<br>Throw exceptions as soon as necessary (as early as possible). Defensive programming, with assertions.<br>Handle exceptions at the highest level. Handle exceptions at intermediate levels only if necessary. |
+| **Exception handling** | Use checked exceptions for recoverable business errors.<br>Use unchecked exceptions (`RuntimeException`) for unrecoverable technical errors.<br>Throw exceptions as soon as necessary (as early as possible). Defensive programming, with assertions.<br>Handle exceptions at the highest level. Handle exceptions at intermediate levels only if necessary. |
 | **Frameworks** | Use the libraries and frameworks listed in the company's catalog of norms and standards<br>Adding third-party dependencies requires an exemption and must be justified. |
 | **Singleton** | Do not use the Singleton pattern.<br>Let Spring manage the object life cycle (singleton-scoped beans) |
 | **Application logs** | Relevant log messages that provide context.<br>Wrapping an exception adds further information about the calling context.<br>User login always displayed thanks to SLF4J's MDC.<br>Do not log the same error twice.<br>Only technical errors are logged at the ERROR level. |
@@ -99,7 +99,7 @@ The others come from best practices, the state of the art and experience.
 |---|---|
 | **Web service** | Limit the number of WS calls.<br>Fail fast (short timeout). |
 | **Database** | Keep the number of SQL queries executed by a DAO under control.<br>Use indexes.<br>Avoid like searches starting with a %.<br>When pagination is not used, always limit the number of results returned by a query. |
-| **Cache** | The use of the Hibernate cache or of an application cache must be justified. The gains must be measurable.<br>The application must work when the cache is disabled. |
+| **Cache** | The use of the Hibernate cache or of an application-level cache must be justified. The gains must be measurable.<br>The application must work when the cache is disabled. |
 | **Object-object mapping** | Mappings between DTOs must be done manually in Java.<br>The use of frameworks such as Dozer or Orika is prohibited. |
 
 ## Unit tests
@@ -122,5 +122,5 @@ The others come from best practices, the state of the art and experience.
 
 This checklist is probably not exhaustive. What's more, you probably won't agree with all of these principles.
 **Feel free to customize it** to suit your technical constraints and your architecture rules.
-Don't hesitate to **leave your comments** either, so that we can discuss them.
+Please also **leave your comments**, so that we can discuss them.
 Depending on your feedback, I will add to/amend this post.

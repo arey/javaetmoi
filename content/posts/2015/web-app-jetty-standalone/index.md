@@ -162,7 +162,7 @@ monitor.start();
 server.join();
 ```
 
-Ce thread démarre un `SocketServer` écoutant sur le port 8090. Il attend que l’instruction `stop` lui soit envoyée.
+Ce thread démarre un `ServerSocket` écoutant sur le port 8090. Il attend que l’instruction `stop` lui soit envoyée.
 Pour davantage de détails, vous pouvez vous reporter à la méthode statique `stop` de la classe [JettyServer](https://github.com/arey/embedded-jetty-webapp/blob/master/src/main/java/com/javaetmoi/jetty/JettyServer.java) ainsi qu’à la classe [Monitor](https://github.com/arey/embedded-jetty-webapp/blob/master/src/main/java/com/javaetmoi/jetty/Monitor.java).
 
 Une autre technique serait d’utiliser JMX pour communiquer avec Jetty. L’ajout du [module jetty-jmx](http://mvnrepository.com/artifact/org.eclipse.jetty/jetty-jmx) est alors nécessaire.
@@ -173,7 +173,7 @@ Comme je vous l’indiquais en introduction, je vous propose de packager votre a
 
 **1\. Appassembler**
 
-Le [plugin Appassembler pour maven](http://mojo.codehaus.org/appassembler/appassembler-maven-plugin/) permet de créer un répertoire `target/appassembler` qu’il suffit de copier/coller pour installer l’application. Ce dernier contient 3 sous-répertoires :
+Le [plugin Appassembler pour maven](https://github.com/mojohaus/appassembler) permet de créer un répertoire `target/appassembler` qu’il suffit de copier/coller pour installer l’application. Ce dernier contient 3 sous-répertoires :
 
 1. **bin**: scripts start.sh, start.bat, stop.sh et stop.bat permettant de démarrer / arrêter la webapp. Ces scripts se chargent de trouver le JRE, sont compatibles avec cygwin et positionnent le classpath.
 1. **conf**: facultatif, ce répertoire contient la configuration de l’application (fichiers properties ou YAML, logback.xml …)
@@ -210,7 +210,8 @@ Activé par défaut, le profil maven `appassembler` regroupe la configuration n�
                          configuration directory in the assembled application -->
                     <copyConfigurationDirectory>true</copyConfigurationDirectory>
                     <!-- Include the target configuration directory in the beginning of
-                         the classpath declaration in the bin scripts -->                    <includeConfigurationDirectoryInClasspath>true</includeConfigurationDirectoryInClasspath>
+                         the classpath declaration in the bin scripts -->
+                    <includeConfigurationDirectoryInClasspath>true</includeConfigurationDirectoryInClasspath>
 
                     <!-- Extra JVM arguments that will be included in the bin scripts -->
                     <extraJvmArguments>-Xmx1024m</extraJvmArguments>
@@ -240,7 +241,7 @@ Activé par défaut, le profil maven `appassembler` regroupe la configuration n�
 Voici les commandes à exécuter pour tester ce type de packaging :
 
 ```sh
-git clone git://github.com/arey/embedded-jetty-webapp.git
+git clone https://github.com/arey/embedded-jetty-webapp.git
 cd embedded-jetty-webapp
 mvn clean install
 target/appassembler/bin/start.sh &
@@ -248,11 +249,11 @@ curl http://localhost:8080/HelloWorld
 target/appassembler/bin/stop.sh
 ```
 
-1. **Assembly**
+**2\. Assembly**
 
 L’une des fonctionnalités offertes par le [plugin Assembly pour Maven](http://maven.apache.org/plugins/maven-assembly-plugin/) est de rassembler tous les JAR d’une application en un seul gros JAR couramment suffixé par `jar-with-dependencies` (exemple : jetty-webapp-1.0.0-SNAPSHOT-jar-with-dependencies.jar). Afin de rendre ce JAR auto-exécutable, sa classe main doit être spécifiée dans son manifeste.
 
-Voici la configuration du profil maven `flatjar`:
+Voici la configuration du profil maven `fatjar`:
 
 ```xhtml
 <profile>
@@ -290,9 +291,9 @@ Voici la configuration du profil maven `flatjar`:
 Voici les commandes à exécuter pour tester ce type de packaging :
 
 ```sh
-git clone git://github.com/arey/embedded-jetty-webapp.git
+git clone https://github.com/arey/embedded-jetty-webapp.git
 cd embedded-jetty-webapp
-mvn clean install -Pflatjar
+mvn clean install -Pfatjar
 java -jar target/jetty-webapp-1.0.0-SNAPSHOT-jar-with-dependencies.jar &
 curl http://localhost:8080/HelloWorld
 java -cp target/jetty-webapp-1.0.0-SNAPSHOT-jar-with-dependencies.jar com.javaetmoi.jetty.Stop
@@ -307,7 +308,7 @@ Autre atout : l’exécution d’un Jetty au démarrage de son application est p
 
 Références :
 
-- [Appassembler maven plugin](http://mojo.codehaus.org/appassembler/appassembler-maven-plugin/)
+- [Appassembler maven plugin](https://github.com/mojohaus/appassembler)
 - [Eclipse Maven Jetty Plugin](https://github.com/eclipse/jetty.project)
 - [Apache Assembly Maven Plugin](http://maven.apache.org/plugins/maven-assembly-plugin/)
 - [WAR-less Java Web Apps de James Ward](http://www.jamesward.com/2011/08/23/war-less-java-web-apps)

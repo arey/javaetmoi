@@ -106,12 +106,12 @@ Some explanations:
 
 Created in the **`site` subdirectory**, the following Dockerfile builds a custom Docker image from the official **php:5.6-apache** image:
 
-```yaml
+```dockerfile
 FROM php:5.6-apache
 
 # Install PDO MySQL driver
 # See https://github.com/docker-library/php/issues/62
-RUN docker-php-ext-install pdo mysql
+RUN docker-php-ext-install pdo pdo_mysql mysql
 RUN docker-php-ext-install pdo mysqli
 
 # Workaround for write permission on write to MacOS X volumes
@@ -123,18 +123,19 @@ RUN a2enmod rewrite
 ```
 
 The comments are self-explanatory.
-If needed, the RUN a2emod command lets you enable other Apache modules.
+If needed, the RUN a2enmod command lets you enable other Apache modules.
 
 ## Starting the containers
 
 On MacOSX, using Docker requires the [Boot2Docker](http://boot2docker.io/) VM.
 Installing [VirtualBox](https://www.virtualbox.org/) is a prerequisite for using boot2docker.
 
-The [Homebrew](http://brew.sh/) package manager lets you install Docker and boot2docker in a few lines:
+The [Homebrew](http://brew.sh/) package manager lets you install Docker, boot2docker and Docker Compose in a few lines:
 
 ```sh
 brew install boot2docker
 brew install docker
+brew install docker-compose
 ```
 
 The **boot2docker init** command downloads and installs the `boot2docker-vm` VM.
@@ -160,9 +161,9 @@ Once started, phpMyAdmin is accessible from your host at
 
 The website cannot work with an **empty database**.
 The last step is therefore to **load the MySQL database from an export of the production database**.
-A first solution is to use phpMyAdmin.
-A second solution is to install a MySQL client.
-A 3rd one is to use a Docker container equipped with a MySQL client:
+One solution is to use phpMyAdmin.
+Another is to install a MySQL client.
+A third is to use a Docker container equipped with a MySQL client:
 
 ```sh
 docker run -v /Users/arey/dev/mysite/sql:/sql --link mysite_database_1:mysql -it arey/mysql-client -h mysql -ppassword -D mysite -e "source /sql/export.sql"
@@ -170,8 +171,8 @@ docker run -v /Users/arey/dev/mysite/sql:/sql --link mysite_database_1:mysql -it
 
 Some explanations:
 
-- The _/Users/arey/dev/mysite/sql_ directory contains the _sql_ script
-- `mysite_database_1` is the name of the Docker image assigned by docker-compose
+- The _/Users/arey/dev/mysite/sql_ directory contains the _export.sql_ script
+- `mysite_database_1` is the name assigned to the Docker container by docker-compose
 - The [arey/mysql-client](https://registry.hub.docker.com/u/arey/mysql-client/) image is published on Docker Hub.
   I created it specifically for this kind of need. Its [source code](https://github.com/arey/mysql-client) is on GitHub.
 

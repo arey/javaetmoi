@@ -117,7 +117,7 @@ Following the same principle, a code reviewer can use a checklist:
 - I test it once on a tenant
 
 To dig deeper into the subject, see my
-post [Java code review checklist](/2015/08/check-list-revue-code-et-architecture-java/).
+post [Java code review checklist](/en/2015/08/java-code-and-architecture-review-checklist/).
 
 ## Conventional comments
 

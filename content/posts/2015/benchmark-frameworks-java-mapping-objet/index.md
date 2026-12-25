@@ -69,7 +69,7 @@ Quelle que soit l’approche choisie (framework ou code manuel), seuls des **tes
 
 ## Micro-benchmark
 
-Ne trouvant aucun comparatif récent sur les performances des frameworks de mapping, j’ai créé sur GitHub le projet [java-object-mapper-benchmark](http://github.com/arey/java-object-mapper-benchmark). Ce dernier utilise **[JMH](https://github.com/openjdk/jmh)** (Java Microbenchmarking Harness) pour réaliser un micro-benchmark entre Dozer, Selma, ModelMapper, Orika, MapStruct et un mapping écrit manuellement.
+Ne trouvant aucun comparatif récent sur les performances des frameworks de mapping, j’ai créé sur GitHub le projet [java-object-mapper-benchmark](http://github.com/arey/java-object-mapper-benchmark). Ce dernier utilise **[JMH](https://github.com/openjdk/jmh)** (Java Microbenchmark Harness) pour réaliser un micro-benchmark entre Dozer, Selma, ModelMapper, Orika, MapStruct et un mapping écrit manuellement.
 
 Le diagramme ci-dessous présente les résultats obtenus avec la configuration suivante :
 
@@ -83,12 +83,13 @@ Le diagramme ci-dessous présente les résultats obtenus avec la configuration s
 Comme on pouvait s’y attendre, les performances du code écrit à la main sont les meilleures.
 Selma et MapStruct se rapprochent le plus des performances d’un code écrit manuellement. Ce résultat s’explique par le fait qu’ils génèrent le code source à l’aide de l'**Annotation Processor** introduit par Java 6 (JSR-269).
 Basés sur l'**introspection** de code, Dozer et ModelMapper sont peu performants.
-Entre ces 2 catégories, on retrouve Orika qui utilise au runtime l’API **Java Compiler** pour générer le code du mapping.
+Entre ces 2 catégories, on retrouve Orika qui utilise au runtime la bibliothèque **Javassist** pour générer le bytecode du mapping.
 
-Pour exécuter vous-même le benchmark, Maven, un JDK et 3 lignes de commandes suffisent :
+Pour exécuter vous-même le benchmark, Maven, un JDK et 4 lignes de commandes suffisent :
 
 ```sh
-git clone git://github.com/arey/java-object-mapper-benchmark.git
+git clone https://github.com/arey/java-object-mapper-benchmark.git
+cd java-object-mapper-benchmark
 mvn clean install
 java -jar target/benchmarks.jar
 ```

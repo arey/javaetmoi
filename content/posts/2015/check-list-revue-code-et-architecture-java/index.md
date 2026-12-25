@@ -64,7 +64,7 @@ en 5 catégories :
 Certains points sont spécifiques à l’architecture technique de l’application. Dans notre exemple, l’application web est
 décomposée en 3 couches et repose sur les technologies Spring MVC, CXF et JDBC.
 Sans surprise, de nombreuses règles sont tirées de l’ouvrage de référence des
-développeurs « [Clean Code](http://www.amazon.fr/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)» d'Uncle
+développeurs « [Clean Code](http://www.amazon.fr/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) » d'Uncle
 Bob. Les autres proviennent de bonnes pratiques, d’état de l’art et d’expériences.
 
 ## Code Design
@@ -89,7 +89,7 @@ Bob. Les autres proviennent de bonnes pratiques, d’état de l’art et d’exp
 | **Gestion des exceptions**   | Utiliser des exceptions vérifiées pour les erreurs fonctionnelles récupérables.<br>Utiliser les exceptions non vérifiées (`RuntimeException`) pour les erreurs techniques non récupérables.<br>Lever des exceptions dès que nécessaire (au plus tôt). Programmation défensive, par assertions.<br>Traiter les exceptions au niveau le plus haut. Ne traiter les exceptions dans les niveaux intermédiaires que si nécessaire. |
 | **Frameworks**               | Utiliser les bibliothèques et frameworks référencés dans le catalogue des normes et standards de l'Entreprise<br>L'ajout de dépendances tierces est soumis à dérogation et se devra d'être justifié.                                                                                                                                                                                                                       |
 | **Singleton**                | Ne pas utiliser le pattern Singleton.<br>Laisser Spring gérer le cycle de vie des objets (beans de portée singleton)                                                                                                                                                                                                                                                                                                       |
-| **Logs applicatifs**         | Messages de logs pertinents et contextualisés.<br>L'encapsulation d'une exception apporte des informations complémentaires sur le contexte d'appel.<br>Login de l'utilisateur affiché systématiquement grâce au MDC de SLF4J.<br>Ne pas logger 2x la même erreur.<br>Seules les erreurs techniques sont loggées avec le ERROR.                                                                                             |
+| **Logs applicatifs**         | Messages de logs pertinents et contextualisés.<br>L'encapsulation d'une exception apporte des informations complémentaires sur le contexte d'appel.<br>Login de l'utilisateur affiché systématiquement grâce au MDC de SLF4J.<br>Ne pas logger 2x la même erreur.<br>Seules les erreurs techniques sont loggées avec le niveau ERROR.                                                                                      |
 | **Découpage en couches**     | Respect du découpage en 3 couches : Contrôleur => Services métiers => DAO/Repository.<br>Les services métiers et les DAO sont déclarés dans le contexte root.<br>Les contrôleurs Spring MVC sont quant à eux déclarés dans un contexte enfant.                                                                                                                                                                             |
 
 ## Performances

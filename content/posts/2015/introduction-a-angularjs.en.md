@@ -16,13 +16,13 @@ url: 2015/05/introduction-to-angularjs/
 ---
 ![AngularJS logo:left](/logo/logo-angularjs.svg)
 If you still think that **data binding**, **dependency inversion**, the **MVC pattern** or even **navigation** management
-are reserved for the Java code of modern web applications, run and watch this presentation.
+are reserved for the Java code of modern web applications, hurry and watch this presentation.
 **AngularJS**, the latest JavaScript framework from Google, should surprise you.
 
 **Based on the university session "AngularJS, ou le futur du développement Web" (AngularJS, or the future of web development)
 given at Devoxx France 2013**, this presentation aims to introduce you to AngularJS.
 The fundamental concepts will be put into action through the Game Store application.
-On the industrialization side, we will see that unit tests, functional tests and build infrastructure are not neglected either.
+On the build and quality side, we will see that unit tests, functional tests and build infrastructure are not neglected either.
 
 At a time when the presentation layer of web applications is increasingly moved to the client side,
 this workshop aims to demystify this type of framework, which lets you structure a JavaScript application.
