@@ -29,9 +29,9 @@ Ce **billet propose 2 solutions** permettant à des développeurs [IntelliJ](htt
 
 ## Le formateur Eclipse
 
-Nativement, Eclipse embarque un formateur de code source Java bien connu des développeurs. Afin de pouvoir partager des règles de formatage, il propose des [fonctionnalités d’import / export](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.jdt.doc.user%2Freference%2Fpreferences%2Fjava%2Fcodestyle%2Fref-preferences-formatter.htm). Au format XML, le fichier décrivant les règles de formatage est très répandu. Par exemple, le projet [Spring AMQP](http://projects.spring.io/spring-amqp/) fournit le fichier [eclipse-code-formatter.xml](https://github.com/spring-projects/spring-amqp/blob/master/eclipse-code-formatter.xml). Ces règles peuvent être importés dans STS mais également dans IntelliJ IDEA via le plugin [**Eclipse Code Formater**](https://plugins.jetbrains.com/plugin/6546). Afin qu’aucune différence ne puisse être constaté entre du code formaté sous Eclipse et sous IntelliJ, ce plugin embarque directement le code du formateur d’Eclipse. Il existe un [plugin similaire pour Netbeans](http://plugins.netbeans.org/plugin/50877/eclipse-code-formatter-for-java), mais je ne l’ai jamais testé.
+Nativement, Eclipse embarque un formateur de code source Java bien connu des développeurs. Afin de pouvoir partager des règles de formatage, il propose des [fonctionnalités d’import / export](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.jdt.doc.user%2Freference%2Fpreferences%2Fjava%2Fcodestyle%2Fref-preferences-formatter.htm). Au format XML, le fichier décrivant les règles de formatage est très répandu. Par exemple, le projet [Spring AMQP](http://projects.spring.io/spring-amqp/) fournit le fichier [eclipse-code-formatter.xml](https://github.com/spring-projects/spring-amqp/blob/master/eclipse-code-formatter.xml). Ces règles peuvent être importées dans STS mais également dans IntelliJ IDEA via le plugin [**Eclipse Code Formatter**](https://plugins.jetbrains.com/plugin/6546). Afin qu’aucune différence ne puisse être constatée entre du code formaté sous Eclipse et sous IntelliJ, ce plugin embarque directement le code du formateur d’Eclipse. Il existe un [plugin similaire pour Netbeans](http://plugins.netbeans.org/plugin/50877/eclipse-code-formatter-for-java), mais je ne l’ai jamais testé.
 
-La principale limite du plugin Eclipse Code Formater réside dans le nombre de langages supportés : Java, GWT et JavaScript. Autrement dit, vos fichiers XML, pages JSP, HTML, et autres feuilles de styles CSS ne seront pas pris en compte. Le plugin est dépendant des fonctionnalités d’export d’Eclipse. Par exemple, il n’est actuellement pas possible d’exporter les règles de formatage du XML.
+La principale limite du plugin Eclipse Code Formatter réside dans le nombre de langages supportés : Java, GWT et JavaScript. Autrement dit, vos fichiers XML, pages JSP, HTML, et autres feuilles de styles CSS ne seront pas pris en compte. Le plugin est dépendant des fonctionnalités d’export d’Eclipse. Par exemple, il n’est actuellement pas possible d’exporter les règles de formatage du XML.
 
 ## EditorConfig
 
@@ -70,7 +70,7 @@ indent_size = 4
 trim_trailing_whitespace = true
 ```
 
-Le principal avantage d’EditorConfig est le nombre d’éditeur de code supporté. [Pas moins de 27](http://editorconfig.org/#download). Certains nativement comme IntelliJ, WebStorm ou [GitHub](https://github.com/editorconfig/editorconfig.github.com/pull/48). Pour Eclipse, Netbeans ou encore Notepadd++, [l’installation d’un plugin](http://editorconfig.org/#download) sera nécessaire.
+Le principal avantage d’EditorConfig est le nombre d’éditeurs de code supportés. [Pas moins de 27](http://editorconfig.org/#download). Certains nativement comme IntelliJ, WebStorm ou [GitHub](https://github.com/editorconfig/editorconfig.github.com/pull/48). Pour Eclipse, Netbeans ou encore Notepadd++, [l’installation d’un plugin](http://editorconfig.org/#download) sera nécessaire.
 
 ## Conclusion
 
