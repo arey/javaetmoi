@@ -55,9 +55,9 @@ Sur le poste de dév, logger dans la console ou dans un fichier est courant. En 
 Sur les autres environnements, il est recommandé d’utiliser un système centralisé de collecte de logs, chargé de les indexer et proposant une IHM et une API REST de recherche. En cas d’incident, cela évite de se connecter en SSH sur les 15 nœuds de votre cluster pour trouver le fichier qui vous intéresse.
 
 ![Logo Splunk:left](logo-splunk.jpg)  
-Depuis une dizaine d’années, ont émergés de nombreux systèmes de collecte appelés **SIEM** (Security Information and Event Management). **Splunk** est un système propriétaire. La stack Elasticsearch / Logstash - Beats / Kibana ( **ELK**) est Open Source.
+Depuis une dizaine d’années, ont émergé de nombreux systèmes de collecte appelés **SIEM** (Security Information and Event Management). **Splunk** est un système propriétaire. La stack Elasticsearch / Logstash - Beats / Kibana ( **ELK**) est Open Source.
 
-Les logs générés par les applicatifs sont soit directement envoyés à ces systèmes par le réseau (risque de perte de logs en cas d’indisponilité du SIEM), soit générés temporairement sur le système de fichier puis ingérés via un collecteur préalablement installé sur l’hôte.
+Les logs générés par les applicatifs sont soit directement envoyés à ces systèmes par le réseau (risque de perte de logs en cas d’indisponibilité du SIEM), soit générés temporairement sur le système de fichier puis ingérés via un collecteur préalablement installé sur l’hôte.
 ![Logo Elastic:right](logo-elastic.png)  
 La collecte des logs n’est pas l’apanage des applications back. Une **application front** basée sur Angular peut par exemple envoyer ses logs au SIEM ou à son Backend for Frontend via un framework comme [NGX Logger](https://www.npmjs.com/package/ngx-logger).
 
@@ -66,7 +66,7 @@ La collecte des logs n’est pas l’apanage des applications back. Une **applic
 A l’échelle d’une entreprise, l’utilisation d’un SIEM est recommandée. La collecte des logs applicatifs dans un SIEM est facilitée par la **normalisation** des **données** de logs et de leur **format**.
 
 Parmi les **données courantes**, on retrouve couramment la **date et l’heure** de l’évènement, le **niveau** de log, le **message** de log, le **nom** du logger et la **stacktrace** en cas d’erreur.  
-D’autres données peuvent enrichir ses logs et faciliter les recherches ultérieures : **login** de l’utilisateur authentifié, nom de l'**application**, nom du **serveur**, **identifiant de corrélation**, nom du **thread** …
+D’autres données peuvent enrichir ces logs et faciliter les recherches ultérieures : **login** de l’utilisateur authentifié, nom de l'**application**, nom du **serveur**, **identifiant de corrélation**, nom du **thread** …
 
 D’une application à une autre, il est intéressant d’utiliser le **même pattern de log** afin de simplifier l’ingestion des lignes de logs par un collecteur Splunk ou un Logstash.
 
@@ -107,17 +107,17 @@ Voici un exemple de log au format JSON :
 ## De l'importance du niveau de log
 
 Générer des logs a un **impact** sur les **performances** de l'application, le **trafic réseau** si un SIEM est utilisé, et l' **espace disque** nécessaire à leur rétention.  
-Il y'a un compromis à trouver entre verbosité des logs et espace disque : trop de logs noient les logs importants et saturent le système (leur durée de rétention est alors plus faible), trop peu de logs nuit à l'exploitabilité de l'application.  
+Il y a un compromis à trouver entre verbosité des logs et espace disque : trop de logs noient les logs importants et saturent le système (leur durée de rétention est alors plus faible), trop peu de logs nuit à l'exploitabilité de l'application.  
 Les niveaux de logs permettent d'adresser cette problématique. En effet, en fonction de l'environnement, la charge est différente : sur l'environnement de dév, le développeur est seul alors qu'en prod il peut y avoir des milliers/millions d'utilisateurs. **Une bonne pratique consiste à configurer les niveaux de logs différemment d'un environnement à l'autre.**
 
 Dans le monde Java, la façade de logging **SLF4J** propose **5 niveaux** de logs : **TRACE**, **DEBUG**, **INFO, WARN** et **ERROR**.  
-Le logger affiche toutes les traces niveaux supérieurs ou égal au niveau sélectionné. Par exemple si sur l'environnement d'intégration, le logger est configuré en niveau DEBUG, les traces de niveau DEBUG/INFO/WARN/ERROR seront affichées ; les traces de niveau TRACE sont ignorées.  
+Le logger affiche toutes les traces de niveau supérieur ou égal au niveau sélectionné. Par exemple si sur l'environnement d'intégration, le logger est configuré en niveau DEBUG, les traces de niveau DEBUG/INFO/WARN/ERROR seront affichées ; les traces de niveau TRACE sont ignorées.  
 A noter que le niveau de log peut être configuré au niveau de chaque logger. Un **niveau par défaut** est positionné au niveau du **logger racine (root).**  
 Le **niveau de log applicatif** correspond au niveau de log du package Java racine de votre application (ex: com.mycompany.myapp).
 
 ### Niveau de log applicatif en fonction de l'environnement
 
-En production et pré-production, il est recommandé de positionner le **niveau de log applicatif** à INFO. Ne tracer que les WARN et ERROR masquerait les logs précédents pouvant être utiles à l’interprétation de l'erreur. Les logs INFO trop verbeux sont à abaisser en DEBUG. Le niveau de log comme Spring et Hibernate peut également être positionné en INFO. Le niveau de logs des frameworks très verbeux est relevé à WARN ou ERROR (ex : Atomikos).  
+En production et pré-production, il est recommandé de positionner le **niveau de log applicatif** à INFO. Ne tracer que les WARN et ERROR masquerait les logs précédents pouvant être utiles à l’interprétation de l'erreur. Les logs INFO trop verbeux sont à abaisser en DEBUG. Le niveau de log de frameworks comme Spring et Hibernate peut également être positionné en INFO. Le niveau de logs des frameworks très verbeux est relevé à WARN ou ERROR (ex : Atomikos).  
 En intégration et en recette, le niveau DEBUG est souvent pertinent. Il évite de devoir redémarrer le serveur d’application (ex : un JBoss) pour baisser le niveau de log ou faire appel au runtime à l’actuator _/actuator/loggers_ d’une application Spring Boot.  
 Sur le poste de dév, vous pouvez alterner entre INFO, DEBUG ou TRACE en fonction de vos tâches.
 
@@ -129,9 +129,9 @@ Le tableau ci-dessous précise le niveau de gravité à utiliser en fonction de 
 |---|---|---|
 | **TRACE** | Utilisé pour le débogage fin en mode verbeux de l'application. Par expérience, ce niveau est très peu utilisé par les développeurs, mais pourrait l'être davantage. | - Nouvelle valeur d'une variable<br>- Résultat d'une évaluation conditionnelle<br>- Trace d'exécution d'une boucle<br>- Entrée / sortie d'une méthode |
 | **DEBUG** | Utilisé pour le débogage courant de l'application. Les informations loguées avec ce niveau intéressent plus particulièrement le développeur. | - Flux entrées / sorties (ex: requêtes SQL / requêtes HTTP)<br>- Données saisies invalides |
-| **INFO** | Traces fournissant des informations contextualisées sur le fonctionnement général de l'application et son utilisation. Ces traces à destination du métier et de la MCO. Les logs d'audit sont également logués avec le niveau INFO. | - Opérations en écriture qui ont un sens fonctionnel (ex: validation d'une commande, émission de contrat, génération de courrier)<br>- Opération en lecture au cas par cas<br>- Début et fin des grandes étapes d'un batch ou d'un traitement long<br>- Sauvegarde et fermeture de fichiers<br>- Connexion / déconnexion d'un utilisateur |
+| **INFO** | Traces fournissant des informations contextualisées sur le fonctionnement général de l'application et son utilisation. Ces traces sont à destination du métier et de la MCO. Les logs d'audit sont également logués avec le niveau INFO. | - Opérations en écriture qui ont un sens fonctionnel (ex: validation d'une commande, émission de contrat, génération de courrier)<br>- Opération en lecture au cas par cas<br>- Début et fin des grandes étapes d'un batch ou d'un traitement long<br>- Sauvegarde et fermeture de fichiers<br>- Connexion / déconnexion d'un utilisateur |
 | **WARN** | Trace d'anomalies ne déstabilisant pas l'application et ne demandant pas une intervention immédiate (erreur d'ordre fonctionnel par exemple). Problème non bloquant ne faisant pas échouer la transaction métier. Permet de ne pas spammer les logs avec des logs de niveau ERROR. | - Un paramétrage applicatif est manquant mais ce cas est prévu par le système (une valeur par défaut est appliquée, par exemple) et son fonctionnement n'est pas remis en cause<br>- Erreur de login |
-| **ERROR** | Trace d'anomalie signalant une erreur importante mais ne remettant pas en cause le fonctionnement général de l'application. Ce niveau de log signifie un arrêt de la requête/service en cours et fait généralement suite à une exception de type RuntimeException remontant au plus haut de la pile d'appel. Le niveau FATAL n'existant pas dans SLF4J, les erreurs critiques empêchant tout fonctionnement ultérieur de l'application sont également tracées avec le niveau ERROR. | - Adhérence momentanément indisponible (ex: erreur 503 remontée lors de l'appel une API REST)<br>- Erreur JDBC liée à une contrainte d'intégrité<br>- Arrêt inattendu d'un batch (ex : filesystem saturé) |
+| **ERROR** | Trace d'anomalie signalant une erreur importante mais ne remettant pas en cause le fonctionnement général de l'application. Ce niveau de log signifie un arrêt de la requête/service en cours et fait généralement suite à une exception de type RuntimeException remontant au plus haut de la pile d'appel. Le niveau FATAL n'existant pas dans SLF4J, les erreurs critiques empêchant tout fonctionnement ultérieur de l'application sont également tracées avec le niveau ERROR. | - Adhérence momentanément indisponible (ex: erreur 503 remontée lors de l'appel à une API REST)<br>- Erreur JDBC liée à une contrainte d'intégrité<br>- Arrêt inattendu d'un batch (ex : filesystem saturé) |
 
 ## Contenu des messages des logs
 
@@ -153,7 +153,7 @@ Lorsque vous ne pouvez pas structurer vos logs (en utilisant du JSON), il est in
 
 ### Données à ne pas logger
 
-En accord avec la RGPD et la CNIL, les données sensibles listées dans la catégorie [A3:2017 Sensitive Data Exposure](https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure) de l’OWASP ne doivent pas apparaître dans les logs.
+En accord avec le RGPD et la CNIL, les données sensibles listées dans la catégorie [A3:2017 Sensitive Data Exposure](https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure) de l’OWASP ne doivent pas apparaître dans les logs.
 
 - Les mots de passe
 - Informations nominatives : nom, prénom, nom de naissance, numéro de sécurité sociale
@@ -161,7 +161,7 @@ En accord avec la RGPD et la CNIL, les données sensibles listées dans la caté
 - Informations de localisation : adresse postale, adresse IP, e-mail
 - Données de santé, génétiques et biométriques
 
-Vous avez le choix entre ne pas les concaténer aux messages de logs ou bien de les masquer avec, par exemple, des wildcards `****`. Cette seconde option a un cout sur les performances car elles utilisent souvent des regex.  
+Vous avez le choix entre ne pas les concaténer aux messages de logs ou bien les masquer avec, par exemple, des wildcards `****`. Cette seconde option a un cout sur les performances car elle utilise souvent des regex.  
 Le projet Logstash Logback Encoder propose un mécanisme basé sur le décorateur [MaskingJsonGeneratorDecorator](https://github.com/logstash/logstash-logback-encoder#masking). Avec Logback, vous trouverez facilement différents exemples comme [celui proposé par Dhaval Kolapkar](https://medium.com/@kolapkar.dhaval/mask-sensitive-data-in-logs-7e06496e56c1).
 
 L’enregistrement systématique des flux REST et SOAP en production pose problème car il faut identifier les flux pouvant véhiculer certaines de ces informations et les masquer.
@@ -170,13 +170,13 @@ L’enregistrement systématique des flux REST et SOAP en production pose probl�
 
 Afin d'en simplifier la recherche et de leur donner un sens fonctionnel, il est possible d’étiqueter les messages de log à l'aide de **hashtags** comme sur Twitter.
 
-Par exemple, les **pistes d’audit** demandées par les PO dans vos User Story peuvent être étiquetées avec le hashtag `#audit` :
+Par exemple, les **pistes d’audit** demandées par les PO dans vos User Stories peuvent être étiquetées avec le hashtag `#audit` :
 
 ```java
 LOG.info("Envoi de la commande numero=" + order.getNumber() + " #audit");
 ```
 
-Un autre exemple consiste à tagger les logs remontant des problèmes de performance (appels ou requêts longues) avec le hashtag `#perf`.
+Un autre exemple consiste à tagger les logs remontant des problèmes de performance (appels ou requêtes longues) avec le hashtag `#perf`.
 
 ## Autres bonnes pratiques
 
@@ -185,19 +185,19 @@ Pour terminer ce billet, voici quelques autres bonnes pratiques que je vous reco
 - **Ne pas logger 2x la même erreur** : d'une manière générale, ne pas logger l'erreur lorsque l’exception interceptée est propagée ( `throw` dans un `catch`). L'exception doit être loggée en haut de la pile d'appel, en général dans un handler d'exceptions générique.
 - **Pertinence des messages des logs** : un log de niveau info sans information contextuelle ne peut pas être exploité en production (ex: "Contrat émis"). Le message doit être contextualisé (ex: "Contrat émis id=123").
 - **Pertinence des messages des erreurs** : lorsqu'on encapsule une exception, le message doit apporter des informations supplémentaires sur le contexte d'appel (ex: numéro de client, étape de traitement ...)
-- **Activer le logging des enveloppes SOAP / body REST jusqu'en recette** est pratique pour rejouer les flux posant soucis. Pensez à exclure les appels contenant des flux binaires (ex : téléchargement de fichiers).
-- **Login utilisateur** : le login de l'utilisation authentifié avec un framework de sécurité (ex: Spring Security) doit systématiquement être ajouté en tête / métadonnées de log. Cela nécessite généralement un développement spécifique (ex : utilisation de filtre de servlet, du [MDC](http://logback.qos.ch/manual/mdc.html) de SLF4J et d’un _[PatternLayoutEncoder](http://logback.qos.ch/manual/layouts.html)_ Logback). Dans l’exemple de log JSON précédent, on retrouve le login au niveau de la propriété `user`.
-- **Utiliser un identifiant de corrélation** : pouvoir lier des lignes de logs entre elles est une fonctionnalité très appréciable. Pour la mettre en œuvre, créer un identifiant de corrélation de type UUID au début d’une transaction métier et ajouter systématiquement cet UUID aux métadonnées de logs (comme le login). Pour aller plus loin, vous pouvez passer cet identifiant de système en système via une en-tête http ou JMS (ex : [X-Request-ID](https://doc.scalingo.com/platform/app/x-request-id)). Dans l’exemple de log JSON précédent, on retrouve cet identifiant au niveau de la propriété `transactionID`.
+- **Activer le logging des enveloppes SOAP / body REST jusqu'en recette** est pratique pour rejouer les flux posant souci. Pensez à exclure les appels contenant des flux binaires (ex : téléchargement de fichiers).
+- **Login utilisateur** : le login de l'utilisateur authentifié avec un framework de sécurité (ex: Spring Security) doit systématiquement être ajouté en tête / métadonnées de log. Cela nécessite généralement un développement spécifique (ex : utilisation de filtre de servlet, du [MDC](http://logback.qos.ch/manual/mdc.html) de SLF4J et d’un _[PatternLayoutEncoder](http://logback.qos.ch/manual/layouts.html)_ Logback). Dans l’exemple de log JSON précédent, on retrouve le login au niveau de la propriété `user`.
+- **Utiliser un identifiant de corrélation** : pouvoir lier des lignes de logs entre elles est une fonctionnalité très appréciable. Pour la mettre en œuvre, créer un identifiant de corrélation de type UUID au début d’une transaction métier et ajouter systématiquement cet UUID aux métadonnées de logs (comme le login). Pour aller plus loin, vous pouvez passer cet identifiant de système en système via un en-tête http ou JMS (ex : [X-Request-ID](https://doc.scalingo.com/platform/app/x-request-id)). Dans l’exemple de log JSON précédent, on retrouve cet identifiant au niveau de la propriété `transactionID`.
 - **Changement à chaud du niveau de logs** : lors d’un incident de prod, il est parfois nécessaire d’abaisser temporairement le niveau de logs afin de qualifier le problème. Changer à chaud ce niveau de logs sans redémarrer l’application est souvent nécessaire. Certaines stacks techniques comme [Spring Boot et son **actuator levels**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) le permettent facilement. L’utilisation de [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) en facilite l’usage. Pensez à sécuriser ces endpoints.
-- **Se prémunir du log forging**: la vulnérabilité d’ [injection de logs](https://owasp.org/www-community/attacks/Log_Injection) par ajout de caractères CRLF (\\r\\n) dans des paramètres HTTP loggés figure dans le Top 10 du classement 2017 des failles de sécurité de l’OSWAP. La configuration de votre framework de logging permet de substituer ces caractères et ainsi de se prémunir de cette vulnérabilité : à l’aide d’un Pattern Layout avec Log4J 2 ou d’un conversionRule avec Logback.
-- **Maitriser la volumétrie des logs** : lorsque les logs sont consignés dans des fichiers de log, il est nécessaire de dimensionner le filesystem en regard de la volumétrie maximum des logs, sans quoi vous pourriez perdre des logs (sans espace disque, plus de logs). Pour diminuer la taille des logs, ces derniers peuvent être historisés tout en étant compressés (une archive d'un fichier de 10 Mo occupe généralement moins de 500 Ko). Lorsque les logs sont indexés dans un SIEM, les fichiers servent alors de tampons. Leur dimensionnement permet de palier à l'indisponibilité du SIEM. C'est la taille de l'index Elasticsearch ou Splunk qui conditionne la durée de rétention des logs.
+- **Se prémunir du log forging**: la vulnérabilité d’ [injection de logs](https://owasp.org/www-community/attacks/Log_Injection) par ajout de caractères CRLF (\\r\\n) dans des paramètres HTTP loggés figure dans le Top 10 du classement 2017 des failles de sécurité de l’OWASP. La configuration de votre framework de logging permet de substituer ces caractères et ainsi de se prémunir de cette vulnérabilité : à l’aide d’un Pattern Layout avec Log4J 2 ou d’un conversionRule avec Logback.
+- **Maitriser la volumétrie des logs** : lorsque les logs sont consignés dans des fichiers de log, il est nécessaire de dimensionner le filesystem en regard de la volumétrie maximum des logs, sans quoi vous pourriez perdre des logs (sans espace disque, plus de logs). Pour diminuer la taille des logs, ces derniers peuvent être historisés tout en étant compressés (une archive d'un fichier de 10 Mo occupe généralement moins de 500 Ko). Lorsque les logs sont indexés dans un SIEM, les fichiers servent alors de tampons. Leur dimensionnement permet de pallier l'indisponibilité du SIEM. C'est la taille de l'index Elasticsearch ou Splunk qui conditionne la durée de rétention des logs.
 - **Configurer son IDE** pour déclarer rapidement le logger d’une classe, par exemple sous IntelliJ avec un [Live Template](https://medium.com/@motlin/intellij-live-templates-ca8082bedc3f).
 
 ## Conclusion
 
-Dans cet article, je vous aurais présenté des bonnes pratiques de logs à appliquer ou adapter au niveau de votre application et de votre organisation.
+Dans cet article, je vous aurai présenté des bonnes pratiques de logs à appliquer ou adapter au niveau de votre application et de votre organisation.
 
-Disposer de logs pertinentes et utiles nécessite un travail de fond. Il est rarement possible de viser juste du premier coup. Les logs se retravaillent et s’affinent sur plusieurs itérations. Analyser les logs de recette et de prod permet d’améliorer les logs existants en les complétant ou en rajoutant du contexte. Les incidents de prod sont également un moyen de vérifier si vos logs sont exploitables et de corriger le tir si besoin est.
+Disposer de logs pertinents et utiles nécessite un travail de fond. Il est rarement possible de viser juste du premier coup. Les logs se retravaillent et s’affinent sur plusieurs itérations. Analyser les logs de recette et de prod permet d’améliorer les logs existants en les complétant ou en rajoutant du contexte. Les incidents de prod sont également un moyen de vérifier si vos logs sont exploitables et de corriger le tir si besoin est.
 
 Ressources :
 
@@ -205,6 +205,6 @@ Ressources :
 - [Comparatif de solutions SIEM : Splunk et ELK](https://maximepiazzola.wordpress.com/2018/01/19/introduction-aux-solutions-siem/) (Maxime Piazzola)
 - [Log tagging creates smarter application logs #awesomelogs](https://stackify.com/get-smarter-log-management-with-log-tags/) (Alexandra Altaver)
 - [Logging best practices in an app or add-on for Splunk Enterprise](https://dev.splunk.com/enterprise/docs/developapps/addsupport/logging/loggingbestpractices/)
-- [Changing de log Logging Level at the Runtime  for a Spring Boot Application](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) (Baeldung)
+- [Changing the Logging Level at the Runtime for a Spring Boot Application](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) (Baeldung)
 - [Log Forging by CRLF Injection](https://www.srccodes.com/log-forging-by-crlf-log-injection-owasp-security-vulnerability-attacks-crlf) (Abhijit Ghosh)
 - [Mask sensitive data in logs](https://medium.com/@kolapkar.dhaval/mask-sensitive-data-in-logs-7e06496e56c1) (Dhaval Kolapkar)

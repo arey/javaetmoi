@@ -14,7 +14,7 @@ post_id: "2217"
 post_views_count: "15663"
 summary: |-
   Dans une **grande entreprise**, le **développement d’applications métiers** doit respecter les **règles** en vigueur : normes de développement, normes de sécurité, barrière qualité, socle technique borné, intégration à l’usine de dév …<br>
-  Le **démarrage d’une nouvelle application Java** peut être accélérée de bien des manières : usage d’outils Low Code comme [Palmyra](https://www.vermeg.com/fr/produit-palmyra/), générateur de squelettes d’application comme [JHipster](https://www.jhipster.tech/), utilisation d’applications blanches déclinées par catégorie d’appli (ex : batch, web), copier/coller/élagage d’une application de référence, guide de démarrage sous forme wiki …
+  Le **démarrage d’une nouvelle application Java** peut être accéléré de bien des manières : usage d’outils Low Code comme [Palmyra](https://www.vermeg.com/fr/produit-palmyra/), générateur de squelettes d’application comme [JHipster](https://www.jhipster.tech/), utilisation d’applications blanches déclinées par catégorie d’appli (ex : batch, web), copier/coller/élagage d’une application de référence, guide de démarrage sous forme wiki …
   Chaque technique présente ses avantages et ses inconvénients. Mais certaines ne couvrent pas toutes les règles évoquées précédemment.<br>
   Afin d' **accélérer le développement** d'une nouvelle application, mon objectif était de générer un **squelette d'application minimaliste**
   dont le code généré est parfaitement maitrisé et avec des **dépendances choisies à la carte** par le tech lead.
@@ -40,7 +40,7 @@ url: /2022/07/generateur-de-squelette-dapplication-base-sur-spring-initializr/
 
 ---
 Dans une **grande entreprise**, le **développement d’applications métiers** doit respecter les **règles** en vigueur : normes de développement, normes de sécurité, barrière qualité, socle technique borné, intégration à l’usine de dév …  
-Le **démarrage d’une nouvelle application Java** peut être accélérée de bien des manières : usage d’outils Low Code comme [Palmyra](https://www.vermeg.com/fr/produit-palmyra/), générateur de squelettes d’application comme [JHipster](https://www.jhipster.tech/), utilisation d’applications blanches déclinées par catégorie d’appli (ex : batch, web), copier/coller/élagage d’une application de référence, guide de démarrage sous forme wiki … Chaque technique présente ses avantages et ses inconvénients. Mais certaines ne couvrent pas toutes les règles évoquées précédemment.  
+Le **démarrage d’une nouvelle application Java** peut être accéléré de bien des manières : usage d’outils Low Code comme [Palmyra](https://www.vermeg.com/fr/produit-palmyra/), générateur de squelettes d’application comme [JHipster](https://www.jhipster.tech/), utilisation d’applications blanches déclinées par catégorie d’appli (ex : batch, web), copier/coller/élagage d’une application de référence, guide de démarrage sous forme wiki … Chaque technique présente ses avantages et ses inconvénients. Mais certaines ne couvrent pas toutes les règles évoquées précédemment.  
 Afin d’**accélérer le développement** d’une nouvelle application, mon objectif était de générer un **squelette d’application minimaliste** dont le code généré est parfaitement maitrisé et avec des **dépendances choisies à la carte** par le tech lead. Libre à lui ensuite de retravailler le code généré pour mettre en place l’architecture cible de l’application, en choisissant par exemple de partir sur une architecture hexagonale.
 
 ![Logo Spring Boot:left](logo-spring-boot.png)
@@ -56,14 +56,14 @@ La première mouture de ce générateur développé en quelques jours m’aura p
 
 ## API REST
 
-Le projet [Spring Initializr](https://github.com/spring-io/initializr) permet de développer un « **initializr** » d’applications maisons exposant une [API REST iso fonctionnelle](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/#api-guide) à ce que fait Spring Initializr. Cet initialzr propriétaire peut donc être utilisé tel quel par différents outils s’interfaçant déjà ave l’API REST de Spring Initializr :
+Le projet [Spring Initializr](https://github.com/spring-io/initializr) permet de développer un « **initializr** » d’applications maison exposant une [API REST iso fonctionnelle](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/#api-guide) à ce que fait Spring Initializr. Cet initializr propriétaire peut donc être utilisé tel quel par différents outils s’interfaçant déjà avec l’API REST de Spring Initializr :
 
 - depuis les principaux IDE Java du marché supportant Spring Initializr, nativement ou après installation d’un plugin : IntelliJ, Eclipse, STS, VSCode, NetBeans.
-- en ligne de commande cUrl
+- en ligne de commande cURL
 - avec Spring Boot CLI
 - et/ou une IHM web (adaptée ou non à partir du repo [spring-io/start.spring.io](https://github.com/spring-io/start.spring.io))
 
-Un appel GET à l’API REST de l’initializr permet de renvoyer le paramétrage utilisés par les outils cités : choix du Langage (Java/Kotlin/Groovy), version de Java et de Spring Boot, outil de build (Maven/Gradle) ou bien encore les dépendances.
+Un appel GET à l’API REST de l’initializr permet de renvoyer le paramétrage utilisé par les outils cités : choix du Langage (Java/Kotlin/Groovy), version de Java et de Spring Boot, outil de build (Maven/Gradle) ou bien encore les dépendances.
 
 Extrait d’une réponse à un appel GET :
 
@@ -135,7 +135,7 @@ Le code source de javaetmoi-initializr est disponible sur le repository : [arey/
 
 ## Démarrage
 
-Pour développer un initializr, commencez par créer une application Spring Boot à l’aide de [https://start.spring.io/](https://start.spring.io/) tout en ajoutant la dépendance **Spring Web** (ce qui déclarera l’artefact spring-boot-starter-web). Je recommande ensuite de suivre le paragraphe [Creating your own instance](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/#create-instance) du [manuel de référence de Spring Intializr](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/). Une fois le Bill of Materials **initializr-bom** ajouté au `<dependencyManagement>`, déclarerez les dépendances suivantes :
+Pour développer un initializr, commencez par créer une application Spring Boot à l’aide de [https://start.spring.io/](https://start.spring.io/) tout en ajoutant la dépendance **Spring Web** (ce qui déclarera l’artefact spring-boot-starter-web). Je recommande ensuite de suivre le paragraphe [Creating your own instance](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/#create-instance) du [manuel de référence de Spring Initializr](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/). Une fois le Bill of Materials **initializr-bom** ajouté au `<dependencyManagement>`, déclarez les dépendances suivantes :
 
 ```xml
 <dependencies>
@@ -197,7 +197,7 @@ Non présent dans l’exemple, en attaquant l’API REST des différents composa
 
 - du POM Parent d’entreprise
 - du BOM Spring Boot d’entreprise
-- des librairies maisons
+- des librairies maison
 - des images Docker privées et validées par les Ops
 
 ## Personnaliser la génération
@@ -233,7 +233,7 @@ class CommonSpringBootConfiguration {
 
 ```
 
-La classe [`ApplicationYamlContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/common/ApplicationYamlContributor.java) hérite du contributeur [`SingleResourceProjectContributor`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator-spring/src/main/java/io/spring/initializr/generator/spring/code/MainSourceCodeProjectContributor.java) facilitant la création d’un inique fichier. A noter la redéfinition de la méthode `getOrder` pour que ce bean soit appelé prioritairement, ceci afin que le fichier `application.yml` existe pour les autres générateurs.
+La classe [`ApplicationYamlContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/common/ApplicationYamlContributor.java) hérite du contributeur [`SingleResourceProjectContributor`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator-spring/src/main/java/io/spring/initializr/generator/spring/code/MainSourceCodeProjectContributor.java) facilitant la création d’un unique fichier. A noter la redéfinition de la méthode `getOrder` pour que ce bean soit appelé prioritairement, ceci afin que le fichier `application.yml` existe pour les autres générateurs.
 
 ```java
 class ApplicationYamlContributor extends SingleResourceProjectContributor {
@@ -338,7 +338,7 @@ class OpenAPIPluginCustomizer implements BuildCustomizer<MavenBuild> {
 
 ```
 
-A noter l’usage de lambda de type `Consumer` dans l’API de Spring Intializr.  
+A noter l’usage de lambda de type `Consumer` dans l’API de Spring Initializr.  
 La configuration Maven générée est la suivante :
 
 ```xml
@@ -370,7 +370,7 @@ La configuration Maven générée est la suivante :
 
 ```
 
-**2\.** La dépendance OpenAPI n’est pas une vraie dépendance au sens Maven. Non seulement elle déclare puis configure le plugin [openapi-generator-maven-plugin](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-maven-plugin), mais elle déclare également la dépendance Maven pour **[Springdoc](https://springdoc.org/)** (Swagger UI) et le starter **spring-boot-starter-validation** activant la validation des annotations Bean Validation positionnée par le plugin openapi. Pour se faire, la classe `OpenApiDependenciesCustomizer` implémente également l’interface `BuildCustomizer` :
+**2\.** La dépendance OpenAPI n’est pas une vraie dépendance au sens Maven. Non seulement elle déclare puis configure le plugin [openapi-generator-maven-plugin](https://github.com/OpenAPITools/openapi-generator/tree/master/modules/openapi-generator-maven-plugin), mais elle déclare également la dépendance Maven pour **[Springdoc](https://springdoc.org/)** (Swagger UI) et le starter **spring-boot-starter-validation** activant la validation des annotations Bean Validation positionnées par le plugin openapi. Pour ce faire, la classe `OpenApiDependenciesCustomizer` implémente également l’interface `BuildCustomizer` :
 
 ```java
 class OpenApiDependenciesCustomizer implements BuildCustomizer<MavenBuild> {
@@ -404,9 +404,9 @@ La configuration Maven générée est ici évidente :
 
 **3\.** Sur le même principe que `ApplicationYamlContributor`, la classe [`SpecOpenApiContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/SpecOpenApiContributor.java) ajoute le fichier `openapi.yaml` au projet généré.
 
-**4.** A partir du **template Mustache** [`HelloController.mustache`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/resources/templates/openapi/HelloController.mustache) la classe [`HelloControllerContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/HelloControllerContributor.java) génère un `@RestController` implémentant l’interface `HelloApi` généré par le plugin maven.
+**4.** A partir du **template Mustache** [`HelloController.mustache`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/resources/templates/openapi/HelloController.mustache) la classe [`HelloControllerContributor`](https://github.com/arey/javaetmoi-initializr/blob/main/src/main/java/com/javaetmoi/initializr/generator/openapi/HelloControllerContributor.java) génère un `@RestController` implémentant l’interface `HelloApi` générée par le plugin maven.
 
-Voici le template `HelloController.mustache :
+Voici le template `HelloController.mustache` :
 
 ```java
 package {{package}}.controller;
@@ -470,9 +470,9 @@ Tester unitairement les différents générateurs de code est facilité par l’
 
 ```
 
-Cet artefact propose un ensemble de classes permettant de générer des projets. Je pense par exemple à la classe [`ProjectGeneratorTester`](https://github.com/spring-io/initializr/blob/main/initializr-generator-test/src/main/java/io/spring/initializr/generator/test/project/ProjectGeneratorTester.java). Le résultat de la génération est  alors disponible dans la classe [`ProjectStructure`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator-test/src/main/java/io/spring/initializr/generator/test/project/ProjectStructure.java) qui permet de récupérer le chemin vers le code généré mais propose également tout un jeu d’assertions AssertJ facilitant les tests sur le pom Maven, l’arborescence des fichiers et le contenu des fichiers/classes générées.
+Cet artefact propose un ensemble de classes permettant de générer des projets. Je pense par exemple à la classe [`ProjectGeneratorTester`](https://github.com/spring-io/initializr/blob/main/initializr-generator-test/src/main/java/io/spring/initializr/generator/test/project/ProjectGeneratorTester.java). Le résultat de la génération est  alors disponible dans la classe [`ProjectStructure`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator-test/src/main/java/io/spring/initializr/generator/test/project/ProjectStructure.java) qui permet de récupérer le chemin vers le code généré mais propose également tout un jeu d’assertions AssertJ facilitant les tests sur le pom Maven, l’arborescence des fichiers et le contenu des fichiers/classes générés.
 
-Extrait de la classe de teste [`OpenApiTest`](https://github.com/arey/javaetmoi-initializr/blob/main/src/test/java/com/javaetmoi/initializr/generator/openapi/OpenApiTest.java), la méthode suivante vérifie que les dépendances Maven springdoc-openapi-ui et spring-boot-starter-validation ont été ajoutées au pom.xml :
+Extrait de la classe de test [`OpenApiTest`](https://github.com/arey/javaetmoi-initializr/blob/main/src/test/java/com/javaetmoi/initializr/generator/openapi/OpenApiTest.java), la méthode suivante vérifie que les dépendances Maven springdoc-openapi-ui et spring-boot-starter-validation ont été ajoutées au pom.xml :
 
 ```java
 @Test
@@ -529,9 +529,9 @@ void should_openapi_dependency_generate_HelloController() {
 
 ## Conclusion
 
-Au travers de ce billet, nous aurons vu comment personnaliser Spring Initializr à partir d’un exemple concret. Si vous êtes familiers à l’écosystème Spring, la prise en main de l’API Java de cet outil devrait se faire relativement rapidement.
+Au travers de ce billet, nous aurons vu comment personnaliser Spring Initializr à partir d’un exemple concret. Si vous êtes familiers de l’écosystème Spring, la prise en main de l’API Java de cet outil devrait se faire relativement rapidement.
 
-Au cours de mes développements, je me suis aperçu certaines limitations de l’API. J’avais par exemple besoin de générer dynamiquement de la configuration Java de Spring Security. L’ajout de l’annotation `@Override` ou d’un `throws Exception` n’était pas proposée par la classe [`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) :
+Au cours de mes développements, je me suis aperçu de certaines limitations de l’API. J’avais par exemple besoin de générer dynamiquement de la configuration Java de Spring Security. L’ajout de l’annotation `@Override` ou d’un `throws Exception` n’était pas proposé par la classe [`JavaMethodDeclaration`](https://github.com/spring-io/initializr/blob/v0.12.0/initializr-generator/src/main/java/io/spring/initializr/generator/language/java/JavaMethodDeclaration.java) :
 
 ```java
 @Override
@@ -541,11 +541,11 @@ protected void configure(HttpSecurity http) throws Exception {
 
 Comme suggéré dans l’ [issue #1043](https://github.com/spring-io/initializr/issues/1043), n’ayant besoin que du support de Java, je me suis tourné vers l’usage de [JavaPoet](https://github.com/square/javapoet) que j’avais déjà utilisé sur le projet [javabean-marshaller](https://github.com/arey/javabean-marshaller). Son intégration dans une implémentation de `ProjectContributor` n’a pas posé de difficulté, preuve que Spring Initializr est extensible. Pour un support de Kotlin, j’aurais pu utiliser [KotlinPoet](https://github.com/square/kotlinpoet).
 
-N’ayant pas regardé en détails ce que proposait JHipster, je ne saurais pas départager les 2 solutions. Mais je  serais curieux de vos retours d’expérience.
+N’ayant pas regardé en détail ce que proposait JHipster, je ne saurais pas départager les 2 solutions. Mais je  serais curieux de vos retours d’expérience.
 
 ## Ressources
 
-- [Manuel de reference Spring Initializr](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/)
+- [Manuel de référence Spring Initializr](https://docs.spring.io/initializr/docs/current-SNAPSHOT/reference/html/)
 - [How to customize the Spring Initializr](https://medium.com/digitalfrontiers/how-to-customize-the-spring-initializr-2439ecabb069)
 - [Start the Spring Initializr personalization journey](https://www.mo4tech.com/start-the-spring-initializr-personalization-journey.html)
 - [Repository GitHub javaetmoi-initializr](https://github.com/arey/javaetmoi-initializr/)
