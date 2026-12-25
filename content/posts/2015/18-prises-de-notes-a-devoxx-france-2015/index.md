@@ -54,7 +54,7 @@ Sans plus attendre, voici donc mes 18 notes triées par ordre alphabétique :
 - [Livrer chaque jour ce qui est prêt](Devoxx_France_2015-Livrer_chaque_jour_ce_qui_est_pret.pdf)
 - [Machine Learning avec Spark MMLIB et D3.js](Devoxx_France_2015-Machine_Learning_avec_Spark_MMLIB_et_3D.pdf)
 - [Migration d'une web app sous Tomcat vers Vert.x](Devoxx_France_2015-Migration_d_une_webapp_Tomcat_vers_Vert.x.pdf)
-- [Modern Entreprise Java  Architecture with Spring 4.1](Devoxx_France_2015-Modern_Entreprise_Java-_rchitecture_with_Spring_4.1.pdf)
+- [Modern Enterprise Java Architecture with Spring 4.1](Devoxx_France_2015-Modern_Entreprise_Java-_rchitecture_with_Spring_4.1.pdf)
 - [Modular Java Platform](Devoxx_France_2015-Modular_Java_Platform.pdf) dans Java 9
 - [Refactoring to Functional](Devoxx_France_2015-Refactoring_to_Functional.pdf) avec Kotlin
 - [RxJava les mains dans le code](Devoxx_France_2015-RxJava_les_mains_dans_le_code.pdf)
