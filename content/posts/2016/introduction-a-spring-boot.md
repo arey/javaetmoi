@@ -11,7 +11,7 @@ post_views_count: "6385"
 thumbnail: logo/logo-spring-boot.webp
 summary: |-
   Dans [mon précédent article sur Spring Boot](http://javaetmoi.com/2016/08/migrer-vers-spring-boot/), je vous détaillais le chemin de migration de l’application démo [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) vers Spring Boot.
-  Intéressons-nous aujourd’hui aux fondamentaux : **qu’est-ce qu’est Spring Boot ? Et comment fonctionne-t-il ?** Vous trouverez des éléments de réponse dans la présentation suivante.
+  Intéressons-nous aujourd’hui aux fondamentaux : **qu’est-ce que Spring Boot ? Et comment fonctionne-t-il ?** Vous trouverez des éléments de réponse dans la présentation suivante.
   J’y décris les grands principes de Spring Boot. Puis j’essaie de démystifier le **fonctionnement de l’auto-configuration**.
   Enfin, je montre comment Spring Boot permet de simplifier encore davantage vos **tests**.
 
@@ -22,7 +22,7 @@ url: /2016/10/introduction-a-spring-boot/
 
 ---
 Dans [mon précédent article sur Spring Boot](/2016/08/migrer-vers-spring-boot/), je vous détaillais le chemin de migration de l’application démo [Spring Petclinic](https://github.com/spring-projects/spring-petclinic) vers Spring Boot.
-Intéressons-nous aujourd’hui aux fondamentaux : **qu’est-ce qu’est Spring Boot ? Et comment fonctionne-t-il ?** Vous trouverez des éléments de réponse dans la présentation suivante.
+Intéressons-nous aujourd’hui aux fondamentaux : **qu’est-ce que Spring Boot ? Et comment fonctionne-t-il ?** Vous trouverez des éléments de réponse dans la présentation suivante.
 J’y décris les grands principes de Spring Boot. Puis j’essaie de démystifier le **fonctionnement de l’auto-configuration**.
 Enfin, je montre comment Spring Boot permet de simplifier encore davantage vos **tests**.
 
@@ -32,7 +32,7 @@ Sommaire :
 - Configuration applicative
 - Des tests simplifiés
 - Démo : développement d’une application Hello World
-- Etudes de cas : migration de l’application Spring Petclinic
+- Étude de cas : migration de l’application Spring Petclinic
 - Aperçu des autres fonctionnalités
 
 {{< slideshare src="https://www.slideshare.net/slideshow/embed_code/key/10KvQITwDdkOn7" >}}

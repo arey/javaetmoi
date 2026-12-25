@@ -35,9 +35,9 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring Boot
 
-1. [Introduction to Spring Boot](/2016/10/introduction-a-spring-boot/): slides presenting the main principles of Spring Boot,
+1. [Introduction to Spring Boot](/en/2016/10/introduction-to-spring-boot/): slides presenting the main principles of Spring Boot,
    demystifying how auto-configuration works, then showing how Spring Boot makes testing even simpler.
-1. [Migrating to Spring Boot](/2016/08/migrer-vers-spring-boot/): the steps needed to migrate the Spring Petclinic demo application
+1. [Migrating to Spring Boot](/en/2016/08/migrating-to-spring-boot/): the steps needed to migrate the Spring Petclinic demo application
    from Spring Framework to Spring Boot.
 1. [Migrating from Spring MVC to Spring WebFlux](/en/2017/12/migrating-from-spring-mvc-to-spring-webflux/): a case study on migrating
    a demo application based on Spring Boot 2.
@@ -83,10 +83,10 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring Petclinic
 
-1. [Discover the Spring Petclinic forks](/2016/12/les-forks-de-spring-petclinic/): this article starts with a technical presentation
+1. [Discover the Spring Petclinic forks](/en/2016/12/discover-the-spring-petclinic-forks/): this article starts with a technical presentation
    of the Spring Petclinic demo application, then gives an overview of the forks gathered in the Spring Petclinic GitHub organization:
    React, AngularJS, microservices with Spring Boot, plain old Spring Framework...
-1. [A Docker image for Spring Boot Petclinic](/2016/11/image-docker-pour-spring-boot-petclinic/): how to build a Docker image of
+1. [A Docker image for Spring Boot Petclinic](/en/2016/11/docker-image-for-spring-boot-petclinic/): how to build a Docker image of
    Spring Petclinic with the docker-maven-plugin developed by the Spotify team.
 1. [Discovering Kotlin by migrating a Spring Boot webapp](/en/2017/09/discover-kotlin-by-migrating-a-spring-boot-webapp/): a guide to
    migrating the Spring Petclinic demo application from Java to Kotlin.

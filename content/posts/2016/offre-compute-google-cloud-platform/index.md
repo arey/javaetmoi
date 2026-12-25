@@ -22,7 +22,7 @@ summary: |-
   - **Compute** : App Engine, Container Engine, Compute Engine
   - **Storage** : Bigtable, Cloud Storage, Cloud SQL, Cloud Datastore
   - **Big Data** : BigQuery, Pub/Sub, Dataflow, Dataproc, Datalab
-  - **Machine Learning** : Vision API, Machine Leargning, Speech API, Translate API
+  - **Machine Learning** : Vision API, Machine Learning, Speech API, Translate API
 
   Cet article se focalisera sur l'**offre Compute**. Mais avant d’aller plus loin, arrêtons-nous un moment sur ce qui est l’une des forces de la plateforme Cloud de Google : son infrastructure.
 
@@ -42,7 +42,7 @@ Large, la gamme de services Google Cloud Platform est répartie en 4 offres :
 - Compute : App Engine, Container Engine, Compute Engine
 - Storage : Bigtable, Cloud Storage, Cloud SQL, Cloud Datastore
 - Big Data: BigQuery, Pub/Sub, Dataflow, Dataproc, Datalab
-- Machine Learning: Vision API, Machine Leargning, Speech API, Translate API
+- Machine Learning: Vision API, Machine Learning, Speech API, Translate API
 
 Cet article se focalisera sur l'**offre Compute**. Mais avant d’aller plus loin, arrêtons-nous un moment sur ce qui est l’une des forces de la plateforme Cloud de Google : son infrastructure.
 
@@ -52,11 +52,11 @@ Bien que la technologie de conteneurisation ait été placée sur le devant de l
 À titre d’exemple, Google App Engine est basée sur des **containers** depuis son début. Google n’utilise pas de VM.
 Google a également une expertise indéniable dans la gestion à grande échelle de containers.
 Dans ses Data Centers, chaque semaine, 2 milliards de containers sont arrêtés et démarrés.
-Connu en interne sous le nom de [Borg](https://www.quora.com/What-is-Borg-at-Google), Google a d’ailleurs open sourcé son système d’orchestration de containers [**Kubernetes**](http://kubernetes.io/).
+S’inspirant de son système interne [Borg](https://www.quora.com/What-is-Borg-at-Google), Google a d’ailleurs open sourcé le système d’orchestration de containers [**Kubernetes**](http://kubernetes.io/).
 
 L’infrastructure technique de Google est l’une des plus puissantes au monde. Elle repose sur 3 piliers :
 
-1. **Data Center**: parmi les Cloud Providers, Google n’a pas le plus de Data Center. Mais il va drastiquement augmenter leur création. En 2016, Google va en construire dans 12 nouveaux pays. Un Data Center est prévu en France pour 2018. Depuis 2015, les 2 infrastructures internes et externes convergent. Ainsi, votre application déployée sur le Cloud de Google s’exécutera sur les mêmes machines que, par exemple, Google Docs. Sauf Gmail continuera à fonctionner sur une infra interne.
+1. **Data Center**: parmi les Cloud Providers, Google n’a pas le plus de Data Centers. Mais il va drastiquement augmenter leur création. D’ici fin 2017, Google va ouvrir plus de 10 nouvelles régions. Un Data Center est prévu en France pour 2018. Depuis 2015, les 2 infrastructures internes et externes convergent. Ainsi, votre application déployée sur le Cloud de Google s’exécutera sur les mêmes machines que, par exemple, Google Docs. Seul Gmail continuera à fonctionner sur une infra interne.
 2. **Backbone**: depuis 2008, Google cofinance le déploiement du réseau Internet sur la planète. Tous les Data Centers de Google sont reliés par fibre optique.
 3. **Edge Caching**: pour ses services, Google a besoin de nombreux « points de présence ». Des systèmes de cache sont mis en place sur les points de présence (il s’agit de CDN). Ce cache est mis à disposition gratuitement sur App Engine et Compute Engine.
 
@@ -70,65 +70,65 @@ L’offre Compute de Google regroupe 3 services vous permettant de déployer vos
 
 ## Google App Engine
 
- **Google App Engine** (GAE) est une plateforme hautement scalable dédiée aux applications web, aux jeux et aux backends d’applications mobile. Didier a commencé à la béta-tester en 2008. Il nous cite plusieurs références :
+ **Google App Engine** (GAE) est une plateforme hautement scalable dédiée aux applications web, aux jeux et aux backends d’applications mobiles. Didier a commencé à la bêta-tester en 2008. Il nous cite plusieurs références :
 
-1. **A bon entendeur**: développée par Didier, cette application Androïd de détection de zones de danger a atteint 1 millions de téléchargements et des pics de 10 000 utilisateurs simultanés. En forte charge, son coût mensuel n’est que de 2$.
-2. **Snapchat**: son backend est sous App Engine. En 2015, sur 20 personnes, ils n’ont aucun Ops. Techniquement, ce sont les Ops de Google. Aujourd’hui, Snapchat dépasse Twiter en nombre d’utilisateurs.
-3. **Conférence des évêques de France**: chaque année, le 24 décembre entre midi et 16h, le trafic de leur site permettant de consulter les horaires de messe est multiplié par 100. Economiquement, migrer vers GAE a été bien plus rentable (30$ mensuel) que de louer 100 machines.
+1. **À bon entendeur**: développée par Didier, cette application Android de détection de zones de danger a atteint 1 million de téléchargements et des pics de 10 000 utilisateurs simultanés. En forte charge, son coût mensuel n’est que de 2$.
+2. **Snapchat**: son backend est sous App Engine. En 2015, sur 20 personnes, ils n’ont aucun Ops. Techniquement, ce sont les Ops de Google. Aujourd’hui, Snapchat dépasse Twitter en nombre d’utilisateurs.
+3. **Conférence des évêques de France**: chaque année, le 24 décembre entre midi et 16h, le trafic de leur site permettant de consulter les horaires de messe est multiplié par 100. Économiquement, migrer vers GAE a été bien plus rentable (30$ mensuel) que de louer 100 machines.
 4. **Google Street Art**: référencé sur la page d’accueil de Google Search, le site web doit supporter 50 millions de visiteurs en 24h. Pour des applications à fort trafic, Didier précise qu’il est nécessaire de vérifier les quotas de toutes les API utilisées (ex : nécessité d’une dérogation pour Google Maps qui est limité à 1)
-5. Client présent dans le monde entier avec plein de micro-app (ex : note de frais). Pour des questions de temps de réponse, ces applications doivent être déployées dans plusieurs data centers. Le coût de développement de la migration vers Google Apps est prévu pour être amorti en 2 ans. Le ROI est très élevé car **28h de CPU par jour sont gratuits**.
+5. Client présent dans le monde entier avec plein de micro-apps (ex : note de frais). Pour des questions de temps de réponse, ces applications doivent être déployées dans plusieurs data centers. Le coût de développement de la migration vers Google Apps est prévu pour être amorti en 2 ans. Le ROI est très élevé car **28h de CPU par jour sont gratuits**.
 
 Didier précise qu’il est **difficile de porter une application existante dans App Engine**. Si l’application n’est pas pensée pour ce type d’architecture, le coût sera prohibitif.
-A la question _« Pourquoi GAE n’est-il pas plus utilisé ? »_, Didier répond que Google App Engine est trop en avance et souffre d’un problème de vocabulaire (ex : instance vs container).
+À la question _« Pourquoi GAE n’est-il pas plus utilisé ? »_, Didier répond que Google App Engine est trop en avance et souffre d’un problème de vocabulaire (ex : instance vs container).
 
 Nativement, Google App Engine propose **4 runtimes managés**: Python 2.7, Java 7, Go et PHP. Didier nous fait un retour d’expérience sur les 3 premiers :
 
 - **Python**: rapide au démarrage mais lent à l’exécution. Bien pour les applications web avec du cache.
 - **Java**: démarre lentement, mais rapide à l’exécution. Possibilité de pré-chauffer des instances pour encaisser le trafic.
-- **Go**: le meilleur des 2 mondes : démarre et s’exécute vite. Le service Uber de géolocalisation a été recodé en Go. Pour avoir un ordre d’idée, Go peut consommer 10x moins que du Python
+- **Go**: le meilleur des 2 mondes : démarre et s’exécute vite. Le service Uber de géolocalisation a été recodé en Go. Pour avoir un ordre d’idée, Go peut consommer 10x moins que du Python.
 
 Le fait d’utiliser l’un de ces 4 runtimes permet de bénéficier de runtimes pré-chauffés permettant d’absorber rapidement la charge. Lors d’une démo, une application Go a été mise en ligne en quelques ms.
-L'**historisation des versions** est l’une des fonctionnalités phares de GA : jusqu’à 10 versions d’une même application sont historisées. Toutes les versions sont utilisables via des URL dédiées. GAE offre la possibilité de faire du split trafic. Par exemple, 3% du trafic passent sur une nouvelle version. Cela permet de mesurer le business. Bien entendu, les logs sont splittés par version.
+L'**historisation des versions** est l’une des fonctionnalités phares de GAE : jusqu’à 10 versions d’une même application sont historisées. Toutes les versions sont utilisables via des URL dédiées. GAE offre la possibilité de faire du split trafic. Par exemple, 3% du trafic passent sur une nouvelle version. Cela permet de mesurer le business. Bien entendu, les logs sont splittés par version.
 
-Didier nous sensibilise sur le fait que GAE a une approche très puriste du Cloud. De ce fait, il est interdit d’écrire sur le filesystem. Et il n’existe pas de sessions web. L’utilisation de solution de stockage est nécessaire. Par ailleurs, il est interdit d’installer de librairies tierces sur l’OS.
+Didier nous sensibilise sur le fait que GAE a une approche très puriste du Cloud. De ce fait, il est interdit d’écrire sur le filesystem. Et il n’existe pas de sessions web. L’utilisation de solutions de stockage est nécessaire. Par ailleurs, il est interdit d’installer des librairies tierces sur l’OS.
 Pour pallier ces limitations, il est possible de passer par des **Flexible Machines**.
 Elles remplacent les Managed VM et permettent de créer ses propres containers avec un `Dockerfile`. Ainsi, il est possible de faire exécuter une application **Java 8** dans GAE.
 Cette personnalisation a un coût : le tarif d’une Flexible Machine est celui d’une instance Compute Engine.
 
 ## Google Container Engine
 
-A mi-chemin entre le IaaS et le PaaS, **Google Container Engine** permet d’exécuter ses propres containers Docker sur l’infrastructure de Google. Container Engine est, en quelque sort, la version managée de **Kubnernetes**.
+À mi-chemin entre le IaaS et le PaaS, **Google Container Engine** permet d’exécuter ses propres containers Docker sur l’infrastructure de Google. Container Engine est, en quelque sorte, la version managée de **Kubernetes**.
 
-L’utilisation de Container Engine demande pour pré-requis de connaître les concepts d’architecture suivant :
+L’utilisation de Container Engine demande comme prérequis de connaître les concepts d’architecture suivants :
 
 - **Container**: unité de base
 - **Pod**: ensemble cohérent de conteneurs. C’est ce qu’on manipule avec Kubernetes. Un pod n’est pas public. On peut l’exposer via un service (association d’un port à un pod).
 - **Node** : instance Google Compute Engine
 - **Master**: supervise le fonctionnement des nœuds
-- **Replication Controler**: à partir d’un template de pod, ce contrôleur peut créer des pods pour absorber la charge.
+- **Replication Controller**: à partir d’un template de pod, ce contrôleur peut créer des pods pour absorber la charge.
 
 À noter que Google permet d’héberger des **images Docker privées** via son **Google Container Registry**.
 
 ## Google Compute
 
- **Google Compute** est la solution **IaaS** (bare-metal) de Google. La création d’une machine se fait sur mesure :
+ **Google Compute** est la solution **IaaS** (machines virtuelles) de Google. La création d’une machine se fait sur mesure :
 
 - CPU
-- Image de Boot avec un image préinstallée (Ubuntu, Windows ...) ou personnalisée
+- Image de Boot avec une image préinstallée (Ubuntu, Windows ...) ou personnalisée
 - Préemptible ou non : Google peut vous la reprendre à tout moment en échange d’un meilleur tarif.
 - Taille du disque (max de 64 To) et type : Standard, SSD, local SSD
-- Suppression ou non du disque au boot. Cette fonctionnalité a été utilisée au cours d’une démo pour créer une image du disque avec un serveur Apache installé
+- Suppression ou non du disque de boot avec l’instance. Cette fonctionnalité a été utilisée au cours d’une démo pour créer une image du disque avec un serveur Apache installé
 - Disque partageable entre plusieurs machines
 
 Les fonctionnalités sont nombreuses :
 
-- Snapshots (versionning de disque)
+- Snapshots (versioning de disque)
 - Resizing de disque à chaud
 - Startup scripts (fichier hébergé sur Cloud Storage)
 - Auto-scaling
 - Facturation à la minute (à partir de la 10ᵉ minute).
 
-Niveau **réseau**, on peut créer/manager VPN, DNS, Load Balancing (HTTP, UDP, TCP), CDN, interconnexion en fibre avec le data center Google. Tout est prévu pour recréer son infrastructure réseau dans les Data Center de Google.
+Niveau **réseau**, on peut créer/manager VPN, DNS, Load Balancing (HTTP, UDP, TCP), CDN, interconnexion en fibre avec le data center Google. Tout est prévu pour recréer son infrastructure réseau dans les Data Centers de Google.
 
 Enfin, Compute Engine vient avec des outils :
 
@@ -142,8 +142,8 @@ Moi qui avais déjà [testé et apprécié Google App Engine en 2012](/2012/04/d
 Basés sur Docker, Flexible Machine et Container Engine sont mes coups de cœur.
 
 Sujet que je n’ai pas abordé mais qui est primordial pour les décideurs : les tarifs d’accès à la plateforme.
-Sachez qu’il n’y a **pas de contrat** spécifique. Les tarifs sont publics.Les dégressivités s’appliquent automatiquement.
-Bien entendu, plus on on descend vers du sur-mesure et du dédié, plus les tarifs s’élèvent.
+Sachez qu’il n’y a **pas de contrat** spécifique. Les tarifs sont publics. Les dégressivités s’appliquent automatiquement.
+Bien entendu, plus on descend vers du sur-mesure et du dédié, plus les tarifs s’élèvent.
 Et à l’inverse, plus on utilise les services managés de Google, plus la facture s’allège, l’utilisation de la plateforme se simplifie (moins d’Ops) et la scalabilité est facilitée.
 
 Enfin, des produits comme App Engine et Big Query permettent à une entreprise de devenir **Server Less**. Nul besoin de se préoccuper des serveurs.

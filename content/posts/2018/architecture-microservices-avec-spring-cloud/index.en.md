@@ -14,7 +14,7 @@ summary: |-
   a [**microservices architecture**](https://martinfowler.com/articles/microservices.html)
   based on **Spring Boot**, **Spring Cloud**, **Netflix OSS** and **Docker**.
   To help me do so, I will rely on the [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices)
-  demo application, which I had already briefly introduced [in 2016](http://javaetmoi.com/2016/12/les-forks-de-spring-petclinic/)
+  demo application, which I had already briefly introduced [in 2016](http://javaetmoi.com/en/2016/12/discover-the-spring-petclinic-forks/)
   and which I recently migrated to Spring Cloud Finchley and Spring Boot 2.
 
   This fork was built from the monolithic application [spring-petclinic-angularjs](https://github.com/spring-petclinic/spring-petclinic-angularjs).
@@ -51,7 +51,7 @@ In this post, I would like to introduce the various technical building blocks us
 a [**microservices architecture**](https://martinfowler.com/articles/microservices.html)
 based on **Spring Boot**, **Spring Cloud**, **Netflix OSS** and **Docker**.
 To help me do so, I will rely on the [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices)
-demo application, which I had already briefly introduced [in 2016](/2016/12/les-forks-de-spring-petclinic/)
+demo application, which I had already briefly introduced [in 2016](/en/2016/12/discover-the-spring-petclinic-forks/)
 and which I recently migrated to Spring Cloud Finchley and Spring Boot 2.
 
 This fork was built from the monolithic application [spring-petclinic-angularjs](https://github.com/spring-petclinic/spring-petclinic-angularjs).
@@ -679,7 +679,7 @@ demo application created by **Maciej Szarliński**. Many improvements are alread
 
 This is a community project: your contributions are welcome.
 Finally, for those who are interested, other forks of Spring Petclinic exist.
-I refer you to this [earlier post](/2016/12/les-forks-de-spring-petclinic/) for a general overview.
+I refer you to this [earlier post](/en/2016/12/discover-the-spring-petclinic-forks/) for a general overview.
 
 Resources:
 
