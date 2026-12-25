@@ -32,7 +32,7 @@ summary: |-
     Efficace, cette implémentation est relativement difficile à comprendre.
     Pour améliorer sa maintenance, on peut utiliser des **`record`** en définissant le type [Complex](https://github.com/CodeSimcoe/mandelbrot-valhalla/blob/devoxxfr/src/main/java/com/codesimcoe/mandelbrotfx/Complex.java).
     Plus propre, ce code est cependant dix fois plus gourmand en ressources qu'avec les primitives. Beau, mais cher.
-    C'est là où les **Value Types** vont venir à notre rescousse.
+    C'est là que les **Value Types** vont venir à notre rescousse.
 
     ![Clément de Tastes et Rémi Forax sur la scène de la salle Maillot lors de Devoxx France 2026](/2026/04/les-value-types-ne-sont-pas-complexes/speakers.jpeg)
 ---
@@ -131,7 +131,7 @@ public int computeEscape(double re0, double im0, int max) {
 }
 ```
 
-Plus propre, cette implémentation est cependant dix fois plus gourmand en ressources qu'avec les primitives. Beau, mais cher.
+Plus propre, cette implémentation est cependant dix fois plus gourmande en ressources qu'avec les primitives. Beau, mais cher.
 C'est là qu'entre en jeu le sujet du talk : les **Value Types**.
 
 ## API Value Types
@@ -172,7 +172,7 @@ Avant de se pencher sur les value classes, un rappel sur les deux espaces mémoi
 
 - Utilisé pour le stockage des objets (instances de classes)
 - Chaque `new` alloue de l'espace mémoire pour l'objet et son header
-- Stocke les champs (par multiple de 8 bits)
+- Stocke les champs (par multiples de 8 bits)
 
 Les **types primitifs** sont stockés directement sur la stack.
 
@@ -184,17 +184,17 @@ Les value objects sont un mélange entre les classes et les types primitifs :
 |-----------------------------------------------------------------------|-----------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------|
 | Identité                                                              | **Pas d'identité**                                                    | **Pas d'identité**                                                                                                       |
 | Champs, méthodes, peuvent implémenter des interfaces<br>Encapsulation | Champs, méthodes, peuvent implémenter des interfaces<br>Encapsulation |                                                                                                                          |
-|                                                                       | **Aplatis sur la stack**<br>Peuvent être aplatis sur le heap          | **Aplatis sur la stack** et la heap                                                                                      |
+|                                                                       | **Aplatis sur la stack**<br>Peuvent être aplatis sur le heap          | **Aplatis sur la stack** et le heap                                                                                      |
 | Instances nullables                                                   | Instances peuvent être nullables                                      |                                                                                                                          |
 | Intégrité                                                             | Peuvent ne pas avoir d'intégrité                                      | Peut ne pas avoir d'intégrité ([long/double CPU 32 bits](https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html)) |
 
-En Java, les types primitifs sont aplatis sur la stack et la heap : on utilise directement les valeurs,
+En Java, les types primitifs sont aplatis sur la stack et le heap : on utilise directement les valeurs,
 jamais de pointeur (contrairement à Python, où les types primitifs sont manipulés avec des pointeurs).
 
 Avec les Value Classes, sur la pile, on manipule directement les valeurs,
 alors qu'au niveau du langage Java, cela reste des références qui ne sont plus des pointeurs.
 
-Stockées sur la heap, les classes Java sont intègres.
+Stockées sur le heap, les classes Java sont intègres.
 On ne peut pas voir la moitié de la valeur, contrairement aux types primitifs sur 64 bits.
 Pour des raisons de performance, les Value Classes pourraient ne pas garantir l'intégrité.
 
@@ -415,14 +415,14 @@ En effet, les CPU ne savent pas lire 24 bits.
 
 ![Contraintes d'alignement mémoire pour un tableau de Character avec padding supplémentaire](aplatissement-tableaux-3.jpeg)
 
-Pour traiter proprement ce sujet, les JEP en drafts [Null-Restricted and Nullable Types](https://openjdk.org/jeps/8303099)
+Pour traiter proprement ce sujet, les JEP en draft [Null-Restricted and Nullable Types](https://openjdk.org/jeps/8303099)
 et [Null-Restricted Value Class Types](https://openjdk.org/jeps/8316779) distinguent deux niveaux :
 1. Le premier introduit des marqueurs de nullité dans le système de types,
 avec la syntaxe pressentie "bang" `!` pour un type null-restricted,
     et `?` pour un type explicitement nullable.
 2. Le second exploite cette information pour permettre des stockages plus compacts
     pour certains Value Class types, avec des notions supplémentaires comme les "zero instances"
-    et l' "implicit constructor".
+    et l'"implicit constructor".
 
 Dans la continuité de [JSpecify](https://jspecify.dev/), la syntaxe exacte peut encore évoluer, mais l'idée est bien de pouvoir exprimer qu'une valeur,
 par exemple `Boolean! bool1`, ne peut pas être `null`.

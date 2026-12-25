@@ -27,7 +27,7 @@ summary: |-
 
   Développeuses GO, Anne-Laure et Pauline rappellent que **la revue de code fait partie intégrante du métier de développeur**.
   Elle consiste à examiner le code écrit par un autre développeur afin d'en améliorer la qualité, détecter les bugs et s'assurer du respect des normes de codage.
-  Il existe différents types de revue. Au cours de cette présentation, elles se focaliseront sur les revues centrées sur le delta du code écrit pour corriger bug ou implémenter une feature.
+  Il existe différents types de revue. Au cours de cette présentation, elles se focaliseront sur les revues centrées sur le delta du code écrit pour corriger un bug ou implémenter une feature.
 
   ![Anne-Laure et Pauline présentant les bonnes pratiques de revue de code](/2024/05/revue-de-code-on-nest-pas-venu-ici-pour-souffrir/word-image-2356-1.jpeg)
 tags:
@@ -57,7 +57,7 @@ une simple émoticône. Mal interprétée, elle entraine un **biais de communica
 Développeuses GO, Anne-Laure et Pauline rappellent que **la revue de code fait partie intégrante du métier de
 développeur**. Elle consiste à examiner le code écrit par un autre développeur afin d'en améliorer la qualité, détecter
 les bugs et s'assurer du respect des normes de codage. Il existe différents types de revue. Au cours de cette
-présentation, elles se focaliseront sur les revues centrées sur le delta du code écrit pour corriger bug ou implémenter
+présentation, elles se focaliseront sur les revues centrées sur le delta du code écrit pour corriger un bug ou implémenter
 une feature.
 
 ## Intérêts d’une revue de code
@@ -66,7 +66,7 @@ une feature.
 - Rechercher et **corriger des bugs** au plus tôt
 - **Partager** de la **connaissance**
 - **Partager** la **responsabilité** : si bug, faute de l’équipe et pas du dév
-- **Se former** en continue : on apprend des autres et on fait grandir l’équipe
+- **Se former** en continu : on apprend des autres et on fait grandir l’équipe
 
 Il existe d’autres formats que les revues asynchrones via Pull Request : le **MOB programming**, le **Pair Programming**
 ou même pas de revue de code. A chaque équipe de choisir.
@@ -75,22 +75,22 @@ ou même pas de revue de code. A chaque équipe de choisir.
 
 Contrastant avec tous les bénéfices évoqués, les revues peuvent néanmoins faire souffrir auteurs et relecteurs à cause
 d'**incompréhensions** et de **maladresses**. Dans certaines situations, les commentaires et les retours s’accumulent,
-on se retrouve submerger et on n’arrive pas à les prendre en compte.
+on se retrouve submergé et on n’arrive pas à les prendre en compte.
 
 ## Bonnes pratiques plus efficaces
 
-Apportant peu de valeur ajoutée, certaines catégories de commentaires pourraient être détectés et écrits par des robots.
+Apportant peu de valeur ajoutée, certaines catégories de commentaires pourraient être détectées et écrites par des robots.
 Les erreurs de formatage en sont un exemple flagrant. Utiliser un **outil** comme un **linter** et un **formateur** fait
 gagner du temps aux relecteurs humains. De la même manière, les anomalies évidentes de code et les anti-patterns communs
-peuvent être détectés automatiquement par des outils d’analyse statique de code comme **SonarLint**. Ces outils sont *
-*intégrables** **à la** **CI**.
+peuvent être détectés automatiquement par des outils d’analyse statique de code comme **SonarLint**. Ces outils sont
+**intégrables** **à la** **CI**.
 
-Autre bonne pratique : mettre à disposition de la **documentation** pour les nouveaux arrivants. Utile pour l’ *
-*onboarding**, elle doit expliquer les pratiques mises en œuvre sur le projet ou dans l’entreprise.
+Autre bonne pratique : mettre à disposition de la **documentation** pour les nouveaux arrivants. Utile pour
+l’**onboarding**, elle doit expliquer les pratiques mises en œuvre sur le projet ou dans l’entreprise.
 
 ## Template de Pull Request
 
-Créer un **modèle de template pour les Pull Request** (PR) permet de faciliter la création d’une demande de changement
+Créer un **modèle de template pour les Pull Requests** (PR) permet de faciliter la création d’une demande de changement
 et donner du contexte aux reviewers. GitHub et GitLab proposent cette fonctionnalité. Elle permet au développeur de se
 poser les questions essentielles à la bonne délimitation de sa PR. Dans le template, on peut retrouver les questions
 des [Five W's](https://fr.wikipedia.org/wiki/QQOQCCP) mais également la référence à la User Story implémentée (ex : lien
@@ -100,11 +100,11 @@ Jira).
 
 ## Definition of Done de la PR
 
-Avant de soumettre une Pull Request, une bonne pratique consiste à vérifier **la checklist de Definition of Done des PR
-**. Voici quelques exemples de points à contrôler :
+Avant de soumettre une Pull Request, une bonne pratique consiste à vérifier **la checklist de Definition of Done des PR**.
+Voici quelques exemples de points à contrôler :
 
 - Tests unitaires écrits
-- Code testé fonctionnement à la main via la UI
+- Code testé fonctionnellement à la main via la UI
 - Code propre exempt de TODO et de code commenté
 - …
 
@@ -124,24 +124,24 @@ billet [Check-list revue de code Java](/2015/08/check-list-revue-code-et-archite
 
 ## Conventional comments
 
-**Certains commentaires sont sujets à interprétation** : « Ce n’est pas clair », « Pourquoi tu as fait çà comme
-çà ? », « Oh my Gosh », « Poubelle », « Je n’aurais pas fait çà comme çà » …   
+**Certains commentaires sont sujets à interprétation** : « Ce n’est pas clair », « Pourquoi tu as fait ça comme
+ça ? », « Oh my Gosh », « Poubelle », « Je n’aurais pas fait ça comme ça » …   
 L’utilisation d'**emoji** n’aide pas toujours à en faciliter l’interprétation. Par exemple, d’une génération à l’autre,
-certaines emojis n’ont pas le même sens.
+certains emojis n’ont pas le même sens.
 
-Les **commentaires interrogatifs** sont multi-interprétables. Dans l’exemple « Pourquoi tu as fait çà comme çà ? », on
+Les **commentaires interrogatifs** sont multi-interprétables. Dans l’exemple « Pourquoi tu as fait ça comme ça ? », on
 ne sait pas s’il s’agit d’une vraie question visant à progresser ou s’il s’agit d’une moquerie.
 
 Pour se prémunir de ces incompréhensions, il parait nécessaire de **standardiser les commentaires de revue de code** en
-utilisant, par exemple, l’approche des [**Conventional Comments**](https://conventionalcomments.org/) fortement inspiré
+utilisant, par exemple, l’approche des [**Conventional Comments**](https://conventionalcomments.org/) fortement inspirée
 des [Conventional Commits](https://www.conventionalcommits.org/).   
-Les conventional comments proposent **de formatter ses commentaires** de commit en suivant ce formalisme :
+Les conventional comments proposent **de formater ses commentaires** de commit en suivant ce formalisme :
 
 ```text
 <label> [decorations]: <subject>[discussion]
 ```
 
-**Décorations** et **discussions** sont **optionnels**.
+**Décorations** et **discussions** sont **optionnelles**.
 
 L’utilisation de **libellés** (label) permet de donner son intention :
 
@@ -158,7 +158,7 @@ L’utilisation de **libellés** (label) permet de donner son intention :
 Pauline et Anne-Laure nous invitent à sélectionner un **sous-ensemble** de ces libellés et même à les **personnaliser**.
 A titre d’exemple, elles-mêmes utilisent **applause** à la place de **praise**. Elles n’utilisent pas thought et chore
 mais ont introduit 2 autres notations : **todo** et **typo**.
-Pour standardiser les revues et faciliter la vue des nouveaux arrivants, elles mettent à disposition de leurs équipes un
+Pour standardiser les revues et faciliter la vie des nouveaux arrivants, elles mettent à disposition de leurs équipes un
 **markdown** avec les libellés et les emojis associés :   
 ![Tableau markdown des libellés de revue de code avec emojis (applause, todo, typo)](word-image-2356-2.png)
 
@@ -191,22 +191,22 @@ publie sur GitHub : [Google Engineering Practices Documentation](https://google.
 
 Dans la catégorie du « commentaire difficile à exploiter », on retrouve :
 
-- « Je t’ai déjà dit 2 fois qu’il ne fallait pas faire ça comme çà »
+- « Je t’ai déjà dit 2 fois qu’il ne fallait pas faire ça comme ça »
 - « Ce n’est pas très élégant »
 - « Beuh »
 
-Non aidant, ces commentaires questionnent sur l’attitude qu’un relecteur doit adopter.
+Non aidants, ces commentaires questionnent sur l’attitude qu’un relecteur doit adopter.
 
-Une attitude bienveillante et constructive est un pré-requis à la communication asynchrone.   
-Théorisée en 1971 par Gerald Weinbert, la [**Programmation sans ego**](https://fr.wikipedia.org/wiki/Programmation_sans_ego) (ergoless programming) reste d’actualités. Elle vise à ce que
-notre égo ait le moins d’impact. On minimise les facteurs personnels et on émet des critiques respectueuses.
+Une attitude bienveillante et constructive est un prérequis à la communication asynchrone.   
+Théorisée en 1971 par Gerald Weinberg, la [**Programmation sans ego**](https://fr.wikipedia.org/wiki/Programmation_sans_ego) (egoless programming) reste d’actualité. Elle vise à ce que
+notre égo ait le moins d’impact possible. On minimise les facteurs personnels et on émet des critiques respectueuses.
 
-Quelques principes clés de Gerald Weinbert :
+Quelques principes clés de Gerald Weinberg :
 
 - Comprenez et acceptez que vous faites des erreurs. C’est formateur. Traitez les autres comme vous aimeriez qu’on vous
   traite.
 - **Vous n’êtes pas votre code**. Se détacher de son code permet d’accepter des critiques sur le code.
-- Ne réécrivez pas le code de l’autre sans consultation : vous n’aiderez pas le dév qui l’a écrit, et cela est très
+- Ne réécrivez pas le code de l’autre sans consultation : vous n’aiderez pas le dév qui l’a écrit, et il est très
   frustrant de voir son code réécrit.
 - Traiter les personnes avec respect, considération et patience. Le risque est que les personnes ne fassent pas de
   retour et n’osent pas s’exprimer.
@@ -225,8 +225,8 @@ Dans certaines équipes, personne ne fait de revue de code. La revue de code est
 faire travailler. Alors lancez-vous et entrainez-vous !
 
 Les débutants ne savent peut-être pas toujours comment s’y prendre, d’autant plus lorsqu’ils sont amenés à revoir du
-code de développeurs plus senior. Pour les aider, il faut absolument éviter de réécrire le code à leur place, laisser
-des commentaires plus constructifs et faire part d’empathie (on a tous été junior).
+code de développeurs plus seniors. Pour les aider, il faut absolument éviter de réécrire le code à leur place, laisser
+des commentaires plus constructifs et faire preuve d’empathie (on a tous été junior).
 
 Pratiques à essayer :
 
@@ -236,17 +236,17 @@ Pratiques à essayer :
 - Expliquer et discuter ensemble
 - Accepter le temps passé à relire
 
-Après toutes ces recommandations, arriverez-vous à la conclusion qu’on ne peut plus rien dire dans une revue ? Et bien
+Après toutes ces recommandations, arriverez-vous à la conclusion qu’on ne peut plus rien dire dans une revue ? Eh bien
 non ! Les **feedbacks négatifs** sont nécessaires pour :
 
 - Améliorer la qualité du code
 - Garantir sa maintenabilité
 - Prévenir les risques de bug
 
-Lorsque aucun label n’est associé à un commentaire, on peut se demander si ce commentaire va être exploitable ?
+Lorsqu’aucun label n’est associé à un commentaire, on peut se demander si ce commentaire va être exploitable.
 Peut-être que ce commentaire n’a pas lieu d’être, du moins à l’écrit.
 En cas de **conflits**, parlons-en ailleurs que dans une PR. La PR ne doit pas être le lieu de gestion des conflits.
 
 **Ne restons pas en souffrance.** Lorsqu’un dév souffre, il n’est souvent pas le seul. Il est nécessaire d’en discuter
 avec d’autres dévs.
-Améliorer la revue de code, c’est avant tout se poser des questions et améliorer l’équipe   
+Améliorer la revue de code, c’est avant tout se poser des questions et améliorer l’équipe.   

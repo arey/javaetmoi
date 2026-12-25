@@ -20,8 +20,8 @@ summary: |-
   Speakers : [Cyrille Martraire](https://www.linkedin.com/in/martraire/?originalSubdomain=fr) (Arolla), [Eric Le Merdy](https://www.linkedin.com/in/eric-le-merdy-bb60704/?originalSubdomain=fr) (QuickSign) remplaçant de [Christian Sperandio](https://www.linkedin.com/in/christian-sperandio-25182a12) (Arolla)<br>
   Format : Conférence (45mn) / [Replay Youtube](https://www.youtube.com/watch?v=ZoYDxF_7LoI&t=528s)
 
-  Cette conférence a pour **objectif** d'**ouvrir les portes** en nous donnant les **clés de l’architecture**. Pour seconder Cyrille, Eric a du remplacer Christian au pied levé. <br>
-  Un constat est posé. Sur les **dix dernières années**, les **systèmes** ont changé : ils sont devenus **modulaires**, de plus en plus **distribués**. La modularité permise par le Cloud permet de répartir la charge. Il y’a **de** **plus en plus d’interconnexions entre briques applicatives**. <br>
+  Cette conférence a pour **objectif** d'**ouvrir les portes** en nous donnant les **clés de l’architecture**. Pour seconder Cyrille, Eric a dû remplacer Christian au pied levé. <br>
+  Un constat est posé. Sur les **dix dernières années**, les **systèmes** ont changé : ils sont devenus **modulaires**, de plus en plus **distribués**. La modularité permise par le Cloud permet de répartir la charge. Il y a **de** **plus en plus d’interconnexions entre briques applicatives**. <br>
   **L’architecture bouge tout le temps**, évolue constamment. <br>
   ![Cyrille Martraire et Eric Le Merdy sur la scène de Devoxx France 2025](/2025/04/cles-de-l-architecture-pour-les-devs/word-image-2508-1.jpeg)
 
@@ -41,8 +41,8 @@ Date : 17 avril 2025
 Speakers : [Cyrille Martraire](https://www.linkedin.com/in/martraire/?originalSubdomain=fr) (Arolla), [Eric Le Merdy](https://www.linkedin.com/in/eric-le-merdy-bb60704/?originalSubdomain=fr) (QuickSign) remplaçant de [Christian Sperandio](https://www.linkedin.com/in/christian-sperandio-25182a12) (Arolla)  
 Format : Conférence (45mn) / [Replay Youtube](https://www.youtube.com/watch?v=ZoYDxF_7LoI&t=528s)
 
-Cette conférence a pour **objectif** d'**ouvrir les portes** en nous donnant les **clés de l’architecture**. Pour seconder Cyrille, Eric a du remplacer Christian au pied levé.   
-Un constat est posé. Sur les **dix dernières années**, les **systèmes** ont changé : ils sont devenus **modulaires**, de plus en plus **distribués**. La modularité permise par le Cloud permet de répartir la charge. Il y’a **de** **plus en plus d’interconnexions entre briques applicatives**.   
+Cette conférence a pour **objectif** d'**ouvrir les portes** en nous donnant les **clés de l’architecture**. Pour seconder Cyrille, Eric a dû remplacer Christian au pied levé.   
+Un constat est posé. Sur les **dix dernières années**, les **systèmes** ont changé : ils sont devenus **modulaires**, de plus en plus **distribués**. La modularité permise par le Cloud permet de répartir la charge. Il y a **de** **plus en plus d’interconnexions entre briques applicatives**.   
 **L’architecture bouge tout le temps**, évolue constamment.   
 
 Que doit-on savoir ? Pour commencer, on ne saura jamais tout et il faudra vivre avec. Personne ne sait tout. Même le plus capé des architectes.
@@ -61,16 +61,16 @@ La brique centrale est nommée **Aggregator**.
 
 **Première clé** donnée dans ce talk : commencer par **identifier le problème**.   
 Comment l’appliquer : quel est le but ? Ici c’est d’agréger les données reçues.   
-Cette première clé parait banal : penser problème avant de penser à la solution. Cet adage bien connu s’applique : « un problème bien posé est à moitié une solution ».
+Cette première clé paraît banale : penser problème avant de penser à la solution. Cet adage bien connu s’applique : « un problème bien posé est à moitié une solution ».
 
-Après avoir cerner le problème, on continue en prenant en compte les nombreux [**Software** **Quality Attributes**](https://softwaremill.com/the-importance-of-software-quality-attributes/) dont font partis le cout, la performance, la sécurité ou bien encore le sourcing des dévelopeurs. Liste complète sur [arc42-templates](http://github.com/arc42/arc42-template) et la [FAQ C-1-2](https://faq.arc42.org/questions/C-1-2/).
+Après avoir cerné le problème, on continue en prenant en compte les nombreux [**Software** **Quality Attributes**](https://softwaremill.com/the-importance-of-software-quality-attributes/) dont font partie le cout, la performance, la sécurité ou bien encore le sourcing des développeurs. Liste complète sur [arc42-templates](http://github.com/arc42/arc42-template) et la [FAQ C-1-2](https://faq.arc42.org/questions/C-1-2/).
 
-Examinons à présent les\* contraintes du système.   
-1ière contrainte : **disponibilité**  
-Toujours Up pour recevoir les données. Calcule de données toutes les 15mn.
+Examinons à présent les contraintes du système.   
+1re contrainte : **disponibilité**  
+Toujours Up pour recevoir les données. Calcul de données toutes les 15mn.
 
 2nde contrainte : **performance**  
-Le besoin initial mentionnait la réception d’un fichier par minute. En questionnant le métier, on dénombre un fichier par équipement. Sachant qu’il y’a 50 équipements, cela ferait 50 fichiers. Pas tout à fait, puisqu’un équipement compte 40 000 capteurs. Au total, ce sont **6 milliards de données** que le système devra traiter toutes les 15 minutes.   
+Le besoin initial mentionnait la réception d’un fichier par minute. En questionnant le métier, on dénombre un fichier par équipement. Sachant qu’il y a 50 équipements, cela ferait 50 fichiers. Pas tout à fait, puisqu’un équipement compte 40 000 capteurs. Au total, ce sont **6 milliards de données** que le système devra traiter toutes les 15 minutes.   
 ![Quality Attributes Clusters](word-image-2508-4.png)  
 La formule de calcul de l’agrégation est compliquée ; ce n’est pas de simples additions.   
 Le métier souhaiterait que le calcul soit instantané. Jouant sur le cout financier d’une telle exigence, Eric a réussi à négocier avec le client un temps de traitement de 2 minutes max. Cette durée est acceptable au vu du besoin : anticiper les pannes et remonter des alertes.
@@ -78,20 +78,20 @@ Le métier souhaiterait que le calcul soit instantané. Jouant sur le cout finan
 **Seconde clé** donnée dans ce talk : **négocier**, **étudier**, **éduquer** les gens.   
 Pas nécessaire de mettre systématiquement de la cohérence transactionnelle partout.
 
-Les contraintes techniques nous guident pour définir l’architecture technique. Cette approche n’est pas antinomique avec le **DDD**. Dans notre exemple, il existe une corrélation entre les contraintes techniques et le découpage en sous-domaine.   
+Les contraintes techniques nous guident pour définir l’architecture technique. Cette approche n’est pas antinomique avec le **DDD**. Dans notre exemple, il existe une corrélation entre les contraintes techniques et le découpage en sous-domaines.   
 On peut identifier **2 sous-domaines** : le parsing lors de l’ingest et le calcul de statistiques.
 
 Une **troisième clé** nous est donnée : **penser modulaire** pour adresser le problème.
 
 Voyons à présent comment implémenter ces 2 sous-domaines.   
-On pourrait partir sur 2 services. Mais dans un premier temps, Eric propose de **commencer par seul service**, **plus simple**, **plus facile à implémenter** et livrer. Par contre, afin de préparer un éventuel futur découplage, on utilise l’approche pragmatique de **modular monolith**. Bel exercice de **frugalité** : une solution distribuée est remplacée par un monolith.
+On pourrait partir sur 2 services. Mais dans un premier temps, Eric propose de **commencer par un seul service**, **plus simple**, **plus facile à implémenter** et livrer. Par contre, afin de préparer un éventuel futur découplage, on utilise l’approche pragmatique de **modular monolith**. Bel exercice de **frugalité** : une solution distribuée est remplacée par un monolith.
 
 ![Modular monolith](word-image-2508-5.png)
 
 L’architecture se pense à différents niveaux, à plusieurs.   
 ![Architectural perspectives](word-image-2508-6.png)  
 Les architectes d’entreprise ont souvent une vue d’ensemble globale. Les développeurs vont quant à eux s’intéresser davantage aux technologies.   
-Un conseil, garder en tête cet objectif : bien s’entendre avec tout le monde
+Un conseil, garder en tête cet objectif : bien s’entendre avec tout le monde.
 
 Les différents types d’architectures ont leurs avantages et inconvénients. Voici celles qui auraient pu être choisies :
 
@@ -110,14 +110,14 @@ Parmi les contraintes techniques, le vrai **risque** consiste à tenir le **dél
 
 ![Schéma de l'architecture hexagonale retenue pour le projet](word-image-2508-9.png)
 
-Une première version de l’application est déployée en production. Passent 1mn, puis 2, puis 5. On coupe tout. Trop long. Cela ne marche pas. Cyrille invite à célébrer ce constat : **on sait que çà ne marche pas**. Et on l’a découvert très vite.
+Une première version de l’application est déployée en production. Passent 1mn, puis 2, puis 5. On coupe tout. Trop long. Cela ne marche pas. Cyrille invite à célébrer ce constat : **on sait que ça ne marche pas**. Et on l’a découvert très vite.
 
-La cause est rapidement identifiée : l’agrégateur du monolith est mono-thread. 3 solutions son envisagées :   
+La cause est rapidement identifiée : l’agrégateur du monolith est mono-thread. 3 solutions sont envisagées :   
 **1\. Solution 1** : **mono instance** avec du **multi-threading**. Plus de vCPU, worker pools.   
 ![Solution 1 : mono instance avec multi-threading pour résoudre le goulot d'étranglement](word-image-2508-10.png)  
 **2\. Solution 2** : **multi instance avec du pub-sub**. Rien à faire. On s’appuie sur un service du Cloud Provider. Clé : on reconnait les problèmes difficiles et on les délègue à du middleware en managé.   
 ![Solution 2 : multi-instance avec architecture pub-sub](word-image-2508-11.png)  
-**3\. Solution 3** : combine multi-thread et multi-instance : trop compliqué et trop chère. Combine tous les inconvénients. A ne pas faire.
+**3\. Solution 3** : combine multi-thread et multi-instance : trop compliqué et trop cher. Combine tous les inconvénients. À ne pas faire.
 
 Approche choisie : solution 2. L’architecture est l’art du **tradeoff** (du compromis).
 
@@ -127,20 +127,20 @@ La solution retenue impose la **fin du modular monolith**. Nécessité de passer
 
 Réfléchissons à présent sur ce qui pourrait mal se passer avec un **tuyau asynchrone** : messages en double ou triple, manque de ressources, messages perdus …   
 ![Schéma de la migration du modular monolith vers l'architecture microservices](word-image-2508-13.png)  
-Le fournisseur de Cloud garantie une partie des problèmes évoqués.   
-Cyrille rappelle la nécessité d’un consumer à être **idempotent** pour gérer les messages en double.
+Le fournisseur de Cloud garantit une partie des problèmes évoqués.   
+Cyrille rappelle la nécessité pour un consumer d’être **idempotent** pour gérer les messages en double.
 
 ![Pubsub architecture tradeoffs](word-image-2508-14.png)
 
 Avant de faire un choix sur l’implémentation de l’adaptateur et assurer la persistance des données (ex : PostgreSQL vs Redis), **Eric propose de rester en mémoire pour tester rapidement en prod**. Cela **permet** de gagner du temps et **de** **vérifier les hypothèses**.   
-On va livrer en prod un mock. Pas de honte. Vrai essaie sur de vraies machines avec les vraies données. On utilise la prod, le vrai environnement.
+On va livrer en prod un mock. Pas de honte. Vrai essai sur de vraies machines avec les vraies données. On utilise la prod, le vrai environnement.
 
 ![Schéma du déploiement d'un mock en production pour validation rapide des hypothèses](word-image-2508-15.png)  
 Le calcul dure moins de 2 minutes : l’hypothèse est validée. L’adaptateur peut désormais être implémenté avec Redis.
 
 Message de fond : **l’architecture est évolutive**. Il ne faut pas la mettre en place dès le début. L’architecture est dynamique. Tout bouge.
 
-L’application est composée de 2 systèmes qui doivent se parler. Un contrat JSON est définit entre dispatcher et aggregator. Le contrat est très explicite avec les unités.   
+L’application est composée de 2 systèmes qui doivent se parler. Un contrat JSON est défini entre dispatcher et aggregator. Le contrat est très explicite avec les unités.   
 Cyrille fait remarquer un problème de typo sur un champ : latency **y**\_ms avec 2 lettres y
 
 ![Contrat JSON entre les services dispatcher et aggregator](word-image-2508-16.png)
@@ -148,9 +148,9 @@ Cyrille fait remarquer un problème de typo sur un champ : latency **y**\_ms ave
 Un renommage serait possible mais il est recommandé de positionner 2 champs pour respecter le contrat.
 
 ![Exemple de contrat JSON avec champ renommé et champ de compatibilité ascendante](word-image-2508-17.png)  
-Autre clé : **on ne change pas un contrat**. A partir du moment où il est publié, on doit rester dans la même version majeure pour toujours. Contracts are forever. On ne doit pas casser les clients existants.
+Autre clé : **on ne change pas un contrat**. À partir du moment où il est publié, on doit rester dans la même version majeure pour toujours. Contracts are forever. On ne doit pas casser les clients existants.
 
-Cyrille rappelle les utiles à l’heure de l’IA :   
+Cyrille rappelle les outils utiles à l’heure de l’IA :   
 \- **Architectural Decision Records** (**ADR)** : template   
 \- **ArchUnit** : try architecture tests
 
