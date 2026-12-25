@@ -51,8 +51,8 @@
 {{ $styles := partialCached "func/getStylesBundle" . }}
 <link rel="preload" href="{{ $styles.Permalink }}" integrity = "{{ $styles.Data.Integrity }}" as="style" crossorigin="anonymous">
 
-<!-- main javascript file is loaded with "defer" at the end of the body:
-     no high-priority preload here, so it doesn't compete with CSS and fonts -->
+<!-- apply saved color mode before first paint since theme scripts are deferred -->
+<script>(function(){try{var m=localStorage.getItem('colorMode');if(m==='lit'||m==='dim'){document.documentElement.setAttribute('data-mode',m);}}catch(e){}})();</script>
 
 <!-- link main css file -->
 <link rel="stylesheet" type="text/css" href="{{ $styles.Permalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">
