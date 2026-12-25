@@ -21,7 +21,7 @@ Vous avez déjà entendu parler d'**Apache Camel** ?
 Les Design Pattern n’ont plus de secrets pour vous ?
 L’Event Driven Architecture vous attire ?
 Les **Enterprise Integration Pattern** vous interpellent ?
-Vos applications reposent sur TCP, JMS, FTP, SFTP, les fichiers, les mails, XML, les web services SOAP, REST,  RSS, JPA, JDBC ou même Twitter ?
+Vos applications reposent sur TCP, JMS, FTP, SFTP, les fichiers, les mails, XML, les web services SOAP, REST, RSS, JPA, JDBC ou même Twitter ?
 
 N’attendez plus : venez découvrir l’utilisation des patterns comme le **Channel** **Adapter**, le **Router** ou l'**Aggregator** au travers d’un **workshop sur Spring Integration**.
 
@@ -29,6 +29,6 @@ Voici le support de présentation d’un workshop d’1h s’appuyant sur le **c
 
 Une connaissance minimaliste de Spring Framework est pré-requise.
 
-Spring Integration est à votre portée de main. EAI et ESB n’ont qu’à bien se tenir !!
+Spring Integration est à portée de main. EAI et ESB n’ont qu’à bien se tenir !!
 
 {{< slideshare src="https://www.slideshare.net/slideshow/embed_code/43556067" >}}

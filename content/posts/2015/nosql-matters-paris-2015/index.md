@@ -31,7 +31,7 @@ Cerise sur le gâteau, cette conférence m’aura permis d’apprécier la quali
 La keynote d’ouverture « **_[NoSQL : The Good, the Bad and the Ugly](http://fr.slideshare.net/NoSQLmatters/rob-harrop-key-note)_** » fut brillamment animée par **Rob Harrop** que je connaissais pour être le co-fondateur de SpringSource. Après avoir donné sa propre définition du NoSQL, Rob s’est attaché à expliquer ce qu’il y avait de bon et de moins bon dans ce mouvement.
 Voici les idées clés que j’ai retenues :
 
-- La diversité du choix et la sophistication des solutions peut à la fois être une force et une faiblesse.
+- La diversité du choix et la sophistication des solutions peuvent à la fois être une force et une faiblesse.
 - Une fois n’est pas coutume, l’innovation est venue de l’industrie et non de la recherche fondamentale / académique.
 - Pour rester compétitives, les bases de données relationnelles cherchent à s’approprier des caractéristiques apportées par les bases NoSQL.
 - Pour un débutant, il est difficile de faire la part des choses entre le discours marketing des éditeurs de solutions et les différents trolls que l’on peut trouver sur Internet. Pour s’y retrouver, Rob nous invite à nous référer aux articles de Kyle Kingsbury / Jepsen qui torture et pousse à bout de nombreuses solutions NoSQL.

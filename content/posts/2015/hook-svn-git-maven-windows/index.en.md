@@ -62,9 +62,9 @@ One prerequisite is that Maven and Java are in the Windows PATH.
 
 ```sh
 @echo on
-call mvn clean –f myapp-parent\pom.xml  > target\pre-commit.log
 if not exist target mkdir target
-call mvn install sonar:sonar -Dsonar.analysis.mode=preview -Dsonar.issuesReport.html.enable=true -Dsonar.buildbreaker.skip=false –f myapp-parent\pom.xml > target\pre-commit.log
+call mvn clean -f myapp-parent\pom.xml  > target\pre-commit.log
+call mvn install sonar:sonar -Dsonar.analysis.mode=preview -Dsonar.issuesReport.html.enable=true -Dsonar.buildbreaker.skip=false -f myapp-parent\pom.xml > target\pre-commit.log
 echo Maven error code: %ERROR_CODE%
 cmd /C exit /B %ERROR_CODE%
 ```
@@ -79,7 +79,7 @@ As the script is run at the root of the source tree, the `-f myapp-parent\pom.xm
 1. Globally, for all the SVN repos on the development machine. Each developer must configure TortoiseSVN individually.
    This configuration can be a problem when a developer has to work on several repos and the hook script is not generic enough.
    The previous script will have to be generalized to work with all the projects.
-1. Individually, for each SVN repo. Like an `svn:ignore` property, TortoiseSVN recursively adds a **tsn:precommithook** property
+1. Individually, for each SVN repo. Like an `svn:ignore` property, TortoiseSVN recursively adds a **tsvn:precommithook** property
    at the SVN repository level. All developers then benefit from this hook.
 
 Configuration steps for the global mode:
@@ -90,6 +90,7 @@ Configuration steps for the global mode:
    - Hook type: pre-commit
    - Working copy path: path to the application's parent pom
    - Command line to execute: pre-commit.bat
+   - Wait for the script to finish: check it (unchecked in the screenshot), otherwise the commit does not wait for the result of the script
 
 **[![2014-12-hook-maven-git-svn-on-windows-svn-hook-global-config](2014-12-hook-maven-git-svn-sous-windows-svn-hook-global-config.jpg)](2014-12-hook-maven-git-svn-sous-windows-svn-hook-global-config.jpg)**
 Configuration steps for the local mode:
@@ -98,8 +99,8 @@ Configuration steps for the local mode:
 1. Open the context menu and select the _TortoiseSVN > Properties_ menu
 1. Click the _New > Local Hooks_ button (creates a tsvn:precommithook property)
 1. Choose the following settings:
-   1. Hook Type: Start Commit Hook
-   1. Command Line to Execute: %REPOROOT+%/myproject-parent/pre-commit.bat
+   1. Hook Type: Pre-Commit Hook
+   1. Command Line to Execute: %REPOROOT+%/myapp-parent/pre-commit.bat
    1. Check the following options:
       1. Wait for the script to finish
       1. Always execute the script
@@ -112,9 +113,9 @@ As a result, neither the `svn.exe` command-line client nor the Subversive plugin
 
 ## Git hook
 
- [![logo-git](logo-git.jpg)](logo-git.jpg) As Git belongs to the DVCS category, there is no server hook.
+ [![logo-git](logo-git.jpg)](logo-git.jpg) As Git belongs to the DVCS category, commits are local: there is no server-side pre-commit hook.
 The configuration is therefore done at the level of the local Git repository.
-Hook scripts must be placed in the `.git\\hooks` subdirectory. By default, this directory contains examples suffixed with the `.sample` extension.
+Hook scripts must be placed in the `.git\hooks` subdirectory. By default, this directory contains examples suffixed with the `.sample` extension.
 Script names follow a convention and match the name of the phase in which the script is run.
 So the hook script run before the commit is named `pre-commit`.
 On Windows, **Msysgit** is the most popular Git client. As it is based on the [Msys](http://www.mingw.org/wiki/MSYS) utilities,

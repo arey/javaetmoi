@@ -11,7 +11,7 @@ summary: |-
   I am making freely available the various notes I was able to take on my laptop.
   The notes are in French.
 
-  The topics are varied: **Machine Learning** with Watson, Spark and MMLib, **Reactive Programming** with RxJava and Vert.x,
+  The topics are varied: **Machine Learning** with Watson, Spark and MLlib, **Reactive Programming** with RxJava and Vert.x,
   **Java 9**, **Spring 4.1** and even some Docker.
 
   Some of the notes can be read on their own; I am thinking for example of the quickie
@@ -45,7 +45,7 @@ to be put online on [Parleys](http://www.parleys.com/), and to complement some o
 I am making freely available the various notes I was able to take on my laptop.
 The notes are in French.
 
-The topics are varied: **Machine Learning** with Watson, Spark and MMLib, **Reactive Programming** with RxJava and Vert.x,
+The topics are varied: **Machine Learning** with Watson, Spark and MLlib, **Reactive Programming** with RxJava and Vert.x,
 **Java 9**, **Spring 4.1** and even some Docker.
 
 Some of the notes can be read on their own; I am thinking for example of the quickie

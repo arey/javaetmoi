@@ -38,7 +38,7 @@ Here are the key ideas I took away:
 - For once, the innovation came from industry and not from basic / academic research.
 - To stay competitive, relational databases are trying to adopt features introduced by NoSQL databases.
 - For a beginner, it is hard to tell the marketing pitch of the solution vendors apart from the various trolls you can find on the Internet.
-  To find your way around, Rob invites us to refer to the articles by Kyle Kingsbury / Jepsen,
+  To find your way around, Rob encourages us to refer to the articles by Kyle Kingsbury / Jepsen,
   who tortures many NoSQL solutions and pushes them to their limits.
 
 To ease into the NoSQL world, Rob advises us to start with something modest, such as distributed caching or full-text search.
@@ -91,10 +91,10 @@ The session "**_[From SQL to NoSQL in less than 40mn](http://fr.slideshare.net/N
 presented by Tugdual Grall, MongoDB evangelist, particularly caught my attention.
 It covered the reasons for migrating to a NoSQL database: high performance, 99.999% availability (<10 min / year)
 but above all, the effort and the difficulties involved in moving from a relational database to a NoSQL database.
-Migrating from an Oracle database to Mongo has nothing to do with migrating from Oracle to MySQL.
+Migrating from an Oracle database to Mongo is nothing like migrating from Oracle to MySQL.
 Such a migration impacts every layer of an architecture:
 
-- **Storage**: relational databases are usually stored on SAN-type equipment, whereas NoSQL databases use local hard drives, a cheap storage space.
+- **Storage**: relational databases are usually stored on SAN-type equipment, whereas NoSQL databases use local hard drives, a cheap form of storage.
 - **JDBC**: different drivers, proprietary API, connection pool not provided by the application server.
 - **Transactions**: no multi-document transactions with Mongo. Not necessarily a problem, because where 4 SQL queries are needed
   to insert a Product and 3 Features, you will only have to insert a single JSON document.
@@ -103,7 +103,7 @@ Such a migration impacts every layer of an architecture:
 - **POJO**: watch out for any technical code that might be in there. A well-thought-out software architecture,
   with service and data access layers, reduces the migration effort.
 
-Moving to NoSQL also impacts the various professions of an IT department: Solution Architects, Data Architects,
+Moving to NoSQL also impacts the various roles in an IT department: Solution Architects, Data Architects,
 **System Administrators**, **Developers**, **DBAs**, and more particularly the last 3.
 Tug then gets us to think about the following question: **should you migrate an application or rewrite everything?**
 There is no standard answer. Both scenarios must be considered and costed.
@@ -117,7 +117,7 @@ To help us make a decision, Tug shows us a few tools we can rely on:
 
 In conclusion, this 8th edition of NoSQL matters gave me the chance to meet and talk with NoSQL and Big Data experts.
 To my great surprise, I did not come across a single DBA there.
-Could it be that the NoSQL world is mostly of interest only to developers and a few sysadmins?
+Could it be that the NoSQL world is mostly of interest to developers and a few sysadmins?
 
 My only regret about this day is that I could not take part in the hands-on session held the day before at Zenika's offices.
 Next year, who knows?

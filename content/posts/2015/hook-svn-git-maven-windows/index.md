@@ -40,9 +40,9 @@ L’exemple de script `pre-commit.bat` ci-dessous est localisé dans le même r�
 
 ```sh
 @echo on
-call mvn clean –f myapp-parent\pom.xml  > target\pre-commit.log
 if not exist target mkdir target
-call mvn install sonar:sonar -Dsonar.analysis.mode=preview -Dsonar.issuesReport.html.enable=true -Dsonar.buildbreaker.skip=false –f myapp-parent\pom.xml > target\pre-commit.log
+call mvn clean -f myapp-parent\pom.xml  > target\pre-commit.log
+call mvn install sonar:sonar -Dsonar.analysis.mode=preview -Dsonar.issuesReport.html.enable=true -Dsonar.buildbreaker.skip=false -f myapp-parent\pom.xml > target\pre-commit.log
 echo Maven error code: %ERROR_CODE%
 cmd /C exit /B %ERROR_CODE%
 ```
@@ -53,7 +53,7 @@ Exécuté à la racine de l’arborescence, le paramètre `-f myapp-parent\pom.x
 **TortoiseSVN** permet de configurer un hook client à 2 niveaux :
 
 1. De manière globale pour tous les repos SVN du poste de dév. Chaque développeur doit individuellement configurer TortoiseSVN. Cette configuration peut être problématique lorsqu’un développeur est amené à travailler sur plusieurs repos et que le script de hook n’est pas assez générique. Le script précédent devra être généralisé pour fonctionner avec l’ensemble des projets.
-1. De manière unitaire pour chaque repo SVN. A l’instar d’une propriété `svn:ignore`, TortoiseSVN ajoute récursivement une propriété **tsn:precommithook** au niveau du repository SVN. Tous les développeurs bénéficient alors de ce hook.
+1. De manière unitaire pour chaque repo SVN. A l’instar d’une propriété `svn:ignore`, TortoiseSVN ajoute récursivement une propriété **tsvn:precommithook** au niveau du repository SVN. Tous les développeurs bénéficient alors de ce hook.
 
 Etapes de configuration du mode global :
 
@@ -63,6 +63,7 @@ Etapes de configuration du mode global :
    - Hook type : pre-commit
    - Working copy path : chemin vers le pom parent de l'application
    - Command line to execute : pre-commit.bat
+   - Wait for the script to finish : à cocher (décochée sur la capture), sans quoi le commit n’attend pas le résultat du script
 
 **[![2014-12-hook-maven-git-svn-sous-windows-svn-hook-global-config](2014-12-hook-maven-git-svn-sous-windows-svn-hook-global-config.jpg)](2014-12-hook-maven-git-svn-sous-windows-svn-hook-global-config.jpg)** Etapes de configuration du mode local :
 
@@ -70,8 +71,8 @@ Etapes de configuration du mode global :
 1. Ouvrir le menu contextuel et sélectionner le menu _TortoiseSVN > Properties_
 1. Cliquer sur le bouton _New > Local Hooks_ (création d'une property tsvn:precommithook)
 1. Choisir les paramètres suivants :
-   1. Hook Type : Start Commit Hook
-   1. Command Line to Execute : %REPOROOT+%/myproject-parent/pre-commit.bat
+   1. Hook Type : Pre-Commit Hook
+   1. Command Line to Execute : %REPOROOT+%/myapp-parent/pre-commit.bat
    1. Cocher les options suivantes :
       1. Wait for the script to finish
       1. Always execute the script
@@ -82,7 +83,7 @@ Etapes de configuration du mode global :
 
 ## Hook Git
 
- [![logo-git](logo-git.jpg)](logo-git.jpg) Git appartenant à la catégorie des DVCS, il n’existe pas de hook serveur. La configuration s’effectue donc au niveau du repository Git local. Les scripts de hook sont à positionner dans le sous-répertoire `.git\\hooks`. Par défaut, ce répertoire contient des exemples post-fixés par l’extension `.sample`. Le nom des scripts est conventionné et correspond au nom de la phase à laquelle il est exécuté. Ainsi, le script de hook exécuté avant le commit se nomme `pre-commit`.
+ [![logo-git](logo-git.jpg)](logo-git.jpg) Git appartenant à la catégorie des DVCS, le commit est local : il n’existe pas de hook serveur de pre-commit. La configuration s’effectue donc au niveau du repository Git local. Les scripts de hook sont à positionner dans le sous-répertoire `.git\hooks`. Par défaut, ce répertoire contient des exemples post-fixés par l’extension `.sample`. Le nom des scripts est conventionné et correspond au nom de la phase à laquelle il est exécuté. Ainsi, le script de hook exécuté avant le commit se nomme `pre-commit`.
 Sous Windows, **Msysgit** est le client Git le plus populaire. Basé sur les utilitaires [Msys](http://www.mingw.org/wiki/MSYS), le script ne doit pas être écrit en script batch comme c’est le cas avec SVN, mais en bash Linux.
 
 Voici un exemple de script shell `pre-commit` :

@@ -25,7 +25,7 @@ through a **workshop on Spring Integration**.
 Here are the slides of a 1-hour workshop based on the following **case study**: an engine responsible for indexing customer data
 in the **Elasticsearch** search engine.
 
-A minimal knowledge of Spring Framework is required.
+Minimal knowledge of Spring Framework is required.
 
 Spring Integration is within your reach. EAIs and ESBs had better watch out!!
 

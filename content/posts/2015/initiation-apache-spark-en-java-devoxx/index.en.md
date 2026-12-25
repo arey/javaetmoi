@@ -9,10 +9,10 @@ usePageBundles: true
 summary: |-
   At this 2015 edition of Devoxx France, [**Apache Spark**](https://spark.apache.org/) is one of the technologies that stands out,
   as Docker and Java 8 did in 2014 or AngularJS in 2013. Known as the worthy successor to Hadoop, the Spark framework is one of the
-  [Big Data tools I discovered at the NoSQL Matters 2015 conference](http://javaetmoi.com/2015/03/nosql-matters-paris-2015/).
+  [Big Data tools I discovered at the NoSQL Matters 2015 conference](http://javaetmoi.com/en/2015/03/nosql-matters-paris-2015-conference-report/).
 
   Presented by Hayssam Saleh and Olivier Girardot,
-  [the hands-on lab "Initiation à Spark avec Java 8 et Scala"](http://cfp.devoxx.fr/2015/talk/YGL-3979/`Initiation`a`Spark`avec`Java`8_et_Scala)
+  [the hands-on lab "Initiation à Spark avec Java 8 et Scala"](http://cfp.devoxx.fr/2015/talk/YGL-3979/_Initiation_a_Spark_avec_Java_8_et_Scala)
   (Introduction to Spark with Java 8 and Scala) was therefore the ideal opportunity to get some hands-on experience with the features Spark offers
   and to discover the world of **Machine Learning**.
 
@@ -21,8 +21,8 @@ summary: |-
 
   1. A [gitbook, Initiation à Spark avec Java 8 et Scala](initiation-a-spark-avec-java-8-et-scala.pdf) (in French).
      At 33 pages, this book contains both the presentation given by the speakers during the session and the exercise instructions.
-  2. [The datasets](initiation-apache-spark-data.zip) in CSV and JSON format needed for the lab
-  3. The [Maven configuration for Java or sbt configuration for Scala](initiation-apache-spark-build.zip).
+  2. [The datasets](https://github.com/arey/initiation-spark-java/tree/master/src/main/resources) in CSV and JSON format needed for the lab
+  3. The [Maven configuration for Java or sbt configuration for Scala](https://github.com/ebiznext/Initiation-Apache-Spark/blob/master/partie_0__mise_en_place_de_lenvironement.md).
 tags:
   - bigdata
   - devoxx
@@ -38,10 +38,10 @@ url: 2015/04/introduction-to-apache-spark-in-java-at-devoxx/
 [![spark-logo:right](spark-logo.png)](spark-logo.png)
 At this 2015 edition of Devoxx France, [**Apache Spark**](https://spark.apache.org/) is one of the technologies that stands out,
 as Docker and Java 8 did in 2014 or AngularJS in 2013. Known as the worthy successor to Hadoop, the Spark framework is one of the
-[Big Data tools I discovered at the NoSQL Matters 2015 conference](/2015/03/nosql-matters-paris-2015/).
+[Big Data tools I discovered at the NoSQL Matters 2015 conference](/en/2015/03/nosql-matters-paris-2015-conference-report/).
 
 Presented by Hayssam Saleh and Olivier Girardot,
-[the hands-on lab "Initiation à Spark avec Java 8 et Scala"](http://cfp.devoxx.fr/2015/talk/YGL-3979/`Initiation`a`Spark`avec`Java`8_et_Scala)
+[the hands-on lab "Initiation à Spark avec Java 8 et Scala"](http://cfp.devoxx.fr/2015/talk/YGL-3979/_Initiation_a_Spark_avec_Java_8_et_Scala)
 (Introduction to Spark with Java 8 and Scala) was therefore the ideal opportunity to get some hands-on experience with the features Spark offers
 and to discover the world of **Machine Learning**.
 
@@ -50,8 +50,8 @@ If you were not lucky enough to attend this lab, all the resources used during i
 
 1. A [gitbook, Initiation à Spark avec Java 8 et Scala](initiation-a-spark-avec-java-8-et-scala.pdf) (in French).
    At 33 pages, this book contains both the presentation given by the speakers during the session and the exercise instructions.
-1. [The datasets](initiation-apache-spark-data.zip) in CSV and JSON format needed for the lab
-1. The [Maven configuration for Java or sbt configuration for Scala](initiation-apache-spark-build.zip).
+1. [The datasets](https://github.com/arey/initiation-spark-java/tree/master/src/main/resources) in CSV and JSON format needed for the lab
+1. The [Maven configuration for Java or sbt configuration for Scala](https://github.com/ebiznext/Initiation-Apache-Spark/blob/master/partie_0__mise_en_place_de_lenvironement.md).
 
 Although they had prepared their presentation particularly well, Hayssam and Olivier overestimated the velocity of their audience.
 We only had time to code 3 of the 9 workshops initially planned. The presenters gave participants the choice of using Java 8 or Scala.
@@ -62,9 +62,9 @@ To help you, I have published the Java code in the [initiation-spark-java GitHub
 
 ## Hello World with Spark
 
-The prerequisite for using Spark is to have a [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
+The prerequisite for using Spark is a [JDK 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html).
 The [Apache Spark 1.3](http://www.apache.org/dyn/closer.cgi/spark/spark-1.3.0/spark-1.3.0-bin-hadoop2.4.tgz) distribution is cross-platform.
-Once the archive is unzipped, you can check that it works by using its command-line shell `bin/spark-shell.sh`
+Once the archive is unzipped, you can check that it works by using its command-line shell `bin/spark-shell`
 and then running a first Scala command:
 sc.parallelize(1 to 1000).foreach(println)
 
@@ -77,11 +77,11 @@ On a MacBook with 8 cores, 8 partitions are created. Each number is printed to t
 Apache Spark is a **distributed computing framework** that is part of the Big Data movement.
 It is aimed at data scientists as well as developers.
 
-Appearing in 2010, Spark is the worthy successor to the Map/Reduce architecture pattern implemented at Google as early as 2002.
-Map/Reduce is designed as a distributed batch: no user interaction, no real time... Spark, on the other hand, can process data **on the fly**.
+Introduced in 2010, Spark is the worthy successor to the Map/Reduce architecture pattern implemented at Google as early as 2002.
+Map/Reduce is designed as distributed batch processing: no user interaction, no real time... Spark, on the other hand, can process data **on the fly**.
 It makes it possible to run **micro-batches.** Even if it means losing data, Spark does everything it can to go as fast as possible
 by taking advantage of data locality.
-Spark includes the MMLib library of Machine Learning algorithms.
+Spark includes the MLlib library of Machine Learning algorithms.
 
 Written in Scala, Spark is designed to be used in Scala. Nevertheless, Spark offers a Java API.
 Compared to the Scala API, the Java API often lags slightly behind.
@@ -94,12 +94,13 @@ In Hayssam Saleh's experience, the size of Spark programs is around 700 lines of
 The fundamental concept of Spark is the **RDD**, which stands for **Resilient Distributed Dataset.**
 It is an **immutable**, **iterable** and completely **lazy** **data structure**.
 
-This structure represents an **ordered acyclic graph** (in the same way as Git commits) of the various **operations to apply to the data**
+This structure represents an **directed acyclic graph** (in the same way as Git commits) of the various **operations to apply to the data**
 loaded by Spark. It is, in a way, **an execution plan**.
 
 **All Spark processing starts with loading an RDD**. Spark can load data from several sources: HDFS, a text file, an in-memory structure,
-serialized data, data or Hadoop SequenceFiles...
-Transformations and actions
+serialized data, Hadoop data or SequenceFiles...
+
+### Transformations and actions
 
 The 2 concepts of **transformations** and **actions** apply to the RDD.
 Transformations can be stacked on RDDs. Since RDDs are immutable, a transformation therefore creates a new RDD.
@@ -108,7 +109,7 @@ Transformations are lazy. This means that they are not evaluated right away.
 To actually launch the processing on a cluster or on the local CPUs, you go through an action. **Actions are terminal**.
 When you launch an action, you return to the (calling) JVM. Only one action can be performed per RDD.
 
-In the Spark API, method names do not let you determine whether you are dealing with an operation or an action.
+In the Spark API, method names do not let you determine whether you are dealing with a transformation or an action.
 For that, you have to look at the return type: if it is an RDD, the method is a transformation; otherwise it is an action.
 
 ### The Spark Context
@@ -133,7 +134,7 @@ We start by writing a [pom.xml](https://github.com/arey/initiation-spark-java/bl
 ```
 
 Note that at the time of the lab, version 1.3.1 of Spark was only a Release Candidate, so it was necessary to add
-a [repository for early adopters](tps://repository.apache.org/content/repositories/orgapachespark-1080).
+a [repository for early adopters](https://repository.apache.org/content/repositories/orgapachespark-1080).
 Version 1.3.1 lets you make full use of Spark 1.3 in Java.
 
 An _mvn dependency:tree_ lists all the libraries Spark is built on: Hadoop, Jackson, Metrics and of course Scala.
@@ -146,7 +147,7 @@ To deploy the code on a Spark cluster, you will need to set it to `provided` and
 Here is the source code of the
 [FirstRDD](https://github.com/arey/initiation-spark-java/blob/master/src/main/java/org/devoxx/spark/lab/devoxx2015/FirstRDD.java)
 class, which prints the number of lines contained in the
-[rating.txt](https://github.com/arey/initiation-spark-java/blob/master/src/main/resources/ratings.txt) file.
+[ratings.txt](https://github.com/arey/initiation-spark-java/blob/master/src/main/resources/ratings.txt) file.
 
 ```java
 public class FirstRDD {
@@ -155,7 +156,7 @@ public class FirstRDD {
         SparkConf conf = new SparkConf().setAppName("Workshop").setMaster("local[*]");
         JavaSparkContext sc = new JavaSparkContext(conf);
 
-        String path = Paths.get(FirstRDD.class.getResource("/ratings.txt").getPath());
+        Path path = Paths.get(FirstRDD.class.getResource("/ratings.txt").getPath());
         JavaRDD<String> lines = sc.textFile(path.toString());
         System.out.println("Lines count: " + lines.count());
     }
@@ -164,11 +165,11 @@ public class FirstRDD {
 
 The `"local[*]"` parameter tells Spark to run the processing on a local cluster, taking advantage of all available cores.
 
-Reading the text file, Java 7 style, returns an RDD of String.
+Reading the text file, Java 7 style, returns an RDD of Strings.
 The call to the `count()` method triggers an action. 100,000 lines counted.
 
 CSV files are particularly well suited to Spark: each line corresponds to one element.
-Nevertheless, Spark offers the possibility of loading JSON using the Jackson parser. You then use an RDD of tuples, RDD\[(String, String)\]:
+Nevertheless, Spark can also load JSON using the Jackson parser. You then use an RDD of tuples, RDD\[(String, String)\]:
 the path is the key, the value is the entire content of the JSON file.
 
 Spark can also load the RDD from a JDBC data source. 3 elements are needed: a JDBC connection, the JDBC query and its parameters,
@@ -176,7 +177,7 @@ and a class responsible for reading a row of the `ResultSet`.
 
 For testing purposes, as we did in the Hello World example, you can use a collection through the `parallelize` function.
 Example in Scala:
-val rdd1 : RDD\[1\] = sc.parallelize(1 until 100000)
+val rdd1 : RDD\[Int\] = sc.parallelize(1 until 100000)
 
 ## Using RDDs
 
@@ -191,13 +192,13 @@ Several transformations are available on an RDD. Here is a selection:
 As a reminder, Spark does no processing until you execute the terminal action. It stays on the **driver**.
 Spark builds an in-memory data structure linking the transformations to one another. It prepares the **directed acyclic graph**.
 
-Actions are executed in a distributed manner on **workers**. Some actions produce no result (e.g. `println`),
+Actions are executed in a distributed manner on **workers**. Some actions produce no result (e.g. `foreach`),
 others return an object or a collection.
 The data resulting from the computation is returned to the driver.
-For example, in a reduce action (which consists in reducing a list, for example by summing its elements),
+For example, in a reduce action (which consists of reducing a list, for example by summing its elements),
 a Java or Scala object is returned to the driver.
 
-The speakers warned the audience that, when the action returns too much Java data, an `OutOfMemoryException` is likely to be thrown by the JVM.
+The speakers warned the audience that, when the action returns too much Java data, an `OutOfMemoryError` is likely to be thrown by the JVM.
 So beware of large data volumes.
 
 Depending on the transformation operations applied to the RDD, Spark will optimize the processing.
@@ -205,7 +206,7 @@ The network is the enemy of distributed computing because it is very slow. Spark
 
 ## Workshop 1: first action
 
-The first workshop of this lab consists in computing the average, the min, the max and the number of votes of the user whose ID is 200.
+The first workshop of this lab consists of computing the average, the min, the max and the number of votes of the user whose ID is 200.
 
 As a data source, we go back to the ratings.txt file, whose first 3 lines are shown here:
 
@@ -225,13 +226,13 @@ JavaRDD<Rating> ratings = sc.textFile(ratingsPath)
                 Long.parseLong(row[0]),
                 Long.parseLong(row[1]),
                 Integer.parseInt(row[2]),
-                LocalDateTime.ofInstant(Instant.ofEpochSecond(Long.parseLong(row[3]) * 1000), ZoneId.systemDefault())
+                LocalDateTime.ofInstant(Instant.ofEpochSecond(Long.parseLong(row[3])), ZoneId.systemDefault())
 
         ));
 ```
 
-The 1st transformation consists in reading the text file into an array of Strings
-The 2nd transformation consists in splitting each line into tokens separated by the tab character
+The 1st transformation consists of reading the text file into an RDD of Strings.
+The 2nd transformation consists of splitting each line into tokens separated by the tab character.
 The 3rd transformation maps the 4 tokens to the Rating POJO.
 The result of these transformations is an RDD of Rating.
 Note that Spark unfortunately does not let you use Java 8 Streams, and that the map methods here are part of the Spark API.
@@ -262,7 +263,7 @@ double max = ratings
 The Scala implementation of these few lines would have been more concise.
 Indeed, Scala would have managed to determine the default comparator of the POJOs,
 and the use of `Comparator.<Double>naturalOrder()` would have been superfluous.
-What's more, there would have been no need to call the `mapToDouble` transformation. Its call would have been explicit.
+What's more, there would have been no need to call the `mapToDouble` transformation. Its call would have been implicit.
 
 I won't go into the details of computing the min and the count here. The full source code of the
 [Workshop1 class is available on GitHub](https://github.com/arey/initiation-spark-java/blob/master/src/main/java/org/devoxx/spark/lab/devoxx2015/Workshop1.java).
@@ -287,7 +288,7 @@ JavaRDD<Rating> cachedRatingsForUser = ratings
         .cache();
 
 double max = cachedRatingsForUser
-        .mapToDouble(rating -> rating.user)
+        .mapToDouble(rating -> rating.rating)
         .max(Comparator.<Double>naturalOrder());
 
 double count = cachedRatingsForUser
@@ -323,11 +324,11 @@ The call to `unpersist` frees the memory:
 ## Workshop 3: Spark SQL
 
 Spark SQL lets you run good old SQL 92 queries on a structured RDD.
-Through JDBC, it is thus possible to plug BI tools such as Business Object or Crystal Report into an RDD.
+Through JDBC, it is thus possible to plug BI tools such as BusinessObjects or Crystal Reports into an RDD.
 
 Since version 1.3, the notion of SchemaRDD has been replaced by that of **DataFrame**.
 
-The 3rd and last workshop done during this lab consists in loading a JSON file containing an array of products into a DataFrame,
+The 3rd and last workshop done during this lab consists of loading a JSON file containing an array of products into a DataFrame,
 then querying it in SQL.
 
 The `sql()` method is a simple transformation that can be chained with any other transformation, and in particular with other SQL queries.
@@ -366,7 +367,7 @@ System.out.println(frame.first());
 In addition to the 3 workshops done during the session, the speakers had the opportunity to introduce us to advanced aspects of Spark,
 such as pairs, accumulators, broadcast, Spark Streaming and repartitioning.
 
-I particularly enjoyed the performance of Hayssam Saleh, who is a very good teacher. I got further confirmation of this when I attended the session
+I particularly enjoyed the presentation given by Hayssam Saleh, who is a very good teacher. I got further confirmation of this when I attended the session
 [_Machine Learning avec Spark, MMLIB et D3.js_](https://www.youtube.com/watch?v=O4VhfJ5IGfE) (Machine Learning with Spark, MMLIB and D3.js).
 I invite you to watch the presentation on [YouTube](https://www.youtube.com/watch?v=O4VhfJ5IGfE) when it becomes available in 4 to 8 weeks and,
 in the meantime, to read my write-up of it, which I will put online soon. Stay tuned.
