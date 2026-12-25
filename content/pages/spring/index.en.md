@@ -90,6 +90,6 @@ Most of these articles are written in French. Their titles are translated here t
    Spring Petclinic with the docker-maven-plugin developed by the Spotify team.
 1. [Discovering Kotlin by migrating a Spring Boot webapp](/2017/09/migrez-application-java-spring-boot-vers-kotlin/): a guide to
    migrating the Spring Petclinic demo application from Java to Kotlin.
-1. [Integrating a chatbot into a Java webapp with LangChain4j](/2024/11/integrer-un-chatbot-dans-une-webapp-java-avec-langchain4j/):
+1. [Integrating a chatbot into a Java webapp with LangChain4j](/en/2024/11/integrating-a-chatbot-into-a-java-webapp-with-langchain4j/):
    a step-by-step guide to integrating a virtual assistant into a Java business application with the LangChain4j framework,
    its Spring Boot starter and the OpenAI and Azure OpenAI LLMs.
