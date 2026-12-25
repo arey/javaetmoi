@@ -17,9 +17,9 @@ parent_post_id: null
 post_id: "1987"
 post_views_count: "14654"
 summary: |-
-  Ce fut ma 8ième participation à Devoxx France. Les années passent et je suis toujours aussi friand de cette bulle d’oxygène dans mon quotidien encore bien trop souvent parsemé de Struts, JSF et MagicDraw. Un grand bravo aux organisateurs, bénévoles et aux speakers.
+  Ce fut ma 8ᵉ participation à Devoxx France. Les années passent et je suis toujours aussi friand de cette bulle d’oxygène dans mon quotidien encore bien trop souvent parsemé de Struts, JSF et MagicDraw. Un grand bravo aux organisateurs, bénévoles et aux speakers.
 
-  D'ici quelques jours, **l’intégralité des vidéos des conférences et universités présentées lors de Devoxx France** **2019** sont disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+  D'ici quelques jours, **l’intégralité des vidéos des conférences et universités présentées lors de Devoxx France** **2019** seront disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 
   Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition l’ensemble de **mes 18 notes** prises au cours de ces 3 jours riches en contenus et en découvertes.
 
@@ -43,10 +43,10 @@ title: 18 prises de notes à Devoxx France 2019
 url: /2019/05/18-prises-de-notes-a-devoxx-france-2019/
 
 ---
-Ce fut ma 8ième participation à Devoxx France. Les années passent et je suis toujours aussi friand de cette bulle d’oxygène dans mon quotidien encore bien trop souvent parsemé de Struts, JSF et MagicDraw. Un grand bravo aux organisateurs, bénévoles et aux speakers.
+Ce fut ma 8ᵉ participation à Devoxx France. Les années passent et je suis toujours aussi friand de cette bulle d’oxygène dans mon quotidien encore bien trop souvent parsemé de Struts, JSF et MagicDraw. Un grand bravo aux organisateurs, bénévoles et aux speakers.
 
 ![Bannière conférence Devoxx France 2019:left](banniere-devoxx-france-2019.png)
-D'ici quelques jours, **l’intégralité des vidéos des conférences et universités présentées lors de Devoxx France** **2019** sont disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
+D'ici quelques jours, **l’intégralité des vidéos des conférences et universités présentées lors de Devoxx France** **2019** seront disponibles sur la [chaîne Devoxx FR de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 
 Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition l’ensemble de **mes 18 notes** prises au cours de ces 3 jours riches en contenus et en découvertes.
 

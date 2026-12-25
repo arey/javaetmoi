@@ -22,27 +22,27 @@ summary: |-
 
   Récemment, j’ai poursuivi le travail initié par Kevin Crawley pour intégrer **Prometheus** et **Grafana** dans la version microservices de Spring Petclinic. Proposée par Maciej Szarliński, l’idée consistait à remplacer les compteurs **Micrometer** de type `registry.counter("create.visit").increment()` par l’ [annotation @Timed.](https://micrometer.io/docs/concepts)
 
-  J’ai profité de ce changement pour améliorer le packaging **Docker** de Grafana et en simplifier l’accès. Pour accéder au dashboard personnalisé exposant l’évolution du nombre d’animaux et de propriétaires, un `docker-compose up` suivi d’un clic sur l’ [URL du dashboard](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics) sont désormais suffisant.<br>**Ce billet présente les configurations Docker et Grafana mises en oeuvre**.
+  J’ai profité de ce changement pour améliorer le packaging **Docker** de Grafana et en simplifier l’accès. Pour accéder au dashboard personnalisé exposant l’évolution du nombre d’animaux et de propriétaires, un `docker-compose up` suivi d’un clic sur l’ [URL du dashboard](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics) sont désormais suffisants.<br>**Ce billet présente les configurations Docker et Grafana mises en oeuvre**.
   [![Dashboard Grafana Spring Petclinic Metrics](/2019/03/dashboard-grafana-docker/2019-03-Dashboard-Grafana-dockerisé-grafana.png)](2019-03-Dashboard-Grafana-dockerisé-grafana.png)
 tags:
   - docker
   - grafana
   - microservices
   - prometheus
-title: Dashboard Grafana dockerizé
+title: Dashboard Grafana dockerisé
 url: /2019/03/dashboard-grafana-docker/
 
 ---
 A l’instar de SLF4J pour les logs, **[Micrometer](https://micrometer.io/)** est la **façade d’export de métriques** utilisée par Spring Boot et ses Actuators. Micrometer supporte une douzaine de systèmes de monitoring : Datalog, Netflix Atlas, New Relic, JMX, CloudWatch, InfluxDB ou bien encore Prometheus.
 
-Récemment, j’ai poursuivi le travail initié par Kevin Crawley pour intégrer **Prometheus** et **Grafana** dans la version microservices de Spring Petclinic. Proposée par Maciej Szarliński, l’idée consistait à remplacer les compteurs **Micrometer** de type`registry.counter("create.visit").increment()` par l’ [annotation @Timed.](https://micrometer.io/docs/concepts)
+Récemment, j’ai poursuivi le travail initié par Kevin Crawley pour intégrer **Prometheus** et **Grafana** dans la version microservices de Spring Petclinic. Proposée par Maciej Szarliński, l’idée consistait à remplacer les compteurs **Micrometer** de type `registry.counter("create.visit").increment()` par l’ [annotation @Timed.](https://micrometer.io/docs/concepts)
 
-J’ai profité de ce changement pour améliorer le packaging **Docker** de Grafana et en simplifier l’accès. Pour accéder au dashboard personnalisé exposant l’évolution du nombre d’animaux et de propriétaires, un `docker-compose up` suivi d’un clic sur l’ [URL du dashboard](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics) sont désormais suffisant.  
+J’ai profité de ce changement pour améliorer le packaging **Docker** de Grafana et en simplifier l’accès. Pour accéder au dashboard personnalisé exposant l’évolution du nombre d’animaux et de propriétaires, un `docker-compose up` suivi d’un clic sur l’ [URL du dashboard](http://localhost:3000/d/69JXeR0iw/spring-petclinic-metrics) sont désormais suffisants.  
 **Ce billet présente les configurations Docker et Grafana mises en oeuvre**.
 
 ## Docker compose
 
-Le [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml) de Spring Petclinic Microservices est relativement simple : il pointe sur 2 Dockerfile Grafana et Promotheus personnalisés.
+Le [`docker-compose.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker-compose.yml) de Spring Petclinic Microservices est relativement simple : il pointe sur 2 Dockerfile Grafana et Prometheus personnalisés.
 
 L’usage de volume Docker n’est pas nécessaire.  
 A noter que le port 9090 de Prometheus est mappé sur le port 9091 car le port 9090 était déjà occupé par Spring Boot Admin.
@@ -166,7 +166,7 @@ org_role = Admin
 ```
 
 Le fichier de pré-configuration de la source de données
-Prometheus [provisionning/datasources/all.yml](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker/grafana/provisioning/datasources/all.yml)
+Prometheus [provisioning/datasources/all.yml](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/docker/grafana/provisioning/datasources/all.yml)
 référence l’URL de Prometheus avec son port interne à Docker :
 
 ```yaml

@@ -23,7 +23,7 @@ summary: |-
 
   Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition **mes notes** prises au cours de ces 3 jours.
 
-  Les sujets sont variés : le **langage Java** bien évidemment, des **frameworks** comme Spring et RxJS, de l'**outillage** pour vos test tests et vos builds, de l'**infrastructure** avec Docker et Kubernetes, de l'**architecture** avec DDD et OpenAPI, sans oublier des sujets plus connexes tels la place du développeur en entreprise ou bien l’apprentissage du code aux enfants.
+  Les sujets sont variés : le **langage Java** bien évidemment, des **frameworks** comme Spring et RxJS, de l'**outillage** pour vos tests et vos builds, de l'**infrastructure** avec Docker et Kubernetes, de l'**architecture** avec DDD et OpenAPI, sans oublier des sujets plus connexes tels que la place du développeur en entreprise ou bien l’apprentissage du code aux enfants.
 
   [![Photo de la salle de conférence Devoxx France 2018](/2018/04/15-prises-de-notes-a-devoxx-france-2018/IMG_20180420_090935.jpg)](IMG_20180420_090935.jpg)
 tags:
@@ -43,13 +43,13 @@ L’intégralité des **vidéos** des **conférences** et **universités** prés
 
 Si vous souhaitez rapidement vous faire un avis sur leur contenu avant de les visionner ou si vous souhaitez garder une trace écrite de ce que vous y avez appris, je mets librement à disposition **mes notes** prises au cours de ces 3 jours.
 
-Les sujets sont variés : le **langage Java** bien évidemment, des **frameworks** comme Spring et RxJS, de l'**outillage** pour vos test tests et vos builds, de l'**infrastructure** avec Docker et Kubernetes, de l'**architecture** avec DDD et OpenAPI, sans oublier des sujets plus connexes tels la place du développeur en entreprise ou bien l’apprentissage du code aux enfants.
+Les sujets sont variés : le **langage Java** bien évidemment, des **frameworks** comme Spring et RxJS, de l'**outillage** pour vos tests et vos builds, de l'**infrastructure** avec Docker et Kubernetes, de l'**architecture** avec DDD et OpenAPI, sans oublier des sujets plus connexes tels que la place du développeur en entreprise ou bien l’apprentissage du code aux enfants.
 
 1. [Développeur, reprends le digital en main](208-04-20-Développeur-reprends-le-digital-en-main.pdf) (Alain Hélaïli)
 1. [Après Java 8, Java 9 et 10](208-04-20-Java-9-et-10.pdf) (Jean-Michel Doudoux)
 1. [Les 12 factors Kubernetes](208-04-20-Les-12-factors-Kubernetes.pdf) (Etienne Coutaud)
-1. [Un Loof çà va, de Loof, bonjour les dégâts](208-04-19-Un-Loof-çà-va-de-Loof-bonjour-les-dégâts.pdf) (Nicolas et Thomas De Loof)
-1. [Java dans Docker](208-04-18-Tools-in-action-Java-dans-Docker.pdf)(Charles Sabourdin et Jean-Christophe Sirot)
+1. [Un Loof ça va, de Loof, bonjour les dégâts](208-04-19-Un-Loof-çà-va-de-Loof-bonjour-les-dégâts.pdf) (Nicolas et Thomas De Loof)
+1. [Java dans Docker](208-04-18-Tools-in-action-Java-dans-Docker.pdf) (Charles Sabourdin et Jean-Christophe Sirot)
 1. [Migrer à Spring Boot 2 lorsqu’on a une « vraie » application](208-04-18-Tools-in-action-REX-Spring-Boot-2.pdf) (Julien Dubois)
 1. [Spring Framework 5 : Feature Highlights & Hidden Gems](208-04-19-Spring-Framework-5.pdf) (Juergen Hoeller)
 1. [DDD & Event Sourcing à la rescousse pour implémenter la GDPR](208-04-19-DDD-et-Event-Sourcing.pdf) (Jérôme Avoustin et Guillaume Lours)

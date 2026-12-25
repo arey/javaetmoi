@@ -21,11 +21,11 @@ post_id: "1869"
 post_views_count: "72242"
 featured: true
 summary: |-
-  Dans ce billet, j’aimerais vous présenter les différentes briques techniques permettant de mettre en œuvre une [**architecture microservices**](https://martinfowler.com/articles/microservices.html) reposant sur **Spring Boot**, **Spring Cloud**, **Netflix OSS** et **Docker**. Pour m’y aider, je m’appuierai sur l’application démo [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices) que je vous avais déjà brièvement présenté [en 2016](http://javaetmoi.com/2016/12/les-forks-de-spring-petclinic/) et que j’ai récemment migrée vers Spring Cloud Finchley et Spring Boot 2.
+  Dans ce billet, j’aimerais vous présenter les différentes briques techniques permettant de mettre en œuvre une [**architecture microservices**](https://martinfowler.com/articles/microservices.html) reposant sur **Spring Boot**, **Spring Cloud**, **Netflix OSS** et **Docker**. Pour m’y aider, je m’appuierai sur l’application démo [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices) que je vous avais déjà brièvement présentée [en 2016](http://javaetmoi.com/2016/12/les-forks-de-spring-petclinic/) et que j’ai récemment migrée vers Spring Cloud Finchley et Spring Boot 2.
 
   Ce fork a été construit à partir de l’application monolithique [spring-petclinic-angularjs](https://github.com/spring-petclinic/spring-petclinic-angularjs). Cette dernière a été découpée en plusieurs services, chacun responsable d’un domaine métier de la clinique vétérinaire : les animaux et leurs propriétaires, leurs visites à la clinique et les vétérinaires.
 
-  Au final, Spring Petclinic Microservices est construit autour de **petits services indépendants** (quelques centaines de ligne de code), s’exécutant dans **leur propre JVM** et communiquant sur HTTP via une **API** **REST**.
+  Au final, Spring Petclinic Microservices est construit autour de **petits services indépendants** (quelques centaines de lignes de code), s’exécutant dans **leur propre JVM** et communiquant sur HTTP via une **API** **REST**.
   Ces microservices sont tous écrits en **Java**. Mais on aurait pu utiliser **Kotlin** pour développer certains d’entre eux. Le front est quant à lui codé en **JavaScript**.
 
   ## Architecture technique
@@ -47,11 +47,11 @@ url: /2018/10/architecture-microservices-avec-spring-cloud/
 ---
 ![Logo Spring Cloud:right](logo-spring-cloud.png)
 
-Dans ce billet, j’aimerais vous présenter les différentes briques techniques permettant de mettre en œuvre une [**architecture microservices**](https://martinfowler.com/articles/microservices.html) reposant sur **Spring Boot**, **Spring Cloud**, **Netflix OSS** et **Docker**. Pour m’y aider, je m’appuierai sur l’application démo [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices) que je vous avais déjà brièvement présenté [en 2016](/2016/12/les-forks-de-spring-petclinic/) et que j’ai récemment migrée vers Spring Cloud Finchley et Spring Boot 2.
+Dans ce billet, j’aimerais vous présenter les différentes briques techniques permettant de mettre en œuvre une [**architecture microservices**](https://martinfowler.com/articles/microservices.html) reposant sur **Spring Boot**, **Spring Cloud**, **Netflix OSS** et **Docker**. Pour m’y aider, je m’appuierai sur l’application démo [**Spring Petclinic Microservices**](https://github.com/spring-petclinic/spring-petclinic-microservices) que je vous avais déjà brièvement présentée [en 2016](/2016/12/les-forks-de-spring-petclinic/) et que j’ai récemment migrée vers Spring Cloud Finchley et Spring Boot 2.
 
 Ce fork a été construit à partir de l’application monolithique [spring-petclinic-angularjs](https://github.com/spring-petclinic/spring-petclinic-angularjs). Cette dernière a été découpée en plusieurs services, chacun responsable d’un domaine métier de la clinique vétérinaire : les animaux et leurs propriétaires, leurs visites à la clinique et les vétérinaires.
 
-Au final, Spring Petclinic Microservices est construit autour de **petits services indépendants** (quelques centaines de ligne de code), s’exécutant dans **leur propre JVM** et communiquant sur HTTP via une **API** **REST**.
+Au final, Spring Petclinic Microservices est construit autour de **petits services indépendants** (quelques centaines de lignes de code), s’exécutant dans **leur propre JVM** et communiquant sur HTTP via une **API** **REST**.
 Ces microservices sont tous écrits en **Java**. Mais on aurait pu utiliser **Kotlin** pour développer certains d’entre eux. Le front est quant à lui codé en **JavaScript**.
 
 ## Architecture technique
@@ -64,7 +64,7 @@ Remarque : pour simplifier le diagramme, les flèches partant de customers-servi
 
 Vue d’ensemble des briques techniques :
 
-- En bleu, les **3 microservices back** exposent le fonctionnel de l’application au travers d’une API REST. Pour assurer la scalabilité horizontale et la tolérance aux pannes, plusieurs instances d’un même microservice peuvent être démarrées simultanément. Afin d’être autonome, chaque microservice dispose de sa propre base de donnée. Cependant, toutes les instances d’un même microservice partagent la même base de données (qui pourrait être clusterisé). Le front-end JavaScript n’attaque pas directement ces 3 microservices : il passe par le **microservice front** **API Gateway** qui s’occupe également de desservir les ressources statiques (code JavaScript, pages HTML et CSS).
+- En bleu, les **3 microservices back** exposent le fonctionnel de l’application au travers d’une API REST. Pour assurer la scalabilité horizontale et la tolérance aux pannes, plusieurs instances d’un même microservice peuvent être démarrées simultanément. Afin d’être autonome, chaque microservice dispose de sa propre base de données. Cependant, toutes les instances d’un même microservice partagent la même base de données (qui pourrait être clusterisée). Le front-end JavaScript n’attaque pas directement ces 3 microservices : il passe par le **microservice front** **API Gateway** qui s’occupe également de desservir les ressources statiques (code JavaScript, pages HTML et CSS).
 - En vert, on retrouve les **microservices d’infrastructures**:
 
   - L'**annuaire de service Eureka** va permettre aux microservices de s’enregistrer puis de communiquer sans connaître par avance leurs adresses IP.
@@ -77,25 +77,25 @@ Enfin, pour superviser et administrer les différents microservices, les Ops peu
 
 Bien que ne faisant pas partie des [microframeworks Java](https://www.e4developer.com/2018/06/02/the-rise-of-java-microframeworks/), Spring Boot se prête parfaitement au développement de Microservices par ses nombreux atouts :
 
-1. Génération d’un **microservice packagé sous forme d’un JAR**. Ce JAR inclue le serveur web (conteneur de Servlets ou Netty). Le microservice ne nécessite qu’une simple JVM pour s’exécuter.
+1. Génération d’un **microservice packagé sous forme d’un JAR**. Ce JAR inclut le serveur web (conteneur de Servlets ou Netty). Le microservice ne nécessite qu’une simple JVM pour s’exécuter.
 1. Diminution de la base de code par un **allègement** **important de la configuration** des différents frameworks (dans Petclinic : Spring MVC, Spring Data JPA, EhCache). Spring Boot détecte les frameworks présents dans le classpath et les configure automatiquement. Des starters additionnels viennent étendre cette fonctionnalité.
-1. **Monitoring** et **gestion** des microservices en Production au travers d’endpoint REST exposés à l’aide des **Actuator**.
+1. **Monitoring** et **gestion** des microservices en Production au travers d’endpoints REST exposés à l’aide des **Actuators**.
 
 Chacun des 4 microservices métiers **customers**, **vets**, **visits** et **api-gateway** est une application au sens Spring Boot. Chacun dispose de son propre module Maven contenant quelques classes Java et fichiers de configuration.
 
 Par exemple, le module [spring-petclinic-visits-service](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/v2.0.3/spring-petclinic-visits-service) comporte 4 classes :
 
 1. [VisitsServiceApplication](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java): la classe main du microservice annotée avec l’annotation `@SpringBootApplication` ainsi que l’annotation Spring Cloud `@EnableDiscoveryClient` dont nous verrons l’intérêt par la suite.
-1. [Visit](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java): entité JPA représentant une visite et référençant l’animal par son ID (et non son type Java) dans un soucis de découplage des microservices.
+1. [Visit](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/Visit.java): entité JPA représentant une visite et référençant l’animal par son ID (et non son type Java) dans un souci de découplage des microservices.
 1. [VisitRepository](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/model/VisitRepository.java): interface Spring Data JPA implémentant le pattern Repository et permettant d’accéder aux visites stockées dans une base relationnelle (HSQLDB ou MySQL).
 1. [VisitResource](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java): contrôleur REST exposant une API pour créer une visite et lister les visites d’un animal. L’usage d’annotations Lombok permet d’alléger le code, mais n’a rien d’obligatoire.
 
-Comme vous le constatez, mise à part l’annotation Spring Cloud `@EnableDiscoveryClient`, le code Java de ce microservice ressemble à une application REST Spring Boot des plus classique.
+Comme vous le constatez, mis à part l’annotation Spring Cloud `@EnableDiscoveryClient`, le code Java de ce microservice ressemble à une application REST Spring Boot des plus classiques.
 Une différence significative se trouve au niveau de leur configuration Maven (pom.xml) et de leur configuration applicative (.yml).
 
 ## Intégration de Spring Cloud
 
-Pour fonctionner de concert dans un environnement distribué, ces microservices vont s’appuyer sur un ensemble d’outils proposés par Spring Cloud : une gestion centralisée da la configuration, la découverte automatisée des autres microservices, la répartition de charge et le routage d’API.
+Pour fonctionner de concert dans un environnement distribué, ces microservices vont s’appuyer sur un ensemble d’outils proposés par Spring Cloud : une gestion centralisée de la configuration, la découverte automatisée des autres microservices, la répartition de charge et le routage d’API.
 
 Intégrer ces différentes fonctionnalités Spring Cloud dans une application Spring Boot commence par la déclaration de starters Spring Cloud au niveau du pom.xml. Pour utiliser ces starters sans se soucier de leur version, un prérequis consiste à **importer le BOM spring-cloud-dependencies** (ex : le [pom parent](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/pom.xml) de Spring Petclinic Microservices) :
 
@@ -136,12 +136,12 @@ spring:
     name: vets-service
 ```
 
-Pendant les développements, l’exécution de vets-service (et des autres microservices) demande à ce qu’un serveur de configuration soit démarré en local sur le port 8888. Au démarrage, le microservice ira récupérer le reste de sa configuration (complétant `application.properties/yml` et `bootstrap.yml`) auprès du le serveur de configuration.
+Pendant les développements, l’exécution de vets-service (et des autres microservices) demande à ce qu’un serveur de configuration soit démarré en local sur le port 8888. Au démarrage, le microservice ira récupérer le reste de sa configuration (complétant `application.properties/yml` et `bootstrap.yml`) auprès du serveur de configuration.
 Veuillez noter ici que l’URL du serveur de configuration doit être connue et ne peut pas être découverte au runtime.
 
 ## Serveur de configuration
 
-Le [serveur de configuration](https://cloud.spring.io/spring-cloud-config/single/spring-cloud-config.html) utilisée par Petclinic est un serveur développé par les ingénieurs de Pivotal. Il fait partie intégrante de l’offre Spring Cloud. Ce serveur peut être mutualisé pour l’ensemble des microservices d’un SI.
+Le [serveur de configuration](https://cloud.spring.io/spring-cloud-config/single/spring-cloud-config.html) utilisé par Petclinic est un serveur développé par les ingénieurs de Pivotal. Il fait partie intégrante de l’offre Spring Cloud. Ce serveur peut être mutualisé pour l’ensemble des microservices d’un SI.
 Toute la **configuration applicative** est **versionnée** dans un dépôt Git. Changer la configuration ne nécessite plus de rebuilder les applications ou de les redéployer. Un simple redémarrage est suffisant. Au travers de l’annotation @RefreshScope ou de l’événement EnvironmentChangeEvent, lorsque l’application a été designée pour, il est même possible de changer à chaud la configuration des beans Spring.
 
 Le serveur de config est packagé sous forme d’un JAR Spring Cloud. Pour créer le module [spring-petclinic-config-server](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-config-server/), un peu de dév a été nécessaire :
@@ -194,7 +194,7 @@ Une fois démarré, le serveur de configuration met à disposition la configurat
 /{label}/{application}-{profile}.properties
 ```
 
-Pour en revenir avec notre exemple, lors de son démarrage depuis un poste de dév (avec le profile « default » de Spring activé), l’application vets-service récupère sa configuration via un GET sur l’URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml)
+Pour en revenir à notre exemple, lors de son démarrage depuis un poste de dév (avec le profile « default » de Spring activé), l’application vets-service récupère sa configuration via un GET sur l’URL [http://localhost:8888/vets-service-default.yml](http://localhost:8888/vets-service-default.yml)
 Un navigateur, une commande curl ou Postman renverrait la réponse suivante :
 
 ```yaml
@@ -253,7 +253,7 @@ Le démarrage de vets-service échoue quelques millisecondes plus tard. Sa confi
 Pour communiquer, les microservices doivent savoir se co-localiser. Dans une architecture microservices hébergée dans le Cloud, nous pouvons difficilement anticiper le nombre d’instances d’un même microservice (dépendant de la charge) ni même où elles seront déployées (et donc sur quelle IP et quel port elles seront accessibles). C’est là où le **serveur Eureka** rentre en jeu : il va **mettre en relation les microservices**. Chaque microservice va :
 
 1. **S’enregistrer** au démarrage puis donner périodiquement signe de vie (heartbeat toutes les 30 secondes)
-1. **Récupérer l’adresse de leurs adhérences** à partir d’un identifiant, en l’occurrence le nom de l’application déclaré via la propriété `application.name` (ex : vets-service) du `bootstrap.yml` (chargé avant le `application.properties`)
+1. **Récupérer l’adresse de ses adhérences** à partir d’un identifiant, en l’occurrence le nom de l’application déclaré via la propriété `application.name` (ex : vets-service) du `bootstrap.yml` (chargé avant le `application.properties`)
 
 Eureka fait partie des projets OSS de Netflix supportés par Spring Cloud.
 A l’instar de ce qui a été fait pour le serveur de configuration, il est nécessaire de mettre en œuvre un serveur Eureka (module [spring-petclinic-discovery-server](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-discovery-server)). Cela se fait très simplement :
@@ -282,7 +282,7 @@ A ce stade, le serveur Eureka peut être démarré.
 Chaque microservice doit ensuite intégrer un **client Eureka** chargé de dialoguer avec le serveur Eureka :
 
 1. Commencer par déclarer le starter `spring-cloud-starter-netflix-eureka-client`
-1. Sur la classe main du microservice, ajouter l’annotation `@EnableDiscoveryClient` entraperçu sur la classe [VisitsServiceApplication](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java).
+1. Sur la classe main du microservice, ajouter l’annotation `@EnableDiscoveryClient` entraperçue sur la classe [VisitsServiceApplication](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/v2.0.3/spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/VisitsServiceApplication.java).
 
 L’annotation [@EnableDiscoveryClient](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/discovery/EnableDiscoveryClient.java) active l’implémentation Eureka de l’interface Spring Cloud [DiscoveryClient](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/discovery/DiscoveryClient.java) chargée d’enregistrer le microservice et de localiser ses pairs. A noter que Spring Cloud supporte d’autres annuaires de service : [Consul de Hashicorp](https://www.consul.io/) et [Apache Zookeeper](https://zookeeper.apache.org/).
 
@@ -312,7 +312,7 @@ com.netflix.discovery.DiscoveryClient    : DiscoveryClient_VETS-SERVICE/vets-ser
 
 Le serveur Eureka vient avec une petite interface de supervision accessible en local à l’adresse [http://localhost:8761/](http://localhost:8761/). Le statut des différents microservices et le nombre d’instances y sont visibles : [![Tableau de bord Spring Cloud Eureka avec les microservices enregistrés](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Eureka.png)](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Eureka.png)
 
-A ce stade, nous avons vu comment faire pour enregistrer un microservice auprès de l’annuaire Eureka, mais pas encore comment fait appel à un microservice depuis un autre microservice.
+A ce stade, nous avons vu comment faire pour enregistrer un microservice auprès de l’annuaire Eureka, mais pas encore comment faire appel à un microservice depuis un autre microservice.
 
 ## Appeler un microservice
 
@@ -348,9 +348,9 @@ RestTemplate loadBalancedRestTemplate() {
 
 De manière transparente pour le développeur, l’annotation [@LoadBalanced](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/LoadBalanced.java) configure le [RestTemplate](https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/client/RestTemplate.java) pour utiliser un répartiteur de charge (load-balancer) côté client. L’implémentation par défaut du [LoadBalancerClient](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/LoadBalancerClient.java) est [**Netflix Ribbon**](https://cloud.spring.io/spring-cloud-netflix/multi/multi_spring-cloud-ribbon.html). La classe de configuration [LoadBalancerAutoConfiguration](https://github.com/spring-cloud/spring-cloud-commons/blob/55c7833e4cc80b6eeaaaf4c1c1da8308f9ada27f/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/LoadBalancerAutoConfiguration.java) se charge de positionner l’intercepteur [LoadBalancerInterceptor](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/loadbalancer/LoadBalancerInterceptor.java) sur le [RestTemplate](https://github.com/spring-projects/spring-framework/blob/master/spring-web/src/main/java/org/springframework/web/client/RestTemplate.java).
 
-Cet intercepteur va faire appel au service Eureka pour localiser les différentes instances de `customers-service` disponibles. Il va ensuite appliquer l'**algorithme round-robin** pour appeler successivement chaque instance et ainsi répartir la charge. D’autres algorithmes sont bien entendu disponible dans Ribbon (ils implémentent tous l’interface [IRule](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/IRule.java)).
+Cet intercepteur va faire appel au service Eureka pour localiser les différentes instances de `customers-service` disponibles. Il va ensuite appliquer l'**algorithme round-robin** pour appeler successivement chaque instance et ainsi répartir la charge. D’autres algorithmes sont bien entendu disponibles dans Ribbon (ils implémentent tous l’interface [IRule](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/IRule.java)).
 
-Remarque : par programmation, grâce à l’annotation [@EnableDiscoveryClient](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/discovery/EnableDiscoveryClient.java), il est possible d’interroger le service Eureka pour récupérer manuellement la liste des instances disponibles et d’exploiter le tuple host/port de SeviceInstance :
+Remarque : par programmation, grâce à l’annotation [@EnableDiscoveryClient](https://github.com/spring-cloud/spring-cloud-commons/blob/master/spring-cloud-commons/src/main/java/org/springframework/cloud/client/discovery/EnableDiscoveryClient.java), il est possible d’interroger le service Eureka pour récupérer manuellement la liste des instances disponibles et d’exploiter le tuple host/port de ServiceInstance :
 
 ```java
 @Autowired
@@ -363,7 +363,7 @@ List<ServiceInstance> instances = discoveryClient.getInstances("customers-servic
 
 Le microservice front API Gateway centralise les appels du navigateur. Bien qu’il puisse jouer un rôle d’agrégateur, la plupart des appels sont directement destinés aux microservices back : on a du 1 pour 1. Développer des contrôleurs REST chargés d’aiguiller la requête aux back n’a que peu d’intérêt.
 
-Pour éviter tout boilerplate code, Spring Cloud Netflix propose d’utiliser le **proxy Zuul**. Activable via l’annotation [**@EnableZuulProxy**](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-zuul/src/main/java/org/springframework/cloud/netflix/zuul/EnableZuulProxy.java), Zull va permettre de forwarder les requêtes reçues par l’API Gateway vers les microservices back. Il fait office de **reverse proxy**(comme le ferait un Apache ou un Nginx).
+Pour éviter tout boilerplate code, Spring Cloud Netflix propose d’utiliser le **proxy Zuul**. Activable via l’annotation [**@EnableZuulProxy**](https://github.com/spring-cloud/spring-cloud-netflix/blob/master/spring-cloud-netflix-zuul/src/main/java/org/springframework/cloud/netflix/zuul/EnableZuulProxy.java), Zuul va permettre de forwarder les requêtes reçues par l’API Gateway vers les microservices back. Il fait office de **reverse proxy** (comme le ferait un Apache ou un Nginx).
 
 Pour bénéficier de Zuul, il est nécessaire d’ajouter au module spring-petclinic-api-gateway le starter `spring-cloud-starter-netflix-zuul` :
 
@@ -374,7 +374,7 @@ Pour bénéficier de Zuul, il est nécessaire d’ajouter au module spring-petcl
 </dependency>
 ```
 
-La configuration des routes est fait dans le fichier [`api-gateway.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices-config/blob/master/api-gateway.yml) dont voici un extrait :
+La configuration des routes est faite dans le fichier [`api-gateway.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices-config/blob/master/api-gateway.yml) dont voici un extrait :
 
 ```yaml
 zuul:
@@ -401,7 +401,7 @@ Parmi les fonctionnalités proposées par Spring Boot Admin, on peut lister :
 - La consultation des informations sur le **build**: date de création, sha1 du commit Git, GAV Maven …
 - La gestion des **logs**: téléchargement des fichiers de logs, modification à chaud du niveau de logs
 - La gestion des **heapdump**: consultation et téléchargement
-- En cas de changement d’état d’une application, des **notifications** par mail, Slack, Hipchat, PageDuty …
+- En cas de changement d’état d’une application, des **notifications** par mail, Slack, Hipchat, PagerDuty …
 
 Petclinic intègre Spring Boot Admin dans le module [spring-petclinic-admin-server](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-admin-server).
 
@@ -443,7 +443,7 @@ Côté client, une dépendance vers Jolokia a été ajoutée dans les pom.xml. J
 </dependency>
 ```
 
-Spring Boot Admin s’appuie sur les différents Actuators proposés par Spring Boot : heapdump, threadump, loggers, scheduledtasks ... Depuis Spring Boot 2, pour des raisons de sécurité, seuls les Actuators health et info sont exposés par défaut. Il est nécessaire d’activer explicitement les autres actuators. Dans le fichier de configuration [`application.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices-config/blob/master/application.yml), a été ajoutée la ligne suivante : management.endpoints.web.exposure.include: "\*"
+Spring Boot Admin s’appuie sur les différents Actuators proposés par Spring Boot : heapdump, threaddump, loggers, scheduledtasks ... Depuis Spring Boot 2, pour des raisons de sécurité, seuls les Actuators health et info sont exposés par défaut. Il est nécessaire d’activer explicitement les autres actuators. Dans le fichier de configuration [`application.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices-config/blob/master/application.yml), a été ajoutée la ligne suivante : management.endpoints.web.exposure.include: "\*"
 
 Une fois démarré, Spring Boot Admin est accessible sur l’URL [http://localhost:9090/](http://localhost:9090/) :
 
@@ -453,13 +453,13 @@ En sélectionnant une des 2 instances de customers-service, on accède aux diff�
 
 [![Spring Boot Admin : monitoring mémoire, threads et CPU d'une instance microservice](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-3.png)](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-3.png)
 
-Spring Boot Admin n’est pas limité à l’affichage d’informations dans de joli graphes. Un administrateur peut aller changer le niveau de log d’un logger Logback. Le changement de niveau est immédiat. Aucun redémarrage n’est nécessaire.
+Spring Boot Admin n’est pas limité à l’affichage d’informations dans de jolis graphes. Un administrateur peut aller changer le niveau de log d’un logger Logback. Le changement de niveau est immédiat. Aucun redémarrage n’est nécessaire.
 
 [![Spring Boot Admin : gestion dynamique des niveaux de log Logback](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-2.png)](2018-08-24-Architecture-microservices-avec-Spring-Cloud-Spring-Boot-Admin-2.png)
 
 ## Traces distribuées
 
-Afin de pouvoir tracer et debugger les appels HTTP entre nos microservices, un mécanisme de **traces distribuées** a été mis en œuvre à l’aide du client **Spring Cloud Sleuth** et du serveur **Zipkin**. L’interface graphique du serveur **Zipkin** permet de les consulter les piles d’appel et les adhérences entre microservices.
+Afin de pouvoir tracer et debugger les appels HTTP entre nos microservices, un mécanisme de **traces distribuées** a été mis en œuvre à l’aide du client **Spring Cloud Sleuth** et du serveur **Zipkin**. L’interface graphique du serveur **Zipkin** permet de consulter les piles d’appel et les adhérences entre microservices.
 
 En pratique, le serveur Zipkin se déploie dans une image Docker. Sa personnalisation n’est plus supportée par l’équipe de Dév. Dans Petclinic, par simplicité, son intégration a été réalisée dans le module [spring-petclinic-tracing-server](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-tracing-server) sous forme d’une application Spring Boot configurée avec l’annotation dépréciée `@EnableZipkinServer`.
 
@@ -530,7 +530,7 @@ Ce long billet nous aura permis de voir comment mettre en place une architecture
 1. [Utilisation du client Feign à la place de RestTemplate](https://github.com/spring-petclinic/spring-petclinic-microservices/pull/74)
 
 Ce projet est communautaire : vos contributions sont les bienvenues.
-Enfin, pour celles et ceux que cela intéresse, sachez que d’autres fork de Spring Petclinic existent. Je vous renvoie vers cet [ancien billet](/2016/12/les-forks-de-spring-petclinic/) pour une présentation générale.
+Enfin, pour celles et ceux que cela intéresse, sachez que d’autres forks de Spring Petclinic existent. Je vous renvoie vers cet [ancien billet](/2016/12/les-forks-de-spring-petclinic/) pour une présentation générale.
 
 Ressources :
 
