@@ -49,7 +49,7 @@ respecter : de la simple règle de formatage du code à la gestion des exception
 
 Pour autant, toutes les bonnes pratiques en termes de qualité du code et d’architecture ne peuvent pas être contrôlées
 par cet outil. Qui plus est, il est parfois possible de leurrer SonarQube. Par exemple, en utilisant des outils de
-génération automatique de tests unitaires (TU) ou en développement des TU sans assertions, on augmente artificiellement
+génération automatique de tests unitaires (TU) ou en développant des TU sans assertions, on augmente artificiellement
 la couverture de code. **Une revue « manuelle » reste donc obligatoire**.
 
 Les points qui sont surveillés lors de cette revue sont référencés dans une **check-list**. Ces points ont été répartis
@@ -63,16 +63,16 @@ en 5 catégories :
 
 Certains points sont spécifiques à l’architecture technique de l’application. Dans notre exemple, l’application web est
 décomposée en 3 couches et repose sur les technologies Spring MVC, CXF et JDBC.
-Sans surprise, de nombreuses de règles sont tirées de l’ouvrage de référence des
-développeurs « [Clean Code](http://www.amazon.fr/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)» d'Uncle
-Bobo. Les autres proviennent de bonnes pratiques, d’état de l’art et d’expériences.
+Sans surprise, de nombreuses règles sont tirées de l’ouvrage de référence des
+développeurs « [Clean Code](http://www.amazon.fr/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882) » d'Uncle
+Bob. Les autres proviennent de bonnes pratiques, d’état de l’art et d’expériences.
 
 ## Code Design
 
 | Rubrique               | Description                                                                                                                                                                                                                                                                                                                                                                             |
 |------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Qualité**            | Respecter les règles du profil "Sonar way" de SonarQube                                                                                                                                                                                                                                                                                                                                 |
-| **Lisibilité du code** | Code élégant et facile à lire.<br>Les classes et les méthodes doivent être relativement petites (classes < 300 lignes et méthodes < 20).<br>Les conditions doivent être compréhensibles.<br>Homogénéité du code : règles de nommage, découpage en package ...<br>Pas de code mort ni de code commenté.<br>Noms appropriés (doit révéler l'intention, ne pas les tronquer ou le abréger) |
+| **Lisibilité du code** | Code élégant et facile à lire.<br>Les classes et les méthodes doivent être relativement petites (classes < 300 lignes et méthodes < 20).<br>Les conditions doivent être compréhensibles.<br>Homogénéité du code : règles de nommage, découpage en package ...<br>Pas de code mort ni de code commenté.<br>Noms appropriés (doivent révéler l'intention, ne pas les tronquer ou les abréger) |
 | **Simplicité**         | Principe KISS. Pas d'over-design<br>Utilisation de Design Pattern justifiée<br>Dépendances vers d'autres classes minimales                                                                                                                                                                                                                                                              |
 | **Réutilisation**      | Framework open source à privilégier sur du code maison.<br>Code factorisé. Code dupliqué à éviter.<br>Utilisation appropriée de l'héritage et de la composition                                                                                                                                                                                                                         |
 | **Commentaires**       | La javadoc apporte une plus-value et doit aider à la maintenance de l'application. Interfaces, Classes, propriétés et méthodes publiques doivent comporter une Javadoc.<br>Les commentaires dans le code doivent se limiter à des explications (le pourquoi).                                                                                                                           |
@@ -86,18 +86,18 @@ Bobo. Les autres proviennent de bonnes pratiques, d’état de l’art et d’ex
 | **Configuration Spring**     | Privilégier les annotations Spring à la configuration XML (moins verbeux). La configuration XML ou Java est réservée aux beans d'infrastructure et à la configuration de l'architecture applicative.                                                                                                                                                                                                                       |
 | **Découplage**               | Utiliser l'inversion de dépendances (Spring IoC).<br>Utiliser des types abstraits ou des interfaces.<br>Eviter les appels de méthodes statiques.                                                                                                                                                                                                                                                                           |
 | **Thread-safe**              | Les ressources partagées entre 2 requêtes HTTP doivent être synchronisées.<br>Attention aux beans Spring de portées singleton et prototype avec états.                                                                                                                                                                                                                                                                     |
-| **Gestion des exceptions**   | Utiliser des exceptions vérifiées pour les erreurs fonctionnelles récupérables.<br>Utiliser les exceptions non vérifiées (`RuntimeException`) pour les erreurs techniques non récupérables.<br>Lever des exceptions dès que nécessaire (au plus tôt). Programmation défensive, par assertions.<br>Traiter les exceptions au niveau le plus haut. Traiter les exceptions dans les niveaux intermédiaires que si nécessaire. |
-| **Frameworks**               | Utiliser les bibliothèques et frameworks référencés dans le catalogue des normes et standards l'Entreprise<br>L'ajout de dépendances tierces est soumise à dérogation et se devra d'être justifié.                                                                                                                                                                                                                         |
+| **Gestion des exceptions**   | Utiliser des exceptions vérifiées pour les erreurs fonctionnelles récupérables.<br>Utiliser les exceptions non vérifiées (`RuntimeException`) pour les erreurs techniques non récupérables.<br>Lever des exceptions dès que nécessaire (au plus tôt). Programmation défensive, par assertions.<br>Traiter les exceptions au niveau le plus haut. Ne traiter les exceptions dans les niveaux intermédiaires que si nécessaire. |
+| **Frameworks**               | Utiliser les bibliothèques et frameworks référencés dans le catalogue des normes et standards de l'Entreprise<br>L'ajout de dépendances tierces est soumis à dérogation et se devra d'être justifié.                                                                                                                                                                                                                       |
 | **Singleton**                | Ne pas utiliser le pattern Singleton.<br>Laisser Spring gérer le cycle de vie des objets (beans de portée singleton)                                                                                                                                                                                                                                                                                                       |
-| **Logs applicatifs**         | Messages de logs pertinents et contextualisés.<br>L'encapsulation d'une exception apporte des informations complémentaires sur le contexte d'appel.<br>Login de l'utilisateur affiché systématiquement grâce au MDC de SLF4J.<br>Ne pas logger 2x la même erreur.<br>Seules les erreurs techniques sont loggés avec le ERROR.                                                                                              |
+| **Logs applicatifs**         | Messages de logs pertinents et contextualisés.<br>L'encapsulation d'une exception apporte des informations complémentaires sur le contexte d'appel.<br>Login de l'utilisateur affiché systématiquement grâce au MDC de SLF4J.<br>Ne pas logger 2x la même erreur.<br>Seules les erreurs techniques sont loggées avec le niveau ERROR.                                                                                      |
 | **Découpage en couches**     | Respect du découpage en 3 couches : Contrôleur => Services métiers => DAO/Repository.<br>Les services métiers et les DAO sont déclarés dans le contexte root.<br>Les contrôleurs Spring MVC sont quant à eux déclarés dans un contexte enfant.                                                                                                                                                                             |
 
 ## Performances
 
 | Rubrique                | Description                                                                                                                                                                                                                                               |
 |-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Web Service**         | Limiter le nombre d'appel de WS.<br>Echouer rapidement (timeout faible).                                                                                                                                                                                  |
-| **Base de données**     | Maitriser le nombre de requêtes SQL exécutés par un DAO.<br>Utiliser des index.<br>Eviter les recherches de type like commençant par un %.<br>Lorsque la pagination n'est pas utilisée, toujours limiter le nombre de résultats remontés par une requête. |
+| **Web Service**         | Limiter le nombre d'appels de WS.<br>Echouer rapidement (timeout faible).                                                                                                                                                                                 |
+| **Base de données**     | Maitriser le nombre de requêtes SQL exécutées par un DAO.<br>Utiliser des index.<br>Eviter les recherches de type like commençant par un %.<br>Lorsque la pagination n'est pas utilisée, toujours limiter le nombre de résultats remontés par une requête. |
 | **Cache**               | L'utilisation du cache Hibernate ou d'un cache applicatif doit être motivée. Les gains doivent pouvoir être mesurés.<br>L'application doit fonctionner lorsque le cache est désactivé.                                                                    |
 | **Mapping Objet-Objet** | Les mappings entre DTO doivent être réalisés manuellement en Java.<br>L'utilisation de frameworks comme Dozer ou Orika est proscrite.                                                                                                                     |
 
@@ -107,7 +107,7 @@ Bobo. Les autres proviennent de bonnes pratiques, d’état de l’art et d’ex
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Règles d'or**      | Aussi important que du code de production.<br>Permet de documenter le code. Utiliser des noms de méthode qui documentent le TU.<br>Un scénario par méthode de test. |
 | **Périmètre**        | Tester les cas limites.<br>Tester les exceptions.<br>Tester les requêtes SQL.<br>Un test sans assertion ne vaut (presque) rien.                                     |
-| **DAO / Repository** | DbUnit (ou DbSetup) et une base de données embarquées peuvent être utilisée pour tester les DAO.                                                                    |
+| **DAO / Repository** | DbUnit (ou DbSetup) et une base de données embarquée peuvent être utilisés pour tester les DAO.                                                                     |
 
 ## Sécurité
 
@@ -121,5 +121,5 @@ Bobo. Les autres proviennent de bonnes pratiques, d’état de l’art et d’ex
 
 Cette check-list n’est sans doute pas exhaustive. Qui plus est, vous ne serez sans doute pas d’accord avec tous ces
 principes. **Libre à vous de la personnaliser** en fonction de vos contraintes techniques et de vos règles
-d’architecture. N’hésitez pas non plus à l **aisser vos commentaires** afin d’en débattre. En fonction de vos retours,
+d’architecture. N’hésitez pas non plus à **laisser vos commentaires** afin d’en débattre. En fonction de vos retours,
 je complèterai/amenderai ce billet.
