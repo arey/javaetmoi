@@ -1,9 +1,10 @@
-{{- /* Discreet link(s), under the post title, to the same article in another language.
-       The label is written in the target language, and nothing is rendered without a translation. */ -}}
-{{- with .Translations }}
-<p class="post_translation">
-  {{- range . }}
-  <a href="{{ .Permalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Site.Params.readInLanguage | default .Language.Label }}</a>
-  {{- end }}
-</p>
+{{- /* Language switch at the start of the post meta line: Duke is the thumb and moves to the side of
+       the current language. It is a plain link to the translated article (no JavaScript), and nothing
+       is rendered when the article has no translation. */ -}}
+{{- $isDefault := eq .Lang site.Sites.Default.Language.Lang }}
+{{- with index .Translations 0 }}
+{{- $label := .Site.Params.readInLanguage | default .Language.Label }}
+<a href="{{ .Permalink }}" class="lang_switch{{ if not $isDefault }} lang_switch_on{{ end }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" title="{{ $label }}" aria-label="{{ $label }}">
+  <img src="{{ absURL "images/duke-avatar.webp" }}" alt="" width="38" height="38" decoding="async"><b>{{ upper .Lang }}</b>
+</a>
 {{- end }}
