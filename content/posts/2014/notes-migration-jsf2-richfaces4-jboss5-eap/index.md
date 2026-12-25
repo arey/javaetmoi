@@ -39,7 +39,7 @@ La [base de connaissance de RedHat](https://access.redhat.com/site/solutions/172
 
 Supprimer les JAR _jsf-impl.jar_, _jsf-api.jar_ et _jboss-faces.jar_ du répertoire _deploy/jbossweb.sar/jsf-libs_.
 
-1. **Supprimer la configuration JSF de JBoss**
+2. **Supprimer la configuration JSF de JBoss**
 
 La désactivation de JSF dans JBoss passe par la suppression des 4 blocs de lignes XML suivants dans le fichier _deployers/jbossweb.deployer/web.xml_ :
 
@@ -71,14 +71,14 @@ La désactivation de JSF dans JBoss passe par la suppression des 4 blocs de lign
 ```
 
 La dernière manipulation consiste à supprimer la ligne suivante dans le fichier _deploy/jbossweb.sar/META-INF/jboss-structure.xml_ :
-<path name="jsf-libs" suffixes=".jar" />
+`<path name="jsf-libs" suffixes=".jar" />`
 
 Pour se prémunir de toute erreur de syntaxe, démarrer JBoss à vide.
 
 ## Déployer une application JSF 2
 
-Afin de valider le déploiement d’une application JSF 2 / Richfaces 4, le candidat retenu a naturellement été l’ [**application démo Richfaces Showcase de JBoss**](http://showcase.richfaces.org/). Seuls les quelques composants utilisant les fonctionnalités asynchrones de Servlet 3.0 ne seront pas disponibles. Sortie début 2014, la version utilisée est la 4.3.5.
-Disponible librement sur le site de JBoss, l’archive [richfaces-4.3.5.Final.zip](http://downloads.jboss.org/richfaces/releases/4.3.X/4.3.5.Final/richfaces-4.3.5.Final.zip) donne accès au code source de Richfaces et de son Showcase. Accessible dans le sous-répertoire _examples\\richfaces-showcase\_, le WAR de l’application web peut être construit avec maven.
+Afin de valider le déploiement d’une application JSF 2 / Richfaces 4, le candidat retenu a naturellement été l’[**application démo Richfaces Showcase de JBoss**](http://showcase.richfaces.org/). Seuls les quelques composants utilisant les fonctionnalités asynchrones de Servlet 3.0 ne seront pas disponibles. Sortie début 2014, la version utilisée est la 4.3.5.
+Disponible librement sur le site de JBoss, l’archive [richfaces-4.3.5.Final.zip](http://downloads.jboss.org/richfaces/releases/4.3.X/4.3.5.Final/richfaces-4.3.5.Final.zip) donne accès au code source de Richfaces et de son Showcase. Accessible dans le sous-répertoire _examples\\richfaces-showcase_, le WAR de l’application web peut être construit avec maven.
 Plusieurs profils maven sont configurés dans le _pom.xml_. Certains permettent de choisir l’implémentation de JSF (Myfaces ou Sun RI/Mojarra). D’autres permettent de construire le WAR en fonction du serveur d’application cible : Tomcat 6, JBoss AS 7 et 7.1 ou bien encore un serveur certifié JavaEE 6. Les derniers permettent de le déployer sur les PAAS OpenShift et Google App Engine.
 Aucun profil n’existe pour JBoss 5.1 EAP. Le profil se rapprochant le plus de notre JBoss 5.1 EAP est celui pour Tomcat 6. Ce profil est celui activé par défaut lors d’un _mvn clean install_.
 
@@ -94,7 +94,9 @@ Les 4 dépendances suivantes peuvent être supprimées car JBoss embarque ses pr
 - hibernate-jpa-2.0-api-1.0.1.Final.jar
 
 Dans le fichier _src/main/resources-tomcat/META-INF/persistence.xml_, la déclaration suivante doit être supprimée :
-<provider>org.hibernate.ejb.HibernatePersistence</provider> **2\. Adapter les descripteurs de déploiement à JBoss 5**
+`<provider>org.hibernate.ejb.HibernatePersistence</provider>`
+
+**2\. Adapter les descripteurs de déploiement à JBoss 5**
 
 Les descripteurs de déploiement de tomcat6 ont été adaptés, en particulier le fichier _src/main/webapp-tomcat/WEB-INF/web.xml_.
 Premier changement, son namespace référence l’API Servlet 2.5 :
@@ -174,39 +176,39 @@ Pour faciliter le travail du développeur, JBoss met à disposition un [Guide de
 
 **Migration Richfaces**
 
-1. Retirer le context parameter _org.ajax4jsf.VIEW\`HANDLERS` nécessite de réimplémenter la classe `ParameterizedFaceletViewHandler`
+1. Retirer le context parameter _org.ajax4jsf.VIEW\_HANDLERS_ nécessite de réimplémenter la classe `ParameterizedFaceletViewHandler`
 1. La classe _org.richfaces.renderkit.html.HtmlRichMessageRenderer_ est renommée en `HtmlMessageRenderer`
-1. [La classe `AjaxContext` d'A4JSF a disparu](https://community.jboss.org/wiki/ProgrammaticControlOfPartialProcessingInRichFaces4). Nécessite d’utiliser l'API JSF2  `context.getPartialViewContext().isAjaxRequest()` pour savoir si la requête http est une requête Ajax. Le code `ajaxContext.getAjaxSingleClientId()` est migré en `context.getPartialViewContext().getExecuteIds().size() == 1`
+1. [La classe `AjaxContext` d'A4JSF a disparu](https://community.jboss.org/wiki/ProgrammaticControlOfPartialProcessingInRichFaces4). Nécessite d’utiliser l'API JSF2 `context.getPartialViewContext().isAjaxRequest()` pour savoir si la requête http est une requête Ajax. Le code `ajaxContext.getAjaxSingleClientId()` est migré en `context.getPartialViewContext().getExecuteIds().size() == 1`
 1. [Supprimer la déclaration du filtre _org.ajax4jsf.Filter_ dans le _web.xml_ qui n'est plus nécessaire dans RichFaces 4.](http://stackoverflow.com/questions/8448427/configuring-for-richfaces-java-lang-classnotfoundexception-org-ajax4jsf-filter)
 1. [Classes InternetResourceBuilder et InternetResource non trouvées](http://stackoverflow.com/questions/20218396/richfaces-3-to-4-migration-internetresourcebuilder/) : constante DEFAULT\_EXPIRE redéfinie à 1 jour.
-1. [Les composants <a4jloadScript> et  <a4jloadStyle> ont été supprimés de RichFaces 4](http://stackoverflow.com/questions/8154232/richfaces-4-replacement-for-a4jloadscript). Les tags natifs de JSF 2 doivent être utilisés h:outputStylesheet et h:outputScript
-1. [Remplacer le tag <a4j:loadBundle> par <f:loadBundle>](https://community.jboss.org/thread/166111?tstart=0)
-1. Sous peine d’une _javax.faces.FacesException: No enum const class org.richfaces.component.JQueryTiming.onload_, la déclaration _<rich:jQuery timing="onload" selector="document" query="loadMyCombo()"/>_ doit être corrigée avec l’attribut _timing="domready"_.
+1. [Les composants `<a4j:loadScript>` et `<a4j:loadStyle>` ont été supprimés de RichFaces 4](http://stackoverflow.com/questions/8154232/richfaces-4-replacement-for-a4jloadscript). Les tags natifs de JSF 2 doivent être utilisés h:outputStylesheet et h:outputScript
+1. [Remplacer le tag `<a4j:loadBundle>` par `<f:loadBundle>`](https://community.jboss.org/thread/166111?tstart=0)
+1. Sous peine d’une _javax.faces.FacesException: No enum const class org.richfaces.component.JQueryTiming.onload_, la déclaration `<rich:jQuery timing="onload" selector="document" query="loadMyCombo()"/>` doit être corrigée avec l’attribut _timing="domready"_.
 1. [Renommer l’objet JavaScript Richfaces en RichFaces.](http://stackoverflow.com/questions/10403889/richfaces-is-not-defined-javascript-error)
 
 **Migration des composants RichFaces**
 
 1. Prendre connaissance du [guide de migration des composants](https://community.jboss.org/wiki/RichFacesMigrationGuide33x-4xMigration-ComponentsMigration-RichPanelOutputComponents).
-1. Migrer _<rich:modalPanel>_ vers _<rich:_ _popupPanel>_
-1. Tag _<rich:spacer>_ supprimé. Pas d'équivalent. [Création nécessaire d'un custom tag](https://community.jboss.org/wiki/SpacerImplementationForJSF2OrRichFaces4).
-1. Migrer le tag _<rich:simpleTogglePanel>_ en _<rich:collapsiblePanel>_
+1. Migrer `<rich:modalPanel>` vers `<rich:popupPanel>`
+1. Tag `<rich:spacer>` supprimé. Pas d'équivalent. [Création nécessaire d'un custom tag](https://community.jboss.org/wiki/SpacerImplementationForJSF2OrRichFaces4).
+1. Migrer le tag `<rich:simpleTogglePanel>` en `<rich:collapsiblePanel>`
 1. Tag `<a4j:include>` remplacé par `<ui:include>` \+ paramètre `viewId` changé en `src`
-1. Tag _<aj4:form>_ remplacé par _<h:form>_
-1. Tag _<a4j:support>_ remplacé par _<a4j:ajax>_
-1. Tag _<rich:toolTip>_ remplacé par _<rich:tooltip>_
-1. [Tag <rich:suggestionbox> des snippets à migrer vers l’autocomplete](https://community.jboss.org/message/568610).
-1. Noms d’évènements JavaScript à renommer. Exemple de message d’erreur si oubli : _<a4j:ajax> onclickevent is not supported for the HtmlSelectOneRadio_
-    1. HtmlSelectOneRadio : event="onclick" à changer en "select"
-    1. `HtmlSelectOneMenu` : event="onchange" à changer en "select"
+1. Tag `<a4j:form>` remplacé par `<h:form>`
+1. Tag `<a4j:support>` remplacé par `<a4j:ajax>`
+1. Tag `<rich:toolTip>` remplacé par `<rich:tooltip>`
+1. [Tag `<rich:suggestionbox>` des snippets à migrer vers l’autocomplete](https://community.jboss.org/message/568610).
+1. Noms d’évènements JavaScript à renommer. Exemple de message d’erreur si oubli : _`<a4j:ajax>` onclickevent is not supported for the HtmlSelectOneRadio_
+    1. `HtmlSelectOneRadio` : event="onclick" à changer en "click"
+    1. `HtmlSelectOneMenu` : event="onchange" à changer en "change"
     1. `HtmlInputText` : event="onchange" à changer en "change"
     1. `UICalendar` : event="onchanged" à changer en "change"
 
 **Migration Facelets**
 
-1. Facelets est désormais inclus dans l'API JSF 2 et l'implémentation JSF RI Mojarra 2 ( _jsf-impl-2.1.19-jbossorg-1.jar_ et _jboss-jsf-api\_2.1\_spec-2.1.19.1.Final.jar_)
+1. Facelets est désormais inclus dans l'API JSF 2 et l'implémentation JSF RI Mojarra 2 (_jsf-impl-2.1.19-jbossorg-1.jar_ et _jboss-jsf-api\_2.1\_spec-2.1.19.1.Final.jar_)
 1. Package _com.sun.facelets_ scindé en 2 : _javax.faces.view.facelets_ pour l’API et _com.sun.faces.facelets_ pour l’implémentation
 1. Classe _com.sun.facelets.impl.ResourceResolver_ relocalisée dans _javax.faces.view.facelets.ResourceResolver_
-1. Supprimer le paramètre _<param-name>org.ajax4jsf.VIEW\_HANDLERS</param-name>_ du _web.xml_
+1. Supprimer le paramètre `<param-name>org.ajax4jsf.VIEW_HANDLERS</param-name>` du _web.xml_
 1. Renommer les variables suivantes dans le _web.xml_:
 
    1. facelets.SKIP\_COMMENTS en javax.faces.FACELETS\_SKIP\_COMMENTS
@@ -216,11 +218,14 @@ Pour faciliter le travail du développeur, JBoss met à disposition un [Guide de
 
 1. Utiliser la version MyFaces Tomahawk 1.1.14 for JSF 2.0.
 1. L'artefact tomahawk change en tomahawk20
-   _<dependency>_
-   _<groupId>org.apache.myfaces.tomahawk</groupId>_
-   _<artifactId>tomahawk20</artifactId>_
-   _<version>1.1.14</version>_
-   _</dependency>_
+
+   ```xml
+   <dependency>
+     <groupId>org.apache.myfaces.tomahawk</groupId>
+     <artifactId>tomahawk20</artifactId>
+     <version>1.1.14</version>
+   </dependency>
+   ```
 
 **Migration JSF 2**
 
@@ -230,7 +235,7 @@ Pour faciliter le travail du développeur, JBoss met à disposition un [Guide de
    1. Utilisation de la classe _javax.faces.application.NavigationCase_ introduite dans JSF 2.
    1. Le constructeur prend 3 nouveaux paramètres : `condition`, `includeViewParams` et `parameters`
    1. La méthode `getToViewId` prend désormais un `FacesContext` en paramètre => nécessite de faire appel à `FacesContext.getCurrentInstance()`
-1. [Remplacer <head> du HTML par <h:head> de JSF 2](http://forum.primefaces.org/viewtopic.php?f=3&t=1721) sous peine d’obtenir l’erreur JSF précisant qu’une ou plusieurs ressources partagent la cible «body», mais qu’aucun composant «body» n’a été défini dans la vue.
+1. [Remplacer `<head>` du HTML par `<h:head>` de JSF 2](http://forum.primefaces.org/viewtopic.php?f=3&t=1721) sous peine d’obtenir l’erreur JSF précisant qu’une ou plusieurs ressources partagent la cible «body», mais qu’aucun composant «body» n’a été défini dans la vue.
 
 ## Conclusion
 

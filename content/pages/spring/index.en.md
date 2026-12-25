@@ -46,7 +46,7 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring MVC
 
-1. [HTML 5 validation with Spring MVC and Bean Validation](/2014/09/validation-html-5-avec-spring-mvc-et-bean-validation/):
+1. [HTML 5 validation with Spring MVC and Bean Validation](/en/2014/09/html5-validation-with-spring-mvc-and-bean-validation/):
    how to extend the Spring MVC _InputTag_ JSP tag so that it generates HTML 5 code for client-side form validation
    from Bean Validation constraints (JSR 330).
 1. [Demystifying the Spring MVC @SessionAttributes annotation](/en/2014/10/demystifying-spring-mvc-sessionattributes-annotation/):
@@ -63,7 +63,7 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring Framework
 
-1. [Configuring Spring in Java](/2014/06/spring-framework-java-configuration/): how to configure the application context of a Spring
+1. [Configuring Spring in Java](/en/2014/06/configure-spring-in-java/): how to configure the application context of a Spring
    application in Java, without XML. The @Configuration, @Bean, @Import, @ComponentScan, @Scope and @EnableXXX annotations are described.
    A demo application and a unit test based on Spring MVC, Spring Security, Spring Data JPA and Hibernate illustrate the article.
 1. [Architecture of an indexing engine](/2013/02/architecture-middle-indexation-elasticsearch/): the architecture used to index data

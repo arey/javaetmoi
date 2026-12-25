@@ -41,7 +41,7 @@ As I recently published artifacts to this repo, this post presents the various s
 2 years ago, [I explained how to set up your own Java software factory in the Cloud using GitHub and Cloudbees](/2012/12/ma-petite-usine-logicielle-github-cloudbees/).
 As a Maven repository, I used the Webdav kindly provided free of charge by Cloudbees.
 The main drawback of this hosting is that the artifacts published to this repository are not natively accessible by Maven.
-It is indeed necessary to configure the `distributionManagement` tag of the `pom.xml` that needs these artifacts.
+It is indeed necessary to configure the `repositories` tag of the `pom.xml` that needs these artifacts.
 In companies, when maven builds systematically go through a maven proxy, things get complicated for the developer. Several choices are available:
 
 1. Reference the Cloudbees repository in their company's maven proxy
@@ -99,7 +99,7 @@ In the user's local settings.xml, remember to specify the full path of the _gpg2
       <gpg.executable>C:/Software/Dev/GnuPG/gpg2.exe</gpg.executable>
       <gpg.passphrase>xxxxxx</gpg.passphrase>
     </properties>
-  </profile
+  </profile>
 </profiles>
 ```
 
@@ -109,7 +109,7 @@ The last step before you can deploy your project's artifacts to Maven Central is
 (the parent POM for a multi-module project).
 The [Apache Maven page of the Central Repository](http://central.sonatype.org/pages/apache-maven.html) explains step by step
 which **maven plugins to configure** and which **repository coordinates to declare**.
-As an example, I invite you to refer to the [pom.xml of the spring-batch-toolkit project](https://github.com/arey/spring-batch-toolkit/blob/v0.1.x/pom.xml).
+As an example, please refer to the [pom.xml of the spring-batch-toolkit project](https://github.com/arey/spring-batch-toolkit/blob/v0.1.x/pom.xml).
 
 Do not forget to declare the `ossrh` server in the user's local `settings.xml`.
 
@@ -131,8 +131,8 @@ Here is an example of the console output you will get if it succeeds:
 
 ```batch
 ....
-Uploading: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetoi-hibernate4-hydrate-2.0-sources.jar.asc
-Uploaded: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmi-hibernate4-hydrate-2.0-sources.jar.asc (499 B at 0.1 KB/sec)
+Uploading: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmoi-hibernate4-hydrate-2.0-sources.jar.asc
+Uploaded: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmoi-hibernate4-hydrate-2.0-sources.jar.asc (499 B at 0.1 KB/sec)
 [INFO]  * Upload of locally staged artifacts finished.
 [INFO]  * Closing staging repository with ID "comjavaetmoi-1004".
 Waiting for operation to complete.......
@@ -149,15 +149,15 @@ Waiting for operation to complete........
 [INFO] ------------------------------------------------------------------------
 ```
 
-Before publication to Maven Central, the nexus-staging-maven-plugin performs checks.
-My first publication was thus rejected because no developer was mentioned in the _pom.xml_.
+Before publication to Maven Central, Sonatype's Nexus server performs checks when the nexus-staging-maven-plugin asks it to close the staging repository.
+For instance, my first publication was rejected because no developer was mentioned in the _pom.xml_.
 The name of the Open Source license chosen for the project is also essential.
 
 For future releases, I will use the Maven Release Plugin directly, as I have done so far on CloudBees.
 
 ## Result
 
-Once the publication is complete, you will successively receive 2 emails:
+Once the publication is complete, you will receive 2 emails in succession:
 
 1. Nexus: Staging Completed
 1. Nexus: Promotion Completed

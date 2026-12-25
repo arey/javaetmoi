@@ -12,7 +12,7 @@ summary: |-
   At the 2013 edition of Devoxx France,
   [I discovered how simple it was to code a full JavaScript application with AngularJS](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/).
   At the 2014 edition,
-  [I recoded its flagship two-way binding feature from scratch](http://javaetmoi.com/2014/04/lab-angularjs-from-scratch-devoxx-france-2014/).
+  [I recoded its flagship two-way binding feature from scratch](http://javaetmoi.com/en/2014/04/understanding-angularjs-by-recoding-it-at-devoxx-france-2014/).
   Two years have gone by. Ever since it was announced, version 2 of Angular has been stirring up passions in the front-end community.
   Run by Wassim Chegham, Emmanuel Demey and Cyril Balit, the [**Hands-on Lab on Angular 2**](http://cfp.devoxx.fr/2016/talk/ROC-7855/Angular_2_hands_on)
   was an opportunity for me to discover what's new and, above all, to find out whether this new vintage is as appealing as the first.
@@ -33,7 +33,7 @@ url: 2016/04/angular-2-lab-at-devoxx-france-2016/
 ---
 At the 2013 edition of Devoxx France,
 [I discovered how simple it was to code a full JavaScript application with AngularJS](/2013/04/angularjs-devoxx-france-2013/).
-At the 2014 edition, [I recoded its flagship two-way binding feature from scratch](/2014/04/lab-angularjs-from-scratch-devoxx-france-2014/).
+At the 2014 edition, [I recoded its flagship two-way binding feature from scratch](/en/2014/04/understanding-angularjs-by-recoding-it-at-devoxx-france-2014/).
 Two years have gone by. Ever since it was announced, version 2 of Angular has been stirring up passions in the front-end community.
 Run by Wassim Chegham, Emmanuel Demey and Cyril Balit, the [**Hands-on Lab on Angular 2**](http://cfp.devoxx.fr/2016/talk/ROC-7855/Angular_2_hands_on)
 was an opportunity for me to discover what's new and, above all, to find out whether this new vintage is as appealing as the first.

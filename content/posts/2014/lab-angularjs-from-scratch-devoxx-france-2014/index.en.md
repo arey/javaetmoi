@@ -9,7 +9,7 @@ usePageBundles: true
 summary: |-
   At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
   Won over by this framework, I published [a write-up of that University session](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/) right here.
-  Over the past year, I have continued my initiation by coding a
+  Over the past year, I have continued learning it by coding a
   [front end for Elasticsearch with Angular](http://javaetmoi.com/2014/02/developper-industrialiser-web-app-recherche-angularjs/).
   When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the
   [**Hands-on Lab** **"Angular JS from scratch: understanding Angular by rebuilding it from zero"**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro)
@@ -22,7 +22,7 @@ summary: |-
   To code the various exercises without regularly having to turn to the solutions, solid JavaScript knowledge was needed:
   prototypal inheritance, constructors, the scope of this, the underscore Swiss Army knife (each, clone, isEqual)...
   Besides, to appreciate the approach, a minimal knowledge of Angular also seemed essential to me.
-  During the 3 hours of the Lab, we managed to implement 11 of the 12 steps initially planned (the last one being a bonus). Perfect timing.
+  During the 3 hours of the Lab, we managed to implement 11 of the 12 steps initially planned (the last one being a bonus). The schedule was kept to perfectly.
   If you did not have the chance to attend this session and if you have 3 hours ahead of you, I recommend trying to do it at home.
   The workshop slides, the starting source code, the solutions and the Jasmine unit tests are available
   in Zenika's [angular-from-scratch](https://github.com/zenika/angular-from-scratch) GitHub repo.
@@ -38,7 +38,7 @@ url: 2014/04/understanding-angularjs-by-recoding-it-at-devoxx-france-2014/
 ---
 At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
 Won over by this framework, I published [a write-up of that University session](/2013/04/angularjs-devoxx-france-2013/) right here.
-Over the past year, I have continued my initiation by coding a
+Over the past year, I have continued learning it by coding a
 [front end for Elasticsearch with Angular](/2014/02/developper-industrialiser-web-app-recherche-angularjs/).
 When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the
 [**Hands-on Lab** **"Angular JS from scratch: understanding Angular by rebuilding it from zero"**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro)
@@ -52,7 +52,7 @@ This workshop was a great success: a packed room 10 minutes before it started an
 To code the various exercises without regularly having to turn to the solutions, solid JavaScript knowledge was needed:
 prototypal inheritance, constructors, the scope of this, the underscore Swiss Army knife (each, clone, isEqual)...
 Besides, to appreciate the approach, a minimal knowledge of Angular also seemed essential to me.
-During the 3 hours of the Lab, we managed to implement 11 of the 12 steps initially planned (the last one being a bonus). Perfect timing.
+During the 3 hours of the Lab, we managed to implement 11 of the 12 steps initially planned (the last one being a bonus). The schedule was kept to perfectly.
 If you did not have the chance to attend this session and if you have 3 hours ahead of you, I recommend trying to do it at home.
 The workshop slides, the starting source code, the solutions and the Jasmine unit tests are available
 in Zenika's [angular-from-scratch](https://github.com/zenika/angular-from-scratch) GitHub repo.
@@ -73,7 +73,7 @@ To make it easier to refer to the Angular source code, the methods and objects u
 Known to every Angular developer, the **scope** is the central object of the framework.
 It makes the application's data model available to views and controllers.
 Unlike other frameworks such as Backbone, you can put standard JavaScript objects (POJSO) in it.
-What is special about the scope is that it can be observed. Like in the Observer pattern, watchers can register and listen
+What is special about the scope is that it can be observed. As in the Observer pattern, watchers can register and listen
 for any change to the model, either as a whole or to a given part of it. Watchers are simply represented by a JavaScript array:
 
 ```js
@@ -129,7 +129,7 @@ The line `this.$$watchers.push(watcher);` poses no difficulty.
 A watcher is characterized by 3 elements:
 
 1. a `watcherFn` function indicating which piece of model data the caller wants to observe,
-1. a `listenerFn` callback function called when a change is detected
+1. a `listenerFn` callback function called when a change is detected,
 1. an internal `last` variable used to save the previous value of the model and to perform dirty checking.
 
 Here is an example of a call to the `$watch` function:
@@ -147,7 +147,7 @@ In practice, an Angular developer rarely calls this method explicitly.
 ## Steps 3 and 5: Scope.$digest and the digest loop
 
 The **`$digest` function** is at the heart of Angular. On the diagram above, it represents the **digest loop**.
-As its name suggests, its main algorithm consists in looping over the array of watchers until all the events have been processed.
+As its name suggests, its main algorithm consists of looping over the array of watchers until all the events have been processed.
 By event, we mean a change in the model.
 Here is an example implementation:
 
@@ -202,7 +202,7 @@ Scope.prototype.$apply = function (exprFn) {
 }
 ```
 
-This method is called internally by Angular when it needs to bind a piece of data, for example when the _ng-bind_ directive is used in templates.
+This method is called internally by Angular when it needs to bind a piece of data, for example when the _ng-model_ directive is used in templates.
 All Angular components call it.
 
 Outside an Angular context, this method must be called explicitly by the developer. This is typically the case from a jQuery callback.
@@ -236,7 +236,7 @@ Note that Angular developers never manipulate these 2 objects directly. They are
 
 ## Step 9: $compile the DOM
 
-This step consists in writing the **$compile function**, in charge of recursively traversing the elements of the DOM.
+This step consists of writing the **$compile function**, in charge of recursively traversing the elements of the DOM.
 The attributes of each element are traversed too.
 When an attribute matches the name of a directive, the function implementing the directive is executed.
 The code is easy to understand:
@@ -260,7 +260,7 @@ Two remarks about the code:
 1. Contrary to what one might expect,
    all the attributes of the element on which the directive is placed are passed as a parameter to the `directiveFn` function.
 1. The recursion over the child elements is launched before traversing the attributes of the element.
-   Angular offers the choice with the `prelink` and `postlink` properties. Generally speaking, `postlink` is to be preferred.
+   Angular offers the choice with the `pre` and `post` properties. Generally speaking, `post` is to be preferred.
 
 To ask our homemade framework to traverse the whole DOM, a single line of code is needed:
 
@@ -278,7 +278,7 @@ When the value changes, the DOM element (in our example, `<h1>`) is updated with
 ```js
 $directive('ng-bind', function (scope, element, attributes) {
     scope.$watch(function(scope) {
-        return eval('scope.' + attributes['ng-bind'].value);    // 'scope. labs.titre'
+        return eval('scope.' + attributes['ng-bind'].value);    // 'scope.labs.titre'
     }, function(newValue) {
         element.innerHTML = newValue;
     });

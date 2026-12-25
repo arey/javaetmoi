@@ -98,7 +98,7 @@ Scope.prototype.$watch = function (watcherFn, listenerFn) {
 }
 ```
 
-La fonction `$watch` est ajoutée dans le prototype du `Scope`. Toute instance de `Scope` hérite ainsi de cette fonction. La ligne this.$$watchers.push(watcher);  ne pose aucune difficulté.
+La fonction `$watch` est ajoutée dans le prototype du `Scope`. Toute instance de `Scope` hérite ainsi de cette fonction. La ligne `this.$$watchers.push(watcher);` ne pose aucune difficulté.
 
 Un watcher est caractérisé par 3 éléments :
 
@@ -112,13 +112,13 @@ Voici un exemple d’appel à la fonction `$watch` :
 scope.$watch(function (scope) {
     return scope.labs.titre;
 }, function (newValue, oldValue, scope) {
-    console.log("La titre a changé de", oldValue, "à", newValue);
+    console.log("Le titre a changé de", oldValue, "à", newValue);
 });
 ```
 
 En pratique, un développeur Angular fait rarement appel explicitement à cette méthode.
 
-## Etape 3 et 5 : Scope.$digest et digest loop
+## Etapes 3 et 5 : Scope.$digest et digest loop
 
 La **fonction `$digest`** est au cœur d’Angular. Sur le schéma ci-dessus, elle représente la **digest loop**. Comme son nom l’indique, son algorithme principal consiste à boucler sur le tableau de watchers jusqu’à ce que tous les évènements aient été traités. Par évènement, on entend un changement dans le modèle.
 Voici un exemple d’implémentation :
@@ -146,7 +146,7 @@ Quelques explications peuvent être nécessaires à la compréhension de ce code
 - La méthode `watcherFn` accepte comme argument le scope à observer. Ici, un `this` est passé en paramètre. Sans l’utilisation du `bind(this)`, ce serait le `this` de l’inner fonction qui aurait été passé à `watcherFn` et non le scope sur lequel la méthode `$digest` est appelée. `bind(this)` est une technique native JavaScript que je ne connaissais pas. Elle permet de forcer le `this`. Une technique plus répandue est l’utilisation d’un `var self=this;` avant la déclaration de l’inner fonction. Underscore aurait également pu être utilisé pour gérer cette problématique récurrente en JavaScript.
 - Lorsqu’un changement est détecté, la fonction de rappel `listenerFn` est appelée avec la nouvelle valeur, l’ancienne valeur et le scope.
 
-A chaque fois qu’un `$digest` est appelé, la fonction `watcherFn` de tous les watchers est appelée. Cela a un coût. Et c’est pourquoi les auteurs d’Angular encouragent à garder cette fonction la plus légère possible. Appels réseaux et algorithmes complexes y sont à proscrire.
+A chaque fois qu’un `$digest` est appelé, la fonction `watcherFn` de tous les watchers est appelée. Cela a un coût. Et c’est pourquoi les auteurs d’Angular encouragent à garder cette fonction la plus légère possible. Appels réseau et algorithmes complexes y sont à proscrire.
 
 Lors du Lab, nous avons ajouté 3 améliorations :
 
@@ -168,7 +168,7 @@ Scope.prototype.$apply = function (exprFn) {
 }
 ```
 
-Cette méthode est appelée en interne par Angular lorsqu’il a besoin de binder une donnée, par exemple lors de l’utilisation de la directive _ng-bind_ dans les templates. Tous les composants Angular y font appel.
+Cette méthode est appelée en interne par Angular lorsqu’il a besoin de binder une donnée, par exemple lors de l’utilisation de la directive _ng-model_ dans les templates. Tous les composants Angular y font appel.
 
 En dehors d’un contexte Angular, cette méthode doit explicitement être appelée par le développeur. C’est typiquement le cas depuis une callback jQuery.
 L’étape 5 ayant été traitée en même temps que l’étape 3 et les étapes 6 et 7 étant facultatives pour l’objectif fixé initialement, nous enchaînons directement à l’étape 8.
@@ -214,7 +214,7 @@ var $compile = function(element, scope) {
 Deux remarques à propos du code :
 
 1. Contrairement à ce à quoi l’on pouvait s’attendre, tous les attributs de l’élément sur lequel est apposée la directive sont passés en paramètre de la fonction `directiveFn`.
-1. La récursion sur les éléments enfants est lancée avant le parcours des attributs de l’élément. Angular offre le choix avec les propriétés `prelink` et `postlink`. De manière générale, `postlink` est à privilégier.
+1. La récursion sur les éléments enfants est lancée avant le parcours des attributs de l’élément. Angular offre le choix avec les propriétés `pre` et `post`. De manière générale, `post` est à privilégier.
 
 Pour demander à notre framework maison de parcourir l’intégralité du DOM, une unique ligne de code est nécessaire :
 
@@ -226,12 +226,12 @@ A présent que le framework sait découvrir des directives dans le DOM et appele
 
 ## Etape 10 : ng-bind
 
-La **directive ng-bind** se met à l’écoute sur la donnée pointée par la valeur de l’attribut _ng-bind_. Lors d’un changement de valeur, l’élément du DOM (dans notre exemple _<h1>_) est modifié avec la nouvelle valeur.
+La **directive ng-bind** se met à l’écoute sur la donnée pointée par la valeur de l’attribut _ng-bind_. Lors d’un changement de valeur, l’élément du DOM (dans notre exemple `<h1>`) est modifié avec la nouvelle valeur.
 
 ```js
 $directive('ng-bind', function (scope, element, attributes) {
     scope.$watch(function(scope) {
-        return eval('scope.' + attributes['ng-bind'].value);    // 'scope. labs.titre'
+        return eval('scope.' + attributes['ng-bind'].value);    // 'scope.labs.titre'
     }, function(newValue) {
         element.innerHTML = newValue;
     });
@@ -242,7 +242,7 @@ Bien que controversée, l’utilisation de la fonction `eval` simplifie ici le c
 
 ## Etape 11 : ng-model
 
- **ng-model** est une directive gérant le data-binding bidirectionnel. Appliquée à la balise _<input/>_, elle permet d’y afficher le contenu du modèle même lorsque celui-ci change et de mettre à jour le modèle lorsque l’utilisateur saisit des données dans le champ de saisie.
+ **ng-model** est une directive gérant le data-binding bidirectionnel. Appliquée à la balise `<input/>`, elle permet d’y afficher le contenu du modèle même lorsque celui-ci change et de mettre à jour le modèle lorsque l’utilisateur saisit des données dans le champ de saisie.
 S’agissant d’une version ++ de la directive _ng-bind_, le début de leur implémentation correspondant au premier sens de binding se ressemble :
 
 ```js
@@ -260,12 +260,12 @@ $directive('ng-model', function(scope, element, attributes) {
 });
 ```
 
-La directive _ng-model_ ajoute un listener d’évènements JavaScript. Lorsque l’évènement _'keyup'_ survient, le modèle est mis à jour à l’intérieur de la fonction _$apply_. Cette dernière déclenche la digest loop qui notifie la balise _ng-bind_. C’est par ce mécanisme que lorsque l’utilisateur saisit du texte dans l’input, le titre _<h1>_ est mis à jour en conséquence.
+La directive _ng-model_ ajoute un listener d’évènements JavaScript. Lorsque l’évènement _'keyup'_ survient, le modèle est mis à jour à l’intérieur de la fonction _$apply_. Cette dernière déclenche la digest loop qui notifie la balise _ng-bind_. C’est par ce mécanisme que lorsque l’utilisateur saisit du texte dans l’input, le titre `<h1>` est mis à jour en conséquence.
 La fonction `eval` est là encore utilisée. Angular n’y fait pas appel car il possède son propre parseur.
 
 ## Hello World
 
-Une fois ces 2 directives enregistrées, un changement du titre du labs met simultanément à jour le titre _<h1>_ et le champ de saisie _<input>_ :
+Une fois ces 2 directives enregistrées, un changement du titre du labs met simultanément à jour le titre `<h1>` et le champ de saisie `<input>` :
 
 ```js
 scope.$apply(function () {

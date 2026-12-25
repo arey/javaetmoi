@@ -8,11 +8,11 @@ thumbnail: 2014-07-jsf2-richfaces4-dans-jboss5-richfaces-logo.png
 usePageBundles: true
 summary: |-
   In early 2014, I studied the technical feasibility of a **migration** from **JSF 1.2** **\+ Richfaces 3.3** **to JSF 2.1 + Richfaces 4.3**
-  without changing application server.
+  without changing application servers.
   As our [JBoss 5.1 EAP](https://access.redhat.com/site/articles/112673#EAP_5) server is **Java EE 5** certified, the first difficulty was
   to **uninstall the [Mojarra](https://javaserverfaces.java.net/) implementation of JSF 1.2 embedded in JBoss**.
   This operation is the prerequisite for installing the JSF version of your choice.
-  The only constraint on that version will then be to be compatible with the **Servlet 2.5** engine on which JBoss Web is based.
+  The only constraint on that version will then be compatibility with the **Servlet 2.5** engine on which JBoss Web is based.
   More conventionally, the second difficulty was to **upgrade the JSF and Richfaces versions** of an existing application.
   I stopped my study after migrating the first screen of this application.
   Having kept a few notes, I thought they might interest some of you.
@@ -29,11 +29,11 @@ url: 2014/06/notes-on-migrating-to-jsf-2-and-richfaces-4/
 ---
 [![JBoss Richfaces Logo:right](2014-07-jsf2-richfaces4-dans-jboss5-richfaces-logo.png)](2014-07-jsf2-richfaces4-dans-jboss5-richfaces-logo.png)
 In early 2014, I studied the technical feasibility of a **migration** from **JSF 1.2** **\+ Richfaces 3.3** **to JSF 2.1 + Richfaces 4.3**
-without changing application server.
+without changing application servers.
 As our [JBoss 5.1 EAP](https://access.redhat.com/site/articles/112673#EAP_5) server is **Java EE 5** certified, the first difficulty was
 to **uninstall the [Mojarra](https://javaserverfaces.java.net/) implementation of JSF 1.2 embedded in JBoss**.
 This operation is the prerequisite for installing the JSF version of your choice.
-The only constraint on that version will then be to be compatible with the **Servlet 2.5** engine on which JBoss Web is based.
+The only constraint on that version will then be compatibility with the **Servlet 2.5** engine on which JBoss Web is based.
 More conventionally, the second difficulty was to **upgrade the JSF and Richfaces versions** of an existing application.
 I stopped my study after migrating the first screen of this application.
 Having kept a few notes, I thought they might interest some of you.
@@ -80,10 +80,10 @@ Disabling JSF in JBoss involves removing the following 4 blocks of XML lines fro
 </init-param>
 ```
 
-The last operation consists in removing the following line from the _deploy/jbossweb.sar/META-INF/jboss-structure.xml_ file:
+The last operation consists of removing the following line from the _deploy/jbossweb.sar/META-INF/jboss-structure.xml_ file:
 `<path name="jsf-libs" suffixes=".jar" />`
 
-To guard against any syntax error, start JBoss empty.
+To guard against any syntax error, start JBoss with nothing deployed.
 
 ## Deploying a JSF 2 application
 
@@ -96,7 +96,7 @@ gives access to the source code of Richfaces and its Showcase.
 Located in the _examples\\richfaces-showcase_ subdirectory, the WAR of the web application can be built with maven.
 Several maven profiles are configured in the _pom.xml_. Some of them let you choose the JSF implementation (Myfaces or Sun RI/Mojarra).
 Others build the WAR for the target application server: Tomcat 6, JBoss AS 7 and 7.1, or a Java EE 6 certified server.
-The last ones deploy it on the OpenShift and Google App Engine PaaS platforms.
+The last ones let you deploy it on the OpenShift and Google App Engine PaaS platforms.
 There is no profile for JBoss 5.1 EAP. The profile closest to our JBoss 5.1 EAP is the one for Tomcat 6.
 This profile is the one activated by default when running _mvn clean install_.
 
@@ -209,7 +209,7 @@ And to complement it, here are my working notes:
 1. [Remove the declaration of the _org.ajax4jsf.Filter_ filter from the _web.xml_, as it is no longer needed in RichFaces 4.](http://stackoverflow.com/questions/8448427/configuring-for-richfaces-java-lang-classnotfoundexception-org-ajax4jsf-filter)
 1. [InternetResourceBuilder and InternetResource classes not found](http://stackoverflow.com/questions/20218396/richfaces-3-to-4-migration-internetresourcebuilder/):
    DEFAULT\_EXPIRE constant redefined to 1 day.
-1. [The `<a4jloadScript>` and `<a4jloadStyle>` components were removed from RichFaces 4](http://stackoverflow.com/questions/8154232/richfaces-4-replacement-for-a4jloadscript).
+1. [The `<a4j:loadScript>` and `<a4j:loadStyle>` components were removed from RichFaces 4](http://stackoverflow.com/questions/8154232/richfaces-4-replacement-for-a4jloadscript).
    The native JSF 2 tags h:outputStylesheet and h:outputScript must be used
 1. [Replace the `<a4j:loadBundle>` tag with `<f:loadBundle>`](https://community.jboss.org/thread/166111?tstart=0)
 1. To avoid a _javax.faces.FacesException: No enum const class org.richfaces.component.JQueryTiming.onload_,
@@ -224,14 +224,14 @@ And to complement it, here are my working notes:
    [A custom tag has to be created](https://community.jboss.org/wiki/SpacerImplementationForJSF2OrRichFaces4).
 1. Migrate the `<rich:simpleTogglePanel>` tag to `<rich:collapsiblePanel>`
 1. `<a4j:include>` tag replaced by `<ui:include>` \+ `viewId` parameter changed to `src`
-1. `<aj4:form>` tag replaced by `<h:form>`
+1. `<a4j:form>` tag replaced by `<h:form>`
 1. `<a4j:support>` tag replaced by `<a4j:ajax>`
 1. `<rich:toolTip>` tag replaced by `<rich:tooltip>`
 1. [`<rich:suggestionbox>` tag of the snippets to be migrated to autocomplete](https://community.jboss.org/message/568610).
 1. JavaScript event names to be renamed. Example of the error message if you forget:
    _`<a4j:ajax>` onclickevent is not supported for the HtmlSelectOneRadio_
-    1. HtmlSelectOneRadio: event="onclick" to be changed to "select"
-    1. `HtmlSelectOneMenu`: event="onchange" to be changed to "select"
+    1. `HtmlSelectOneRadio`: event="onclick" to be changed to "click"
+    1. `HtmlSelectOneMenu`: event="onchange" to be changed to "change"
     1. `HtmlInputText`: event="onchange" to be changed to "change"
     1. `UICalendar`: event="onchanged" to be changed to "change"
 
@@ -274,8 +274,8 @@ And to complement it, here are my working notes:
 
 ## Conclusion
 
-In the space of 2 days, I managed to start my application and then partially migrate a first screen, all without changing application server.
-I estimated at 30 days of development the time needed to migrate an entire application with about twenty screens.
+In the space of 2 days, I managed to start my application and then partially migrate a first screen, all without changing application servers.
+I estimated that migrating an entire application with about twenty screens would take 30 days of development.
 For applications with many screens, in order to reduce costs and human errors,
 **automating the recurring migration tasks could be worthwhile**. It is a pity that JBoss does not offer such a tool.
 

@@ -12,7 +12,7 @@ parent_post_id: null
 post_id: "1184"
 post_views_count: "8450"
 summary: |-
-  Lorsque vous rendez open-source un projet, même le plus modeste soit-il, quoi de plus naturel que de vouloir faciliter son utilisation par la communauté de développeurs intéressés ? Dans le monde Java, le dépôt de binaires Open Source le plus connu est le **Central Repository**, également connu sous le nom de [**Maven Central**](http://central.sonatype.org/). En effet, lors de la construction d’un projet Java, [Apache Maven](http://maven.apache.org/) essaie par défaut de localiser ses dépendances depuis Maven Central. D’autres outils de build comme Gradle et Ant/Ivy y font également référence. Géré par Sonatype et reposant sur Nexus, **Maven Central est accessible en écriture par les développeurs Open-Source en faisant la demande**. Ayant récemment publié des artefacts sur ce repo, ce billet présente les différentes étapes qui m’ont permis d’y arriver.
+  Lorsque vous rendez open-source un projet, aussi modeste soit-il, quoi de plus naturel que de vouloir faciliter son utilisation par la communauté de développeurs intéressés ? Dans le monde Java, le dépôt de binaires Open Source le plus connu est le **Central Repository**, également connu sous le nom de [**Maven Central**](http://central.sonatype.org/). En effet, lors de la construction d’un projet Java, [Apache Maven](http://maven.apache.org/) essaie par défaut de localiser ses dépendances depuis Maven Central. D’autres outils de build comme Gradle et Ant/Ivy y font également référence. Géré par Sonatype et reposant sur Nexus, **Maven Central est accessible en écriture par les développeurs Open-Source en faisant la demande**. Ayant récemment publié des artefacts sur ce repo, ce billet présente les différentes étapes qui m’ont permis d’y arriver.
 
   ![2014-09-publier-sur-maven-central-javaetmoi-search](/2014/09/publier-deployer-releaser-artefact-sur-maven-central/2014-09-publier-sur-maven-central-javaetmoi-search.png)
 tags:
@@ -21,13 +21,13 @@ title: Publiez vos artefacts sur Maven Central
 url: /2014/09/publier-deployer-releaser-artefact-sur-maven-central/
 
 ---
-![logo Apache Maven:right](/logo/logo-maven.svg)Lorsque vous rendez open-source un projet, même le plus modeste soit-il, quoi de plus naturel que de vouloir faciliter son utilisation par la communauté de développeurs intéressés ? Dans le monde Java, le dépôt de binaires Open Source le plus connu est le **Central Repository**, également connu sous le nom de [**Maven Central**](http://central.sonatype.org/). En effet, lors de la construction d’un projet Java, [Apache Maven](http://maven.apache.org/) essaie par défaut de localiser ses dépendances depuis Maven Central. D’autres outils de build comme Gradle et Ant/Ivy y font également référence. Géré par Sonatype et reposant sur Nexus, **Maven Central est accessible en écriture par les développeurs Open-Source en faisant la demande**. Ayant récemment publié des artefacts sur ce repo, ce billet présente les différentes étapes qui m’ont permis d’y arriver.
+![logo Apache Maven:right](/logo/logo-maven.svg)Lorsque vous rendez open-source un projet, aussi modeste soit-il, quoi de plus naturel que de vouloir faciliter son utilisation par la communauté de développeurs intéressés ? Dans le monde Java, le dépôt de binaires Open Source le plus connu est le **Central Repository**, également connu sous le nom de [**Maven Central**](http://central.sonatype.org/). En effet, lors de la construction d’un projet Java, [Apache Maven](http://maven.apache.org/) essaie par défaut de localiser ses dépendances depuis Maven Central. D’autres outils de build comme Gradle et Ant/Ivy y font également référence. Géré par Sonatype et reposant sur Nexus, **Maven Central est accessible en écriture par les développeurs Open-Source en faisant la demande**. Ayant récemment publié des artefacts sur ce repo, ce billet présente les différentes étapes qui m’ont permis d’y arriver.
 
 [![2014-09-publier-sur-maven-central-javaetmoi-search](2014-09-publier-sur-maven-central-javaetmoi-search.png)](2014-09-publier-sur-maven-central-javaetmoi-search.png)
 
 ## Les limites d’un repository personnel
 
-Il y a 2 ans, [j’expliquais comment monter sa propre usine de développement Java dans le Cloud à l’aide de GitHub et de Cloudbees](/2012/12/ma-petite-usine-logicielle-github-cloudbees/). Pour Repository Maven, j’utilisais le Webdav mis gracieusement à disposition par Cloudbees. L’inconvénient principal de cet hébergement est que les artefacts publiés sur ce repository ne sont pas nativement accessibles par Maven. Il est en effet nécessaire de configurer la balise `distributionManagement` du `pom.xml` nécessitant ces artefacts. En entreprise, lorsque les builds maven passent systématiquement par un proxy maven, cela se complique pour le développeur. Plusieurs choix s’offrent à lui :
+Il y a 2 ans, [j’expliquais comment monter sa propre usine de développement Java dans le Cloud à l’aide de GitHub et de Cloudbees](/2012/12/ma-petite-usine-logicielle-github-cloudbees/). Pour Repository Maven, j’utilisais le Webdav mis gracieusement à disposition par Cloudbees. L’inconvénient principal de cet hébergement est que les artefacts publiés sur ce repository ne sont pas nativement accessibles par Maven. Il est en effet nécessaire de configurer la balise `repositories` du `pom.xml` nécessitant ces artefacts. En entreprise, lorsque les builds maven passent systématiquement par un proxy maven, cela se complique pour le développeur. Plusieurs choix s’offrent à lui :
 
 1. Référencer le repository Cloudbees dans le proxy maven de son Entreprise
 1. Déployer les artefacts maven dans le repository maven de son Entreprise
@@ -41,12 +41,12 @@ Autre argument et pas des moindres : contrairement à un repository personnel, *
 ## Demander l’accès au service OSSRH
 
 Le [manuel utilisateur de maven](http://maven.apache.org/guides/mini/guide-central-repository-upload.html) explique les différentes solutions permettant de déployer un artefact dans Maven Central.
-Le moyen le plus simple est de passer par l’intermédiaire du service [Open-Source Software Repository Hosting](https://oss.sonatype.org/) ( **OSSRH**) offert par Sonatype. **Ce service offre un espace de staging dans lequel des artefacts « releasés » peuvent être publiés avant d’être promus puis synchronisés vers Maven Central**.
+Le moyen le plus simple est de passer par l’intermédiaire du service [Open-Source Software Repository Hosting](https://oss.sonatype.org/) (**OSSRH**) offert par Sonatype. **Ce service offre un espace de staging dans lequel des artefacts « releasés » peuvent être publiés avant d’être promus puis synchronisés vers Maven Central**.
 
 Le **[guide du service OSSRH](http://central.sonatype.org/pages/ossrh-guide.html)** explique quelles sont les démarches nécessaires à l’obtention des habilitations permettant de publier un artefact dans le repository Nexus OSSRH.
 L’accès au **[Jira de Sonatype](https://issues.sonatype.org/)** est un pré-requis. Il suffit de renseigner un [formulaire d’inscription](https://issues.sonatype.org/secure/Signup!default.jspa). Les login / mot de passe de ce Jira serviront à se connecter sur le [Nexus de Sonatype](https://oss.sonatype.org/) et à déployer les artefacts dans OSSRH.
 
-L’accès au Jira permet également d’ [ouvrir un ticket Jira de demande de création d’un projet](https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134). L’information principale à communiquer concerne le **groupId** maven des artefacts que vous souhaitez déployer. La demande est examinée par un employé de Sonatype. Pour des raisons de sécurité et de confiance, [le groupId est vérifié](http://central.sonatype.org/articles/2014/Feb/27/why-the-wait).
+L’accès au Jira permet également d’[ouvrir un ticket Jira de demande de création d’un projet](https://issues.sonatype.org/secure/CreateIssue.jspa?issuetype=21&pid=10134). L’information principale à communiquer concerne le **groupId** maven des artefacts que vous souhaitez déployer. La demande est examinée par un employé de Sonatype. Pour des raisons de sécurité et de confiance, [le groupId est vérifié](http://central.sonatype.org/articles/2014/Feb/27/why-the-wait).
 
 Dans la demande [OSSRH-11327](https://issues.sonatype.org/browse/OSSRH-11327), le groupId _com.javaetmoi_ m’a été accordé. Cela me permet de publier des artefacts avec des « sous » groupId comme _com.javaetmoi.core_.
 Moins de 24h après, [Joel Orlina](http://blog.sonatype.com/author/jorlina/) avait traité ma demande.
@@ -72,13 +72,13 @@ Dans le settings.xml local à l'utilisateur, pensez à indiquer le chemin comple
       <gpg.executable>C:/Software/Dev/GnuPG/gpg2.exe</gpg.executable>
       <gpg.passphrase>xxxxxx</gpg.passphrase>
     </properties>
-  </profile
+  </profile>
 </profiles>
 ```
 
 ## Configuration maven
 
-La dernière étape avant de pouvoir déployer les artefacts de son projet dans Maven Central, consiste à configurer le POM de votre projet (le POM parent pour un projet multi-modules). La page [Apache Maven du Central Repository](http://central.sonatype.org/pages/apache-maven.html) explique pas à pas quels sont les **plugins maven à configurer** et les **coordonnées du repository à déclarer**.
+La dernière étape avant de pouvoir déployer les artefacts de son projet dans Maven Central consiste à configurer le POM de votre projet (le POM parent pour un projet multi-modules). La page [Apache Maven du Central Repository](http://central.sonatype.org/pages/apache-maven.html) explique pas à pas quels sont les **plugins maven à configurer** et les **coordonnées du repository à déclarer**.
 Pour exemple, je vous invite à vous référer au [pom.xml du projet spring-batch-toolkit](https://github.com/arey/spring-batch-toolkit/blob/v0.1.x/pom.xml).
 
 Ne pas oublier de déclarer le server `ossrh` dans le `settings.xml` local de l'utilisateur.
@@ -94,14 +94,14 @@ Déployer une version release de son projet dans Maven Central peut se faire de 
 La page [Apache Maven du Central Repository](http://central.sonatype.org/pages/apache-maven.html) explique les commandes maven à exécuter.
 
 Pour ma part, j’ai souhaité publier dans Maven Central des artefacts que j’avais déjà releasés sur mon repo personnel Cloudbees.
-J’ai créé une branche à partir du tag créé lors de la release maven. J’ai ensuite reconfiguré le pom.xml comme expliqué ci-dessus. La commande maven suivante a fait le reste : mvn clean deploy -P release
+J’ai créé une branche à partir du tag créé lors de la release maven. J’ai ensuite reconfiguré le pom.xml comme expliqué ci-dessus. La commande maven suivante a fait le reste : `mvn clean deploy -P release`
 
 Voici un exemple de sortie console que vous obtiendrez en cas de succès :
 
 ```batch
 ....
-Uploading: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetoi-hibernate4-hydrate-2.0-sources.jar.asc
-Uploaded: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmi-hibernate4-hydrate-2.0-sources.jar.asc (499 B at 0.1 KB/sec)
+Uploading: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmoi-hibernate4-hydrate-2.0-sources.jar.asc
+Uploaded: https://oss.sonatype.org:443/service/local/staging/deployByRepositoryId/comjavaetmoi-1004/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/2.0/javaetmoi-hibernate4-hydrate-2.0-sources.jar.asc (499 B at 0.1 KB/sec)
 [INFO]  * Upload of locally staged artifacts finished.
 [INFO]  * Closing staging repository with ID "comjavaetmoi-1004".
 Waiting for operation to complete.......
@@ -118,7 +118,7 @@ Waiting for operation to complete........
 [INFO] ------------------------------------------------------------------------
 ```
 
-Avant publication dans Maven Central, le nexus-staging-maven-plugin effectue des vérifications. Ainsi, ma première publication a été rejetée car aucun développeur n’était mentionné dans le _pom.xml_. Le nom de la licence Open Source choisie pour le projet est également indispensable.
+Avant publication dans Maven Central, le serveur Nexus de Sonatype effectue des vérifications lorsque le nexus-staging-maven-plugin lui demande de fermer le dépôt de staging. Ainsi, ma première publication a été rejetée car aucun développeur n’était mentionné dans le _pom.xml_. Le nom de la licence Open Source choisie pour le projet est également indispensable.
 
 Lors de futures releases, j’utiliserai directement le Maven Release Plugin comme je le faisais jusque-là sur CloudBees.
 
@@ -175,7 +175,7 @@ Pour ce faire, ajouter la dépendance dans le pom.xml :
 </dependency>
 ```
 
-Puis lancer un build : mvn clean install
+Puis lancer un build : `mvn clean install`
 
 Les artefacts sont directement téléchargés depuis Maven Central :
 
