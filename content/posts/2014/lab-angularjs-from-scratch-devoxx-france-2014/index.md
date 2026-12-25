@@ -12,7 +12,7 @@ parent_post_id: null
 post_id: "1068"
 post_views_count: "11069"
 summary: |-
-  Lors de Devoxx France 2013, je découvrais AngularJS lors de l’Université sur AngularJS animée par Thierry Chatel. Enthousiasmé par ce framework, je vous faisais ici même [une restitution de cette Université](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/). Depuis un an, j’ai poursuivi mon initiation en codant un [front-end pour Elasticsearch avec Angular](http://javaetmoi.com/2014/02/developper-industrialiser-web-app-recherche-angularjs/). Lorsque j’ai découvert que [Matthieu Lux](http://swiip.github.io/) et [Olivier Huber](https://twitter.com/@olivierhuber) proposaient le [**Hand’s-on-Lab** **« Angular JS from scratch : comprendre Angular en le refaisant de zéro »**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro) à [Devoxx France 2014](http://www.devoxx.fr/), j’y ai vu l’occasion ou jamais d’approfondir mes connaissances et de découvrir les mécanismes se cachant derrière la magie d’Angular.
+  Lors de Devoxx France 2013, je découvrais AngularJS lors de l’Université sur AngularJS animée par Thierry Chatel. Enthousiasmé par ce framework, je vous faisais ici même [une restitution de cette Université](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/). Depuis un an, j’ai poursuivi mon initiation en codant un [front-end pour Elasticsearch avec Angular](http://javaetmoi.com/2014/02/developper-industrialiser-web-app-recherche-angularjs/). Lorsque j’ai découvert que [Matthieu Lux](http://swiip.github.io/) et [Olivier Huber](https://twitter.com/@olivierhuber) proposaient le [**Hands-on-Lab** **« Angular JS from scratch : comprendre Angular en le refaisant de zéro »**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro) à [Devoxx France 2014](http://www.devoxx.fr/), j’y ai vu l’occasion ou jamais d’approfondir mes connaissances et de découvrir les mécanismes se cachant derrière la magie d’Angular.
 
 
   Ce workshop a eu un beau succès : une salle comble 10 minutes avant son début et [une place sur le podium des meilleures sessions de la matinée](https://twitter.com/Swiip/status/456721029897781248/photo/1).
@@ -29,7 +29,7 @@ title: Comprendre AngularJS en le recodant à Devoxx France 2014
 url: /2014/04/lab-angularjs-from-scratch-devoxx-france-2014/
 
 ---
-Lors de Devoxx France 2013, je découvrais AngularJS lors de l’Université sur AngularJS animée par Thierry Chatel. Enthousiasmé par ce framework, je vous faisais ici même [une restitution de cette Université](/2013/04/angularjs-devoxx-france-2013/). Depuis un an, j’ai poursuivi mon initiation en codant un [front-end pour Elasticsearch avec Angular](/2014/02/developper-industrialiser-web-app-recherche-angularjs/). Lorsque j’ai découvert que [Matthieu Lux](http://swiip.github.io/) et [Olivier Huber](https://twitter.com/@olivierhuber) proposaient le [**Hand’s-on-Lab** **« Angular JS from scratch : comprendre Angular en le refaisant de zéro »**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro) à [Devoxx France 2014](http://www.devoxx.fr/), j’y ai vu l’occasion ou jamais d’approfondir mes connaissances et de découvrir les mécanismes se cachant derrière la magie d’Angular.
+Lors de Devoxx France 2013, je découvrais AngularJS lors de l’Université sur AngularJS animée par Thierry Chatel. Enthousiasmé par ce framework, je vous faisais ici même [une restitution de cette Université](/2013/04/angularjs-devoxx-france-2013/). Depuis un an, j’ai poursuivi mon initiation en codant un [front-end pour Elasticsearch avec Angular](/2014/02/developper-industrialiser-web-app-recherche-angularjs/). Lorsque j’ai découvert que [Matthieu Lux](http://swiip.github.io/) et [Olivier Huber](https://twitter.com/@olivierhuber) proposaient le [**Hands-on-Lab** **« Angular JS from scratch : comprendre Angular en le refaisant de zéro »**](http://cfp.devoxx.fr/devoxxfr2014/talk/FWA-551/AngularJS%20from%20scratch%20:%20comprendre%20Angular%20en%20le%20re-faisant%20de%20z%C3%A9ro) à [Devoxx France 2014](http://www.devoxx.fr/), j’y ai vu l’occasion ou jamais d’approfondir mes connaissances et de découvrir les mécanismes se cachant derrière la magie d’Angular.
 
 [![angular-from-scratch-devoxx-france-2014](2014-04-comprendre-AngularJS-en-le-recodant-photo.jpg)](2014-04-comprendre-AngularJS-en-le-recodant-photo.jpg)
 
@@ -39,7 +39,7 @@ Par ailleurs, pour apprécier la démarche, une connaissance minimaliste d’Ang
 Durant les 3 heures du Lab, nous avons pu implémenter 11 des 12 étapes prévues initialement (la dernière étant en bonus). Timing parfaitement respecté. Si vous n’avez pas eu la chance d’assister à cette présentation et si vous disposez de 3 heures devant vous, je vous conseille de tenter de le réaliser chez vous.
 Les slides du workshop, le code source de départ, les solutions et les tests unitaires sous Jasmine sont disponibles dans le repo Github [angular-from-scratch](https://github.com/zenika/angular-from-scratch) de Zenika.
 
-L’objectif de ce billet est de vous accompagner dans la réalisation du Lab. Je me focaliserai sur les mécanismes qui permettent de recoder [le traditionnel « Hello Word » d’Angular](http://igorminar.github.io/ng-slides/angular-intro/#16). Vous y trouverez donc une version édulcorée du code du Lab. Garde-fous contre les boucles infinies et comparaisons par valeur n’y seront pas abordés.
+L’objectif de ce billet est de vous accompagner dans la réalisation du Lab. Je me focaliserai sur les mécanismes qui permettent de recoder [le traditionnel « Hello World » d’Angular](http://igorminar.github.io/ng-slides/angular-intro/#16). Vous y trouverez donc une version édulcorée du code du Lab. Garde-fous contre les boucles infinies et comparaisons par valeur n’y seront pas abordés.
 Afin de mieux comprendre où s’inscrivent les différentes étapes qui permettent de réimplémenter Angular, je m’appuierai régulièrement sur le schéma présenté par Olivier au début du Lab :
 
 [![angular-from-scratch-devoxx-france-2014-schema](2014-04-comprendre-AngularJS-en-le-recodant-digest.png)](2014-04-comprendre-AngularJS-en-le-recodant-digest.png)
@@ -74,7 +74,7 @@ scope.labs = {
 }
 ```
 
-La page HTML référence le titre  objet de l’objet labs :
+La page HTML référence le titre de l’objet labs :
 
 ```xhtml
 <h1 class="page-header" ng-bind="labs.titre">AngularJS from scratch</h1>
@@ -103,7 +103,7 @@ La fonction `$watch` est ajoutée dans le prototype du `Scope`. Toute instance d
 Un watcher est caractérisé par 3 éléments :
 
 1. une fonction `watcherFn` indiquant quelle donnée du modèle l’appelant souhaite observer,
-1. une fonction de rappel `listenerFn` appelée lorsqu’un changement sera détecté
+1. une fonction de rappel `listenerFn` appelée lorsqu’un changement sera détecté,
 1. une variable interne `last` permettant de sauvegarder la précédente valeur du modèle et de réaliser le dirty checking.
 
 Voici un exemple d’appel à la fonction `$watch` :
@@ -143,7 +143,7 @@ Scope.prototype.$digest = function () {
 Quelques explications peuvent être nécessaires à la compréhension de ce code :
 
 - L’itération sur le tableau _$$watchers_ est réalisée par la méthode each d’Underscore
-- La méthode `watcherFn` accepte comme argument le scope à observer. Ici, un `this` est passé en paramètre. Sans l’utilisation du `bind(this)`, ce serait le `this` de l’inner fonction qui aurait été  passé à `watcherFn` et non le scope sur lequel la méthode `$digest` est appelée. `bind(this)` est une technique native JavaScript que je ne connaissais pas. Elle permet de forcer le `this`. Une technique plus repandue est l’utilisation d’un `var self=this;` avant la déclaration de l’inner fonction. Underscore aurait également pu être utilisé pour gérer cette problématique récurrente en JavaScript.
+- La méthode `watcherFn` accepte comme argument le scope à observer. Ici, un `this` est passé en paramètre. Sans l’utilisation du `bind(this)`, ce serait le `this` de l’inner fonction qui aurait été passé à `watcherFn` et non le scope sur lequel la méthode `$digest` est appelée. `bind(this)` est une technique native JavaScript que je ne connaissais pas. Elle permet de forcer le `this`. Une technique plus répandue est l’utilisation d’un `var self=this;` avant la déclaration de l’inner fonction. Underscore aurait également pu être utilisé pour gérer cette problématique récurrente en JavaScript.
 - Lorsqu’un changement est détecté, la fonction de rappel `listenerFn` est appelée avec la nouvelle valeur, l’ancienne valeur et le scope.
 
 A chaque fois qu’un `$digest` est appelé, la fonction `watcherFn` de tous les watchers est appelée. Cela a un coût. Et c’est pourquoi les auteurs d’Angular encouragent à garder cette fonction la plus légère possible. Appels réseaux et algorithmes complexes y sont à proscrire.
@@ -168,9 +168,9 @@ Scope.prototype.$apply = function (exprFn) {
 }
 ```
 
-Cette méthode est appelée en interne par Angular lorsqu’il a besoin de binder une donnée, par exemple lors de l’utilisation de la directive _ng-bind_ dans les templates. Tous les composants Angular y font appels.
+Cette méthode est appelée en interne par Angular lorsqu’il a besoin de binder une donnée, par exemple lors de l’utilisation de la directive _ng-bind_ dans les templates. Tous les composants Angular y font appel.
 
-En dehors d’un contexte Angular, cette méthode doit explicitement être  appelée par le développeur. C’est typiquement le cas depuis une callback jQuery.
+En dehors d’un contexte Angular, cette méthode doit explicitement être appelée par le développeur. C’est typiquement le cas depuis une callback jQuery.
 L’étape 5 ayant été traitée en même temps que l’étape 3 et les étapes 6 et 7 étant facultatives pour l’objectif fixé initialement, nous enchaînons directement à l’étape 8.
 
 ## Etape 8 : place aux directives
@@ -195,7 +195,7 @@ A noter que les développeurs Angular ne manipulent jamais directement ces 2 obj
 ## Etape 9 : $compile le DOM
 
 Cette étape consiste à écrire la **fonction $compile** chargée de parcourir récursivement les éléments du DOM. Les attributs de chaque élément sont également parcourus. Lorsqu’un attribut correspond au nom d’une directive, la fonction implémentant la directive est exécutée.
-Le code est compréhensif :
+Le code est compréhensible :
 
 ```js
 var $compile = function(element, scope) {
@@ -213,7 +213,7 @@ var $compile = function(element, scope) {
 
 Deux remarques à propos du code :
 
-1. Contrairement à ce que l’on pouvait s’attendre, tous les attributs de l’élément sur lequel est apposée la directive sont passés en paramètre de la fonction `directiveFn`.
+1. Contrairement à ce à quoi l’on pouvait s’attendre, tous les attributs de l’élément sur lequel est apposée la directive sont passés en paramètre de la fonction `directiveFn`.
 1. La récursion sur les éléments enfants est lancée avant le parcours des attributs de l’élément. Angular offre le choix avec les propriétés `prelink` et `postlink`. De manière générale, `postlink` est à privilégier.
 
 Pour demander à notre framework maison de parcourir l’intégralité du DOM, une unique ligne de code est nécessaire :
@@ -260,12 +260,12 @@ $directive('ng-model', function(scope, element, attributes) {
 });
 ```
 
-La directive _ng-model_ ajoute un listener d’évènements JavaScript. Lorsque l’évènement _'keyup'_ survient, le modèle est mis à jour à l’intérieur de la fonction _$apply_. Cette dernière déclenche la digest loop qui notifie la balise _ng-bind_. C’est par ce mécanisme que lorsque l’utilisateur saisi du texte dans l’input, le titre _<h1>_ est mis à jour en conséquence.
+La directive _ng-model_ ajoute un listener d’évènements JavaScript. Lorsque l’évènement _'keyup'_ survient, le modèle est mis à jour à l’intérieur de la fonction _$apply_. Cette dernière déclenche la digest loop qui notifie la balise _ng-bind_. C’est par ce mécanisme que lorsque l’utilisateur saisit du texte dans l’input, le titre _<h1>_ est mis à jour en conséquence.
 La fonction `eval` est là encore utilisée. Angular n’y fait pas appel car il possède son propre parseur.
 
 ## Hello World
 
-Une fois ces 2 directives enregistrées, un changement du titre du labs met simultanément à jour le titre _<h1>_ et le champs de saisie _<input>_ :
+Une fois ces 2 directives enregistrées, un changement du titre du labs met simultanément à jour le titre _<h1>_ et le champ de saisie _<input>_ :
 
 ```js
 scope.$apply(function () {
@@ -278,4 +278,4 @@ scope.$apply(function () {
 ## Conclusion
 
  [92 lignes de JavaScript](http://jsfiddle.net/Elryk/gkk4m/) auront été nécessaires pour ré-implémenter une version minimaliste du cœur d’AngularJS. Vous pouvez tester : le code fonctionne sous IE 11, Firefox 28 et Chrome 34. Underscore aura permis de gagner en clarté ainsi que quelques lignes de code.
-N’ayant que quelques dizaines d’heures d’Angular à mon actif, j’espère que ce que je vous aurais restitué sera exempt d’erreurs. Dans le cas contraire, je compte sur les speakers et vous pour me rectifier.
+N’ayant que quelques dizaines d’heures d’Angular à mon actif, j’espère que ce que je vous aurai restitué sera exempt d’erreurs. Dans le cas contraire, je compte sur les speakers et vous pour me rectifier.

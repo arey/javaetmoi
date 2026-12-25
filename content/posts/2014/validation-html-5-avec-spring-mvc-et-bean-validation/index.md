@@ -35,7 +35,7 @@ Aujourd’hui, HTML 5 se démocratise et le code JavaScript de validation devrai
 ## Validation HTML 5
 
 Dans l’exemple ci-dessous exploitant les capacités du HTML 5, **Google Chrome gère nativement la validation du formulaire et l’affichage du message d’erreur**.
-Les icones sont obtenus à l’aide d’un style CSS utilisant les pseudo-classes _input:required:invalid_, _input:focus:invalid_ et input:required:valid.
+Les icônes sont obtenus à l’aide d’un style CSS utilisant les pseudo-classes _input:required:invalid_, _input:focus:invalid_ et input:required:valid.
 
 [![2014-08-input-spring-mvc-en-html5-email-erreur](2014-08-input-spring-mvc-en-html5-email-erreur1.png)](2014-08-input-spring-mvc-en-html5-email-erreur1.png) Voici la représentation HTML de ce formulaire :
 
@@ -93,7 +93,7 @@ Enfin, Bean Validation peut également être utilisé en dehors de tout framewor
 
 ## Code HTML 5 généré
 
- **Spring MVC permet de binder bi-directionnellement un champ de saisie avec la propriété d’une classe**. Cette classe peut être aussi bien une **entité métier** qu’un simple **DTO**. En supposant que Bean Validation est utilisé pour valider les données de cette classe côté server, nous allons demander à Spring d’exploiter ces annotations lors de la génération des attributs HTML de la balise <input/> , et ceci via le tag JSP personnalisé <jem:input />  que nous allons développer.
+ **Spring MVC permet de binder bi-directionnellement un champ de saisie avec la propriété d’une classe**. Cette classe peut être aussi bien une **entité métier** qu’un simple **DTO**. En supposant que Bean Validation est utilisé pour valider les données de cette classe côté serveur, nous allons demander à Spring d’exploiter ces annotations lors de la génération des attributs HTML de la balise <input/> , et ceci via le tag JSP personnalisé <jem:input />  que nous allons développer.
 
 Voici le code HTML 5 que nous aimerions que Spring MVC génère :
 **Code Java****Page JSP****HTML 5 généré**@NotEmpty
@@ -104,8 +104,8 @@ String address;<jem:input path="address" maxlength="20"/><input id="address" typ
 String email;<jem:input path="email" /><input id="email" type="email" />@URL
 String website;<jem:input path="website" /><input id="website" type="url" />Integer birthYear;<jem:input path="birthYear" /><input id="birthYear" type="number" />Remarques :
 
-- Les attributs font parties de la classe `Customer`. Côté contrôleur web, une instance est ajoutée au modèle Spring MVC de la vue.
-- Le préfixe <jem: permet de distinguer notre balise personnalisée avec la balise input de Spring MVC (<form:input />)
+- Les attributs font partie de la classe `Customer`. Côté contrôleur web, une instance est ajoutée au modèle Spring MVC de la vue.
+- Le préfixe <jem: permet de distinguer notre balise personnalisée de la balise input de Spring MVC (<form:input />)
 - Les tags <jem:input />  sont disposés dans le formulaire <form:form modelAttribute="customer">
 
 Si besoin est, l’attribut maxlength peut être redéfini manuellement via le tag <jem:input /> .
@@ -129,7 +129,7 @@ Cette classe peut être reprise et adaptée en fonction de vos besoins.
 
 ## Tests unitaires
 
-La classe [`TestHtml5InputTag`](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-toolkit-reactor-0.1/spring-mvc-toolkit/src/test/java/com/javaetmoi/core/mvc/tag/TestHtml5InputTag.java) teste unitairement chacune des annotations Bean Validation supportés par le tag.
+La classe [`TestHtml5InputTag`](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-toolkit-reactor-0.1/spring-mvc-toolkit/src/test/java/com/javaetmoi/core/mvc/tag/TestHtml5InputTag.java) teste unitairement chacune des annotations Bean Validation supportées par le tag.
 A titre d’exemple, voici la méthode testant le HTML généré à partir de l’annotation _@Size_ :
 
 ```java
@@ -160,7 +160,7 @@ Lors d’un mvn clean install , le JAR sera téléchargé depuis [Maven Central]
 
 ## Démo
 
-Le [projet spring-mvc-toolkit](https://github.com/arey/spring-mvc-toolkit) vient avec une [**application démo**](https://github.com/arey/spring-mvc-toolkit/tree/master/spring-mvc-toolkit-demo) mettant en œuvre les différentes fonctionnalités offertes par le projet
+Le [projet spring-mvc-toolkit](https://github.com/arey/spring-mvc-toolkit) vient avec une [**application démo**](https://github.com/arey/spring-mvc-toolkit/tree/master/spring-mvc-toolkit-demo) mettant en œuvre les différentes fonctionnalités offertes par le projet.
 La [**page htmlvalidation.jsp**](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-toolkit-reactor-0.1/spring-mvc-toolkit-demo/src/main/webapp/WEB-INF/pages/htmlvalidation.jsp) montre comment utiliser le tag `Html5InputTag`. Remarquez qu’aucun code JavaScript n’est utilisé. Afin d’uniformiser le comportement sur l’ensemble des navigateurs, 2 styles CSS sont appliqués aux pseudo-classes _:valid_ et _:invalid_ pour afficher des icônes à droite du champ de saisie.
 
 Dans le [pom.xml](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-toolkit-reactor-0.1/spring-mvc-toolkit-demo/pom.xml) de cette application web de démo, le plugin Jetty pour maven est préconfiguré.
@@ -181,7 +181,7 @@ Voici la démarche à suivre pour tester la page :
 Cet article aura montré comment étendre les tags JSP de Spring MVC pour ajouter la validation côté client apportée par HTML 5. L’enrichissement du HTML généré par les tags se base sur les contraintes Bean Validation.
 
 A ce jour, la classe [`Html5InputTag`](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-toolkit-reactor-0.1/spring-mvc-toolkit/src/main/java/com/javaetmoi/core/mvc/tag/Html5InputTag.java) supporte 4 annotations Bean Validation ( _@Min, @Max_, _@NotNull_ et _@Size_) et 3 annotations spécifiques à Hibernate Validator ( _@Email_, _@NotEmpty_ et _@URL_).
-Le support d’autres annotations pourraient être ajouté. L’annotation `@Pattern` pourrait par exemple générer l’attribut `pattern` qui accepte une expression régulière. La difficulté réside dans l’adaptation d’une regex Java en regex JavaScript, [ce qui a été fait dans le sens inverse par l’équipe GWT](https://gwt.googlesource.com/gwt/+/release/2.6/user/src/com/google/gwt/regexp/shared/RegExp.java).
+Le support d’autres annotations pourrait être ajouté. L’annotation `@Pattern` pourrait par exemple générer l’attribut `pattern` qui accepte une expression régulière. La difficulté réside dans l’adaptation d’une regex Java en regex JavaScript, [ce qui a été fait dans le sens inverse par l’équipe GWT](https://gwt.googlesource.com/gwt/+/release/2.6/user/src/com/google/gwt/regexp/shared/RegExp.java).
 Le support des groups Bean Validation pourrait également être ajouté.
 Enfin, ce qui a ici été appliqué pour la classe `InputTag` peut l’être à moindre échelle sur la classe `TextAreaTag`.
 
