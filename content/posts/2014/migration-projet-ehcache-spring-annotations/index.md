@@ -18,8 +18,8 @@ summary: |-
   - Service métier : mise en cache du résultat d’un service métier ou d’un appel de web service
   - Présentation : cache de pages ou de fragments de page HTML
 
-  Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**
-  Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichi de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
+  Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**.
+  Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichie de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
   Relativement court **, ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
 tags:
   - ehcache
@@ -34,8 +34,8 @@ url: /2014/12/migration-projet-ehcache-spring-annotations/
 - Service métier : mise en cache du résultat d’un service métier ou d’un appel de web service
 - Présentation : cache de pages ou de fragments de page HTML
 
-Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**
-Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichi de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
+Habitués à gérer la sécurité et les transactions de manière déclarative à l’aide d’annotations, le projet open source [ehcache-spring-annotations](https://code.google.com/p/ehcache-spring-annotations/) a fait le bonheur des développeurs Spring en 2010 en introduisant l'**annotation @Cacheable**.
+Hébergé sur Google Code, ce projet n’est aujourd’hui plus maintenu. Il ne supporte pas Spring 4.x. Rattrapant son retard, la version 3.1 du framework Spring a été enrichie de sa propre annotation @Cacheable. Comme à son habitude, Spring permet de s’abstraire de la solution de cache sous-jacente (ex : ConcurrentMap, EhCache, Guava …) en proposant une API générique. Les débuts de cette API ont été difficiles (cf. SPR-10237 à laquelle j’ai participé). Aujourd’hui mature, implémentant la JSR-107 JCache, il n’y a aucune raison pour ne pas migrer dessus.
 Relativement court **, ce billet explique pas à pas comment migrer de ehcache-spring-annotations vers le support de cache du framework Spring**.
 
 ## Erreur rencontrée
@@ -48,7 +48,7 @@ L’utilisation de la directive `<ehcache:annotation-driven />` avec Spring 4.1 
 
 ## Migration
 
-Ce paragraphe dresse les étapes à suivre pour de désendetter du projet [`ehcache-spring-annotations`](http://code.google.com/p/ehcache-spring-annotations/) et utiliser le support offert par les versions 3.1 et supérieures du framework Spring.
+Ce paragraphe dresse les étapes à suivre pour se désendetter du projet [`ehcache-spring-annotations`](http://code.google.com/p/ehcache-spring-annotations/) et utiliser le support offert par les versions 3.1 et supérieures du framework Spring.
 
 ### Dépendances
 
@@ -72,7 +72,7 @@ Si vous ne l’utilisez pas encore, ajouter la dépendance suivante. Elle contie
 </dependency>
 ```
 
-Si nécessaire, mettez également à jour votre version d’EhCache. En effet, Spring 4.1 requière EhCache 2.5 ou supérieur.
+Si nécessaire, mettez également à jour votre version d’EhCache. En effet, Spring 4.1 requiert EhCache 2.5 ou supérieur.
 
 ### Configuration Spring
 
@@ -122,7 +122,7 @@ Par défaut, `cacheManager` est le nom du bean gestionnaire de cache associé au
 </bean>
 ```
 
-La déclaration de fabrique `ehcacheManagerFactory` ne bouge pas :
+La déclaration de la fabrique `ehcacheManagerFactory` ne bouge pas :
 
 ```xhtml
 <bean id="ehcacheManagerFactory" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
@@ -135,8 +135,8 @@ La déclaration de fabrique `ehcacheManagerFactory` ne bouge pas :
 
 La dernière étape consiste à refactorer les classes Java utilisant les annotations du projet ehcache-spring-annotations :
 
-1. Modifier le package de l’annotation `@Cacheable` de `com.googlecode.ehcache.annotations` par `org.springframework.cache.annotation`. L’attribut `cacheName` de la précédente annotation devient `value`. L’annotation standardisée `javax.cache.annotation.CacheResult` peut également être employée
-1. Remplacer l’annotation `@com.googlecode.ehcache.annotations.TriggersRemove` par `@org.springframework.cache.annotation.CacheEvict`. L’attribut `cacheName` devient `value`. Et l’attribut `removeAll` devient `allEntries`. L’annotation standardisée `javax.cache.annotation.CacheRemove` peut également être employée
+1. Modifier le package de l’annotation `@Cacheable` de `com.googlecode.ehcache.annotations` en `org.springframework.cache.annotation`. L’attribut `cacheName` de la précédente annotation devient `value`. L’annotation standardisée `javax.cache.annotation.CacheResult` peut également être employée.
+1. Remplacer l’annotation `@com.googlecode.ehcache.annotations.TriggersRemove` par `@org.springframework.cache.annotation.CacheEvict`. L’attribut `cacheName` devient `value`. Et l’attribut `removeAll` devient `allEntries`. L’annotation standardisée `javax.cache.annotation.CacheRemove` peut également être employée.
 
 ## Conclusion
 
@@ -145,6 +145,6 @@ Une fois configuré, vous pourrez alors changer de solution de cache sans touche
 
 Références :
 
-- [Chapitre Cache Abstraction du manuel de reference du framework Spring](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#cache)
+- [Chapitre Cache Abstraction du manuel de référence du framework Spring](http://docs.spring.io/spring/docs/current/spring-framework-reference/htmlsingle/#cache)
 - [Comparaison Spring Cache vs ehcache-spring-annotations](http://labs.excilys.com/2011/03/04/cache-de-methode-spring-cache-vs-ehcache-spring-annotations/)
-- [Tutorial Spring Cache](http://spring.io/blog/2011/02/23/spring-3-1-m1-cache-abstraction)
+- [Tutoriel Spring Cache](http://spring.io/blog/2011/02/23/spring-3-1-m1-cache-abstraction)

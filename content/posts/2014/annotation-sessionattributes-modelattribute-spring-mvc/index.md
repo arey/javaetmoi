@@ -12,9 +12,9 @@ parent_post_id: null
 post_id: "1216"
 post_views_count: "17022"
 summary: |-
-  Le développement d'applications web requière une vigilance toute particulière quant à l'utilisation de la **session web**.
+  Le développement d'applications web requiert une vigilance toute particulière quant à l'utilisation de la **session web**.
   Spring MVC offre les mécanismes permettant aux développeurs de ne plus manipuler directement l'objet `HttpSession` mis à disposition par le conteneur web.
-  Les 2 annotations `@Scope("session")` et `@SessionAttributes` en font parties.
+  Les 2 annotations `@Scope("session")` et `@SessionAttributes` en font partie.
   Dans ce billet, je vous expliquerai **le fonctionnement de l'annotation `@SessionAttributes`** qu'il est essentiel de maitriser avant d'utiliser.
   Nous verrons qu'elle fonctionne de pair avec l'annotation `@ModelAttribute` et qu'elle permet de simuler une **portée conversation**.
   Nous commencerons cet article par rappeler ce qu'est **un modèle** et nous le terminerons en **testant unitairement** du code qui utilise `@SessionAttributes`.
@@ -26,12 +26,12 @@ title: Démystifier l’annotation @SessionAttributes de Spring MVC
 url: /2014/10/annotation-sessionattributes-modelattribute-spring-mvc/
 
 ---
-![logo Spring Framework:right](/logo/logo-spring-framework.svg) Le développement d’applications web requière une vigilance toute particulière quant à l’utilisation de la **session web**. Spring MVC offre les mécanismes permettant aux développeurs de ne plus manipuler directement l’objet `HttpSession` mis à disposition par le conteneur web. Les 2 annotations `@Scope("session")` et `@SessionAttributes` en font parties. Dans ce billet, je vous expliquerai **le fonctionnement de l’annotation `@SessionAttributes`** qu’il est essentiel de maitriser avant d’utiliser. Nous verrons qu’elle fonctionne de pair avec l’annotation `@ModelAttribute` et qu’elle permet de simuler une **portée conversation**. Nous commencerons cet article par rappeler ce qu’est **un modèle** et nous le terminerons en **testant** **unitairement** du code qui utilise `@SessionAttributes`.
+![logo Spring Framework:right](/logo/logo-spring-framework.svg) Le développement d’applications web requiert une vigilance toute particulière quant à l’utilisation de la **session web**. Spring MVC offre les mécanismes permettant aux développeurs de ne plus manipuler directement l’objet `HttpSession` mis à disposition par le conteneur web. Les 2 annotations `@Scope("session")` et `@SessionAttributes` en font partie. Dans ce billet, je vous expliquerai **le fonctionnement de l’annotation `@SessionAttributes`** qu’il est essentiel de maitriser avant d’utiliser. Nous verrons qu’elle fonctionne de pair avec l’annotation `@ModelAttribute` et qu’elle permet de simuler une **portée conversation**. Nous commencerons cet article par rappeler ce qu’est **un modèle** et nous le terminerons en **testant** **unitairement** du code qui utilise `@SessionAttributes`.
 
 ## Le modèle de Spring MVC
 
-Comme son nom l’indique, Spring MVC est un framework de présentation basé sur le pattern **M** odel **V** iew **C** ontroller. Un modèle est mis à disposition de la vue par le contrôleur, par exemple pour alimenter les listes déroulantes lors du rendu de la page HTML. Un modèle peut également être soumis au contrôleur par la vue (post de formulaire) ; on parle alors de **« command object »**. La conversion de données (ou binding) entre des chaînes de caractères du protocole HTTP et la représentation Java du modèle est assuré par les [`Converter`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-core/src/main/java/org/springframework/core/convert/converter/Converter.java) et les [`Formatter`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-context/src/main/java/org/springframework/format/Formatter.java) configurés au démarrage du contexte Spring ou via l’annotation [`@InitBinder`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/annotation/InitBinder.java) pour du sur-mesure. Un **binding bi-directionnel** est mis en œuvre sur un modèle utilisé conjointement pour le rendu de la page et la soumission de données (ex : formulaire d’édition).
-Spring MVC représente le modèle comme un ensemble de clé-valeur (tableau associatif). La clé est une chaine de caractère. La valeur peut-être de n’importe quel type. La classe [`ModelMap`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-context/src/main/java/org/springframework/ui/ModelMap.java) implémente cette représentation. Elle étend la classe _java.util.LinkedHashMap_.
+Comme son nom l’indique, Spring MVC est un framework de présentation basé sur le pattern **M**odel **V**iew **C**ontroller. Un modèle est mis à disposition de la vue par le contrôleur, par exemple pour alimenter les listes déroulantes lors du rendu de la page HTML. Un modèle peut également être soumis au contrôleur par la vue (post de formulaire) ; on parle alors de **« command object »**. La conversion de données (ou binding) entre des chaînes de caractères du protocole HTTP et la représentation Java du modèle est assurée par les [`Converter`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-core/src/main/java/org/springframework/core/convert/converter/Converter.java) et les [`Formatter`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-context/src/main/java/org/springframework/format/Formatter.java) configurés au démarrage du contexte Spring ou via l’annotation [`@InitBinder`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/annotation/InitBinder.java) pour du sur-mesure. Un **binding bi-directionnel** est mis en œuvre sur un modèle utilisé conjointement pour le rendu de la page et la soumission de données (ex : formulaire d’édition).
+Spring MVC représente le modèle comme un ensemble de clé-valeur (tableau associatif). La clé est une chaine de caractère. La valeur peut être de n’importe quel type. La classe [`ModelMap`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-context/src/main/java/org/springframework/ui/ModelMap.java) implémente cette représentation. Elle étend la classe _java.util.LinkedHashMap_.
 
 Dans les contrôleurs Spring MVC, il est possible de manipuler l’interface `Model` pour ajouter manuellement des données au modèle soit directement, soit par l’utilisation de la classe `ModelAndView`. Voici un exemple tiré du manuel de référence de Spring Framework :
 
@@ -56,7 +56,7 @@ public Account addAccount(@RequestParam String number) {
 
 Sur mes applications, je privilégie cette seconde syntaxe qui est moins verbeuse et permet de découper le code en autant de méthodes que d’objets à ajouter dans le modèle.
 
-D’un point de vue technique, les 2 exemples présentés ci-dessus sont équivalents. Concentrons-nous à présent sur le rôle de L’annotation `@ModelAttribute`.
+D’un point de vue technique, les 2 exemples présentés ci-dessus sont équivalents. Concentrons-nous à présent sur le rôle de l’annotation `@ModelAttribute`.
 
 ## Annotation @ModelAttribute sur les méthodes
 
@@ -65,7 +65,7 @@ D’un point de vue technique, les 2 exemples présentés ci-dessus sont équiva
 1. sur les méthodes des contrôleurs
 1. sur les paramètres des méthodes des contrôleurs.
 
-Dans les exemples précédents, l’annotation `@ModelAttribute` annote une méthode d’un contrôleur. Elle indique à Spring MVC que la méthode est responsable de préparer le modèle. A noter que plusieurs méthodes d’un même contrôleur peuvent être annotés avec `@ModelAttribute`. **Spring MVC appelle toutes les méthodes `@ModelAttribute` avant d’appeler la méthode `@RequestMapping`** (également appelé handler) chargée de traiter la requête HTTP en appelant les services métiers.
+Dans les exemples précédents, l’annotation `@ModelAttribute` annote une méthode d’un contrôleur. Elle indique à Spring MVC que la méthode est responsable de préparer le modèle. A noter que plusieurs méthodes d’un même contrôleur peuvent être annotées avec `@ModelAttribute`. **Spring MVC appelle toutes les méthodes `@ModelAttribute` avant d’appeler la méthode `@RequestMapping`** (également appelée handler) chargée de traiter la requête HTTP en appelant les services métiers.
 
 **Les données ajoutées au modèle dans les méthodes `@ModelAttributes` sont ensuite accessibles à la méthode `@RequestMapping`.**
 
@@ -75,7 +75,7 @@ Une fois l’appel à la méthode `@RequestMapping` réalisé, et avant le rendu
 Par défaut, Spring MVC utilise les attributs de la requête. Tout se joue dans la méthode `exposeModelAsRequestAttributes` de la classe [`AbstractView`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-webmvc/src/main/java/org/springframework/web/servlet/view/AbstractView.java). Les objets du modèle sont ajoutés aux attributs de la requête comme on pourrait le faire en manipulant l’API Servlet :
 request.setAttribute(modelName, modelValue);
 
-Lorsque le mode debug est activée, la trace suivante est généré dans les logs :
+Lorsque le mode debug est activé, la trace suivante est générée dans les logs :
 
 ```sh
 18:42:41.702 [qtp20079748-21] DEBUG o.s.web.servlet.view.JstlView - Added model object 'account' of type [com.javaetmoi.core.mvc.demo.model.Account] to request in view with name 'accountdetail'
@@ -96,21 +96,21 @@ En effet, l'appel systématique aux méthodes `@ModelAttribute` à chaque rafrai
 
 ## L’annotation @SessionAttributes
 
-Les handlers des contrôleurs Spring MVC (annotés avec `@RequestMapping`) acceptent en paramètre de nombreux types de paramètres ; les interfaces `HttpSession` et `HttpServletRequest` en font partie. Un développeur peut donc directement manipuler `HttpSession` pour ajouter en session des données du modèle qu’ils voudraient voir conserver sur plusieurs requêtes HTTP.
+Les handlers des contrôleurs Spring MVC (annotés avec `@RequestMapping`) acceptent en paramètre de nombreux types de paramètres ; les interfaces `HttpSession` et `HttpServletRequest` en font partie. Un développeur peut donc directement manipuler `HttpSession` pour ajouter en session des données du modèle qu’il voudrait voir conserver sur plusieurs requêtes HTTP.
 
 Afin de simplifier le code d’accès à la session web, et toujours dans l’idée d’éviter de manipuler directement la session, **Spring MVC propose l’annotation** [`@SessionAttributes`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/annotation/SessionAttributes.java). Cette annotation se déclare au niveau de la classe de type `@Controller`. Ses 2 propriétés value et _type_ permettent de lister respectivement le nom des modèles (le nom des clés) et/ou le type de modèle à sauvegarder de manière transparente dans la session HTTP.
 
-**Avant le rendu de la vue, Spring MVC copie par référence les attributs du modèle référencés par `@SessionAttributes` dans la session**. Les attributs du modèle seront alors à la fois disponible en tant qu’attribut de la requête ( `HttpServletRequest`) et de la session ( `HttpSession`).
+**Avant le rendu de la vue, Spring MVC copie par référence les attributs du modèle référencés par `@SessionAttributes` dans la session**. Les attributs du modèle seront alors à la fois disponibles en tant qu’attributs de la requête ( `HttpServletRequest`) et de la session ( `HttpSession`).
 Pour persister les données du modèle en session, Spring MVC utilise l’abstraction [`SessionAttributeStore`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/support/SessionAttributeStore.java). L’implémentation par défaut repose sur la session HTTP. Mais on pourrait très bien imaginer une implémentation utilisant un cache de données distribué (type [Redis](http://redis.io/) ou [GemFire](http://www.vmware.com/products/vfabric-gemfire/overview)) ou une base NoSQL. Gains escomptés de cette approche :
 
 - Affinité de session plus nécessaire
-- Tolérance aux pannes renforcées
+- Tolérance aux pannes renforcée
 - Livraisons sans interruption de service
 
 Cette ouverture sera peut-être prochainement exploitée par le [**nouveau projet spring-session**](https://github.com/spring-projects/spring-session).
 
-Une autre facilité apportée par l’annotation `@SessionAttributes` est d'**éviter au développeur de tester si un objet existe déjà en session avant de l’instancier/ou de le récupérer puis de l’ajouter à la session**.
-En effet, avant d’invoquer la méthode `@RequestMapping` cible, Spring MVC commence par initialiser le modèle du contrôleur (méthode _RequestMappingHandlerAdapter#invokeHandleMethod_). Dans un premier temps, il **restaure les attributs du modèle qui sont en session**(méthode _ModelFactory# initModel_). Dans un second temps, il itère sur les méthodes annotées par `@ModelAttributes`(méthode _ModelFactory#invokeModelAttributeMethods_). **Avant d’appeler chaque méthode `@ModelAttributes`, il vérifie si l’attribut retourné n’existe pas déjà dans le modèle** (et donc préalablement en session).
+Une autre facilité apportée par l’annotation `@SessionAttributes` est d'**éviter au développeur de tester si un objet existe déjà en session avant de l’instancier ou de le récupérer puis de l’ajouter à la session**.
+En effet, avant d’invoquer la méthode `@RequestMapping` cible, Spring MVC commence par initialiser le modèle du contrôleur (méthode _RequestMappingHandlerAdapter#invokeHandleMethod_). Dans un premier temps, il **restaure les attributs du modèle qui sont en session** (méthode _ModelFactory# initModel_). Dans un second temps, il itère sur les méthodes annotées par `@ModelAttributes` (méthode _ModelFactory#invokeModelAttributeMethods_). **Avant d’appeler chaque méthode `@ModelAttributes`, il vérifie si l’attribut retourné n’existe pas déjà dans le modèle** (et donc préalablement en session).
 
 Le diagramme d’activités ci-dessous illustre le mécanisme complet :
 
@@ -118,7 +118,7 @@ Le diagramme d’activités ci-dessous illustre le mécanisme complet :
 
 ## Libérer la mémoire
 
-A présent que nous avons vu comment ajouter des données en session, apprenons à les retirer, et ceci toujours sans manipuler l’interface `HttpSession`. Pour se faire, Spring MVC met à disposition [l'**interface `SessionStatus`**](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/support/SessionStatus.java).
+A présent que nous avons vu comment ajouter des données en session, apprenons à les retirer, et ceci toujours sans manipuler l’interface `HttpSession`. Pour ce faire, Spring MVC met à disposition [l'**interface `SessionStatus`**](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-web/src/main/java/org/springframework/web/bind/support/SessionStatus.java).
 **La méthode _setComplete()_ permet de supprimer de la session tous les attributs référencés par l’annotation `@ModelAttributes` du contrôleur où elle est appelée.**
 
 Comme le montre l’exemple de code tiré du [projet spring-mvc-toolkit](https://github.com/arey/spring-mvc-toolkit), Spring MVC sait passer au handler une instance de `SessionStatus` :
@@ -155,7 +155,7 @@ Extrait de la classe [`OtherController`](https://github.com/arey/spring-mvc-tool
 Extrait de la classe OtherController.java
 ```
 
-Voici les étapes à suivre pour exécuter l’application démo. Les prérequis sont d’avoir installé sur son post Git, Java 6 ou + et maven 3 ou + :
+Voici les étapes à suivre pour exécuter l’application démo. Les prérequis sont d’avoir installé sur son poste Git, Java 6 ou + et maven 3 ou + :
 
 1. git clone git://github.com/arey/spring-mvc-toolkit.git
 1. git checkout SessionAttributes
@@ -164,7 +164,7 @@ Voici les étapes à suivre pour exécuter l’application démo. Les prérequis
 1. mvn jetty:run-war
 1. Naviguer sur [http://localhost:8080/dosomething](http://localhost:8080/dosomething)
 
-Nous allons décrire à présent les traces affichées et le contenu des pages observé lors de la navigation sur les liens.
+Nous allons décrire à présent les traces affichées et le contenu des pages observés lors de la navigation sur les liens.
 
 ### Appel à dosomething
 
@@ -192,7 +192,7 @@ Page affichée dans le navigateur :
 - Les 4 méthodes annotées par `@ModelAttribute` sont appelées avant la méthode `@RequestMapping`.
 - Les beans créés par chacune de ces méthodes sont disponibles dans le modèle dès l’appel à la méthode `@RequestMapping`.
 - Lors de l’appel à la méthode `@RequestMapping`, la requête et la session HTTP ne contiennent encore aucun attribut.
-- Lors du rendu de la page, les 4 beans sont présents au niveau de la requête. Par contre, seul les 3 beans référencés par _l’annotation @SessionAttributes( value="myBean1", types={MyOtherBean.class} )_ sont présents en session.
+- Lors du rendu de la page, les 4 beans sont présents au niveau de la requête. Par contre, seuls les 3 beans référencés par _l’annotation @SessionAttributes( value="myBean1", types={MyOtherBean.class} )_ sont présents en session.
 
 ### Premier appel à other
 
@@ -219,7 +219,7 @@ Page affichée dans le navigateur :
 - Lors de l’appel à la méthode `@RequestMapping`:
 
   - les 2 beans référencés par l’annotation @SessionAttributes({"myBean1", "myBean3"}) sont disponibles dans le modèle,
-  - les beans `myOtherBeanA` et `myOtherBeanB` sont présents en session mais pas recopiées dans le modèle
+  - les beans `myOtherBeanA` et `myOtherBeanB` sont présents en session mais pas recopiés dans le modèle
 - Lors du rendu de la page JSP : Le bean _myBean3_ créé par le contrôleur est ajouté à la session qui compte désormais 4 beans
 
 ### Appel à endsession
@@ -246,7 +246,7 @@ Page affichée dans le navigateur :
 [![2014-09-spring-mvc-sessionattributes-screenshot3](2014-09-spring-mvc-sessionattributes-screenshot3.jpg)](2014-09-spring-mvc-sessionattributes-screenshot3.jpg) Analyse :
 
 - L’URL /endession est mappée sur le contrôleur `MyController` déjà utilisé lors du 1er accès à l’URL /dosomething
-- Seule l’une des 4 méthodes annotées avec `@ModelAttribute` est appelée : _addMyBean2ToRequestScope_. Les 3 autres méthodes ne sont pas appelées car les beans qu’elles créent sont déjà présent en session.
+- Seule l’une des 4 méthodes annotées avec `@ModelAttribute` est appelée : _addMyBean2ToRequestScope_. Les 3 autres méthodes ne sont pas appelées car les beans qu’elles créent sont déjà présents en session.
 - L’appel à la méthode _setComplete();_ ne retire pas instantanément les beans de la session mais joue le rôle de marqueur.
 - Les beans référencés par `MyController` sont supprimés de la session avant le rendu de la page JSP. Bien que supprimés de la session, ils sont disponibles dans le scope request.
 
@@ -259,10 +259,10 @@ public String otherHandlingMethod(Model model, HttpServletRequest request, HttpS
 
 ## Tests unitaires
 
-La mise au point de tests unitaires ou de tests d’intégration mettant en jeu ou plusieurs contrôleurs annotés avec `@SessionAttributes` nécessite un travail supplémentaire.
+La mise au point de tests unitaires ou de tests d’intégration mettant en jeu un ou plusieurs contrôleurs annotés avec `@SessionAttributes` nécessite un travail supplémentaire.
 En effet, lorsque le handler d’un contrôleur s’appuie sur une donnée qui devrait être présente en session, il est nécessaire d’utiliser la méthode `sessionAttr` pour passer au contrôleur la donnée attendue.
-Par ailleurs, entre 2 appels de handler, Spring Test ne conserve pas les données sauvegardées en session. Lors du 2ième appel, il est donc sorte nécessaire de réinjecter la donnée créée lors du premier appel. La classe [`MvcResult`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-test/src/main/java/org/springframework/test/web/servlet/MvcResult.java) permet d’accéder au résultat du 1er appel.
-Le test unitaire [`SessionAttributesTest`](https://github.com/arey/spring-mvc-toolkit/blob/SessionAttributes/spring-mvc-toolkit-demo/src/test/java/com/javaetmoi/core/mvc/demo/controller/SessionAttributesTest.java) monte un exemple d’utilisation :
+Par ailleurs, entre 2 appels de handler, Spring Test ne conserve pas les données sauvegardées en session. Lors du 2ième appel, il est donc en quelque sorte nécessaire de réinjecter la donnée créée lors du premier appel. La classe [`MvcResult`](https://github.com/spring-projects/spring-framework/blob/v4.1.1.RELEASE/spring-test/src/main/java/org/springframework/test/web/servlet/MvcResult.java) permet d’accéder au résultat du 1er appel.
+Le test unitaire [`SessionAttributesTest`](https://github.com/arey/spring-mvc-toolkit/blob/SessionAttributes/spring-mvc-toolkit-demo/src/test/java/com/javaetmoi/core/mvc/demo/controller/SessionAttributesTest.java) montre un exemple d’utilisation :
 
 ```java
 Extrait de la classe SessionAttributesTest.java
