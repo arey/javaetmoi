@@ -55,13 +55,13 @@ This migration gave birth to a new fork: **[spring-petclinic-terminal](https://g
 {{< youtube 6Kinia2X2JU >}}
 
 Rather than a step-by-step migration guide, I chose to offer you a **guided tour
-of TamboUI's features as seen through Spring PetClinic**.
+of TamboUI's features as seen through Spring Petclinic**.
 
 ## Migration strategy
 
-With its many variants, Spring PetClinic can be seen as the playground of the Spring ecosystem.
+With its many variants, Spring Petclinic can be seen as the playground of the Spring ecosystem.
 There are already [more than twenty forks](https://spring-petclinic.github.io/docs/forks.html): REST, Kotlin, GraphQL,
-Spring Framework (without Spring Boot), Microservices with Spring Cloud, Angular, React, Flutter, Vaadin, Spring Data JPA...
+Spring Framework (without Spring Boot), Microservices with Spring Cloud, Angular, React, Flutter, Vaadin, Spring Data JDBC...
 Each fork illustrates the use of a different technology on **a well-known business domain**:
 owners (`Owner`), their pets (`Pet`) and visits (`Visit`) carried out by
 veterinarians (`Vet`).
@@ -91,7 +91,7 @@ The difference is captured by commit [`2152497`](https://github.com/spring-petcl
 Make no mistake: 80% of the deletions come from the generated `petclinic.css` and from 2 fonts of the web interface
 that were not reused.
 
-## Architecture of Spring PetClinic Terminal
+## Architecture of Spring Petclinic Terminal
 
 TamboUI is still young. Its ecosystem is even younger.
 To my knowledge, there is no official Spring Boot starter yet.
@@ -135,7 +135,7 @@ public class PetClinicTuiRunner implements ApplicationRunner {
 ```
 
 The table below summarizes the main architectural changes between the web version
-and the terminal version of Spring PetClinic:
+and the terminal version of Spring Petclinic:
 
 | Aspect             | Before (web)                      | After (terminal)                                    |
 |--------------------|-----------------------------------|-----------------------------------------------------|
@@ -154,7 +154,7 @@ In [my previous article](/2026/05/tamboui-java-in-the-terminal/) (in French), I 
 2. Intermediate `TuiRunner`
 3. Declarative `Toolkit`
 
-PetClinic relies on TamboUI's **highest** level: the **Toolkit DSL**.
+Petclinic relies on TamboUI's **highest** level: the **Toolkit DSL**.
 For the setup, a few intermediate-level API calls are needed to configure the backend, error handling and the CSS engine.
 
 The integration is based on the three principles detailed below.
@@ -254,7 +254,7 @@ The `chrome()` utility method acts as a template for rendering the screen:
 ## Tour of TamboUI's features
 
 Now that we have laid the foundations of the architecture, let me take you on a **tour of the TamboUI features**
-used in PetClinic.
+used in Petclinic.
 
 ### Constraint-based layout
 
@@ -264,10 +264,10 @@ the space:
 - `.length(n)` for a fixed size
 - `.fill()` to take up the remaining space
 - `.min(n)` for a minimum size
-- `.percentage(n)` for a percentage of the available space
+- `.percent(n)` for a percentage of the available space
 
-As an example, here is how the welcome screen divides the space into a menu with a minimum width and an image panel with
-a fixed width:
+As an example, here is how the welcome screen divides the space into a menu that takes up the remaining space and an image panel with
+a fixed width. Note that an element holds only one constraint: the last call wins. In `menuPanel`, `.fill()` therefore replaces `.min(25)`:
 
 ```java
 	Element menuPanel = panel(column(spacer(1), text("  " + messages.get("tui.welcome.message")).bold(), spacer(1),
@@ -312,7 +312,7 @@ and then display screenshots and diagrams.
 
 The [`PetsImageLoader`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/welcome/PetsImageLoader.java) class relies on TamboUI's `Image` widget to load the image.
 One subtlety: when `spring-petclinic-terminal` is compiled in GraalVM native mode,
-loading the PNG file fails because it depends on the `java.awt.image.BufferedImage` package, which is apparently not supported.
+loading the PNG file fails because it depends on the `java.awt.image.BufferedImage` class, which is apparently not supported.
 Petclinic then falls back to loading an image in raw ARGB format.
 
 Here is an excerpt of the PNG loading code:
@@ -325,7 +325,7 @@ try (InputStream is = PetsImageLoader.class.getResourceAsStream("/images/pets.pn
     BufferedImage bufferedImage = ImageIO.read(is);
     return Image.of(ImageData.fromBufferedImage(bufferedImage));
 } catch (IOException e) {
-    throw new IllegalStateException("Failed to load pets image from " + PNG_RESOURCE, e);
+    throw new IllegalStateException("Failed to load pets image from /images/pets.png", e);
 }
 ```
 The `Image` instance stored in the `petsImage` variable is used when
@@ -360,7 +360,7 @@ ListElement<?> menu = list(items)
 
 ### Paginated tables
 
-You can search for an owner by last name or first name.
+You can search for an owner by last name.
 The result is displayed in a **table** rendered by the **`table` widget**.
 ![Table listing the owner search results](owners-table.png)
 
@@ -392,7 +392,7 @@ TableElement ownerTable = table()
 ```
 
 Pagination is still handled by Spring Data JPA.
-The `executeSearch()` method of the `OwnerSearchScreen` class queries the [`OwnerRepository`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) repository
+The `executeSearch()` method of the `OwnerSearchScreen` class goes through `OwnerService`, which queries the [`OwnerRepository`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) repository
 to retrieve a `Page<Owner>` instance and store it in the `OwnerSearchState` state.
 As for the `previousPage()` and `nextPage()` methods of the `OwnerListScreen` class,
 they let you navigate between the result pages.
@@ -401,7 +401,7 @@ they let you navigate between the result pages.
 
 In the web version of Petclinic, form validation relies on Spring MVC's `@Valid` / `BindingResult` duo.
 
-TamboUI does not let you reuse Bean Validation. However, since version 0.3, it has offered
+TamboUI does not let you reuse Bean Validation. However, since version 0.1, it has offered
 a **native validation system** based on the `Validator` and `FormFieldElement` classes.
 TamboUI **runs the validators on every keystroke**.
 When a value is invalid, as shown in the pet edit form below,
@@ -508,7 +508,7 @@ The chosen date is sent back to the calling form through the [`DatePickerState`]
 
 TamboUI lets you **separate style from code** thanks to `.tcss` stylesheets, whose proprietary syntax
 is close to CSS.
-PetClinic loads the `petclinic.tcss` theme, excerpted here:
+Petclinic loads the `petclinic.tcss` theme, excerpted here:
 
 ```css
 $accent:       #6db33f;
@@ -531,7 +531,7 @@ Panel {
 As in HTML, components reference **ids** (e.g. `.id("app-title")`) and **classes**
 (e.g. `.addClass("hint")`).
 
-Configured in the rendering loop of the `PetClinicTui` class, the `StyleEngine` applies the theme at render time.
+Configured in the `run()` method of the `PetClinicTui` class, before the rendering loop starts, the `StyleEngine` applies the theme at render time.
 The theme could therefore be changed at the user's request if needed, for example to support a dark or light mode.
 
 ```java
@@ -637,7 +637,7 @@ application expects:
 - and integration with other frameworks such as Spring.
 
 The integration with Spring Boot was effortless, without any particular problem.
-TamboUI is still young (version `0.4.0`) and its APIs are still evolving, but the PetClinic port
+TamboUI is still young (version `0.4.0`) and its APIs are still evolving, but the Petclinic port
 already reveals a surprisingly complete framework that is pleasant to use.
 The "tambouille" (French slang for home cooking) has turned out just right.
 
@@ -645,5 +645,5 @@ The "tambouille" (French slang for home cooking) has turned out just right.
 ## References
 
 * 📦 **Source code**: [github.com/spring-petclinic/spring-petclinic-terminal](https://github.com/spring-petclinic/spring-petclinic-terminal)
-* 🔗 **Previous article**: [TamboUI, Java in the terminal](https://javaetmoi.com/2026/05/tamboui-java-in-the-terminal/) (in French)
+* 🔗 **Previous article**: [TamboUI : Java dans le terminal](https://javaetmoi.com/2026/05/tamboui-java-in-the-terminal/) (in French)
 * 📚 **TamboUI documentation**: [tamboui.dev](https://tamboui.dev/)

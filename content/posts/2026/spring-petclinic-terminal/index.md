@@ -21,7 +21,7 @@ toc: true
 summary: |-
   Dans [un précédent article publié au mois de mai](/2026/05/tamboui-java-in-the-terminal/),
   je revenais sur ma découverte, lors de la conférence Devoxx France 2026, de **[TamboUI](https://tamboui.dev/)** :
-  un framework Java moderne permettant de construire des interfaces dans le terminal (dénommée **TUI**).
+  un framework Java moderne permettant de construire des interfaces dans le terminal (dénommées **TUI**).
 
   Pour monter en compétences, mais surtout pour le fun, je me suis attelé au **portage de Spring Petclinic
   du web vers le terminal**. Cette migration a donné naissance à un nouveau fork :
@@ -32,7 +32,7 @@ summary: |-
 
 Dans [un précédent article publié au mois de mai](/2026/05/tamboui-java-in-the-terminal/),
 je revenais sur ma découverte, lors de la conférence Devoxx France 2026, de **[TamboUI](https://tamboui.dev/)** :
-un framework Java moderne permettant de construire des interfaces dans le terminal (dénommée **TUI**).
+un framework Java moderne permettant de construire des interfaces dans le terminal (dénommées **TUI**).
 J'y présentais sa genèse, son architecture en 3 couches, certains widgets ainsi que
 quelques petites démos autonomes s'exécutant avec **[JBang](https://www.jbang.dev/)**.
 
@@ -53,26 +53,26 @@ Cette migration a donné naissance à un nouveau fork : **[spring-petclinic-term
 
 {{< youtube 6Kinia2X2JU >}}
 
-Plutôt qu'un guide de migration pas-à-pas, j'ai choisi de vous proposer une **visite
-guidée des fonctionnalités de TamboUI vues à travers Spring PetClinic**.
+Plutôt qu'un guide de migration pas à pas, j'ai choisi de vous proposer une **visite
+guidée des fonctionnalités de TamboUI vues à travers Spring Petclinic**.
 
 ## Stratégie de migration
 
-À travers ses nombreuses variantes, Spring PetClinic peut être perçu comme le terrain de jeu de l'écosystème Spring.
+À travers ses nombreuses variantes, Spring Petclinic peut être perçu comme le terrain de jeu de l'écosystème Spring.
 Il existe déjà [plus d'une vingtaine de forks](https://spring-petclinic.github.io/docs/forks.html) : REST, Kotlin, GraphQL, 
-Spring Framework (sans Spring Boot), Microservices avec Spring Cloud, Angular, React, Flutter, Vaadin, Spring Data JPA ...
+Spring Framework (sans Spring Boot), Microservices avec Spring Cloud, Angular, React, Flutter, Vaadin, Spring Data JDBC ...
 Chaque fork illustre la mise en œuvre d'une technologie différente sur **un domaine métier connu** :
 des propriétaires (`Owner`), leurs animaux de compagnie (`Pet`) et des consultations (`Visit`) réalisées par
 des vétérinaires (`Vet`).
 
 C'est précisément ce qui en fait un excellent candidat pour tester TamboUI : étant donné que le modèle métier
-et ses règles de gestion sont connues, on peut **se concentrer sur la couche de présentation** et évaluer le framework
+et ses règles de gestion sont connus, on peut **se concentrer sur la couche de présentation** et évaluer le framework
 sur le seul terrain qui compte ici : l'UI dans le terminal.
 
 La [version canonique de Spring Petclinic](https://github.com/spring-projects/spring-petclinic) est une application
 web relativement classique, construite avec **Spring Boot**, **Spring MVC**, **Thymeleaf** et **Bootstrap** dont
 voici la capture d'écran de l'**écran Owners** :
-![Ecran Owners de la version canonique de Spring Petclinic](screenshot-spring-petclinic-original.png)
+![Écran Owners de la version canonique de Spring Petclinic](screenshot-spring-petclinic-original.png)
 
 La stratégie du fork **[spring-petclinic-terminal](https://github.com/spring-petclinic/spring-petclinic-terminal)** est double :
 
@@ -90,16 +90,16 @@ La différence est matérialisée par le commit [`2152497`](https://github.com/s
 Ne vous y trompez pas : 80% des suppressions viennent du `petclinic.css` généré et de 2 polices non réutilisées
 de l'interface web.
 
-## Architecture de Spring PetClinic Terminal
+## Architecture de Spring Petclinic Terminal
 
 TamboUI est encore jeune. Son écosystème l'est encore davantage.
 À ma connaissance, il n'existe pas encore de starter Spring Boot officiel.
 Lors de mes recherches, j'avais bien trouvé le projet OSS [tamboui-spring](https://github.com/KyleKreuter/tamboui-spring).
-Mais, sans référence ni release, je n'ai pas souhaité l'utiliser, préférant une intégration à la main, sans glue intermédiaire
-sur laquelle je n'aurais pas eu la main.
+Mais, comme il n'avait ni référence ni release, je n'ai pas souhaité l'utiliser, préférant une intégration manuelle, sans glue intermédiaire
+que je n'aurais pas maîtrisée.
 
 Dans Spring Petclinic Terminal, tout ce code de la couche présentation (TUI) est centralisé dans le
-**package java `org.springframework.samples.petclinic.terminal`**.
+**package Java `org.springframework.samples.petclinic.terminal`**.
 
 Première surprise quand on lance l'appli : **aucun port n'est ouvert**, aucun Tomcat ni Jetty n'est nécessaire.
 Tout comme une application batch, une application TUI démarre avec un simple main et ne nécessite pas de serveur web.
@@ -112,8 +112,8 @@ spring.main.web-application-type=none
 
 La classe main [`PetClinicApplication`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java) reste inchangée.
 Tout le code TamboUI est intégré à l'application existante en tant que beans Spring.
-Le point d'entrée de la couche présentation TUI a été placée dans le bean [`PetClinicTuiRunner`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/PetClinicTuiRunner.java) qui implémente l'interface
-`ApplicationRunner` et délégue le démarrage de la boucle TUI à la classe principale [`PetClinicTui`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/PetClinicTui.java) chargée 
+Le point d'entrée de la couche présentation TUI a été placé dans le bean [`PetClinicTuiRunner`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/PetClinicTuiRunner.java) qui implémente l'interface
+`ApplicationRunner` et délègue le démarrage de la boucle TUI à la classe principale [`PetClinicTui`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/PetClinicTui.java) chargée 
 d'orchestrer les écrans et la navigation entre eux :
 ```java
 
@@ -134,7 +134,7 @@ public class PetClinicTuiRunner implements ApplicationRunner {
 ```
 
 Le tableau ci-dessous résume les principaux changements d'architecture entre la version web
-et la version terminal de Spring PetClinic :
+et la version terminal de Spring Petclinic :
 
 | Aspect              | Avant (web)                       | Après (terminal)                                    |
 |---------------------|-----------------------------------|-----------------------------------------------------|
@@ -148,12 +148,12 @@ et la version terminal de Spring PetClinic :
 
 ## Modélisation d'un écran TUI
 
-Dans [mon article précédent](/2026/05/tamboui-java-in-the-terminal/), je décrivais les **trois niveaux d'API** proposées par TamboUI :
+Dans [mon article précédent](/2026/05/tamboui-java-in-the-terminal/), je décrivais les **trois niveaux d'API** proposés par TamboUI :
 1. `Backend` bas niveau
 2. `TuiRunner` intermédiaire
 3. `Toolkit` déclaratif
 
-PetClinic s'appuie sur le niveau le plus **haut** de TamboUI : le **Toolkit DSL**.
+Petclinic s'appuie sur le niveau le plus **haut** de TamboUI : le **Toolkit DSL**.
 Pour le setup, quelques appels d'API de niveau intermédiaire sont nécessaires pour configurer le backend, la gestion d'erreurs et le moteur CSS.
 
 L'intégration repose sur les trois principes détaillés ci-dessous.
@@ -161,7 +161,7 @@ L'intégration repose sur les trois principes détaillés ci-dessous.
 ### Un bean Spring par écran
 
 Tous les écrans implémentent la même interface [`PetClinicScreen`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/PetClinicScreen.java) et **se déclarent eux-mêmes responsables** d'un
-d'écran identifié par l'énumération [`ScreenId`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/ScreenId.java). Cette interface permet d'implémenter le pattern **service locator** :
+écran identifié par l'énumération [`ScreenId`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/core/ScreenId.java). Cette interface permet d'implémenter le pattern **service locator** :
 
 ```java
 public interface PetClinicScreen {
@@ -253,7 +253,7 @@ La méthode utilitaire `chrome()` templatise le rendu de l'écran :
 ## Tour des fonctionnalités de TamboUI
 
 À présent que l'on a posé les bases de l'architecture, je vous propose un **tour des fonctionnalités de TamboUI**
-mises en œuvre dans PetClinic.
+mises en œuvre dans Petclinic.
 
 ### Layout par contraintes
 
@@ -263,10 +263,10 @@ l'espace :
 - `.length(n)` pour une taille fixe
 - `.fill()` pour occuper le reste de l'espace
 - `.min(n)` pour une taille minimale
-- `.percentage(n)` pour un pourcentage de l'espace disponible
+- `.percent(n)` pour un pourcentage de l'espace disponible
 
-À titre d'exemple, l'écran d'accueil découpe ainsi l'espace en un menu à largeur minimale et un panneau image à
-largeur fixe :
+À titre d'exemple, l'écran d'accueil découpe ainsi l'espace en un menu qui occupe l'espace restant et un panneau image à
+largeur fixe. À noter qu'un élément ne porte qu'une seule contrainte : le dernier appel l'emporte. Dans `menuPanel`, `.fill()` remplace donc `.min(25)` :
 
 ```java
 	Element menuPanel = panel(column(spacer(1), text("  " + messages.get("tui.welcome.message")).bold(), spacer(1),
@@ -295,7 +295,7 @@ Panel imagePanel = panel(
 Element body = column(spacer(1), row(menuPanel, spacer(1), imagePanel).fill(), spacer(1)).fill();
 ```
 
-Pas de calcul de pixels ni de média queries : on décrit l'intention et le **résolveur de
+Pas de calcul de pixels ni de media queries : on décrit l'intention et le **résolveur de
 contraintes** se débrouille, y compris lors du redimensionnement de la fenêtre.
 ![Contraintes sur l'écran d'accueil](welcome-screen-layout-annotated.png)
 
@@ -311,11 +311,10 @@ puis affichent screenshots et diagrammes.
 
 La classe [`PetsImageLoader`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/welcome/PetsImageLoader.java) s'appuie sur le widget `Image` de TamboUI pour charger l'image. 
 Petite subtilité : lorsque `spring-petclinic-terminal` est compilé en mode GraalVM natif, 
-le chargement du fichier PNG échoue car il dépend du package `java.awt.image.BufferedImage` semble-t-il non supporté.
+le chargement du fichier PNG échoue car il dépend de la classe `java.awt.image.BufferedImage` semble-t-il non supportée.
 Petclinic bascule alors sur le chargement d'une image au format raw ARGB.
 
-et calculer la largeur et la hauteur d'affichage en fonction de la taille du terminal :
-
+Voici un extrait du chargement du PNG :
 
 ```java
 try (InputStream is = PetsImageLoader.class.getResourceAsStream("/images/pets.png")) {
@@ -325,13 +324,13 @@ try (InputStream is = PetsImageLoader.class.getResourceAsStream("/images/pets.pn
     BufferedImage bufferedImage = ImageIO.read(is);
     return Image.of(ImageData.fromBufferedImage(bufferedImage));
 } catch (IOException e) {
-    throw new IllegalStateException("Failed to load pets image from " + PNG_RESOURCE, e);
+    throw new IllegalStateException("Failed to load pets image from /images/pets.png", e);
 }
 ```
 L'utilisation de la classe `Image` stockée dans la variable `petsImage` est faite lors 
 de la construction de l'`imagePanel` présenté dans le paragraphe précédent.
 
-### Listes de sélection scrollable
+### Listes de sélection scrollables
 
 ![Language Selection:right](language-selection.png)
 L'application Petclinic est internationalisée et traduite en 8 langues. L'anglais est la langue par défaut.
@@ -341,7 +340,7 @@ La sélection se fait au clavier (flèches haut/bas + Entrée).
 
 La classe [`LanguageSelectScreen`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/i18n/LanguageSelectScreen.java) implémente l'écran de sélection de langue.
 Elle s'appuie sur le **widget `list`** de TamboUI. Ce dernier est configuré
-pour que la sélection soit mise en évidence et que la barre de scrolling n'apparaisse uniquement 
+pour que la sélection soit mise en évidence et que la barre de scrolling n'apparaisse 
 que si le nombre d'éléments (de langues) dépasse la hauteur de l'écran.
 
 ```java
@@ -360,9 +359,9 @@ ListElement<?> menu = list(items)
 
 ### Tableaux paginés
 
-La recherche d'un propriétaire se fait par nom ou prénom. 
+La recherche d'un propriétaire se fait par nom de famille. 
 Son résultat est restitué dans un **tableau** rendu par le **widget `table`**.
-![Tableau listant le résultats de la recherche des propriétaires](owners-table.png)
+![Tableau listant les résultats de la recherche des propriétaires](owners-table.png)
 
 La classe [`OwnerListScreen`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/terminal/owners/OwnerListScreen.java) implémente l'écran de liste des propriétaires.
 Voici un extrait de sa méthode de rendu :
@@ -392,7 +391,7 @@ TableElement ownerTable = table()
 ```
 
 La pagination reste assurée par Spring Data JPA.
-La méthode `executeSearch()` de la classe `OwnerSearchScreen` interroge le repository [`OwnerRepository`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) 
+La méthode `executeSearch()` de la classe `OwnerSearchScreen` passe par `OwnerService` qui interroge le repository [`OwnerRepository`](https://github.com/spring-petclinic/spring-petclinic-terminal/blob/v0.4.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) 
 pour récupérer une instance de `Page<Owner>` et la stocker dans l'état `OwnerSearchState`.
 Les méthodes `previousPage()` et `nextPage()` de la classe `OwnerListScreen` permettent 
 quant à elles de naviguer entre les pages de résultats.
@@ -401,11 +400,11 @@ quant à elles de naviguer entre les pages de résultats.
 
 Dans la version web de Petclinic, la validation des formulaires repose sur le couple `@Valid` / `BindingResult` de Spring MVC.
 
-TamboUI ne permet pas de réutiliser Bean Validation. Néanmoins, depuis la version 0.3, il propose
+TamboUI ne permet pas de réutiliser Bean Validation. Néanmoins, depuis la version 0.1, il propose
 un **système de validation natif** qui s'appuie sur les classes `Validator` et `FormFieldElement`.
 TamboUI **exécute les validateurs à chaque frappe**. 
 En cas d'invalidité, comme le montre le formulaire d'édition d'un animal ci-dessous,
-TamboUI affiche le **message erreur** sous le champ invalide et le **met en évidence**.
+TamboUI affiche le **message d'erreur** sous le champ invalide et le **met en évidence**.
 ![Formulaire d'édition d'un animal](pet-form.png)
 
 La validation d'un formulaire a été mise en œuvre sur 3 écrans.
@@ -428,7 +427,7 @@ public static FormFieldElement validated(String label, FormState form, String na
 ```
 
 Les validateurs sont composables. On peut ainsi combiner des `Validators` intégrés (champ requis, longueur
-max, regex) avec des validateurs maisons.
+max, regex) avec des validateurs maison.
 La classe `Validators` centralise les validateurs proposés par TamboUI. 
 Lorsque les validateurs intégrés ne suffisent pas, on peut créer ses propres validateurs.
 Exemple d'un validateur de date ISO réutilisable :
@@ -465,7 +464,7 @@ public Validator[] validatorsFor(String field) {
 L'utilisateur sélectionne le type d'animal (chien, chat, lézard ...) au travers d'une liste déroulante
 horizontale (`FieldType.SELECT`) dont l'état est stocké dans une instance de `SelectFieldState`.
 
-A l'initialisation, l'index est sélectionné via la méthode `selectIndex()`.
+À l'initialisation, l'index est sélectionné via la méthode `selectIndex()`.
 Lors de la sauvegarde, la méthode `selectedIndex()` permet de récupérer l'index du type d'animal sélectionné par l'utilisateur.
 
 ```java
@@ -476,7 +475,7 @@ this.petTypeSelect = new SelectFieldState(typeNames, 0);
 
 ### Un sélecteur de date
 
-Que ce soit pour saisir une date de naissance ou une date de visite, Spring Petclinic permet de saisir
+Que ce soit pour une date de naissance ou une date de visite, Spring Petclinic permet de saisir
 la date au clavier ou via un **vrai calendrier** accessible par la touche `F2` et permettant une 
 navigation jour / semaine / mois.
 ![Widget Calendar](calendar-widget.png)
@@ -508,7 +507,7 @@ La date choisie est renvoyée au formulaire appelant via l'état [`DatePickerSta
 
 TamboUI permet de **séparer le style du code** grâce à des feuilles de style `.tcss` dont la syntaxe propriétaire 
 se rapproche du CSS.
-PetClinic charge le thème `petclinic.tcss` dont voici un extrait :
+Petclinic charge le thème `petclinic.tcss` dont voici un extrait :
 
 ```css
 $accent:       #6db33f;
@@ -531,7 +530,7 @@ Panel {
 Comme en HTML, les composants référencent des **id** (ex: `.id("app-title")`) et des **classes**
 (ex: `.addClass("hint")`).
 
-Configuré dans la boucle de rendu de la classe `PetClinicTui`, le `StyleEngine` applique le thème au moment du rendu.
+Configuré dans la méthode `run()` de la classe `PetClinicTui`, avant le démarrage de la boucle de rendu, le `StyleEngine` applique le thème au moment du rendu.
 Ainsi, le thème pourrait être changé sur demande de l'utilisateur si besoin est, par exemple, pour gérer un dark ou light mode.
 
 ```java
@@ -566,7 +565,7 @@ Extrait de la méthode `when_searching_by_partial_name_da_should_display_both_da
 try (ToolkitTestRunner test = startTest()) {
     Pilot pilot = test.pilot();
 
-  // L'utilisateur tape "Da", ce qui correspond avec Betty Davis et Harold Davis
+  // L'utilisateur tape "Da", ce qui correspond à Betty Davis et Harold Davis
   typeText(pilot, "Da");
   pilot.press(KeyCode.ENTER);   // puis Entrée
   pilot.pause();
@@ -579,7 +578,7 @@ try (ToolkitTestRunner test = startTest()) {
   pilot.press(KeyCode.ENTER);
   pilot.pause();
   then(appState.currentScreen()).isEqualTo(ScreenId.OWNER_DETAILS);
-  // Vérifie l'état de l'application en checkant directement le contenu de la classe `OwnerDetailsState`
+  // Vérifie l'état de l'application en inspectant directement le contenu de la classe `OwnerDetailsState`
   then(ownerDetailsState.cachedOwner()).isNotNull();
   then(ownerDetailsState.cachedOwner().getLastName()).isEqualTo("Davis");
 }  
@@ -587,9 +586,9 @@ try (ToolkitTestRunner test = startTest()) {
 
 Le traitement des évènements clavier lors d'un appel à `Pilot.press()` est dispatché
 dans une file d'évènements traités en asynchrone par un autre thread.
-Pour pallier un problème d'instabilité d'exécution du test Pilot depuis une Github Actions,
-j'ai remplacé l'appel à la méthode `pilot.pause()` par les méthodes customs `awaitScreen()` et `awaitCondition()`
-qui privilégient du polling régulier à un sleep de 50ms.
+Pour pallier un problème d'instabilité d'exécution du test Pilot depuis un workflow GitHub Actions,
+j'ai remplacé l'appel à la méthode `pilot.pause()` par les méthodes custom `awaitScreen()` et `awaitCondition()`
+qui privilégient un polling régulier plutôt qu'un sleep de 50ms.
 
 ## Jouer avec l'application
 
@@ -623,7 +622,7 @@ Ce portage de Spring Petclinic de la version Spring MVC vers une version TUI dé
 offre les fonctionnalités nécessaires pour développer des applications de gestion. Petclinic sera 
 vraisemblablement la seule application de gestion développée avec TamboUI. Car en pratique,
 cela présente peu d'intérêt.
-Fun, assisté par Github Copilot, cet exercice m'aura permis de replonger dans les années 80, 
+Fun, assisté par GitHub Copilot, cet exercice m'aura permis de replonger dans les années 80, 
 ère pré-Windows où toutes les applications de gestion étaient développées en mode texte.
 
 Finalisé, ce portage répond à la question initiale : **oui, TamboUI tient la route sur une
@@ -637,14 +636,14 @@ saisie sérieuse :
 - et une intégration avec d'autres frameworks comme Spring.
 
 L'intégration avec Spring Boot s'est faite sans effort ni problème particulier. 
-TamboUI est encore jeune (version `0.4.0`) et ses APIs évoluent encore, mais le portage de PetClinic
+TamboUI est encore jeune (version `0.4.0`) et ses APIs évoluent encore, mais le portage de Petclinic
 montre déjà un framework étonnamment complet et agréable à utiliser. La « tambouille » a pris.
 
 
 ## Références
 
 * 📦 **Code source** : [github.com/spring-petclinic/spring-petclinic-terminal](https://github.com/spring-petclinic/spring-petclinic-terminal)
-* 🔗 **Article précédent** : [TamboUI, Java in the terminal](https://javaetmoi.com/2026/05/tamboui-java-in-the-terminal/)
+* 🔗 **Article précédent** : [TamboUI : Java dans le terminal](https://javaetmoi.com/2026/05/tamboui-java-in-the-terminal/)
 * 📚 **Documentation TamboUI** : [tamboui.dev](https://tamboui.dev/)
 
 
