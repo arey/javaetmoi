@@ -79,14 +79,14 @@ Building on this organizational convention, Spring Modulith offers a set of comp
 | **Event publication registry** | Persists each event in the database (`event_publication` table) before the listener runs, which guarantees that events are delivered at least once (_at-least-once delivery_). |
 | **Moments** | Automatically publishes time-based events (`DayHasPassed`, `HourHasPassed`...) to replace `@Scheduled` methods. |
 | **Modular integration tests** | `@ApplicationModuleTest` restricts the loading of the Spring Boot context to the application module under test. The `Scenario` API orchestrates asynchronous tests. |
-| **Documentation** | The `Documenter` API produces C4 PlantUML diagrams and AsciiDoc Application _Module Canvases_ describing the code architecture. |
+| **Documentation** | The `Documenter` API produces C4 PlantUML diagrams and AsciiDoc _Application Module Canvases_ describing the code architecture. |
 | **Actuator** | The `/actuator/modulith` endpoint exposes the graph of application modules at runtime. |
 | **Observability** | The `spring-modulith-observability` artifact automatically instruments exposed beans and generates Micrometer _spans_ for each interaction between modules. |
 
 The [official Spring Modulith documentation](https://docs.spring.io/spring-modulith/reference/index.html) is very comprehensive.
 I encourage you to refer to it. In the following sections, we will see concretely how each feature was integrated into
-[Spring Petclinic](https://github.com/spring-projects/spring-petclinic), in 11 steps. As a reminder, this Spring Boot application created in 2003
-depicts a veterinary clinic with its pet owners, its vets and its appointment booking.
+[Spring Petclinic](https://github.com/spring-projects/spring-petclinic), in 11 steps. As a reminder, this application created in 2003,
+now based on Spring Boot, depicts a veterinary clinic with its pet owners, its vets and its appointment booking.
 
 ### Step 1 - Adding the Maven dependencies
 
@@ -193,7 +193,7 @@ At this stage, four modules were identified:
 | system | `org.springframework.samples.petclinic.system` |
 | model | `org.springframework.samples.petclinic.model` |
 
-![Mapping between Spring Modulith modules and Java packages in Spring Petclinic](word-image-2642-1.png)
+![Tree of the model, owner, system and vet packages of Spring Petclinic in the IDE](word-image-2642-1.png)
 
 This functional modularization of the Spring Petclinic application was carried out in 2016 by Dave Syer in PR
 [#200 Modernize Spring apps structure](https://github.com/spring-projects/spring-petclinic/pull/200).
@@ -237,7 +237,8 @@ Event-based communication is a flagship feature of Spring Modulith. You can use 
 ```xml
 <dependency>
   <groupId>org.springframework.modulith</groupId>
-  <artifactId>spring-modulith-events-api</artifactId> </dependency>
+  <artifactId>spring-modulith-events-api</artifactId>
+</dependency>
 ```
 
 To illustrate this mechanism, I added a new business use case to Spring Petclinic: when a visit is booked,
@@ -247,7 +248,7 @@ the system automatically assigns the least busy vet.
 
 Rather than injecting a bean from the `vet` module into the `owner` module, we replace the direct method call with the publication of an application event.
 When a visit is booked, the [VisitScheduler](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/owner/application/VisitScheduler.java) class
-uses Spring Framework's `ApplicationEventPublisher` class to emit the
+uses Spring Framework's `ApplicationEventPublisher` interface to emit the
 [VisitBooked](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/owner/VisitBooked.java) event.
 
 ```java
@@ -297,6 +298,7 @@ The `owner` module does not know about the `vet` module. Decoupling is guarantee
 
 The vets' duty roster is updated by the [VetRoster](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/main/java/org/springframework/samples/petclinic/vet/internal/VetRoster.java) service.
 The assignment is persisted in a new `visit_assignments` table, which conceptually belongs to the `vet` module.
+Here is its PostgreSQL DDL:
 
 ```sql
 CREATE TABLE IF NOT EXISTS visit_assignments (
@@ -329,7 +331,7 @@ Then, in the `package-info.java` file of each module, we use `@ApplicationModule
 
 ```java
 // owner/package-info.java — no dependency
-@ApplicationModule
+@ApplicationModule(allowedDependencies = {})
 package org.springframework.samples.petclinic.owner;
 
 // vet/package-info.java — depends on the owner module
@@ -337,7 +339,7 @@ package org.springframework.samples.petclinic.owner;
 package org.springframework.samples.petclinic.vet;
 
 // system/package-info.java — no dependency
-@ApplicationModule
+@ApplicationModule(allowedDependencies = {})
 package org.springframework.samples.petclinic.system;
 ```
 
@@ -377,7 +379,8 @@ spring.modulith.events.completion-mode=DELETE
 spring.modulith.events.republish-outstanding-events-on-restart=true
 ```
 
-Spring Modulith intercepts each call to `publishEvent()` and inserts a row into the `event_publication` table within the initial transaction.
+Spring Modulith intercepts each call to `publishEvent()` and inserts one row per transactional listener
+into the `event_publication` table within the initial transaction.
 If the listener runs successfully, the entry is deleted (**`DELETE`** mode). If the listener fails or the application crashes,
 the entry stays in the database and will be replayed when Petclinic restarts.
 This _at-least-once delivery_ guarantee works without any external infrastructure: no need for Kafka, RabbitMQ or any other message broker.
@@ -448,12 +451,12 @@ The test execution logs give an overview of the Spring beans loaded by `@Applica
 ```text
 Bootstrapping @org.springframework.modulith.test.ApplicationModuleTest for Owner in mode STANDALONE (class org.springframework.samples.petclinic.PetClinicApplication)…
 
-\# Owner  
-\> Logical name: owner  
-\> Base package: org.springframework.samples.petclinic.owner  
-\> Excluded packages: none  
-\> Direct module dependencies: none  
-\> Spring beans:  
+# Owner
+> Logical name: owner
+> Base package: org.springframework.samples.petclinic.owner
+> Excluded packages: none
+> Direct module dependencies: none
+> Spring beans:
  o ….application.VisitScheduler  
  o ….domain.OwnerRepository  
  o ….domain.PetTypeRepository  
@@ -467,7 +470,7 @@ The existing test class
 [CrashControllerIntegrationTests](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/main/src/test/java/org/springframework/samples/petclinic/system/internal/CrashControllerIntegrationTests.java),
 which belongs to the system module, was able to benefit from the `@ApplicationModuleTest` annotation.  
 Unlike `@SpringBootTest`, `@ApplicationModuleTest` does not expose a `properties` attribute.
-This limitation was worked around with the `TestPropertySource` annotation from Spring Test.
+This limitation was worked around with the `@TestPropertySource` annotation from Spring Test.
 
 ```java
 // Before
@@ -490,7 +493,7 @@ Detecting the beans of the module probably explains this overhead. To be checked
 ### Step 10 - Generating documentation
 
 Spring Modulith can automatically generate documentation from the module model.
-Just add the **`spring-modulith-docs`** artifact to the `pom.xml`, then extend our
+Since the **`spring-modulith-docs`** artifact is already pulled in by `spring-modulith-starter-test`, just extend our
 [ModularityTests](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/test/java/org/springframework/samples/petclinic/ModularityTests.java) class:
 
 ```java
@@ -520,9 +523,10 @@ and the documentation stays in sync with the code without any extra effort.
 That said, in an enterprise application, I recommend not regenerating the docs systematically on every Maven build,
 but on demand, when you (or your AI agent) need to publish or consult them.
 
-## Step 11 - The Actuator endpoint
+### Step 11 - The Actuator endpoint
 
-This last step consists of exposing the module graph at runtime. Two Maven dependencies are required:
+This last step consists of exposing the module graph at runtime. A single Maven dependency is required
+(it pulls in `spring-modulith-runtime`):
 
 ```xml
 <dependency>
@@ -530,16 +534,11 @@ This last step consists of exposing the module graph at runtime. Two Maven depen
   <artifactId>spring-modulith-actuator</artifactId>
   <scope>runtime</scope>
 </dependency>
-<dependency>
-  <groupId>org.springframework.modulith</groupId>
-  <artifactId>spring-modulith-runtime</artifactId>
-  <scope>runtime</scope>
-</dependency>
 ```
 
 A GET call to the `http://localhost:8080/actuator/modulith` URL returns the complete module graph in JSON format: names, packages and dependencies.
 This endpoint is handy for visualizing the architecture of the deployed application without having to look at the code or the documentation.
-In production, however, remember to disable or secure this actuator.
+Petclinic exposes all the endpoints (`management.endpoints.web.exposure.include=*`). In production, however, remember to disable or secure this actuator.
 
 ```json
 {
@@ -597,7 +596,7 @@ In production, however, remember to disable or secure this actuator.
 ### Conclusion
 
 As you have seen, **integrating Spring Modulith** into **Spring Petclinic** was done **easily** and very **gradually**.
-An enterprise project will not necessarily use all the features presented in this article. Only steps 1 to 5 are mandatory.
+An enterprise project will not necessarily use all the features presented in this article. Only steps 1 to 4 are mandatory.
 Being able to open certain sub-packages to other modules makes it possible to integrate Spring Modulith into legacy applications
 while the code is being refactored. In my experience, **the simplest option is nevertheless to integrate Spring Modulith from the very start,
 when putting in place the software architecture of a new modular monolith**.
