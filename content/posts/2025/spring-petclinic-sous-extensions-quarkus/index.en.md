@@ -85,7 +85,7 @@ For each Spring Boot dependency, the table below lists the equivalent used in th
 |---|---|---|
 | `spring-boot-starter-actuator` | `quarkus-smallrye-health` | [SmallRye Health](https://github.com/smallrye/smallrye-health/) is an implementation of [MicroProfile Health](https://github.com/eclipse/microprofile-health/). |
 | `spring-boot-starter-cache` | `quarkus-spring-cache` | Spring Cache extension for Quarkus<br>Quarkus uses Caffeine by default. |
-| `spring-boot-starter-data-jpa` | `quarkus-spring-data-jpa`<br>`quarkus-narayana-jta` | Spring Data JPA extension for Quarkus<br>Quarkus relies on Hibernate ORM and Panache. The JTA transaction manager has to be added manually. |
+| `spring-boot-starter-data-jpa` | `quarkus-spring-data-jpa`<br>`quarkus-narayana-jta` | Spring Data JPA extension for Quarkus<br>Quarkus relies on Hibernate ORM and Panache. Declaring `quarkus-narayana-jta` (JTA transaction manager) is optional: `quarkus-hibernate-orm` already brings it in. |
 | `spring-boot-starter-web` | `quarkus-spring-web`<br>`quarkus-rest-jackson` | The Spring Web extension for Quarkus requires quarkus-rest-jackson or quarkus-resteasy-jackson. |
 | `spring-boot-starter-validation` | `quarkus-hibernate-validator` | The Spring Boot and Quarkus versions of Petclinic both rely on Hibernate Validator. |
 | `spring-boot-starter-thymeleaf` | `quarkus-rest-qute` | No direct match, because Quarkus uses Qute for templating. |

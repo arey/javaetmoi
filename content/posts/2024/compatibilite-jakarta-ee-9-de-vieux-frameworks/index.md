@@ -38,6 +38,8 @@ title: Compatibilité Jakarta EE 9 de vieux frameworks
 url: /2024/08/compatibilite-jakarta-ee-9-de-vieux-frameworks/
 
 ---
+_Article publié en août 2024 et mis à jour en décembre 2026._
+
 ## De Java EE à Jakarta EE
 
 En **2017**, **Oracle** a fait **don de la spécification Java EE** (précédemment connue sous le nom de J2EE) à la fondation **Eclipse**.

@@ -14,7 +14,7 @@ post_id: "2599"
 summary: |-
  La gestion de la **nullabilité** en Java a longtemps été source de bugs et de fragmentation.
  Contrairement à Kotlin par exemple, Java ne possède pas encore nativement de moyen d’exprimer la nullité d’un type.
- Qui n’aura donc jamais ragé contre une `NullPointerException` survenue en production ? En juin 2024, avec l’arrivée de la spécification [**JSpecify**](https://jspecify.dev/), soutenue par des acteurs majeurs comme Google, Microsoft, JetBrains, Oracle, Sonar ou bien encore Broadcom (Spring), 
+ Qui n’aura donc jamais ragé contre une `NullPointerException` survenue en production ? En juillet 2024, avec l’arrivée de la spécification [**JSpecify**](https://jspecify.dev/), soutenue par des acteurs majeurs comme Google, Microsoft, JetBrains, Oracle, Sonar ou bien encore Broadcom (Spring), 
  l’écosystème Java dispose enfin d’une **bibliothèque unifiée d’annotations de nullité**.
  Pour bénéficier d’une détection efficace des NullPointerException dès la compilation, il est nécessaire de coupler JSpecify à des outils d’analyse statique comme [**NullAway**](https://github.com/uber/NullAway) (Uber) et [**ErrorProne**](https://errorprone.info/) (Google).
  
@@ -32,7 +32,7 @@ url: /2025/07/jspecify-nullaway-errorprone-la-configuration-maven-ultime-pour-di
 ---
   
 La gestion de la **nullabilité** en Java a longtemps été source de bugs et de fragmentation. Contrairement à Kotlin par exemple, Java ne possède pas encore nativement de moyen d’exprimer la nullité d’un type.
-Qui n’aura donc jamais ragé contre une `NullPointerException` survenue en production ? En juin 2024, avec l’arrivée de la spécification [**JSpecify**](https://jspecify.dev/), soutenue par des acteurs majeurs comme Google, Microsoft, JetBrains, Oracle, Sonar ou bien encore Broadcom (Spring), l’écosystème Java dispose enfin d’une **bibliothèque unifiée d’annotations de nullité**. Pour bénéficier d’une détection efficace des NullPointerException dès la compilation, il est nécessaire de coupler JSpecify à des outils d’analyse statique comme [**NullAway**](https://github.com/uber/NullAway) (Uber) et [**ErrorProne**](https://errorprone.info/) (Google).   
+Qui n’aura donc jamais ragé contre une `NullPointerException` survenue en production ? En juillet 2024, avec l’arrivée de la spécification [**JSpecify**](https://jspecify.dev/), soutenue par des acteurs majeurs comme Google, Microsoft, JetBrains, Oracle, Sonar ou bien encore Broadcom (Spring), l’écosystème Java dispose enfin d’une **bibliothèque unifiée d’annotations de nullité**. Pour bénéficier d’une détection efficace des NullPointerException dès la compilation, il est nécessaire de coupler JSpecify à des outils d’analyse statique comme [**NullAway**](https://github.com/uber/NullAway) (Uber) et [**ErrorProne**](https://errorprone.info/) (Google).   
 Ce court article explique comment mettre en place sur un projet d’entreprise la **configuration Maven** correspondante qui fera casser votre build et votre CI lorsque vous essayerez de passer une variable `null` en paramètre d’une méthode qui ne l’accepte pas.
 
 ![Capture d'écran du site officiel JSpecify](Screenshot-site-JSpecify.png)
@@ -81,6 +81,7 @@ Pour faire échouer le build Maven dans le cas où un développeur ne respectera
        -Xep:NullAway:ERROR
        -XepExcludedPaths:.*/src/test/java/.*
        -XepDisableWarningsInGeneratedCode
+       -XepOpt:NullAway:TreatGeneratedAsUnannotated=true
      </arg>
    </compilerArgs>
    <annotationProcessorPaths>
@@ -101,7 +102,7 @@ Pour faire échouer le build Maven dans le cas où un développeur ne respectera
 
 **Explications clés :**
 
-- L'option `-Xep:NullAway:ERROR` fait échouer le build Maven lorsqu’une éventuelle NullPointerException est détectée. Par défaut, de simples WARNING sont générés dans la console et risquent donc de passer inaperçus.  
+- L'option `-Xep:NullAway:ERROR` fait échouer le build Maven lorsqu’une éventuelle NullPointerException est détectée. Sans elle, l’option `-XepDisableAllChecks` désactiverait aussi NullAway, sans le moindre message. Avec `-Xep:NullAway:WARN`, de simples WARNING seraient générés dans la console et risqueraient de passer inaperçus.  
 
 - L’option `-Xplugin:ErrorProne` active le plugin ErrorProne.  
 
@@ -110,6 +111,8 @@ Pour faire échouer le build Maven dans le cas où un développeur ne respectera
 - L’option `-XepOpt:NullAway:AnnotatedPackages=com.javaetmoi.myapp` active NullAway sur le package Java racine de l’application métier. A noter que cette option peut être remplacée par `-XepOpt:NullAway:OnlyNullMarked` afin de ne scanner que les packages annotés avec `@NullMarked`.  
 
 - A contrario, l’option `-XepOpt:NullAway:UnannotatedSubPackages=com.javaetmoi.myapp.controller.api,com.javaetmoi.myapp.controller.dto` désactive NullAway sur une liste de sous-packages. Cela permet d’exclure le code généré par des plugins comme cxf-codegen-plugin ou MapStruct qui ne supportent pas encore JSpecify.  
+
+- L’option `-XepOpt:NullAway:TreatGeneratedAsUnannotated=true` exclut de l’analyse les classes annotées avec `@Generated`. L’option `-XepDisableWarningsInGeneratedCode` ne suffit pas ici : elle ne masque que les warnings, pas les erreurs.  
 
 - Dans le cadre de l’utilisation de JSpecify dans un projet legacy, il peut être intéressant d’exclure de l’analyse les classes de tests avec l'option `-XepExcludedPaths:.*/src/test/java/.*`  
 
