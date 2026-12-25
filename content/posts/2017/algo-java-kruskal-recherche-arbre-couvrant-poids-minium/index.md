@@ -16,7 +16,7 @@ parent_post_id: null
 post_id: "1759"
 post_views_count: "12755"
 summary: |-
-  Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Algorithme_de_la_th%C3%A9orie_des_graphes "Catégorie:Algorithme de la théorie des graphes"), l' [algorithme de Kruskal](https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal) permet de rechercher un arbre recouvrant de poids minimum.
+  Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Algorithme_de_la_th%C3%A9orie_des_graphes "Catégorie:Algorithme de la théorie des graphes"), l'[algorithme de Kruskal](https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal) permet de rechercher un arbre recouvrant de poids minimum.
 
   Une application pratique de l'algorithme de Kruskal consiste à relier tous les ordinateurs d'un même réseau local avec une longueur optimale de fibre optique.
 

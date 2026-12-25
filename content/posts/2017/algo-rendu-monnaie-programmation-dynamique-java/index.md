@@ -36,7 +36,7 @@ Par exemple, dans le système monétaire de l’Euro, la manière la plus optima
 
 Dans le cas d’un système monétaire non canonique, utiliser un [algorithme glouton](https://fr.wikipedia.org/wiki/Algorithme_glouton) ne donnera pas nécessairement un résultat optimal. Il est nécessaire de passer par la méthode algorithmique dite de [programmation dynamique](https://fr.wikipedia.org/wiki/Programmation_dynamique).
 
-Voici l'**implémentation Java récursive** par **programmation dynamique** de **rendu de monnaie**:
+Voici l'**implémentation Java récursive** par **programmation dynamique** de **rendu de monnaie** :
 
 ```java
 package com.javaetmoi.algo;
@@ -200,7 +200,7 @@ public class AlgoRenduMonnaie {
 }
 ```
 
-Le test unitaire JUnit associé valide différents cas de tests et documente son utilisation :
+Le test unitaire JUnit associé valide différents cas de test et documente son utilisation :
 
 ```java
 package com.javaetmoi.algo;
@@ -273,7 +273,7 @@ public class MonnaieTest {
 Plus le système monétaire est dense et plus le montant à rendre est élevé, plus il y a de chance que la récursivité provoque des débordements de pile d’appel (je vous invite à tester le test annoté avec `@Ignore`).
 Passer par une implémentation itérative permettrait de résoudre ce problème.
 
-Pour complexifier le problème, on pourrait tenir compte du nombre de pièces disponibles dans la caisse et adapter le rendu de monnaie en conséquences. La mise en cache des résultats intermédiaires ne serait alors plus possible.
+Pour complexifier le problème, on pourrait tenir compte du nombre de pièces disponibles dans la caisse et adapter le rendu de monnaie en conséquence. La mise en cache des résultats intermédiaires ne serait alors plus possible.
 
 Références :
 
