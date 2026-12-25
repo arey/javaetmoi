@@ -37,7 +37,7 @@ summary: |-
   The [full diff](https://github.com/spring-petclinic/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0)
   between the Spring Boot and Quarkus versions of Petclinic can be viewed on GitHub.
 
-  ![Comparison of the changes between Spring Boot and Quarkus for Spring Petclinic on GitHub](/2025/04/spring-petclinic-sous-extensions-quarkus/word-image-2443-1.png)
+  ![List of owners in the Quarkus version of Spring Petclinic](/2025/04/spring-petclinic-sous-extensions-quarkus/word-image-2443-1.png)
 tags:
   - quarkus
   - spring-boot
@@ -71,7 +71,7 @@ If you would like to contribute and set things straight,
 [issues](https://github.com/spring-petclinic/quarkus-spring-petclinic/issues)
 and [Pull Requests](https://github.com/spring-petclinic/quarkus-spring-petclinic/pulls) are welcome.
 
-![Comparison of the changes between Spring Boot and Quarkus for Spring Petclinic on GitHub](word-image-2443-1.png)
+![List of owners in the Quarkus version of Spring Petclinic](word-image-2443-1.png)
 
 The [full diff](https://github.com/spring-petclinic/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0)
 between the Spring Boot and Quarkus versions of Petclinic can be viewed on GitHub.
@@ -84,23 +84,23 @@ For each Spring Boot dependency, the table below lists the equivalent used in th
 | **Spring Boot dependencies** | **Matching Quarkus dependencies** | **Comment** |
 |---|---|---|
 | `spring-boot-starter-actuator` | `quarkus-smallrye-health` | [SmallRye Health](https://github.com/smallrye/smallrye-health/) is an implementation of [MicroProfile Health](https://github.com/eclipse/microprofile-health/). |
-| `spring-boot-starter-cache` | `cache-api`<br>`caffeine`<br>`quarkus-spring-cache` | Spring Cache extension for Quarkus<br>Quarkus uses Caffeine by default. |
+| `spring-boot-starter-cache` | `quarkus-spring-cache` | Spring Cache extension for Quarkus<br>Quarkus uses Caffeine by default. |
 | `spring-boot-starter-data-jpa` | `quarkus-spring-data-jpa`<br>`quarkus-narayana-jta` | Spring Data JPA extension for Quarkus<br>Quarkus relies on Hibernate ORM and Panache. The JTA transaction manager has to be added manually. |
 | `spring-boot-starter-web` | `quarkus-spring-web`<br>`quarkus-rest-jackson` | The Spring Web extension for Quarkus requires quarkus-rest-jackson or quarkus-resteasy-jackson. |
 | `spring-boot-starter-validation` | `quarkus-hibernate-validator` | The Spring Boot and Quarkus versions of Petclinic both rely on Hibernate Validator. |
-| `spring-boot-starter-thymeleaf` | `quarkus-qute` | No direct match, because Quarkus uses Qute for templating. |
+| `spring-boot-starter-thymeleaf` | `quarkus-rest-qute` | No direct match, because Quarkus uses Qute for templating. |
 | `spring-boot-starter-test` | `quarkus-junit5`<br>`quarkus-junit5-mockito`<br>`quarkus-test-h2`<br>`rest-assured` | Rest Assured replaces MockMvc for testing REST controllers. |
 | `h2` | `quarkus-jdbc-h2` | |
 | `mysql-connector-j` | `quarkus-jdbc-mysql` | In addition to the JDBC drivers, pulls in the Agroal connection pool, which replaces HikariCP. |
 | `postgresql` | `quarkus-jdbc-postgresql` | |
 | `webjars-locator-lite` | `quarkus-web-dependency-locator` | Useful for webjars. |
 | `spring-boot-devtools` | | No direct match. Quarkus includes dev mode by default. |
-| `spring-boot-docker-compose` | | Used by the integration tests based on Testcontainers.<br>No equivalent on the Quarkus side, which natively knows how to start Docker containers when no configuration is specified. |
+| `spring-boot-docker-compose` | | Used by the `PostgresIntegrationTests` integration test.<br>No equivalent on the Quarkus side, which natively knows how to start Docker containers when no configuration is specified. |
 | `(spring-core and spring-beans)` | `quarkus-spring-di` | Support for Spring dependency injection annotations, but pulling in ArC, a lightweight CDI implementation specific to Quarkus. |
 | | `quarkus-container-image-docker` | Creation of multi-platform Docker images. |
 
 The dependencies on the 2 **webjars**, **bootstrap** and **font-awesome**, remained unchanged.  
-The migration followed a top-down approach: start from the persistence layer and work up to the presentation layer.
+The migration followed a bottom-up approach: start from the persistence layer and work up to the presentation layer.
 
 ## Adapting the Spring Data JPA layer
 
@@ -131,7 +131,7 @@ The error messages are not explicit. So, to debug and find the cause, I had to t
 ```
 
 The workaround was simply to split the
-[OwnerRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blame/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java)
+[OwnerRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java)
 interface in two. The
 [PetTypeRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java)
 interface was added and is responsible for accessing PetType entities. This gives us better decoupling.
@@ -150,8 +150,10 @@ Quarkus throws the following exception:
 Caused by: io.quarkus.spring.data.deployment.UnableToParseMethodException: Method 'findAll' of repository 'org.springframework.samples.petclinic.vet.VetRepository' cannot be parsed as there is no proper 'By' clause in the name.
 ```
 
-The [**MethodNameParser**](https://github.com/quarkusio/quarkus/blob/main/extensions/spring-data-jpa/deployment/src/main/java/io/quarkus/spring/data/deployment/MethodNameParser.java)
-class **does not support** the **Collection** return type. The fix was trivial: change it to **List**.
+Quarkus only generates the **findAll()** method if its return type is **List** or **Iterable**.
+With **Collection**, it is handled as a query derived from its name by the
+[**MethodNameParser**](https://github.com/quarkusio/quarkus/blob/main/extensions/spring-data-jpa/deployment/src/main/java/io/quarkus/spring/data/deployment/MethodNameParser.java)
+class, which expects a `By` clause. The fix was trivial: change the return type to **List**.
 
 One last minor change to the persistence layer: the unchecked exception **DataAccessException** is not supported by Quarkus.
 It was therefore removed from the method signatures of the Repository interfaces.
@@ -202,17 +204,17 @@ If you have an idea, you can contribute to [issue #8](https://github.com/spring-
 
 While waiting for a solution, I modified the SQL script to specify the column names in the INSERT statement, which is good practice anyway:
 
-![Difference in column order between the DDL generated by Hibernate and the schema.sql script](word-image-2443-2.png)
+![Adding the column names to the INSERT statements of the data.sql script](word-image-2443-2.png)
 
 ## Porting the AssertJ tests to Hamcrest
 
 For unit tests, Quarkus recommends **JUnit 5**, which Spring Petclinic already uses. JUnit assertions are limited.
-Where Spring Petclinic uses the [AssertJ](https://assertj.github.io/doc/) library,
+Where Spring Petclinic uses the [AssertJ](https://docs.assertj.dev/) library,
 Quarkus recommends [**Hamcrest**](https://hamcrest.org/JavaHamcrest/).
 According to [issue #38689](https://github.com/quarkusio/quarkus/issues/38689) "Include AssertJ with Quarkus releases",
 AssertJ support in Quarkus does not seem to be planned.
 
-Migrating AssertJ assertions to Hamcrest matchers can be made easier by the OpenRewrite recipe
+Migrating Hamcrest matchers to AssertJ assertions can be made easier by the OpenRewrite recipe
 [MigrateHamcrestToAssertJ](https://docs.openrewrite.org/recipes/java/testing/hamcrest/migratehamcresttoassertj).
 The reverse is not true. This is where GitHub Copilot or Codeium makes the job easier.
 You migrate a first test, and the AI helps you with the rest.
@@ -254,7 +256,7 @@ void shouldFindSingleOwnerWithPet() {
 ## Switching to the @TestTransaction annotation
 
 In the test classes that call Repositories, the `org.springframework.transaction.annotation.Transactional` annotation
-from the `spring-tx` module was replaced by `io.quarkus.test.TestTransaction` from the `quarkus-test-commons` module.
+from the `spring-tx` module was replaced by `io.quarkus.test.TestTransaction` from the `quarkus-test-common` module.
 These annotations roll back the transaction at the end of a test method, leaving the database unchanged for the next test.
 
 Example with the `shouldInsertOwner()` method from the
@@ -299,7 +301,7 @@ The `@QuarkusTestResource` annotation references the `H2DatabaseTestResource` cl
 (provided by the `io.quarkus:quarkus-test-h2` artifact), which is in charge of starting / stopping an H2 server.
 
 By default, the Spring Petclinic application starts an H2 database, the same one used for the tests.
-The `quarkus.hibernate-orm.sql-load-script` property in the
+The `quarkus.datasource.db-kind` property in the
 [application.properties](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties)
 file was set to **h2**:
 
@@ -325,7 +327,7 @@ The keys are used in some Thymeleaf templates (e.g. welcome) and for error messa
 This resource bundle could be reused in the Quarkus version.
 
 Qute offers a [**type-safe resource bundle mechanism**](https://quarkus.io/guides/qute-reference#type-safe-message-bundles)
-based on the `@ResourceBundle` annotation. The
+based on the `@MessageBundle` annotation. The
 [AppMessages](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/AppMessages.java)
 class was added to Petclinic. Here is an excerpt with 3 keys:
 
@@ -346,7 +348,7 @@ public interface AppMessages {
 	String typeMismatch_birthDate();
 ```
 
-Property key names do not seem to accept the **dot character** (e.g. `@Message(value = "typeMismatch.birthDate"`).
+Property key names do not seem to accept the **dot character** (e.g. `@Message(key = "typeMismatch.birthDate")`).
 Some keys therefore had to be renamed (e.g. `typeMismatch.birthDate` to `typeMismatch_birthDate`).
 
 At runtime, the Quarkus resource bundle can be used in a Qute template through the message bundle's namespace. Example:
@@ -378,12 +380,13 @@ if (ownersResults.isEmpty()) {
 }
 ```
 
-Quarkus may well offer a similar mechanism natively.
+For template rendering, Quarkus natively offers a similar mechanism: with the `quarkus-rest-qute` extension,
+the locale is derived from the `Accept-Language` header.
 [Quarkus Renarde](https://docs.quarkiverse.io/quarkus-renarde/dev/advanced.html#localisation), for its part,
 uses the `Accept-Language` header and a cookie.
 
 Incidentally, the previous example shows the **Spring annotations @GetMapping** and `@RequestParam` in use.
-The Spring `@RequestHeader` annotation is not supported by Quarkus and had to be replaced by the JAX-RS `@HeaderParam` annotation.
+The Spring `@RequestHeader` annotation, also supported by Quarkus, was replaced by the JAX-RS `@HeaderParam` annotation.
 
 Debugging the `MessageBundleProcessor::parseKeyToTemplateFromLocalizedFile` method required temporarily adding
 the `io.quarkus:quarkus-qute-deployment` dependency to the classpath.
@@ -437,7 +440,7 @@ Equivalent Qute template of the welcome page:
 ```
 
 To be registered automatically by Quarkus, the [**user-defined tags**](https://quarkus.io/guides/qute-reference#user_tags)
-`input` and `select` were moved to the `src/main/resources/templates/tags` directory.
+`inputField` and `selectField` were moved to the `src/main/resources/templates/tags` directory.
 The following two tag examples let you compare the Thymeleaf and Qute syntaxes.
 
 Example of the Thymeleaf tag inputField.html:
@@ -475,7 +478,7 @@ Example of the Thymeleaf tag inputField.html:
 
 Equivalent example of the Qute tag `inputField.html`:
 
-```javascript
+```html
  {#let invalid=result.hasErrors(name)}
       <div class="form-group {#if invalid} has-error {/if}">
         <label for="{name}" class="col-sm-2 control-label">{it}
@@ -520,9 +523,9 @@ The return type is no longer a String matching the MVC view to display, but a **
 
 To bind the Owner class, a change had to be made to the
 [Owner](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java)
-class and its parent classes
-[Person](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/Person.java)
-and [NamedEntity](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java):
+class and its parent class
+[Person](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/Person.java),
+as well as to [NamedEntity](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java), the parent class of `Pet`:
 **add the JAX-RS @FormParam annotation** to the bound attributes such as address. Excerpt from the
 [Owner](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java)
 class:
@@ -546,7 +549,7 @@ Without this change, here is the error message you get when creating a new pet o
 This explicit targeting of the fields bound from an HTML form could be justified as a security measure.
 
 One last word on model binding: the `org.springframework.ui.Model` interface is kept in `quarkus-spring-context-api`,
-but [does not seem to be used by Quarkus](https://github.com/search?q=org%3Aquarkusio%20ModelMap&type=code).
+but [does not seem to be used by Quarkus](https://github.com/search?q=org%3Aquarkusio+%22org.springframework.ui.Model%22&type=code).
 
 ## Data validation
 
@@ -605,7 +608,8 @@ Note the call to the `OwnerTemplates::ownerDetails()` method, whose workings we 
 
 Also note a difference in behavior between the Spring Boot and Quarkus versions of Petclinic: when a form is submitted (POST),
 the Spring version uses an **HTTP redirect** to send the user to the display URL (GET).
-Quarkus and Qute do not support this natively. To be functionally equivalent, I would have had to use
+The Quarkus version directly returns the display page, although [Quarkus REST supports redirecting after a POST](https://quarkus.io/guides/rest#redirect-support).
+To be functionally equivalent, one solution would have been to use
 [Quarkus Renarde, which supports redirects](https://docs.quarkiverse.io/quarkus-renarde/1.x/index.html#_redirects_after_post)
 and the [flash scope](https://docs.quarkiverse.io/quarkus-renarde/1.x/index.html#_flash_scope).
 
@@ -853,7 +857,7 @@ public TemplateInstance showVetList(@RequestParam(defaultValue = "1") int page) 
 
 ## Spring Boot properties
 
-Declared for the duration of the migration and then removed once it was finished, the
+Declared for the migration and still present in version 3.21.0, the
 [Quarkus extension for Spring Boot properties](https://quarkus.io/extensions/io.quarkus/quarkus-spring-boot-properties/)
 helped identify the Quarkus keys to convert in the
 [application.properties](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties) file.
@@ -871,8 +875,10 @@ quarkus.http.static-resources.max-age=12h
 In addition to unit tests, Spring Petclinic uses [**Testcontainers**](https://testcontainers.com/)
 for its integration tests with the MySQL and PostgreSQL databases.
 This is the case, for example, of the `@SpringBootTest` test
-[PostgresIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java),
-which starts a PostgreSQL database configured in the
+[MySqlIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/MySqlIntegrationTests.java), which starts a MySQL container.
+As for the
+[PostgresIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java)
+test, it starts a PostgreSQL database configured in the
 [docker-compose.yml](https://github.com/spring-projects/spring-petclinic/blob/main/docker-compose.yml) file,
 using the `spring-boot-docker-compose` dependency for this purpose.
 
