@@ -425,7 +425,7 @@ record OwnersResponse(List<Owner> owners) {
 
 Internally, the `AssistantTool` class uses the application's own Spring Data JPA repository,
 [OwnerRepository](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java).  
-Set on the `@Tool` annotation, **the description helps the LLM understand when to call the function**.  
+Set in the `@Tool` annotation, **the description helps the LLM understand when to call the function**.  
 The `getAllOwners()` function takes no parameters. It returns the `OwnersResponse` record, which contains a list of `Owner`.
 The Owner class is an existing JPA entity, used by the UI. This example therefore demonstrates LangChain4j's ability to reuse existing code.  
 Once the function has been called, LangChain4j converts the `OwnersResponse` record to JSON so that the LLM can process it.
@@ -787,8 +787,8 @@ The data structure was communicated to the LLM beforehand, in the description of
 **The LLM structured the function call parameters as JSON**. LangChain4j's
 [DefaultToolExecutor](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/tool/DefaultToolExecutor.java)
 class takes care of unmarshalling the JSON data.
-Note that the inherited fields `name` and `id` are not part of the schema sent to the LLM, which nevertheless set them in the call above.
 Internally, it relies on a JSON library (eventually, Jackson is due to replace Google GSON).
+Note that the inherited fields `name` and `id` are not part of the schema sent to the LLM, which nevertheless set them in the call above.
 
 The results of the three function calls are sent back to OpenAI in a third and final request.
 OpenAI concludes that the addition went well and summarizes the saved information.
@@ -807,7 +807,7 @@ This improves the user experience: users do not have to wait for an unknown amou
 LangChain4j natively supports this [**response streaming** feature](https://docs.langchain4j.dev/tutorials/ai-services#streaming).
 It can stream token by token, using the
 [TokenStream](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/TokenStream.java)
-interface as the response type.
+interface as the return type.
 The client can subscribe to the stream of tokens returned by the LLM and thus be notified when a new token is available.
 Let's change the signature of our method:
 
@@ -1088,7 +1088,7 @@ goes through the [RetrievalAugmentor](https://docs.langchain4j.dev/tutorials/rag
 and [its default implementation](https://docs.langchain4j.dev/tutorials/rag/#default-retrieval-augmentor) provided by LangChain4j.
 This interface is responsible for augmenting the `ChatMessage` with relevant content retrieved from one or more data sources,
 such as our in-memory vector store.
-For an overview of the components handled by the `RetrievalAugmentor`, I invite you to look at the
+For an overview of the components handled by the `RetrievalAugmentor`, have a look at the
 [diagram in the Advanced RAG section](https://docs.langchain4j.dev/tutorials/rag/#advanced-rag) of the LangChain4j documentation.
 It shows the use of a [ContentRetriever](https://docs.langchain4j.dev/tutorials/rag/#content-retriever)
 to query a vector store, a full-text search engine, a SQL database or even a web search engine.
@@ -1104,7 +1104,7 @@ EmbeddingStoreContentRetriever contentRetriever(InMemoryEmbeddingStore<TextSegme
 }
 ```
 
-After restarting the Petclinic application and asking the chatbot a question, we can see that LangChain4j completes the user's prompt
+After restarting the Petclinic application and asking the chatbot a question, we can see that LangChain4j extends the user's prompt
 by appending to the question the list of veterinarians from the vector store that are semantically close to it:
 
 ```text
@@ -1135,7 +1135,7 @@ LangChain4j provides the `DefaultQueryRouter` and `LanguageModelQueryRouter` imp
 [QueryRouter](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/rag/query/router/QueryRouter.java)
 interface, but developers can also write their own, as we do here.
 To determine whether a user's question is about veterinarians, we could have simply searched for the string "vet".
-On the one hand, this would not have supported multiple languages and, on the other hand,
+First, this would not have supported multiple languages; second,
 we would have queried the vector store if the user had asked us an off-topic question about, say, veterans.
 **Who better than an LLM to determine the semantics of the question?**  
 The
@@ -1194,7 +1194,7 @@ RetrievalAugmentor retrievalAugmentor(ChatLanguageModel chatLanguageModel, Conte
 
 
 Since Petclinic now uses both the `ChatLanguageModel` and the `StreamingChatLanguageModel`,
-the `application.properties` configuration file must be completed:
+the `application.properties` configuration file must be extended:
 
 ```properties
 langchain4j.open-ai.streaming-chat-model.api-key=${OPENAI_API_KEY}
@@ -1247,7 +1247,7 @@ Thanks also to Antonio Goncalves, Julien Dubois, Guillaume Laforge and Valentin 
 [Azure OpenAI](https://moaw.dev/workshop/?src=gh:Azure-Samples/azure-openai-rag-workshop-java/docs/workshop-java-quarkus.md)
 and [Gemini](https://devfest2024.gdgnantes.com/sessions/hands_on_gemini_with_java_and_langchain4j_on_vertex_ai/).
 
-If you would like to contribute to [Spring Petclinic LangChain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j) in turn,
+If you, too, would like to contribute to [Spring Petclinic LangChain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j),
 some [issues](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues) are waiting for you.
 In particular, [issue #10](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues/10) aims to integrate LLMs other than OpenAI and Azure OpenAI.
 Potential candidates include Google Vertex AI Gemini, Ollama and Mistral AI. Any takers?

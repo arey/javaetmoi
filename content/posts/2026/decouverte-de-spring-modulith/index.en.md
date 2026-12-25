@@ -16,7 +16,7 @@ summary: |-
   For that, I needed a simple and universal application. You are getting to know me by now:
   I naturally settled on the canonical version of **Spring Petclinic**.
 
-  I got caught up in the game and gradually enriched the application to illustrate several key features of Spring Modulith.
+  Once I got into it, I gradually enriched the application to illustrate several key features of Spring Modulith.
   I then made this fork available to the Spring Petclinic community.
   Its full source code is on GitHub: [spring-petclinic-modulith](https://github.com/spring-petclinic/spring-petclinic-modulith).
 
@@ -41,7 +41,7 @@ To share this experience with my colleagues, I prepared a live demo showing how 
 For that, I needed a simple and universal application. You are getting to know me by now:
 I naturally settled on the canonical version of **Spring Petclinic**.
 
-I got caught up in the game and gradually enriched the application to illustrate several key features of Spring Modulith.
+Once I got into it, I gradually enriched the application to illustrate several key features of Spring Modulith.
 I then made this fork available to the Spring Petclinic community.
 Its full source code is on GitHub: [spring-petclinic-modulith](https://github.com/spring-petclinic/spring-petclinic-modulith).
 
@@ -59,7 +59,7 @@ A well-structured monolith, the kind that [Oliver Drotbohm](https://github.com/o
 and that others refer to as a **modular monolith**, is often the best compromise between operational simplicity and day-to-day maintainability.
 The Spring Modulith project provides the tooling for this approach.
 
-After several years in the making, Spring Modulith went GA in **August 2023**. This relatively young project brings a structuring framework
+After several years in the making, Spring Modulith went GA in **August 2023**. This relatively young project brings structure
 to monolithic Spring Boot applications by introducing the notion of **application modules**.
 Architecture verification at build time, automatically generated documentation, event-based communication between modules, targeted integration tests...
 all without necessarily requiring any external infrastructure.
@@ -84,7 +84,7 @@ Building on this organizational convention, Spring Modulith offers a set of comp
 | **Observability** | The `spring-modulith-observability` artifact automatically instruments exposed beans and generates Micrometer _spans_ for each interaction between modules. |
 
 The [official Spring Modulith documentation](https://docs.spring.io/spring-modulith/reference/index.html) is very comprehensive.
-I encourage you to refer to it. In the following sections, we will see concretely how each feature was integrated into
+I encourage you to refer to it. In the following sections, we will see in practice how each feature was integrated into
 [Spring Petclinic](https://github.com/spring-projects/spring-petclinic), in 11 steps. As a reminder, this application created in 2003,
 now based on Spring Boot, depicts a veterinary clinic with its pet owners, its vets and its appointment booking.
 
@@ -493,7 +493,7 @@ Detecting the beans of the module probably explains this overhead. To be checked
 ### Step 10 - Generating documentation
 
 Spring Modulith can automatically generate documentation from the module model.
-Since the **`spring-modulith-docs`** artifact is already pulled in by `spring-modulith-starter-test`, just extend our
+Since the **`spring-modulith-docs`** artifact is already pulled in by `spring-modulith-starter-test`, we just need to add a method to our
 [ModularityTests](https://github.com/spring-petclinic/spring-petclinic-modulith/blob/4.0.0/src/test/java/org/springframework/samples/petclinic/ModularityTests.java) class:
 
 ```java

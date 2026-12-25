@@ -26,14 +26,14 @@ post_views_count: "8220"
 summary: |-
   Cet article explique comment intégrer un **chatbot** utilisant l'**IA générative** dans une **application de gestion** codée en **Java**.
 
-  Nous nous appuierons sur le framework Open Source [**LangChain4j**](https://docs.langchain4j.dev/), une adaptation Java de la célèbre librairie python LangChain,
+  Nous nous appuierons sur le framework Open Source [**LangChain4j**](https://docs.langchain4j.dev/), une adaptation Java de la célèbre librairie Python LangChain,
   visant à simplifier l'intégration de grands modèles de langage (**LLM**). LangChain4j permet de créer des **agents conversationnels**, des **assistants virtuels** (comme notre chatbot), 
   ou des applications capables d'effectuer des **analyses de texte** et de répondre en fonction de données contextuelles, le tout sans devoir écrire de code complexe et avec un **haut niveau d’abstraction**.
   Il facilite notamment l'utilisation des API des Large Language Models comme [OpenAI](https://docs.langchain4j.dev/integrations/language-models/open-ai) et [Hugging Face](https://docs.langchain4j.dev/integrations/language-models/hugging-face), 
   et propose différents connecteurs pour des bases de données vectorielles, incluant [Elasticsearch](https://docs.langchain4j.dev/integrations/embedding-stores/elasticsearch) et [Qdrant](https://docs.langchain4j.dev/integrations/embedding-stores/qdrant).
   Pour accélérer son intégration, LangChain4j propose des extensions pour **Quarkus** et des starters pour **Spring Boot**.
 
-  Pour illustrer cet article, nous utiliserons l’illustre application démo **Spring Petclinic** et son récent fork dédié à LangChain4j : [**spring-petclinic-langchain4j**](https://github.com/spring-petclinic/spring-petclinic-langchain4j)<br>Propulsé par Spring Boot, Spring Petclinic s’appuie sur **Spring Data JPA** pour l’accès aux données et **Thymeleaf** pour la couche présentation HTML / CSS / JavaScript.<br>En septembre 2024, Oded Shopen, contributeur en 2020 du fork [Spring Petclinic Cloud](https://github.com/spring-petclinic/spring-petclinic-cloud/), [a proposé une intégration de Spring AI dans Spring Petclinic](https://spring.io/blog/2024/09/26/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part-i). De son travail, est né le projet [spring-petclinic-ai](https://github.com/spring-petclinic/spring-petclinic-ai). Le repository [spring-petclinic-langchain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j) est un **portage** du framework **[Spring AI](https://spring.io/projects/spring-ai/)** vers **LangChain4j**. Y a été ajoutée notamment une fonctionnalité de **streaming**.<br>Extraits du sample, les exemples de code s’appuient sur les versions 3.3 de Spring Boot et **0.35.0 de LangChain4j**.
+  Pour illustrer cet article, nous utiliserons l’illustre application démo **Spring Petclinic** et son récent fork dédié à LangChain4j : [**spring-petclinic-langchain4j**](https://github.com/spring-petclinic/spring-petclinic-langchain4j)<br>Propulsé par Spring Boot, Spring Petclinic s’appuie sur **Spring Data JPA** pour l’accès aux données et **Thymeleaf** pour la couche présentation HTML / CSS / JavaScript.<br>En septembre 2024, Oded Shopen, contributeur en 2020 du fork [Spring Petclinic Cloud](https://github.com/spring-petclinic/spring-petclinic-cloud/), [a proposé une intégration de Spring AI dans Spring Petclinic](https://spring.io/blog/2024/09/26/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part-i). De son travail est né le projet [spring-petclinic-ai](https://github.com/spring-petclinic/spring-petclinic-ai). Le repository [spring-petclinic-langchain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j) est un **portage** du framework **[Spring AI](https://spring.io/projects/spring-ai/)** vers **LangChain4j**. Y a été ajoutée notamment une fonctionnalité de **streaming**.<br>Extraits du sample, les exemples de code s’appuient sur les versions 3.3 de Spring Boot et **0.35.0 de LangChain4j**.
   
   ![Chatbot LangChain4j répondant à une question vétérinaire dans Spring Petclinic](/2024/11/integrer-un-chatbot-dans-une-webapp-java-avec-langchain4j/langchain4j-question-llm.png)
 tags:
@@ -49,11 +49,11 @@ url: /2024/11/integrer-un-chatbot-dans-une-webapp-java-avec-langchain4j/
 
 Cet article explique comment intégrer un **chatbot** utilisant l'**IA générative** dans une **application de gestion** codée en **Java**.
 
-Nous nous appuierons sur le framework Open Source [**LangChain4j**](https://docs.langchain4j.dev/), une adaptation Java de la célèbre librairie python LangChain, visant à simplifier l'intégration de grands modèles de langage (**LLM**). LangChain4j permet de créer des **agents conversationnels**, des **assistants virtuels** (comme notre chatbot), ou des applications capables d'effectuer des **analyses de texte** et de répondre en fonction de données contextuelles, le tout sans devoir écrire de code complexe et avec un **haut niveau d’abstraction**. Il facilite notamment l'utilisation des API des Large Language Models comme [OpenAI](https://docs.langchain4j.dev/integrations/language-models/open-ai) et [Hugging Face](https://docs.langchain4j.dev/integrations/language-models/hugging-face), et propose différents connecteurs pour des bases de données vectorielles, incluant [Elasticsearch](https://docs.langchain4j.dev/integrations/embedding-stores/elasticsearch) et [Qdrant](https://docs.langchain4j.dev/integrations/embedding-stores/qdrant). Pour accélérer son intégration, LangChain4j propose des extensions pour **Quarkus** et des starters pour **Spring Boot**.
+Nous nous appuierons sur le framework Open Source [**LangChain4j**](https://docs.langchain4j.dev/), une adaptation Java de la célèbre librairie Python LangChain, visant à simplifier l'intégration de grands modèles de langage (**LLM**). LangChain4j permet de créer des **agents conversationnels**, des **assistants virtuels** (comme notre chatbot), ou des applications capables d'effectuer des **analyses de texte** et de répondre en fonction de données contextuelles, le tout sans devoir écrire de code complexe et avec un **haut niveau d’abstraction**. Il facilite notamment l'utilisation des API des Large Language Models comme [OpenAI](https://docs.langchain4j.dev/integrations/language-models/open-ai) et [Hugging Face](https://docs.langchain4j.dev/integrations/language-models/hugging-face), et propose différents connecteurs pour des bases de données vectorielles, incluant [Elasticsearch](https://docs.langchain4j.dev/integrations/embedding-stores/elasticsearch) et [Qdrant](https://docs.langchain4j.dev/integrations/embedding-stores/qdrant). Pour accélérer son intégration, LangChain4j propose des extensions pour **Quarkus** et des starters pour **Spring Boot**.
 
 Pour illustrer cet article, nous utiliserons l’illustre application démo **Spring Petclinic** et son récent fork dédié à LangChain4j : [**spring-petclinic-langchain4j**](https://github.com/spring-petclinic/spring-petclinic-langchain4j)  
 Propulsé par Spring Boot, Spring Petclinic s’appuie sur **Spring Data JPA** pour l’accès aux données et **Thymeleaf** pour la couche présentation HTML / CSS / JavaScript.  
-En septembre 2024, Oded Shopen, contributeur en 2020 du fork [Spring Petclinic Cloud](https://github.com/spring-petclinic/spring-petclinic-cloud/), [a proposé une intégration de Spring AI dans Spring Petclinic](https://spring.io/blog/2024/09/26/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part-i). De son travail, est né le projet [spring-petclinic-ai](https://github.com/spring-petclinic/spring-petclinic-ai). Le repository [spring-petclinic-langchain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j) est un **portage** du framework **[Spring AI](https://spring.io/projects/spring-ai/)** vers **LangChain4j**. Y a été ajoutée notamment une fonctionnalité de **streaming**.  
+En septembre 2024, Oded Shopen, contributeur en 2020 du fork [Spring Petclinic Cloud](https://github.com/spring-petclinic/spring-petclinic-cloud/), [a proposé une intégration de Spring AI dans Spring Petclinic](https://spring.io/blog/2024/09/26/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part-i). De son travail est né le projet [spring-petclinic-ai](https://github.com/spring-petclinic/spring-petclinic-ai). Le repository [spring-petclinic-langchain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j) est un **portage** du framework **[Spring AI](https://spring.io/projects/spring-ai/)** vers **LangChain4j**. Y a été ajoutée notamment une fonctionnalité de **streaming**.  
 Extraits du sample, les exemples de code s’appuient sur les versions 3.3 de Spring Boot et **0.35.0 de LangChain4j**.
 
 ## Démo
@@ -114,7 +114,7 @@ langchain4j.open-ai.chat-model.log-responses=true
 
 Plus compact et moins cher que le **modèle gpt-4o** préconisé pour la démo, le modèle **gpt-4o-mini** peut également être utilisé et sait répondre aux exemples de questions suggérées dans le [readme.md](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/readme.md).
 
-Spring Boot détermine les beans à instancier en fonction des propriétés déclarées. À titre d’exemple, la classe [`AutoConfig`](https://github.com/langchain4j/langchain4j-spring/blob/0.35.0/langchain4j-open-ai-spring-boot-starter/src/main/java/dev/langchain4j/openai/spring/AutoConfig.java) du starter LangChain4j OpenAI pour Spring Boot, déclare conditionnellement un bean de type [`OpenAiChatModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/OpenAiChatModel.java) implémentant l’interface agnostique [`ChatLanguageModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/model/chat/ChatLanguageModel.java) lorsque la propriété `langchain4j.open-ai.chat-model.api-key` est déclarée.
+Spring Boot détermine les beans à instancier en fonction des propriétés déclarées. À titre d’exemple, la classe [`AutoConfig`](https://github.com/langchain4j/langchain4j-spring/blob/0.35.0/langchain4j-open-ai-spring-boot-starter/src/main/java/dev/langchain4j/openai/spring/AutoConfig.java) du starter LangChain4j OpenAI pour Spring Boot déclare conditionnellement un bean de type [`OpenAiChatModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/OpenAiChatModel.java) implémentant l’interface agnostique [`ChatLanguageModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/model/chat/ChatLanguageModel.java) lorsque la propriété `langchain4j.open-ai.chat-model.api-key` est déclarée.
 Dans la suite de cet article, nous aurons besoin d’un bean de type [`StreamingChatLanguageModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/model/chat/StreamingChatLanguageModel.java) permettant de streamer la réponse du LLM token par token. 
 Sur le même principe, la propriété `langchain4j.open-ai.streaming-chat-model.api-key` déclenchera l’instanciation d’un bean de type [`OpenAiStreamingChatModel`](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-open-ai/src/main/java/dev/langchain4j/model/openai/OpenAiStreamingChatModel.java) implémentant l’interface `StreamingChatLanguageModel`.
 
@@ -173,7 +173,7 @@ Sans cette directive, le LLM demande à l'utilisateur de lui fournir l'ID de Bet
 
 ## Déclarer un contrôleur REST
 
-Le chatbot est appelé depuis le navigateur via une API REST. Déclarer un contrôleur Rest [AssistantController](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/AssistantController.java) exposant l'endpoint `/chat`:
+Le chatbot est appelé depuis le navigateur via une API REST. Déclarer un contrôleur REST [AssistantController](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/AssistantController.java) exposant l'endpoint `/chat` :
 
 ```java
 @RestController
@@ -281,7 +281,7 @@ La [Pull Request #8 Support multiple users with @MemoryId](https://github.com/sp
 L'**interface web** du chat a été [designée par Oded](https://spring.io/blog/2024/09/27/ai-meets-spring-petclinic-implementing-an-ai-assistant-with-spring-ai-part#implementing-the-ui). Les codes HTML, JavaScript et CSS sont respectivement localisés dans les fichiers [layout.html](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/templates/fragments/layout.html), [chat.js](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/static/resources/js/chat.js) et [chat.css](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/static/resources/css/chat.css).
 
 Certaines réponses d'**OpenAI** sont formatées en **Markdown**.  
-Côté front, la librairie [**MarkedJS**](https://marked.js.org/) permet de convertir le markdown en HTML. Elle est ajoutée dans la configuration maven en tant que webjar :
+Côté front, la librairie [**MarkedJS**](https://marked.js.org/) permet de convertir le Markdown en HTML. Elle est ajoutée dans la configuration Maven en tant que webjar :
 
 ```xml
 <dependency>
@@ -309,7 +309,7 @@ LangChain4j génère automatiquement les [ToolSpecification](https://github.com/
 Lors de l’appel du LLM, la description des fonctions qui sont mises à sa disposition lui est transmise.
 Lorsque le LLM décide d’appeler une fonction, LangChain4j exécute automatiquement la méthode Java appropriée et sa valeur de retour est renvoyée au LLM.
 Sous la forme d’un simple bean Spring, la classe [**AssistantTool**](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/AssistantTool.java) expose les fonctions que le LLM pourra invoquer pour récupérer des données de référence, 
-lister les propriétaires ou bien encore ajouter en base un animal de compagnie. Commençons par déclarer une function nommée `getAllOwners` :
+lister les propriétaires ou bien encore ajouter en base un animal de compagnie. Commençons par déclarer une fonction nommée `getAllOwners` :
 
 ```java
 @Component
@@ -389,7 +389,7 @@ Log partiel de la requête #1 :
 
 ```
 
-Comme attendu, OpenAI demande à l’application d’appeler la function `getAllOwners`.  
+Comme attendu, OpenAI demande à l’application d’appeler la fonction `getAllOwners`.  
 Log partiel de la réponse #1 :
 
 ```text
@@ -455,7 +455,7 @@ Log partiel de la requête #2 :
 
 ```
 
-OpenAI utilise le résultat de l’appel à la fonction `getAllOwners` pour générer une réponse présentant une liste de propriétaires d’animaux formatée en markdown :
+OpenAI utilise le résultat de l’appel à la fonction `getAllOwners` pour générer une réponse présentant une liste de propriétaires d’animaux formatée en Markdown :
 
 Log partiel de la réponse #2 :
 
@@ -490,7 +490,7 @@ Ajoutons à présent les fonctions permettant à un vétérinaire de déclarer u
 >
 > ![Demande au chatbot d'ajouter Moopsie, chien de Betty Davis](agent-question.png)
 
-Dans la classe `AssistantTool`, ajoutons une seconde fonction `addPetToOwner` permettant à un vétérinaire de déclarer un nouvel animal de compagnie à l’un de ses clients :
+Dans la classe `AssistantTool`, ajoutons une seconde fonction `addPetToOwner` permettant à un vétérinaire de déclarer un nouvel animal de compagnie pour l’un de ses clients :
 
 ```java
 @Tool("Add a pet with the specified petTypeId, to an owner identified by the ownerId")
@@ -684,8 +684,8 @@ La structure de données a préalablement été communiquée au LLM lors de la d
 
 
 **Le LLM a structuré en JSON les paramètres d’appel de fonction**. La classe [DefaultToolExecutor](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/service/tool/DefaultToolExecutor.java) de LangChain4j se charge d’unmarshaller les données JSON.
-À noter que les champs hérités `name` et `id` ne figurent pas dans le schéma envoyé au LLM : celui-ci les a pourtant valorisés dans l'appel ci-dessus.
 En interne, elle s’appuie sur une librairie JSON (à terme, Jackson doit remplacer Google GSON).
+À noter que les champs hérités `name` et `id` ne figurent pas dans le schéma envoyé au LLM : celui-ci les a pourtant valorisés dans l'appel ci-dessus.
 
 Les résultats des trois appels de fonction sont renvoyés à OpenAI dans une troisième et dernière requête. Ce dernier conclut que l’ajout s’est bien passé et récapitule les informations enregistrées.
 
@@ -773,10 +773,10 @@ class AssistantController {
 }
 ```
 
-À noter un hack (issue [#12](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues/12)) remplaçant les sauts de ligne du LLM pour pallier le [problème connu des sauts de lignes avec SSE](https://medium.com/@thiagosalvatore/the-line-break-problem-when-using-server-sent-events-sse-1159632d09a0).
+À noter un hack (issue [#12](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues/12)) remplaçant les sauts de ligne du LLM pour pallier le [problème connu des sauts de ligne avec SSE](https://medium.com/@thiagosalvatore/the-line-break-problem-when-using-server-sent-events-sse-1159632d09a0).
 
 En interne, pour streamer la réponse du LLM, LangChain4j utilise l’interface [StreamingChatLanguageModel](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/model/chat/StreamingChatLanguageModel.java) (à la place de ChatLanguageModel). Dans le fichier de configuration [application.properties](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/resources/application.properties),
-les propriétés `langchain4j.open-ai.chat-model.xxx` sont renommées en `langchain4j.open-ai.streaming-chat-model.xxx`:
+les propriétés `langchain4j.open-ai.chat-model.xxx` sont renommées en `langchain4j.open-ai.streaming-chat-model.xxx` :
 
 ```properties
 langchain4j.open-ai.streaming-chat-model.api-key=${OPENAI_API_KEY}
@@ -909,7 +909,7 @@ public class EmbeddingStoreInit {
 
 La classe EmbeddingStoreInit fait appel au [`VetRepository`](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java) pour charger tous les vétérinaires de la base, les marshalle en un gros [Document](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/data/document/Document.java) JSON puis fait appel à la classe [EmbeddingStoreIngestor](https://docs.langchain4j.dev/tutorials/rag/#embedding-store-ingestor) de LangChain4j.
 Cet EmbeddingStoreIngestor est configuré avec le modèle d’embedding, la base vectorielle où les embeddings seront stockés et un [DocumentByLineSplitter](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j/src/main/java/dev/langchain4j/data/document/splitter/DocumentByLineSplitter.java) chargé de découper le volumineux document JSON en [TextSegment](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/data/segment/TextSegment.java)
-censés améliorer la qualité des recherches de similarité et de réduire la taille et le coût d'une invite envoyée au LLM.
+censés améliorer la qualité des recherches de similarité et réduire la taille et le coût d'une invite envoyée au LLM.
 
 Une fois l'EmbeddingStoreIngestor construit, la méthode `ingest()` est appelée pour ingérer le document. Comme le montrent les logs ci-dessous, ce dernier est découpé en 33 segments de texte.
 Les embeddings sont calculés sur les 33 segments puis stockés dans la base vectorielle :
@@ -967,7 +967,7 @@ Le dernier point présenté dans cet article consiste à utiliser la fonctionnal
 Comme son nom le laisse supposer, un Query Router est **responsable de router une requête utilisateur vers le ou les ContentRetriever appropriés** **si nécessaire**.
 
 LangChain4j fournit les implémentations `DefaultQueryRouter` et `LanguageModelQueryRouter` de l’interface [QueryRouter](https://github.com/langchain4j/langchain4j/blob/0.35.0/langchain4j-core/src/main/java/dev/langchain4j/rag/query/router/QueryRouter.java), mais le développeur peut aussi écrire la sienne, comme nous le faisons ici. Pour déterminer si la question d’un utilisateur porte sur les vétérinaires, on aurait pu utiliser une simple recherche de la chaîne de caractères « vet ». D’une part, on n’aurait pas supporté le multilingue et, d’autre part, on aurait interrogé la base vectorielle si l’utilisateur nous avait posé une question hors contexte sur, par exemple, les vétérans. **Qui mieux qu’un LLM peut déterminer la sémantique de la question ?**  
-La classe [VetQueryRouter](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/VetQueryRouter.java) fait un premier appel au LLM pour répondre à la question  « Is the following query related to one or more veterinarians of the pet clinic? ». On demande au LLM de répondre par oui ou par non. Sa réponse détermine si l’usage du Embedding Store est nécessaire. Nul besoin ici d’utiliser le streaming.
+La classe [VetQueryRouter](https://github.com/spring-petclinic/spring-petclinic-langchain4j/blob/v3.3.3/src/main/java/org/springframework/samples/petclinic/chat/VetQueryRouter.java) fait un premier appel au LLM pour répondre à la question « Is the following query related to one or more veterinarians of the pet clinic? ». On demande au LLM de répondre par oui ou par non. Sa réponse détermine si l’usage de l’Embedding Store est nécessaire. Nul besoin ici d’utiliser le streaming.
 
 ```java
 class VetQueryRouter implements QueryRouter {
@@ -1062,9 +1062,9 @@ Récapitulons les principales fonctionnalités de LangChain4j qui ont été mise
 
 Personnellement, le développement de la version LangChain4j de Spring Petclinic m’aura permis de contribuer modestement au projet Open Source LangChain4j (PR [#49](https://github.com/langchain4j/langchain4j-spring/pull/49), [#50](https://github.com/langchain4j/langchain4j-spring/pull/50), [#51](https://github.com/langchain4j/langchain4j-spring/pull/51) et [#2000](https://github.com/langchain4j/langchain4j/pull/2000)).
 
-Je tiens à remercier mon fils Evan pour son [montage de ma video YouTube](https://youtu.be/hy2HDMjLr_8). Merci également à Antonio Goncalves, Julien Dubois, Guillaume Laforge et Valentin Deleplace pour leurs workshops sur LangChain4j avec [Azure OpenAI](https://moaw.dev/workshop/?src=gh:Azure-Samples/azure-openai-rag-workshop-java/docs/workshop-java-quarkus.md) et [Gemini](https://devfest2024.gdgnantes.com/sessions/hands_on_gemini_with_java_and_langchain4j_on_vertex_ai/).
+Je tiens à remercier mon fils Evan pour son [montage de ma vidéo YouTube](https://youtu.be/hy2HDMjLr_8). Merci également à Antonio Goncalves, Julien Dubois, Guillaume Laforge et Valentin Deleplace pour leurs workshops sur LangChain4j avec [Azure OpenAI](https://moaw.dev/workshop/?src=gh:Azure-Samples/azure-openai-rag-workshop-java/docs/workshop-java-quarkus.md) et [Gemini](https://devfest2024.gdgnantes.com/sessions/hands_on_gemini_with_java_and_langchain4j_on_vertex_ai/).
 
-Si vous souhaitez contribuer à votre tour à [Spring Petclinic LangChain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j), des [issues](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues) vous attendent. L’[issue #10](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues/10) vise notamment à intégrer d’autres LLM que OpenAI et Azure OpenAI. Parmi les candidats potentiels figurent Google Vertex AI Gemini, Ollama ou bien encore Mistral AI. Avis aux amatrices et aux amateurs.
+Si vous souhaitez contribuer à votre tour à [Spring Petclinic LangChain4j](https://github.com/spring-petclinic/spring-petclinic-langchain4j), des [issues](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues) vous attendent. L’[issue #10](https://github.com/spring-petclinic/spring-petclinic-langchain4j/issues/10) vise notamment à intégrer d’autres LLM qu’OpenAI et Azure OpenAI. Parmi les candidats potentiels figurent Google Vertex AI Gemini, Ollama ou bien encore Mistral AI. Avis aux amatrices et aux amateurs.
 
 Ressources :
 

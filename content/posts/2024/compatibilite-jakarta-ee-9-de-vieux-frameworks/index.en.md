@@ -25,7 +25,7 @@ summary: |-
   Oracle wanted to keep the **Java trademark**. The `javax.*` packages of the Java EE specification were renamed to `jakarta.*`.
   Some sub-packages were also renamed.
 
-  For example, the `Marshaller` class of the JAXB API changes package: from `javax.xml.bind.Marshaller` to `jakarta.xml.bind.Marshaller`.
+  For example, the `Marshaller` class of the JAXB API moves from `javax.xml.bind.Marshaller` to `jakarta.xml.bind.Marshaller`.
 tags:
   - javaee
   - spring-boot
@@ -53,7 +53,7 @@ Maven exclusions let you put things right.
 
 In December 2020, the Java community was shaken by the release of **Jakarta EE 9**. 20 years of backward compatibility came tumbling down.
 Oracle wanted to keep the **Java trademark**. The `javax.*` packages of the Java EE specification were renamed to `jakarta.*`.
-Some sub-packages were also renamed. For example, the `Marshaller` class of the JAXB API changes package:
+Some sub-packages were also renamed. For example, the `Marshaller` class of the JAXB API moves
 from `javax.xml.bind.Marshaller` to `jakarta.xml.bind.Marshaller`.
 
 The major version number was incremented on this occasion.
@@ -84,7 +84,7 @@ before releasing [CXF 4](https://cxf.apache.org/docs/40-migration-guide.html) in
 Let's take the example of an information system made up of dozens of Java applications that, for security and obsolescence reasons,
 have to migrate to Tomcat 10.
 
-The most modern applications, based on **Spring Boot**, **Quarkus** or **Micronaut**, generally rely on recent and active technical stacks.
+The most modern applications, based on **Spring Boot**, **Quarkus** or **Micronaut**, generally rely on recent and active tech stacks.
 Migrating from Spring Boot 2.7 to Spring Boot 3 poses no major difficulty.
 Armed with the [Spring Boot 3 migration guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide) and
 tools such as the [OpenRewrite recipe Migrate to Spring Boot 3.0](https://docs.openrewrite.org/recipes/java/spring/boot3/upgradespringboot_3_0),
@@ -104,7 +104,7 @@ on which hundreds of screens of business applications are built.
 For example, **Struts 1** is not compatible with Jakarta EE 9 and the new `jakarta.*` packages.
 It relies on the `javax.servlet.http.HttpServlet` API from the `javax.servlet` package.
 The Tomcat 10 web container, for its part, works with the `jakarta.servlet.http.HttpServlet` class.
-The same goes for **RichFaces**, abandoned by JBoss since 2016.
+The same goes for **RichFaces**, abandoned by JBoss in 2016.
 
 Migrating the screens of an application from Struts 1 to Struts 7 (released in December 2024, Struts 6 still being on `javax`), React or Angular
 is an option. It will cost significantly more. And take longer.
@@ -130,7 +130,7 @@ Not all `javax.*` packages are part of Java EE. Only those defined by Java EE ar
 It is not necessary to migrate references to XML schemas. The schemas do not directly reference javax packages, and
 Jakarta EE 9 will continue to support the use of schemas from Java EE 8 and earlier.
 
-This tool notably offers [2 profiles](https://github.com/apache/tomcat-jakartaee-migration/blob/main/src/main/java/org/apache/tomcat/jakartaee/EESpecProfiles.java):
+Among others, this tool offers [2 profiles](https://github.com/apache/tomcat-jakartaee-migration/blob/main/src/main/java/org/apache/tomcat/jakartaee/EESpecProfiles.java):
 the partial **TOMCAT** profile, targeting web containers such as Tomcat and Jetty, and the **EE profile**, targeting all Java EE 8 dependencies.
 
 
@@ -142,7 +142,7 @@ it can also handle several file formats: compiled classes contained in JARs as w
 JSP pages (jsp, jspf, jspx), JSP tags (tag, tld, tagx)...
 
 The **tomcat-jakartaee-migration tool** can therefore **work** on **third-party library JARs** as well as on
-**business source code that you want to migrate to Jakarta EE 9**, a first step towards Jakarta EE 10.
+**business source code that you want to migrate to Jakarta EE 9**, a first step toward Jakarta EE 10.
 
 ## User guide
 
@@ -229,7 +229,7 @@ This solution has several advantages:
 - **Simplicity**
 - Unbeatable **cost**
 - Reuse of an **open source tool maintained by the Tomcat team** and massively battle-tested
-- Possible **automation**
+- Can be **automated**
 
 Its main drawback is that **the application keeps using an unmaintained library**.
 In the medium term, finding the funding to rewrite the application or migrate it to a target technology is therefore still recommended.

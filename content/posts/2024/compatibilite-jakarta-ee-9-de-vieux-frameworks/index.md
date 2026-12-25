@@ -62,7 +62,7 @@ de `javax.xml.bind.Marshaller` vers `jakarta.xml.bind.Marshaller`.
 À cette occasion, le numéro de version majeur a été incrémenté.
 Les coordonnées Maven Jakarta EE 8 de l’API JSF `jakarta.faces:jakarta.faces-api:2.3.1` changent en `jakarta.faces:jakarta.faces-api:3.0.0` sous Jakarta EE 9.
 
-À noter que les **packages javax du JDK** et qui n’appartiennent donc pas à Java EE ne sont **pas renommés**.
+À noter que les **packages javax du JDK**, qui n’appartiennent donc pas à Java EE, ne sont **pas renommés**.
 On peut citer : `javax.sql`, `javax.swing`, `javax.transaction.xa` et `javax.naming`.
 
 Ce changement de package Java est on ne peut plus impactant :
@@ -96,7 +96,7 @@ pour faciliter la tâche.
 
 Qu’en est-il de frameworks plus structurants ? Je pense notamment à de vieux frameworks frontends sur lesquels sont conçus des centaines d’écrans d’applications de gestion.
 
-Par exemple, **Struts 1** n’est pas compatible Jakarta EE 9 et les nouveaux packages en `jakarta.*`. Il s'appuie sur l'API `javax.servlet.http.HttpServlet` du package `javax.servlet`.
+Par exemple, **Struts 1** n’est pas compatible avec Jakarta EE 9 et les nouveaux packages en `jakarta.*`. Il s'appuie sur l'API `javax.servlet.http.HttpServlet` du package `javax.servlet`.
 Le conteneur web Tomcat 10 manipule quant à lui la classe `jakarta.servlet.http.HttpServlet`. Même chose pour **RichFaces** abandonné par JBoss depuis 2016.
 
 Migrer les écrans d’une application de Struts 1 vers Struts 7 (sorti en décembre 2024, Struts 6 restant en `javax`), React ou Angular est envisageable. Le coût en sera nettement plus élevé. Les délais aussi.
