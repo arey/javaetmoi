@@ -1,0 +1,31 @@
+# Textes propres au blog (complète le fichier i18n/fr.toml du thème)
+[blog_language_menu]
+other = "Changer de langue"
+[blog_home_title]
+other = "Blog Java, Spring & Architecture par Antoine Rey"
+[blog_home]
+other = "Accueil"
+[blog_devoxx]
+other = "Chaque année, je fais le plein de veille et de retrouvailles à"
+[blog_java_blogs]
+other = "Blogs Java"
+[blog_java_blogs_intro]
+other = "Blogueurs rencontrés dans ma vie professionnelle et de contributeur OpenSource :"
+[blog_cast_codeurs_before]
+other = "J'écoute et soutiens"
+[blog_cast_codeurs_after]
+other = "le podcast Java en français."
+[blog_desc_404]
+other = "Page introuvable sur {{ .site }}."
+[blog_desc_search]
+other = "Rechercher un article sur {{ .site }}."
+[blog_desc_category]
+other = "Tous les articles de la catégorie {{ .name }} sur {{ .site }} — retours d'expérience et guides Java & Spring par Antoine Rey."
+[blog_desc_tag]
+other = "Articles associés au tag {{ .name }} sur {{ .site }}."
+[blog_desc_taxonomy]
+other = "Parcourir l'ensemble des {{ .name }} du blog {{ .site }}."
+[blog_desc_posts]
+other = "Tous les articles techniques du blog {{ .site }} : Java, Spring, Maven, tests, ORM et conférences Devoxx."
+[blog_desc_pages]
+other = "Pages du blog {{ .site }} — {{ .name }}"

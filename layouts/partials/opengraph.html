@@ -29,23 +29,23 @@
 {{- else if .IsHome }}
   {{- $summary = $s.description }}
 {{- else if eq .Kind "404" }}
-  {{- $summary = printf "Page introuvable sur %s." $site }}
+  {{- $summary = T "blog_desc_404" (dict "site" $site) }}
 {{- else if $p.searchPage }}
-  {{- $summary = printf "Rechercher un article sur %s." $site }}
+  {{- $summary = T "blog_desc_search" (dict "site" $site) }}
 {{- else if eq .Kind "term" }}
   {{- if eq .Data.Plural "categories" }}
-    {{- $summary = printf "Tous les articles de la catégorie %s sur %s — retours d'expérience et guides Java & Spring par Antoine Rey." .Title $site }}
+    {{- $summary = T "blog_desc_category" (dict "name" .Title "site" $site) }}
   {{- else }}
-    {{- $summary = printf "Articles associés au tag %s sur %s." .Title $site }}
+    {{- $summary = T "blog_desc_tag" (dict "name" .Title "site" $site) }}
   {{- end }}
 {{- else if eq .Kind "taxonomy" }}
   {{- $taxName := default .Title (T (lower .Title)) }}
-  {{- $summary = printf "Parcourir l'ensemble des %s du blog %s." (lower $taxName) $site }}
+  {{- $summary = T "blog_desc_taxonomy" (dict "name" (lower $taxName) "site" $site) }}
 {{- else if eq .Kind "section" }}
   {{- if eq .Section $s.blogDir }}
-    {{- $summary = printf "Tous les articles techniques du blog %s : Java, Spring, Maven, tests, ORM et conférences Devoxx." $site }}
+    {{- $summary = T "blog_desc_posts" (dict "site" $site) }}
   {{- else }}
-    {{- $summary = printf "Pages du blog %s — %s" $site $s.description }}
+    {{- $summary = T "blog_desc_pages" (dict "name" $s.description "site" $site) }}
   {{- end }}
 {{- else }}
   {{- $rawSummary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
@@ -120,10 +120,8 @@
   {{- $imageAlt = $site }}
 {{- end }}
 
-{{- $locale := .Lang }}
-{{- if eq .Lang "fr" }}
-  {{- $locale = "fr_FR" }}
-{{- end }}
+{{- $locales := dict "fr" "fr_FR" "en" "en_US" }}
+{{- $locale := index $locales .Lang | default .Lang }}
 
 {{- $twitterCard := "summary" }}
 {{- if or $s.largeTwitterCard (and (ge $imageWidth 600) (ge $imageHeight 300)) }}
@@ -132,7 +130,7 @@
 
 <meta property="og:locale" content="{{ $locale }}" />
 {{- range .Translations }}
-<meta property="og:locale:alternate" content="{{ .Lang }}" />
+<meta property="og:locale:alternate" content="{{ index $locales .Lang | default .Lang }}" />
 {{- end }}
 <meta property="og:site_name" content="{{ $site }}" />
 {{- if $isPost }}
@@ -177,6 +175,7 @@
 {{- /* Structured Data (Schema.org JSON-LD) */ -}}
 {{- if not $isNoindex }}
   {{- $baseURL := .Site.BaseURL }}
+  {{- $homeURL := .Site.Home.Permalink }}
   {{- $logo := absURL $s.logo }}
   {{- $aboutURL := absURL "about/" }}
   {{- $authorPhoto := "" }}
@@ -200,8 +199,8 @@
   {{- if .IsHome }}
     {{- $websiteNode := dict
       "@type" "WebSite"
-      "@id" (printf "%s#website" $baseURL)
-      "url" $baseURL
+      "@id" (printf "%s#website" $homeURL)
+      "url" $homeURL
       "name" $site
       "description" $summary
       "inLanguage" .Lang
@@ -251,7 +250,7 @@
     {{- end }}
 
     {{- $catLabels := dict "retour-d'expérience" "Retour d'expérience" "orm" "ORM" }}
-    {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL) }}
+    {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (T "blog_home") "item" $homeURL) }}
     {{- $pos := 2 }}
     {{- with first 1 (.GetTerms "categories") }}
       {{- range . }}
@@ -278,7 +277,7 @@
     {{- $breadcrumb := dict
       "@type" "BreadcrumbList"
       "itemListElement" (slice
-        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 1 "name" (T "blog_home") "item" $homeURL)
         (dict "@type" "ListItem" "position" 2 "name" $title "item" $permalink)
       )
     }}
@@ -292,7 +291,7 @@
       "@context" "https://schema.org"
       "@type" "BreadcrumbList"
       "itemListElement" (slice
-        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 1 "name" (T "blog_home") "item" $homeURL)
         (dict "@type" "ListItem" "position" 2 "name" $catName "item" $permalink)
       )
     }}
@@ -309,7 +308,7 @@
     {{- $breadcrumb := dict
       "@type" "BreadcrumbList"
       "itemListElement" (slice
-        (dict "@type" "ListItem" "position" 1 "name" "Accueil" "item" $baseURL)
+        (dict "@type" "ListItem" "position" 1 "name" (T "blog_home") "item" $homeURL)
         (dict "@type" "ListItem" "position" 2 "name" $title "item" $permalink)
       )
     }}

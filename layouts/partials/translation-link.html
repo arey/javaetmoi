@@ -1,0 +1,9 @@
+{{- /* Discreet link(s), under the post title, to the same article in another language.
+       The label is written in the target language, and nothing is rendered without a translation. */ -}}
+{{- with .Translations }}
+<p class="post_translation">
+  {{- range . }}
+  <a href="{{ .Permalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Site.Params.readInLanguage | default .Language.Label }}</a>
+  {{- end }}
+</p>
+{{- end }}
