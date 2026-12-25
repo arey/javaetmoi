@@ -18,7 +18,7 @@ post_id: "1742"
 post_views_count: "16406"
 summary: |-
   Dans ce billet, j’ai eu l’envie de vous partager mon implémentation Java du très célèbre [problème du rendu de monnaie](https://fr.wikipedia.org/wiki/Probl%C3%A8me_du_rendu_de_monnaie) dont voici l’énoncé : étant donné un système de monnaie, comment rendre de façon optimale une somme donnée, c'est-à-dire avec le nombre minimal de pièces et de billets ?
-  Par exemple, dans le système monétaire de l’Euro, la manière la plus optimale de rendre 6 euros consiste à rendre un billet de 5 € et une pièce de 1 €, même si d’autres combinaisons existent (ex : 3 x 2 € ou 6 x 1 €).
+  Par exemple, dans le système monétaire de l’euro, la manière la plus optimale de rendre 6 euros consiste à rendre un billet de 5 € et une pièce de 1 €, même si d’autres combinaisons existent (ex : 3 x 2 € ou 6 x 1 €).
 
   Dans le cas d’un système monétaire non canonique, utiliser un [algorithme glouton](https://fr.wikipedia.org/wiki/Algorithme_glouton) ne donnera pas nécessairement un résultat optimal. Il est nécessaire de passer par la méthode algorithmique dite de [programmation dynamique](https://fr.wikipedia.org/wiki/Programmation_dynamique).
 
@@ -32,11 +32,11 @@ url: /2017/07/algo-rendu-monnaie-programmation-dynamique-java/
 ---
 ![Illustration de l'algorithme de rendu de monnaie:left](300px-Rendu_monnaie.svg_.png)
 Dans ce billet, j’ai eu l’envie de vous partager mon implémentation Java du très célèbre [problème du rendu de monnaie](https://fr.wikipedia.org/wiki/Probl%C3%A8me_du_rendu_de_monnaie) dont voici l’énoncé : étant donné un système de monnaie, comment rendre de façon optimale une somme donnée, c'est-à-dire avec le nombre minimal de pièces et de billets ?
-Par exemple, dans le système monétaire de l’Euro, la manière la plus optimale de rendre 6 euros consiste à rendre un billet de 5 € et une pièce de 1 €, même si d’autres combinaisons existent (ex : 3 x 2 € ou 6 x 1 €).
+Par exemple, dans le système monétaire de l’euro, la manière la plus optimale de rendre 6 euros consiste à rendre un billet de 5 € et une pièce de 1 €, même si d’autres combinaisons existent (ex : 3 x 2 € ou 6 x 1 €).
 
 Dans le cas d’un système monétaire non canonique, utiliser un [algorithme glouton](https://fr.wikipedia.org/wiki/Algorithme_glouton) ne donnera pas nécessairement un résultat optimal. Il est nécessaire de passer par la méthode algorithmique dite de [programmation dynamique](https://fr.wikipedia.org/wiki/Programmation_dynamique).
 
-Voici l'**implémentation Java récursive** par **programmation dynamique** de **rendu de monnaie**:
+Voici l'**implémentation Java récursive** par **programmation dynamique** de **rendu de monnaie** :
 
 ```java
 package com.javaetmoi.algo;
@@ -50,7 +50,7 @@ import java.util.Map;
 public class AlgoRenduMonnaie {
 
     /**
-     * Système de monnaie (exemple de l'Euro : [1, 2, 5, 10, 20, 50, 100, 200, 500])
+     * Système de monnaie (exemple de l'euro : [1, 2, 5, 10, 20, 50, 100, 200, 500])
      */
     private long[] pieces;
 
@@ -64,7 +64,7 @@ public class AlgoRenduMonnaie {
     /**
      * Constructeur
      *
-     * @param pieces système de monnaire utilisé par l'algorithme.
+     * @param pieces système de monnaie utilisé par l'algorithme.
      */
     public AlgoRenduMonnaie(long[] pieces) {
         this.pieces = pieces;
@@ -73,7 +73,7 @@ public class AlgoRenduMonnaie {
     /**
      * Méthode principale exécutant l'algorithme de rendu de monnaie.
      * <p>
-     * Cette méthode peut-être appelée plusieurs fois.
+     * Cette méthode peut être appelée plusieurs fois.
      * Elle réutilisera les résultats des précédents appels.
      *
      * @param montant somme à rendre
@@ -81,7 +81,7 @@ public class AlgoRenduMonnaie {
      */
     public RenduMonnaie calculerRenduMonnaieOptimal(long montant) {
         initResultatsIntermediaires();
-        return calculeMonnaie(montant);
+        return montant == 0 ? new RenduMonnaie() : calculeMonnaie(montant);
     }
 
     /**
@@ -91,7 +91,7 @@ public class AlgoRenduMonnaie {
 
         private final long montant;
         /**
-         * Pour chaque piece du systeme monétaire, conserve le nombre minimal de pieces à rendre pour le montant donné.
+         * Pour chaque pièce du système monétaire, conserve le nombre minimal de pièces à rendre pour le montant donné.
          */
         private final int[] nbPiecesARendre;
 
@@ -181,8 +181,9 @@ public class AlgoRenduMonnaie {
             long nouveauMontant = montant - pieces[indexPiece];
             resultatsIntermediaires.putIfAbsent(nouveauMontant, new HashMap<>());
             RenduMonnaie renduOptimal = resultatsIntermediaires.get(nouveauMontant).get(indexPiece);
-            if (renduOptimal == null) {
+            if (!resultatsIntermediaires.get(nouveauMontant).containsKey(indexPiece)) {
                 renduOptimal = calculeMonnaie(nouveauMontant);
+                resultatsIntermediaires.get(nouveauMontant).put(indexPiece, renduOptimal);
             }
             if (renduOptimal != null) {
                 if ((meilleurRendu == null) || (meilleurRendu.nbPieces() > renduOptimal.nbPieces())) {
@@ -200,12 +201,11 @@ public class AlgoRenduMonnaie {
 }
 ```
 
-Le test unitaire JUnit associé valide différents cas de tests et documente son utilisation :
+Le test unitaire JUnit associé valide différents cas de test et documente son utilisation :
 
 ```java
 package com.javaetmoi.algo;
 
-import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -243,7 +243,6 @@ public class MonnaieTest {
     }
 
     @Test
-    @Ignore
     public void monnaie_1_2_5_10_20_50_100_200_500_montant_1989() {
         calculerMonnaie(new long[]{1, 2, 5, 10, 20, 50, 100, 200, 500}, 1989L, 11);
     }
@@ -270,10 +269,10 @@ public class MonnaieTest {
 }
 ```
 
-Plus le système monétaire est dense et plus le montant à rendre est élevé, plus il y a de chance que la récursivité provoque des débordements de pile d’appel (je vous invite à tester le test annoté avec `@Ignore`).
+Plus le montant à rendre est élevé par rapport à la plus grosse pièce du système monétaire, plus il y a de chance que la récursivité provoque des débordements de pile d’appel (je vous invite à tester un montant de 100 000 avec le système monétaire `{1, 2}`).
 Passer par une implémentation itérative permettrait de résoudre ce problème.
 
-Pour complexifier le problème, on pourrait tenir compte du nombre de pièces disponibles dans la caisse et adapter le rendu de monnaie en conséquences. La mise en cache des résultats intermédiaires ne serait alors plus possible.
+Pour complexifier le problème, on pourrait tenir compte du nombre de pièces disponibles dans la caisse et adapter le rendu de monnaie en conséquence. La mise en cache des résultats intermédiaires ne serait alors plus possible.
 
 Références :
 

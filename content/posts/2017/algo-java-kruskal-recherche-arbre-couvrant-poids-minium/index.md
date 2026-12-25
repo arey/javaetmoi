@@ -16,13 +16,13 @@ parent_post_id: null
 post_id: "1759"
 post_views_count: "12755"
 summary: |-
-  Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Algorithme_de_la_th%C3%A9orie_des_graphes "Catégorie:Algorithme de la théorie des graphes"), l' [algorithme de Kruskal](https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal) permet de rechercher un arbre recouvrant de poids minimum.
+  Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Algorithme_de_la_th%C3%A9orie_des_graphes "Catégorie:Algorithme de la théorie des graphes"), l'[algorithme de Kruskal](https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal) permet de rechercher un arbre recouvrant de poids minimum.
 
   Une application pratique de l'algorithme de Kruskal consiste à relier tous les ordinateurs d'un même réseau local avec une longueur optimale de fibre optique.
 
   Dans ce billet, vous trouverez une implémentation Java de cet algorithme. Il m'aura permis de résoudre le [problème Fibre Optique donné en finale du concours du Meilleur Dev de France 2017](https://www.masterdevfrance.com/).
 
-  [![Arbre couvrant de poids minimum](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)](300px-Minimum_spanning_tree.svg_.png)
+  [![Arbre couvrant de poids minimum](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)
 tags:
   - algorithme
   - java
@@ -30,7 +30,7 @@ title: Implémentation Java de l'algorithme de Kruskal
 url: /2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/
 
 ---
-[![Arbre couvrant de poids minimum:left](300px-Minimum_spanning_tree.svg_.png)](300px-Minimum_spanning_tree.svg_.png)
+[![Arbre couvrant de poids minimum:left](/2017/09/algo-java-kruskal-recherche-arbre-couvrant-poids-minium/300px-Minimum_spanning_tree.svg_.png)](300px-Minimum_spanning_tree.svg_.png)
 
 Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:Algorithme_de_la_th%C3%A9orie_des_graphes "Catégorie:Algorithme de la théorie des graphes"), l'[algorithme de Kruskal](https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal) permet de rechercher un arbre recouvrant de poids minimum.
 
@@ -47,13 +47,13 @@ import java.util.List;
 public class KruskalAlgo {
 
     /**
-     * Détermine l'arbre couvrant de poids minimum (ARPM) à partir d'un graphe connexe non-orienté et pondéré.
+     * Détermine l'arbre couvrant de poids minimum (ARPM) à partir d'un graphe connexe non orienté et pondéré.
      * <p>
      * Utilise l'algorithme de Kruskal
      * @see https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal
      *
      * @param vertices graphe constitué d'un ensemble de points dans un plan à 2 dimensions.
-     * @return arrêtes de l'arbre couvrant de poids minimum dans ce graphe.
+     * @return arêtes de l'arbre couvrant de poids minimum dans ce graphe.
      */
     static List<Edge> compute(List<Vertex> vertices) {
 
@@ -75,7 +75,7 @@ public class KruskalAlgo {
             Edge edge = allEdges.get(i++);
             int id1 = edge.u.clusterId;
             int id2 = edge.v.clusterId;
-            // L'arête est ajouté au compute si ses 2 sommets n'appartiennent pas au même réseau
+            // L'arête est ajoutée au graphe si ses 2 sommets n'appartiennent pas au même réseau
             if (id1 != id2) {
                 graph.add(edge);
                 // Regroupe les sommets des 2 réseaux venant d'être reliés
