@@ -3,7 +3,7 @@
        - Other pages: links to the same page in the other language when it exists, to that language's
          home page otherwise. */ -}}
 {{- if not (and .IsPage .IsTranslated (eq .Section site.Params.blogDir)) }}
-{{- $isDefault := eq .Lang site.Sites.Default.Language.Lang }}
+{{- $isDefault := eq .Lang hugo.Sites.Default.Language.Name }}
 {{- $target := index (.Translations | default .Site.Home.Translations) 0 }}
 {{- with $target }}
 {{- $label := .Site.Params.browseInLanguage | default .Language.Label }}

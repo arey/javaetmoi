@@ -1,7 +1,7 @@
 {{- /* Language switch at the start of the post meta line: Duke is the thumb and moves to the side of
        the current language. It is a plain link to the translated article (no JavaScript), and nothing
        is rendered when the article has no translation. */ -}}
-{{- $isDefault := eq .Lang site.Sites.Default.Language.Lang }}
+{{- $isDefault := eq .Lang hugo.Sites.Default.Language.Name }}
 {{- with index .Translations 0 }}
 {{- $label := .Site.Params.readInLanguage | default .Language.Label }}
 <a href="{{ .Permalink }}" class="lang_switch{{ if not $isDefault }} lang_switch_on{{ end }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}" title="{{ $label }}" aria-label="{{ $label }}">
