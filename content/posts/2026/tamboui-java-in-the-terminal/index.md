@@ -59,7 +59,7 @@ En 2026, les outils agentiques ont remis le **terminal** sur le devant de la sc�
 Qui se souvient du gestionnaire de fichiers [Norton Commander](https://fr.wikipedia.org/wiki/Norton_Commander) tournant
 sur MS DOS ?
 L'application star de 2025, j'ai nommé **Claude Code**, s'appuie sur la lib JavaScript
-**[React Ink](https://github.com/vadimdemedes/ink)**. De même pour **Codex CLI**. Plus largement, les TUI prolifèrent : 
+**[React Ink](https://github.com/vadimdemedes/ink)**. **Codex CLI**, lui, est passé à Ratatui. Plus largement, les TUI prolifèrent : 
 **[Ratatui](https://ratatui.rs/)** en Rust, **[Bubble Tea](https://github.com/charmbracelet/bubbletea/)** et
 **[Charm](https://charm.land/)** en Go, **[Rich](https://github.com/textualize/rich)** et
 **[Textual](https://textual.textualize.io/)** en Python ... Bref, **tout le monde avait son framework TUI moderne, sauf Java**.
@@ -260,7 +260,7 @@ Elle offre un niveau d'abstraction supérieur au `TuiRunner` :
 * **Gestionnaire des touches** par annotations `@OnAction` me faisant penser aux handlers de Spring MVC.
 
 
-La classe abstraite `ToolKitApp` permet de créer une application from scratch en quelques lignes.
+La classe abstraite `ToolkitApp` permet de créer une application from scratch en quelques lignes.
 Exemple précédent du compteur réimplémenté en utilisant le `ToolkitApp` :
 
 ```java
@@ -418,7 +418,7 @@ Le binaire fait environ 10 Mo et démarre en quelques ms.
 
 En quelques mois, plusieurs outils OSS sont déjà construits sur TamboUI :
 
-- **[mavenuniverse/pilot](https://github.com/mavenuniverse/pilot)** : TUI interactif pour Maven (recherche sur Maven
+- **[maveniverse/pilot](https://github.com/maveniverse/pilot)** : TUI interactif pour Maven (recherche sur Maven
   Central, `mvn dependency:tree`)
 - **[jskills](https://github.com/maxandersen/jskills)** : recherche et installation d'agent skills.
 - **[jabtop](https://github.com/maxandersen/jabtop)** : moniteur d'agents IA pour le terminal (comme htop mais pour vos

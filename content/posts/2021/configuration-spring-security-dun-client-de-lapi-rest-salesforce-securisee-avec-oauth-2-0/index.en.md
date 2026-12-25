@@ -21,7 +21,7 @@ summary: |-
   
   I recently had to **consume the REST API of the** **Salesforce CRM** **from a Spring Boot application**.
   This API was secured with the Resource Owner Password Credentials Flow.
-  Salesforce plays the role of both the Authorization Server and the Resource Owner.
+  Salesforce plays the role of both the Authorization Server and the Resource Server.
   The client (the Spring Boot application) sends its **credentials** (login and password) to the Authorization Server to obtain an **Access Token**. <br>
   The goal of this article is to show you the **Spring Security configuration** put in place to call this API.
   The code excerpts come from the [**arey/spring-security-oauth2-salesforce-sample**](https://github.com/arey/spring-security-oauth2-salesforce-sample)
@@ -53,7 +53,7 @@ or the **[Resource](https://www.oreilly.com/library/view/getting-started-with/97
 ![Salesforce logo:right](logo-salesforce.png)
 I recently had to **consume the REST API of the** **Salesforce CRM** **from a Spring Boot application**.
 This API was secured with the Resource Owner Password Credentials Flow.
-Salesforce plays the role of both the Authorization Server and the Resource Owner.
+Salesforce plays the role of both the Authorization Server and the Resource Server.
 The client (the Spring Boot application) sends its **credentials** (login and password) to the Authorization Server to obtain an **Access Token**.  
 The goal of this article is to show you the **Spring Security configuration** put in place to call this API.
 The code excerpts come from the [**arey/spring-security-oauth2-salesforce-sample**](https://github.com/arey/spring-security-oauth2-salesforce-sample)
@@ -112,11 +112,11 @@ Note: since the Salesforce token is opaque, there is no need to add the `spring-
 
 In the **[application.yml](https://github.com/arey/spring-security-oauth2-salesforce-sample/blob/main/src/main/resources/application.yml)** Spring Boot configuration file,
 we declare a client named salesforce and a provider with the same name
-(remember, Salesforce plays the role of both the Authorization Server and the Resource Owner).
+(remember, Salesforce plays the role of both the Authorization Server and the Resource Server).
 The **authorization-grant-type** is of type **password**
 (see the [AuthorizationGrantType](https://github.com/spring-projects/spring-security/blob/5.5.3/oauth2/oauth2-core/src/main/java/org/springframework/security/oauth2/core/AuthorizationGrantType.java)
 class for an exhaustive list of constants)
-and the **client-authentification-method** is set to **client\_secret\_post**
+and the **client-authentication-method** is set to **client\_secret\_post**
 (see the [ClientAuthenticationMethod](https://github.com/spring-projects/spring-security/blob/5.5.3/oauth2/oauth2-core/src/main/java/org/springframework/security/oauth2/core/ClientAuthenticationMethod.java) class).
 
 ```yaml
@@ -212,7 +212,7 @@ public class OAuth2ClientConfig {
 
     @Bean
     public WebClient salesforceWebClient(OAuth2AuthorizedClientManager authorizedClientManager) {
-        // May use a ServerAuth2AuthorizedClientExchangeFilterFunction in a reactive stack
+        // May use a ServerOAuth2AuthorizedClientExchangeFilterFunction in a reactive stack
         ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2Client =
                 new ServletOAuth2AuthorizedClientExchangeFilterFunction(authorizedClientManager);
         oauth2Client.setDefaultClientRegistrationId(SALESFORCE_CLIENT_NAME);
@@ -280,7 +280,9 @@ On the first call, it delegates OAuth 2.0 authentication to the
 Behind the scenes, a `RestTemplate` is used to make the HTTP POST call and retrieve the access token:
 
 ```http
-POST https://<your_subdomain>.salesforce.com/services/oauth2/token?
+POST https://<your_subdomain>.salesforce.com/services/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+
 grant_type=password
 &username=...
 &password=...
@@ -298,7 +300,7 @@ In this article, through code examples taken from the
 [spring-security-oauth2-salesforce-sample](https://github.com/arey/spring-security-oauth2-salesforce-sample) GitHub repo,
 we have seen how to implement the OAuth 2.0 Resource Owner Password Credentials flow in a Spring Boot 2.5 application with Spring Security 5.5.
 
-This implementation is not perfect in the sense that Salesforce unfortunately does not return the `expires_in` header
+This implementation is not perfect in the sense that Salesforce unfortunately does not return the `expires_in` property
 recommended by [RFC-6749](https://datatracker.ietf.org/doc/html/rfc6749#section-5.1),
 which specifies how long the access token is valid (usually 2 hours, but with no guarantee).
 When it is missing, the `getExpiresAt()` method of Spring Security's
@@ -322,7 +324,7 @@ that tells you the state of the token and therefore whether it is valid. It woul
 - [Spring Security 5 Replacement for OAuth2RestTemplate](https://stackoverflow.com/questions/58982286/spring-security-5-replacement-for-oauth2resttemplate)
   (StackOverflow)
 - [Spring Security OAuth 2.0 client configuration for Salesforce](https://github.com/arey/spring-security-oauth2-salesforce-sample) (GitHub)
-- [OAuth 2.0 Username-Password Flow for Special Scenarios](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth`username`password_flow.htm&type=5)
+- [OAuth 2.0 Username-Password Flow for Special Scenarios](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_username_password_flow.htm&type=5)
   (Salesforce documentation)
 - [REST API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm) (Salesforce documentation)
 - [When do Salesforce access tokens expire?](https://xkit.co/post/when-do-salesforce-access-tokens-expire) (Xkit)

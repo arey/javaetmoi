@@ -79,7 +79,7 @@ Hoani tried switching to digital notebooks with the [reMarkable](https://remarka
 OneNote, EverNote, Notion, Keep, Joplin. None of them measured up to Obsidian, which is almost perfect for the following reasons:
 
 - Based on the lightweight markup language **Markdown**, which lets authors keep ownership of their data
-- Rendering based on the **Electron web engine** (like VS Code)
+- Rendering based on the **Electron framework** (like VS Code)
 - **Free** software, created during the Covid-19 lockdown, but not open source
 - More than **2,500 open source plugins**
 - **Cross-platform**: Windows, Linux, MacOS, Android, iOS
@@ -132,27 +132,27 @@ Each .md note is structured as follows:
 
 The following table shows the [Markdown syntax supported by Obsidian](https://help.obsidian.md/obsidian-flavored-markdown):
 
-| Syntax        | Description           |
-|---------------|-----------------------|
-| [[Link]]      | Internal links        |
-| ![[Link]]     | Embedded files        |
-| ![[Link#^id]] | Block references      |
-| ^id           | Block definition      |
-| [^id]         | Footnotes             |
-| %%Text%%      | Comments              |
-| ~~Text~~      | Strikethrough         |
-| ==Text==      | Highlight             |
-| ```           | Code block            |
-| - [ ]         | Incomplete task       |
-| - [x]         | Completed task        |
-| > [!note]     | Callout (note, info...) |
-| (see link)    | Tables                |
+| Syntax          | Description           |
+|-----------------|-----------------------|
+| `[[Link]]`      | Internal links        |
+| `![[Link]]`     | Embedded files        |
+| `![[Link#^id]]` | Block references      |
+| `^id`           | Block definition      |
+| `[^id]`         | Footnotes             |
+| `%%Text%%`      | Comments              |
+| `~~Text~~`      | Strikethrough         |
+| `==Text==`      | Highlight             |
+| `` ``` ``       | Code block            |
+| `- [ ]`         | Incomplete task       |
+| `- [x]`         | Completed task        |
+| `> [!note]`     | Callout (note, info...) |
+| (see link)      | Tables                |
 
 In the **Bujo** folder, Hoani relies on the [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes) plugin to manage periodic notes
 and organizes them by year / quarter / month / day.
 
 The [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) plugin lets you manage **tasks** in Obsidian.
-The Markdown syntax \[x\] and \[\] distinguishes a completed task from one still to be done. Emojis can be used for metadata.  
+The Markdown syntax \[x\] and \[ \] distinguishes a completed task from one still to be done. Emojis can be used for metadata.  
 Note that you can create **dynamic tables** using queries, for example to build a **TODO list** for today.
 
 Hoani's **daily** note revolves around a simple bullet list filled in throughout the day.  

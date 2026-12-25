@@ -30,7 +30,7 @@ summary: |-
   **Java Concurrency Stress** ([JCStress](https://github.com/openjdk/jcstress))
   is the **official OpenJDK framework** for
   **reproducing concurrency bugs** that other tools fail to detect.
-  It puts Java code to the test by systematically exploring
+  It puts Java code to the test by intensively exploring
   the different possible interleavings between threads.
   It can thus bring to light bugs that are invisible to classic JUnit unit tests:
   visibility, execution order or atomicity problems.
@@ -50,7 +50,7 @@ Maintained by [Aleksey Shipilëv](https://github.com/shipilev) (AWS),
 **Java Concurrency Stress** ([JCStress](https://github.com/openjdk/jcstress))
 is the **official OpenJDK framework** for
 **reproducing concurrency bugs** that other tools fail to detect.
-It puts Java code to the test by systematically exploring
+It puts Java code to the test by intensively exploring
 the different possible interleavings between threads.
 It can thus bring to light bugs that are invisible to classic JUnit unit tests:
 **visibility**, **execution order** or **atomicity** problems.
@@ -67,9 +67,9 @@ The expected result after two increments is `2`, but we get `1`.
 This is the **[lost update](https://www.baeldung.com/cs/concurrency-control-lost-update-problem)** phenomenon,
 caused by the fact that shared memory (the JVM heap) is not immediately synchronized
 with the CPU caches.
-The JMM defines three solutions to this problem:
+The JMM defines three mechanisms to address this problem:
 
-1. `volatile`, which forces a flush to RAM on every write and guarantees visibility,
+1. `volatile`, which forces a flush to RAM on every write and guarantees visibility, but not the atomicity of `votes++`,
 2. `synchronized`, which adds a lock and a memory barrier to guarantee both visibility and atomicity,
 3. and `AtomicLong`, which relies on a hardware CAS instruction (`LOCK CMPXCHG` on x86)
    for lock-free atomicity.
@@ -125,7 +125,7 @@ because the compiler and the CPU are free to reorder instructions.
 ## JCStress to the rescue
 
 Writing multithreaded Java programs is hard. Debugging them is even harder.
-In 2013, while working on the OpenJDK team at Red Hat,
+In 2013, while working on the OpenJDK team at Oracle,
 Aleksey Shipilëv created **JCStress**, a combinatorial testing framework dedicated to compliance
 with the Java Memory Model.
 The principle is as follows: a large array of single-use objects holding the test state is
@@ -172,15 +172,14 @@ jcstress {
 ## JCStress verdicts
 
 At the end of each run, JCStress classifies each combination of observations into one of its
-four verdicts, declared with the `@Outcome` annotation:
+three verdicts, declared with the `@Outcome` annotation:
 
 - **`ACCEPTABLE`**: a valid result, expected in a correct concurrent execution.
 - **`FORBIDDEN`**: a result that should never occur.
   A single occurrence is enough to confirm a bug, a JMM violation or a flaw in the concurrent code under test.
-- **`INTERESTING`**: a rare result, but theoretically allowed by the JMM.
+- **`ACCEPTABLE_INTERESTING`** (shown as `Interesting` in the reports): a valid but unusual result,
+  whose appearance depends heavily on the hardware architecture.
   Its appearance reveals a subtle interleaving that deserves in-depth analysis.
-- **`ACCEPTABLE_INTERESTING`**: a valid but unusual result, whose appearance depends heavily
-  on the hardware architecture.
   It may never be observed on x86 but appear regularly on ARM.
 
 ## Demo application
@@ -285,7 +284,7 @@ We catch this exception in the test methods.
 Gradle command line to run the test:
 
 ```shell
-gradlew -jcstress --no-configuration-cache --tests "domain.AppCounterStressTest"
+./gradlew jcstress --no-configuration-cache --tests "domain.AppCounterStressTest"
 ```
 
 Here is the test report generated on my Mac:
@@ -375,8 +374,8 @@ public int vote(String pizza) {
 }
 ```
 
-The `merge()` method of `ConcurrentHashMap` is atomic because it internally relies on `compute()`,
-which acquires the lock of the segment corresponding to the key, thus guaranteeing the absence of data races.
+The `merge()` method of `ConcurrentHashMap` is atomic: it inserts the key with a CAS if its bucket is empty,
+otherwise it locks (`synchronized`) the first node of the bucket, thus guaranteeing the absence of data races.
 
 The speakers gave a second demo with the SQL implementation of the vote counter.
 With manual stress from the web UI against a PostgreSQL database, 40% of the votes are lost.
@@ -404,7 +403,7 @@ which guarantees the ordering of memory writes.
 ## Takeaways
 
 - JUnit does not detect race conditions
-- JCStress tests all the real CPU interleavings
+- JCStress tests as many real CPU interleavings as possible
 - Its API is simple: `@Actor`, `@State` and `@Outcome`
 - The distributed world: same problems, but different solutions
 - JMM: understanding Happens-Before is vital. A golden rule to know.

@@ -98,7 +98,7 @@ Les différents types d’architectures ont leurs avantages et inconvénients. V
 1. **Microservices** : modularité jusqu’au bout
 1. **Modular monolith** : facilite le découpage en microservices
 1. **Function as a Service**
-1. [**Big Ball of Mud**](big%20ball%20of%20mud) : monolith avec archi spaghetti
+1. [**Big Ball of Mud**](https://www.laputan.org/mud/mud.html) : monolith avec archi spaghetti
 
 Parmi les contraintes techniques, le vrai **risque** consiste à tenir le **délai de traitement d’agrégation des données** en dessous des 2 minutes. La première étape consiste à lever ce risque. Il faut lever ce risque et commencer les développements.
 
@@ -121,12 +121,12 @@ La cause est rapidement identifiée : l’agrégateur du monolith est mono-threa
 
 Approche choisie : solution 2. L’architecture est l’art du **tradeoff** (du compromis).
 
-![Solution 3 (non retenue) : combinaison de multi-thread et multi-instance](word-image-2508-12.png)
+![Curseur des compromis entre les 3 solutions, avec une préférence proche des 2 services managés dans le Cloud](word-image-2508-12.png)
 
 La solution retenue impose la **fin du modular monolith**. Nécessité de passer en **micro-services** : 2 services, 2 deployments et N services
 
 Réfléchissons à présent sur ce qui pourrait mal se passer avec un **tuyau asynchrone** : messages en double ou triple, manque de ressources, messages perdus …   
-![Schéma de la migration du modular monolith vers l'architecture microservices](word-image-2508-13.png)  
+![Ce qui peut mal se passer avec le pub-sub : quota dépassé, messages perdus, en double ou dans le désordre](word-image-2508-13.png)  
 Le fournisseur de Cloud garantit une partie des problèmes évoqués.   
 Cyrille rappelle la nécessité pour un consumer d’être **idempotent** pour gérer les messages en double.
 
@@ -141,7 +141,7 @@ Le calcul dure moins de 2 minutes : l’hypothèse est validée. L’adaptateur 
 Message de fond : **l’architecture est évolutive**. Il ne faut pas la mettre en place dès le début. L’architecture est dynamique. Tout bouge.
 
 L’application est composée de 2 systèmes qui doivent se parler. Un contrat JSON est défini entre dispatcher et aggregator. Le contrat est très explicite avec les unités.   
-Cyrille fait remarquer un problème de typo sur un champ : latency **y**\_ms avec 2 lettres y
+Cyrille fait remarquer un problème de typo sur un champ : latency**y**\_ms avec 2 lettres y
 
 ![Contrat JSON entre les services dispatcher et aggregator](word-image-2508-16.png)
 
@@ -154,7 +154,7 @@ Cyrille rappelle les outils utiles à l’heure de l’IA :
 \- **Architectural Decision Records** (**ADR)** : template   
 \- **ArchUnit** : try architecture tests
 
-![Liste des outils recommandés : ADR et ArchUnit pour les décisions architecturales](word-image-2508-18.png)
+![Modèle d'ADR pour documenter les décisions architecturales](word-image-2508-18.png)
 
 Autres clés proposées par Cyrille pour avoir des **réunions constructives**.   
 Commencer par **time boxer les réunions**. Utiliser un tableau blanc ou numérique.   

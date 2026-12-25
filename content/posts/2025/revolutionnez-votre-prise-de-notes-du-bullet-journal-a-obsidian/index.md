@@ -55,7 +55,7 @@ Première limitation : les Bujo ne permettent pas de faire de recherche textuell
 Hoani a essayé de basculer sur des carnets numériques avec le [reMarkable](https://remarkable.com/) et a testé différents logiciels : OneNote, EverNote, Notion, Keep, Joplin. Nul n'est arrivé à la hauteur d'Obsidian qui est presque parfait pour les raisons suivantes :
 
 - Basé sur le langage de balisage léger **Markdown**, ce qui permet à l'auteur de rester propriétaire de ses données
-- Rendu basé sur le **moteur web Electron** (comme VS Code)
+- Rendu basé sur le **framework Electron** (comme VS Code)
 - Logiciel **gratuit**, créé pendant le confinement de la Covid19, mais pas Open Source
 - Plus de **2 500 plugins** OpenSource
 - **Multiplateforme** : Windows, Linux, MacOS, Android, iOS
@@ -102,25 +102,25 @@ Chaque note .md suit la structuration suivante :
 
 Le tableau suivant présente la [syntaxe Markdown supportée par Obsidian](https://help.obsidian.md/obsidian-flavored-markdown) :
 
-| Syntax        | Description           |
-|---------------|-----------------------|
-| [[Link]]      | Liens internes        |
-| ![[Link]]     | Inclusion de fichiers |
-| ![[Link#^id]] | Références de bloc    |
-| ^id           | Définition d'un bloc  |
-| [^id]         | Notes de bas de page  |
-| %%Text%%      | Commentaires          |
-| ~~Text~~      | Barré                 |
-| ==Text==      | Surlignage            |
-| ```           | Bloc de code          |
-| - [ ]         | Tâche incomplète      |
-| - [x]         | Tâche terminée        |
-| > [!note]     | Callout (note, info…) |
-| (see link)    | Tableaux              |
+| Syntax          | Description           |
+|-----------------|-----------------------|
+| `[[Link]]`      | Liens internes        |
+| `![[Link]]`     | Inclusion de fichiers |
+| `![[Link#^id]]` | Références de bloc    |
+| `^id`           | Définition d'un bloc  |
+| `[^id]`         | Notes de bas de page  |
+| `%%Text%%`      | Commentaires          |
+| `~~Text~~`      | Barré                 |
+| `==Text==`      | Surlignage            |
+| `` ``` ``       | Bloc de code          |
+| `- [ ]`         | Tâche incomplète      |
+| `- [x]`         | Tâche terminée        |
+| `> [!note]`     | Callout (note, info…) |
+| (see link)      | Tableaux              |
 
 Dans son dossier **Bujo**, Hoani s'appuie sur le plugin [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes) pour gérer ses notes périodiques et les hiérarchise en année / trimestre / mois / jour.
 
-Le plugin [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) permet de gérer les **tâches** dans Obsidian. La syntaxe Markdown \[x\] et \[\] permet de reconnaitre une tâche terminée d'une tâche à faire. L'utilisation d'Emojis est possible pour les méta-données.  
+Le plugin [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) permet de gérer les **tâches** dans Obsidian. La syntaxe Markdown \[x\] et \[ \] permet de reconnaitre une tâche terminée d'une tâche à faire. L'utilisation d'Emojis est possible pour les méta-données.  
 À noter la possibilité de créer des **tableaux dynamiques** à l’aide de requêtes, par exemple pour créer une **liste de TODO** à faire aujourd’hui.
 
 Son **daily** est centré autour d’une simple bullet list renseignée tout au long de la journée.  

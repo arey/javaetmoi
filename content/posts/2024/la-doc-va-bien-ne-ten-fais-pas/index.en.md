@@ -118,13 +118,13 @@ Example: to the mockups, the functional specifications
 In the fictitious project, OpenAPI is used to document the REST APIs.
 The [**OpenAPI Generator**](https://openapi-generator.tech/) tool can generate the AsciiDoc documentation.
 The team could also have chosen to generate a static site.  
-To document an API, Julien prefers [**ReDoc**](https://github.com/Redocly/redoc): it is more modern and its interface is more practical.
+To document an API, Damien prefers [**ReDoc**](https://github.com/Redocly/redoc): it is more modern and its interface is more practical.
 Case in point: it is used natively in IntelliJ when editing an OpenAPI specification.
 
-![ReDoc interface for the documentation of an OpenAPI REST API in IntelliJ](word-image-2335-2.png)
+![ReDoc online demo showing the documentation of an OpenAPI REST API](word-image-2335-2.png)
 
 
-Both tools rely on the information in the interface contract. Julien stresses the need to document the interface contract as much as possible.  
+Both tools rely on the information in the interface contract. Damien stresses the need to document the interface contract as much as possible.  
 When a project does not follow the API First approach, it is still possible to generate the contract from the code
 with tools such as [**Springdoc**](http://springdoc.org/).
 
@@ -205,7 +205,8 @@ Example of a sequence diagram generated with **[Mermaid](https://mermaid.js.org/
 ![Ticket purchase sequence](sequence-achat-billet.png)
 
 Mermaid is very well integrated into GitLab and GitHub, which can natively display the graphical rendering of the diagrams,
-unlike **[PlantUML](https://plantuml.com/fr/)**, which requires [GraphViz](https://plantuml.com/fr/graphviz-dot) to be installed.
+unlike **[PlantUML](https://plantuml.com/fr/)**, which requires [GraphViz](https://plantuml.com/fr/graphviz-dot) to be installed for some diagrams
+(class, component, state...).
 
 ## 7\. Deployment view
 

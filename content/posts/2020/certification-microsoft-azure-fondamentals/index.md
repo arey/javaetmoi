@@ -57,7 +57,7 @@ Pourquoi : agilité, scalability / élasticité, sécurité, haute disponibilit�
 On ne paie que ce qu’on utilise : pay-as-you-go : on paie la consommation des services. Lorsqu’on arrête la VM, on paie quand même le stockage.
 Lors de la scalabilité, on ne paie plus les ressources qu’on n’utilise plus.
 Dans tous les modèles, la responsabilité est partagée par les 2 : Microsoft et le client
-Accès au portail Azure : [portal.azure.com](https://portal.azure.com/" \l "home) **Comparaison des modèles Cloud**
+Accès au portail Azure : [portal.azure.com](https://portal.azure.com/#home) **Comparaison des modèles Cloud**
 
 - Public Cloud :
   - Propriété du fournisseur
@@ -89,7 +89,7 @@ Responsabilités :
 Une région = une collection de Data Center
 54 régions représentant 140 pays
 
-Un Data Center et une Région existent en France (pas le cas en Belgique et en Allemagne)
+Un Data Center et une Région existent en France et en Allemagne (pas le cas en Belgique)
 
 Recommandation : utiliser les régions les plus proches de l’utilisateur à cause de la latence réseau et du **coût** **Region Pairs**
 
@@ -167,10 +167,10 @@ Availability zones : permet de remédier à un pb arrivant sur un Data Center. O
   - Disks : disque persistant pour les VM IaaS. Options : SSD ou pas, Lift and shift operations
   - Files : fichiers partagés avec SMB et REST. Azure File Share. Par défaut, 3 copies du fichier dans le même datacenter
 - PaaS
-  - Containers : données non structurées placées dans des blobs d’un espace de stockage. Plusieurs types de stockage. La taille d’un compte de stockage est limitée (5 TB). Le nombre de comptes de stockage est limité par la souscription. On peut demander au Support Azure d’augmenter le nombre de stockages permis pour une souscription.
-    - Block blobs : petite taille de stockage (ex : image, pdf)
-    - Page blobs : toutes les autres tailles
-    - Append blobs : va être supprimé de la roadmap Azure
+  - Containers : données non structurées placées dans des blobs d’un espace de stockage. Plusieurs types de stockage. La taille d’un compte de stockage est limitée (2 PiB en Europe et aux États-Unis, 500 TiB ailleurs). Le nombre de comptes de stockage est limité par la souscription. On peut demander au Support Azure d’augmenter le nombre de stockages permis pour une souscription.
+    - Block blobs : données texte ou binaires (ex : image, pdf)
+    - Page blobs : fichiers à accès aléatoire (ex : disques VHD des VM)
+    - Append blobs : optimisés pour l’ajout de données (ex : logs)
   - Tables : pour les données NoSQL, va être supprimé dans la roadmap Azure et remplacé par Azure Cosmos DB
   - Queues : gestion asynchrone des messages
 
@@ -185,7 +185,7 @@ Le coût d’un Storage est calculé en fonction de la capacité de stockage, du
 **Azure Marketplace**
 
 - Applications développées par les partenaires Microsoft ou d’autres sociétés
-- Les applis sur le marketplace sont validées par Microsoft. Les
+- Les applis sur le marketplace sont validées par Microsoft.
 
 **Internet of Things**
 
@@ -292,7 +292,7 @@ Sécurité partagée par Microsoft et le client
 
 **Azure Advanced Threat Protection (Azure ATP)**
 
-- Portail détectant les failles de sécu d’un site web hébergé sur Azure
+- Portail détectant les menaces visant les identités (Active Directory)
 - Utilise des sensors
 - Envoi de reporting hebdo par mail
 
@@ -407,7 +407,7 @@ Document signé entre le client et Microsoft
 - Plusieurs offres : Free, Pay-as-you-go, Enterprise Agreement, Student
 - Offre free :
   - Les souscriptions gratuites n’ont pas de SLA
-  - Limitée : 170 euros par mois pendant 12 mois, tous les services ne sont pas dispos
+  - Limitée : crédit de 200$ valable les 30 premiers jours et services gratuits en quantité limitée pendant 12 mois, tous les services ne sont pas dispos
   - Lorsqu’on dépense ce quota, la VM est bloquée
 - Offre EA
   - Generali est un client tiers 1

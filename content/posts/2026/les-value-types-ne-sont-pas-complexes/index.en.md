@@ -227,13 +227,13 @@ provides more details:
 - Benchmark with **records**: allocation of **107 GB of instances** of the `Complex` record + heavy use of the Garbage
   Collector
 - Benchmark with **value records**: we get close to primitive types.
-  Only **11 MB of allocations** of `Complex` objects. The VM performs optimizations.
+  Only **11 MB of allocations** of `ValueComplex` objects. The VM performs optimizations.
   The first memory allocations are made by the Java interpreter.
   When the two JITs kick in, the JVM optimizes the allocations by injecting assembly code.
   The JVM's scalarization process places the field values in registers
   (the fields of value records cannot be modified).
 
-![Memory allocation analysis in JDK Mission Control for the three implementations](jdk-mission-control.png)
+![Memory allocation analysis in JDK Mission Control for the value record implementation](jdk-mission-control.png)
 
 Rémi points out that value objects are not just about optimization and better performance.
 They have other areas of application and will affect, for example, how we write **Builders**, which are usually mutable.
@@ -268,8 +268,8 @@ void main() {
 
     IO.println("==============");
 
-    // identityHashCode method: default value generated
-    // if the dev does not declare a Hashcode
+    // identityHashCode method: default hash,
+    // whether or not the dev overrides hashCode()
     IO.println(System.identityHashCode(c1));
     IO.println(System.identityHashCode(c2));
 
@@ -442,7 +442,7 @@ future Java releases.
 
 Integrating the Value Types JEP 401 into OpenJDK is to date **the biggest refactoring** Rémi has ever seen.
 **MrSimms**, a contributor to Project Valhalla, took on the exercise in
-PR [#30426](https://github.com/openjdk/jdk/pull/30426):
+test PR [#30426](https://github.com/openjdk/jdk/pull/30426), closed and not intended for integration:
 **206,994 lines of code added**, **40,537 lines deleted**, all across **2,665 files**.
 ![Statistics of pull request #30426 on OpenJDK: 206,994 lines added across 2,665 files](pr-30426.png)
 
@@ -472,7 +472,7 @@ PR [#30426](https://github.com/openjdk/jdk/pull/30426):
   code of the demo presented at Devoxx France 2026
 - [MandelbrotFx](https://github.com/CodeSimcoe/MandelbrotFx) - original JavaFX application by Clément de Tastes
 - [OpenJDK Valhalla (bworld branch)](https://github.com/openjdk/valhalla/tree/bworld) - OpenJDK branch used for the benchmark (Java 27)
-- [PR #30426 - integration of JEP 401 into OpenJDK](https://github.com/openjdk/jdk/pull/30426) - 206,994 lines added across 2,665 files
+- [PR #30426 - test PR (closed) for JEP 401 in OpenJDK](https://github.com/openjdk/jdk/pull/30426) - 206,994 lines added across 2,665 files
 
 ### Other resources
 

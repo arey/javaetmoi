@@ -118,7 +118,7 @@ Here is an example of a log in JSON format:
   "@timestamp": "2021-01-10T12:47:41.234+01:00",
   "@version": 1,
   "message": "Contract created id=3d2b6902-d25d-4d98-b260-3733b880c2ea",
-  "loggerName": "com.mycompagny.myapp.web.ContractController",
+  "loggerName": "com.mycompany.myapp.web.ContractController",
   "threadName": "ajp-/127.0.0.14:8009-1",
   "level": "INFO",
   "levelValue": 20000,
@@ -126,10 +126,10 @@ Here is an example of a log in JSON format:
   "req": {
     "method": "POST",
     "remoteHost": "10.152.34.13",
-    "requestURI": "/api/v1/contract",
+    "requestURI": "/api/v1/contract"
   },
   "user": "jdoe",
-  "transactionID": " a94fb8af-6587-4283-a8bf-69ba98d0da72",
+  "transactionID": "a94fb8af-6587-4283-a8bf-69ba98d0da72",
   "app": {
     "code": "MYAPP",
     "env": "Production"
@@ -254,7 +254,7 @@ To finish this post, here are a few other best practices I recommend you adopt:
   In the JSON log example above, this ID is in the `transactionID` property.
 - **Changing the log level on the fly**: during a production incident, it is sometimes necessary to lower the log level temporarily
   in order to assess the problem. Changing this log level on the fly, without restarting the application, is often necessary.
-  Some technical stacks such as [Spring Boot and its **levels actuator**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) make this easy.
+  Some technical stacks such as [Spring Boot and its **loggers actuator**](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) make this easy.
   [Spring Boot Admin](https://github.com/codecentric/spring-boot-admin) makes it easier to use. Remember to secure these endpoints.
 - **Protect yourself against log forging**: the [log injection](https://owasp.org/www-community/attacks/Log_Injection) vulnerability,
   which consists in adding CRLF characters (\\r\\n) to logged HTTP parameters, is in the 2017 OWASP Top 10 of security vulnerabilities.
@@ -281,7 +281,7 @@ Resources:
 - [Le logging](https://www.jmdoudoux.fr/java/dej/chap-logging.htm) (Jean-Michel Doudoux, in French)
 - [Comparatif de solutions SIEM : Splunk et ELK](https://maximepiazzola.wordpress.com/2018/01/19/introduction-aux-solutions-siem/)
   (a comparison of SIEM solutions: Splunk and ELK, Maxime Piazzola, in French)
-- [Log tagging creates smarter application logs #awesomelogs](https://stackify.com/get-smarter-log-management-with-log-tags/) (Alexandra Altaver)
+- [Log tagging creates smarter application logs #awesomelogs](https://stackify.com/get-smarter-log-management-with-log-tags/) (Alexandra Altvater)
 - [Logging best practices in an app or add-on for Splunk Enterprise](https://dev.splunk.com/enterprise/docs/developapps/addsupport/logging/loggingbestpractices/)
 - [Changing the Logging Level at the Runtime for a Spring Boot Application](https://www.baeldung.com/spring-boot-changing-log-level-at-runtime) (Baeldung)
 - [Log Forging by CRLF Injection](https://www.srccodes.com/log-forging-by-crlf-log-injection-owasp-security-vulnerability-attacks-crlf) (Abhijit Ghosh)

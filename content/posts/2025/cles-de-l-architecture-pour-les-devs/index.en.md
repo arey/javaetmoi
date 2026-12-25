@@ -116,7 +116,7 @@ The different types of architecture all have their pros and cons. Here are the o
 1. **Microservices**: modularity all the way
 1. **Modular monolith**: makes it easier to split into microservices
 1. **Function as a Service**
-1. [**Big Ball of Mud**](big%20ball%20of%20mud): a monolith with a spaghetti architecture
+1. [**Big Ball of Mud**](https://www.laputan.org/mud/mud.html): a monolith with a spaghetti architecture
 
 Among the technical constraints, the real **risk** is keeping the **data aggregation processing time** under 2 minutes.
 The first step is to remove this risk. We need to remove it and start developing.
@@ -146,12 +146,12 @@ Key: we recognize the hard problems and delegate them to managed middleware.
 
 Chosen approach: solution 2. Architecture is the art of the **tradeoff**.
 
-![Solution 3 (not selected): combination of multi-threading and multi-instance](word-image-2508-12.png)
+![Tradeoff scale between the 3 solutions, with a preference close to the 2 cloud-managed services](word-image-2508-12.png)
 
 The selected solution means the **end of the modular monolith**. We have to move to **microservices**: 2 services, 2 deployments and N services.
 
 Let's now think about what could go wrong with an **asynchronous pipe**: messages delivered two or three times, lack of resources, lost messages...  
-![Diagram of the migration from the modular monolith to the microservices architecture](word-image-2508-13.png)  
+![What could go wrong with pub-sub: quota exceeded, lost, duplicate or out-of-sequence messages](word-image-2508-13.png)  
 The cloud provider's guarantees cover some of these problems.  
 Cyrille reminds us that a consumer must be **idempotent** to handle duplicate messages.
 
@@ -168,7 +168,7 @@ The underlying message: **architecture is evolutionary**. It should not be put i
 
 The application is made up of 2 systems that have to talk to each other. A JSON contract is defined between the dispatcher and the aggregator.
 The contract is very explicit about units.  
-Cyrille points out a typo in one of the fields: latency **y**\_ms with 2 letter y's
+Cyrille points out a typo in one of the fields: latency**y**\_ms with 2 letter y's
 
 ![JSON contract between the dispatcher and aggregator services](word-image-2508-16.png)
 
@@ -182,7 +182,7 @@ Cyrille reminds us of the tools that are useful in the age of AI:
 \- **Architectural Decision Records** (**ADR)**: template  
 \- **ArchUnit**: try architecture tests
 
-![List of recommended tools: ADR and ArchUnit for architectural decisions](word-image-2508-18.png)
+![ADR template for documenting architectural decisions](word-image-2508-18.png)
 
 Cyrille suggests other keys to **constructive meetings**.  
 Start by **time-boxing meetings**. Use a whiteboard, physical or digital.  

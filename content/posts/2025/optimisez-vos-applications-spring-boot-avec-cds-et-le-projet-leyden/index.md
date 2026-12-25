@@ -77,7 +77,7 @@ Ces 3 technologies nécessitent un **training run**. Cette « exécution d’ent
 
 ## 1\. Class Data Sharing (CDS)
 
-Disponible depuis **Java 9** (2017), **CDS** a continué à évoluer au fil des versions de Java.
+Disponible depuis **Java 5**, **CDS** a continué à évoluer au fil des versions de Java.
 
 Par facilité (notamment pour la fonctionnalité d’extraction), un prérequis conseillé par Sébastien consiste à utiliser **Java 17** et **Spring Boot 3.3** et +.
 
@@ -107,7 +107,7 @@ Sébastien fait une démonstration à l’aide de l’application [Spring Petcli
 Commande permettant d’utiliser l’archive CDS au démarrage de l’application :
 
 ```bash
-java -XX :SharedArchiveFile=spring-petclinic.jsa – jar spring-petclinic.jar
+java -XX:SharedArchiveFile=spring-petclinic.jsa -jar spring-petclinic.jar
 ```
 
 Le **gain au démarrage** est de **19%.** À noter que l’utilisation de CDS peut engendrer des effets de bord si l’on ne suit pas les **bonnes pratiques** suivantes :
@@ -117,7 +117,7 @@ Le **gain au démarrage** est de **19%.** À noter que l’utilisation de CDS pe
 - Le **timestamp des JAR** doit être **préservé**
 - Les éventuels JAR additionnels doivent être ajoutés à la fin du classpath.
 
-L’étape de démarrage nécessaire à l’enregistrement de l’archive CDS est appelée le **training run**. Cette étape peut être intégrée dans le pipeline CI/CD de build de l’application Spring. Spring utilise une base de données H2 en mémoire. Une application d’entreprise se connectera à un PostgreSQL ou un MongoDB. Le paramétrage Spring diffère en fonction des dépendances externes de l’application. Sébastien nous recommande de consulter le repository [spring-lifecycle-smoke-tests](https://github.com/spring-projects/spring-lifecycle-smoke-tests/tree/main#training-run-configuration) donnant différents exemples de configuration pour Spring Data, Spring Batch, Spring Cloud, Kafka, Spring Security …
+L’étape de démarrage nécessaire à l’enregistrement de l’archive CDS est appelée le **training run**. Cette étape peut être intégrée dans le pipeline CI/CD de build de l’application Spring. Spring Petclinic utilise une base de données H2 en mémoire. Une application d’entreprise se connectera à un PostgreSQL ou un MongoDB. Le paramétrage Spring diffère en fonction des dépendances externes de l’application. Sébastien nous recommande de consulter le repository [spring-lifecycle-smoke-tests](https://github.com/spring-projects/spring-lifecycle-smoke-tests/tree/main#training-run-configuration) donnant différents exemples de configuration pour Spring Data, Spring Batch, Spring Cloud, Kafka, Spring Security …
 
 ![Training run configuration for your database](word-image-2482-5.png)
 
@@ -139,7 +139,7 @@ Le [support de Buildpack](https://docs.spring.io/spring-boot/maven-plugin/build-
 
 ```bash
 mvn spring-boot:build-image
-gradle bootBuildImlage
+gradle bootBuildImage
 ```
 
 ![CDS support in Buildpacks](word-image-2482-6.png)
@@ -199,7 +199,7 @@ Le **temps de démarrage de Spring Petclinic** **descend à 1,3 seconde** :
 
 Sébastien rappelle que ce n’est que le début de l’histoire et que ces temps de démarrage à l’aide d’AOT Cache ne pourront que s’améliorer dans le futur. En effet, le projet Leyden prévoit de nouvelles améliorations, dont les 3 JEPs en draft :
 
-1. [**Ahead-of-Time Method Profiling**](Ahead-of-Time%20Methode%20Profiling): amélioration du temps de chauffe
+1. [**Ahead-of-Time Method Profiling**](https://openjdk.org/jeps/515): amélioration du temps de chauffe
 1. [**Ahead-of-time Command Line Ergonomics**](https://openjdk.org/jeps/8350022) : une seule étape au lieu de 2 étapes pour créer les fichiers .aotconf et .aot
 1. [**Ahead-of-time Code Compilation**](https://openjdk.org/jeps/8335368) : récupération du code natif du JIT pour le réutiliser en prod
 
@@ -219,7 +219,7 @@ Le tableau récapitulatif ci-dessous compare 3 technologies d’optimisation d�
 
 ![Comparing GraalVM, Project CRaC and AOT cache](word-image-2482-11.png)
 
-1. [**GraalVM**](https://www.graalvm.org/): la version gratuite de GraalVM vient avec le [Garbage Collector serial](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/MemoryManagement/) adapté pour les applications ayant une faible empreinte mémoire et une petite taille de Heap. Le GC G1 n’est disponible que dans la version commerciale Oracle de GraalVM. Avantage : conso mémoire réduite au max. Pas fait pour des applications qu’on déploie / construit plusieurs fois par jour. Dépend de la taille de l’appli : ok pour un microservice mais pas un monolith. Spring fait le travail pour préconfigurer GraalVM. Mais quid des autres librairies qui ne supportent pas GraalVM et pour lesquelles les développeurs doivent ajouter des méta-données ? Sébastien considère que GraalVM est une niche pour 5 à 10% des applications Spring. Cela dit, des travaux sont en cours pour améliorer le support dans Spring.
+1. [**GraalVM**](https://www.graalvm.org/): la version gratuite de GraalVM vient avec le [Garbage Collector serial](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/MemoryManagement/) adapté pour les applications ayant une faible empreinte mémoire et une petite taille de Heap. Le GC G1 n’est disponible que dans Oracle GraalVM. Avantage : conso mémoire réduite au max. Pas fait pour des applications qu’on déploie / construit plusieurs fois par jour. Dépend de la taille de l’appli : ok pour un microservice mais pas un monolith. Spring fait le travail pour préconfigurer GraalVM. Mais quid des autres librairies qui ne supportent pas GraalVM et pour lesquelles les développeurs doivent ajouter des méta-données ? Sébastien considère que GraalVM est une niche pour 5 à 10% des applications Spring. Cela dit, des travaux sont en cours pour améliorer le support dans Spring.
 1. **JVM with** [**Project CRaC**](https://docs.azul.com/core/crac/crac-introduction): Sébastien est assez sévère sur cette technologie qui comporte 2 énormes défauts : Linux uniquement mais surtout à cause du cycle de vie nécessitant de restaurer l’application (handles filesystems, sockets réseaux …). Quid du support des autres librairies ? L’API de ces librairies peut bloquer. Plus encore : l’image snapshot de la JVM contient les credentials. Aussi, Sébastien ne recommande pas CRaC pour la production. La techno a des limites malgré l’effort de l’équipe Spring.
 1. **JVM with AOT cache** : utilisable sur un grand nombre de projets legacy. Le temps de démarrage est réduit de 2 à 4 fois. Les effets de bord sont mesurés. La CI doit être adaptée pour lancer le warmup.
 

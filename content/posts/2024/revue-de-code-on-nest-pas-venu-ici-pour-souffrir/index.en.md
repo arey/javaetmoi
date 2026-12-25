@@ -93,7 +93,7 @@ and give reviewers some context. GitHub and GitLab both offer this feature. It l
 themselves the key questions needed to scope their PR properly. The template can include the questions
 from the [Five W's](https://en.wikipedia.org/wiki/Five_Ws) as well as a reference to the implemented User Story (e.g. a Jira link).
 
-![Pull Request template with the 5 essential questions (Five W's)](image.png)
+![Example of a Pull Request template: Why, How, User Story, Staging, How to test and Todos](image.png)
 
 ## PR Definition of Done
 
@@ -132,10 +132,12 @@ there is no way to tell whether it is a genuine question aimed at making progres
 To guard against these misunderstandings, it seems necessary to **standardize code review comments**
 by using, for example, the [**Conventional Comments**](https://conventionalcomments.org/) approach, heavily inspired
 by [Conventional Commits](https://www.conventionalcommits.org/).  
-Conventional Comments suggests **formatting your commit comments** as follows:
+Conventional Comments suggests **formatting your review comments** as follows:
 
 ```text
-<label> [decorations]: <subject>[discussion]
+<label> [decorations]: <subject>
+
+[discussion]
 ```
 
 **Decorations** and **discussions** are **optional**.
@@ -154,14 +156,14 @@ Using **labels** lets you state your intent:
 
 Pauline and Anne-Laure encourage us to pick a **subset** of these labels and even to **customize** them.
 For example, they use **applause** instead of **praise**. They do not use thought or chore,
-but have introduced 2 other notations: **todo** and **typo**.
+but use 2 other labels provided by Conventional Comments: **todo** and **typo**.
 To standardize reviews and make life easier for newcomers, they provide their teams with a
 **markdown** file listing the labels and their associated emojis:  
-![Markdown table of code review labels with emojis (applause, todo, typo)](word-image-2356-2.png)
+![Code review labels with their emojis: applause, nitpick, suggestion, issue, question, todo and typo](word-image-2356-2.png)
 
-![Example of a code review comment with structured notation](word-image-2356-3.jpeg)
+![Markdown source of the code review labels and their emojis](word-image-2356-3.jpeg)
 
-**Conventional commit comments** help reduce the suffering thanks to:
+**Conventional review comments** help reduce the suffering thanks to:
 
 - Easier understanding
 - Better readability thanks to the labels

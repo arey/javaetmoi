@@ -57,7 +57,7 @@ cost control / predictive cost considerations
 You only pay for what you use: pay-as-you-go: you pay for the services you consume. When you stop a VM, you still pay for the storage.
 When scaling, you stop paying for the resources you no longer use.
 In every model, responsibility is shared by both parties: Microsoft and the customer
-Access to the Azure portal: [portal.azure.com](https://portal.azure.com/" \l "home) **Comparison of cloud models**
+Access to the Azure portal: [portal.azure.com](https://portal.azure.com/#home) **Comparison of cloud models**
 
 - Public cloud:
   - Owned by the provider
@@ -90,7 +90,7 @@ Responsibilities:
 A region = a collection of data centers
 54 regions covering 140 countries
 
-There is a data center and a region in France (not the case in Belgium and Germany)
+There is a data center and a region in France and in Germany (not the case in Belgium)
 
 Recommendation: use the regions closest to the user because of network latency and **cost** **Region pairs**
 
@@ -180,11 +180,11 @@ Availability zones: protect you from a problem affecting a data center. You stay
   - Files: files shared over SMB and REST. Azure File Share. By default, 3 copies of the file in the same data center
 - PaaS
   - Containers: unstructured data placed in blobs within a storage space. Several types of storage.
-    The size of a storage account is limited (5 TB). The number of storage accounts is limited by the subscription.
+    The size of a storage account is limited (2 PiB in Europe and the US, 500 TiB elsewhere). The number of storage accounts is limited by the subscription.
     You can ask Azure Support to increase the number of storage accounts allowed for a subscription.
-    - Block blobs: small storage size (e.g. image, PDF)
-    - Page blobs: all other sizes
-    - Append blobs: going to be removed from the Azure roadmap
+    - Block blobs: text or binary data (e.g. image, PDF)
+    - Page blobs: random access files (e.g. VHD disks of VMs)
+    - Append blobs: optimized for appending data (e.g. logs)
   - Tables: for NoSQL data, going to be removed from the Azure roadmap and replaced by Azure Cosmos DB
   - Queues: asynchronous message handling
 
@@ -200,7 +200,7 @@ The cost of a storage account is based on the storage capacity, the replication 
 **Azure Marketplace**
 
 - Applications developed by Microsoft partners or other companies
-- The apps on the marketplace are validated by Microsoft. The
+- The apps on the marketplace are validated by Microsoft.
 
 **Internet of Things**
 
@@ -313,7 +313,7 @@ Security shared by Microsoft and the customer
 
 **Azure Advanced Threat Protection (Azure ATP)**
 
-- Portal that detects the security vulnerabilities of a website hosted on Azure
+- Portal that detects threats targeting identities (Active Directory)
 - Uses sensors
 - Sends a weekly report by email
 
@@ -430,7 +430,7 @@ Document signed by the customer and Microsoft
 - Several offers: Free, Pay-as-you-go, Enterprise Agreement, Student
 - Free offer:
   - Free subscriptions have no SLA
-  - Limited: 170 euros per month for 12 months, not all services are available
+  - Limited: $200 credit valid for the first 30 days and a limited quantity of free services for 12 months, not all services are available
   - Once you have used up this quota, the VM is blocked
 - EA offer
   - Generali (an insurance company) is a tier 1 customer

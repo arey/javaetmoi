@@ -237,9 +237,9 @@ The site was temporarily available at [https://arey.github.io/javaetmoi/](https:
 
 The last step was to reconfigure the DNS records of the `javaetmoi.com` domain, hosted at OVH, to point to GitHub Pages.
 
-Before you can use the `javaetmoi.com` domain name, GitHub requires proof of ownership through a dedicated **TXT** record
-(`_github-pages-challenge-arey.javaetmoi.com`) generated from the repository settings.
-Without this prerequisite, GitHub will refuse to associate the domain with the site.
+Before using the `javaetmoi.com` domain name, GitHub recommends proving ownership through a dedicated **TXT** record
+(`_github-pages-challenge-arey.javaetmoi.com`) generated from the GitHub account settings.
+This verification prevents another GitHub user from taking over the domain for their own site.
 
 Next comes the configuration of the DNS records.
 An apex domain (without a subdomain) such as `javaetmoi.com` cannot use a simple **CNAME**.

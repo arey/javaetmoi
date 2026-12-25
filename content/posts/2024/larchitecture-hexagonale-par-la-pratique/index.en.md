@@ -123,7 +123,7 @@ In a hexagonal architecture, the outside of the Domain is called the **infrastru
 The input and output interfaces of the domain are placed at the boundaries, named **API** and **SPI**:
 
 - **Application Programming Interface**: a Java one, not to be confused with a REST API.
-- **Service Providing Interface**: the SPI only depends on domain objects. This way, ORM annotations do not pollute the Domain.
+- **Service Provider Interface**: the SPI only depends on domain objects. This way, ORM annotations do not pollute the Domain.
   The structure of the database has no impact on the modeling of the business domain.
 
 In the literature, hexagonal architecture is also called **Ports and Adapters**.
@@ -138,7 +138,9 @@ public record Fleet (UUID id, List<StarShip> starships){
     public Fleet(List<StarShip> starships) {
         this(UUID.randomUUID(),starships);
     }
-}public record StarShip(String name, int passengersCapacity, BigDecimal cargoCapacity) {
+}
+
+public record StarShip(String name, int passengersCapacity, BigDecimal cargoCapacity) {
 }
 ```
 
@@ -169,16 +171,19 @@ class implements the `AssembleAFleet` interface.
 Note that the interface is named after a command (a verb in the present tense), and the implementation after a common noun.
 
 ```java
-class FleetAssembler implements AssembleAFleet {@Override
+class FleetAssembler implements AssembleAFleet {
+
+    @Override
     public Fleet forPassengers(int numberOfPassengers) {
         List<StarShip> starShips = getStarShipsHavingPassengersCapacity();
         List<StarShip> rescueStarShips = selectStarShips(numberOfPassengers, starShips);
         return fleets.save(new Fleet(rescueStarShips));
     }
+}
 ```
 
 Implementing the `getStarShipsHavingPassengersCapacity()` method requires introducing the
-[StartSheepInventory](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/rebelsrescue/fleet/spi/StarShipInventory.java)
+[StarShipInventory](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/rebelsrescue/fleet/spi/StarShipInventory.java)
 interface, which contains a single method, `starShips()`. This interface is added to the `spi` package to fetch the inventory by calling an external API.
 
 ```java
@@ -187,7 +192,9 @@ private List<StarShip> getStarShipsHavingPassengersCapacity() {
             .filter(starShip -> starShip.passengersCapacity() > 0)
             .sorted(comparingInt(StarShip::passengersCapacity))
             .collect(Collectors.toCollection(ArrayList::new));
-}public interface StarShipInventory {
+}
+
+public interface StarShipInventory {
     List<StarShip> starShips();
 }
 ```
@@ -195,7 +202,9 @@ private List<StarShip> getStarShipsHavingPassengersCapacity() {
 In the `FleetAssembler` class, the `StarShipInventory` inventory is injected through the constructor:
 
 ```java
-private final StarShipInventory starshipsInventory;public FleetAssembler(StarShipInventory starShipsInventory) {
+private final StarShipInventory starshipsInventory;
+
+public FleetAssembler(StarShipInventory starShipsInventory) {
     this.starshipsInventory = starShipsInventory;
 }
 ```
@@ -211,7 +220,9 @@ var starShips = asList(
         new StarShip("s", 50, new BigDecimal("50000")),
         new StarShip("m", 200, new BigDecimal("70000")),
         new StarShip("l", 800, new BigDecimal("150000")),
-        new StarShip("xl", 2000, new BigDecimal("500000")));StarShipInventory starShipsInventory = () -> starShips;
+        new StarShip("xl", 2000, new BigDecimal("500000")));
+
+StarShipInventory starShipsInventory = () -> starShips;
 ```
 
 The Rebels Rescue Domain is ready.
@@ -249,14 +260,14 @@ placed in a `ddd` package.
  * </p>
  *
  * @see <a href=
- * "https://www.domainlanguage.comDDD_Reference_2015-03.pdf">Domain-Driven Design Reference</a>
+ * "https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf">Domain-Driven Design Reference</a>
  */
 @Retention(RetentionPolicy.RUNTIME)
 public @interface DomainService {}
 ```
 
 This annotation documents the classes by referring to the
-[Domain-Driven Design Reference](https://www.domainlanguage.comDDD_Reference_2015-03.pdf) document by Eric Evans, the father of DDD.
+[Domain-Driven Design Reference](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) document by Eric Evans, the father of DDD.
 
 In the infrastructure layer, the
 [DomainConfiguration](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/configuration/DomainConfiguration.java)
@@ -289,16 +300,16 @@ Likewise, the unused data returned by Swapi will have no place in the Domain.
 Using Swapi will have no impact on the Domain: passengers typed as a String whereas Julien wants an integer in the Domain, fields named differently...
 
 The `SwapiClient` class models the Swapi model with two records,
-[SwapiReponse](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiResponse.java)
-and [SwapiStarship](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiStarShip.java).
+[SwapiResponse](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiResponse.java)
+and [SwapiStarShip](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiStarShip.java).
 It uses Spring's `RestTemplate` and converts the Swapi model to the domain (the notion of **adapters**).
-It also handles special cases such as the `n/a` and `unknnown` strings returned by the Swapi API in the number of passengers,
+It also handles special cases such as the `n/a` and `unknown` strings returned by the Swapi API in the number of passengers,
 as well as the thousands separator. This processing is done in the adapter.
 
-The adapter acts as an **anticorruption layer** and removes the `n/a` and `unknnown` values. It cleans up the data to keep the Domain clean.
+The adapter acts as an **anticorruption layer** and removes the `n/a` and `unknown` values. It cleans up the data to keep the Domain clean.
 
 To simulate real SWAPI responses in the unit tests, the
-[StarwarsRebelsRescueApplicationTests](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/test/java/rebelsrescue/StarwarsRebelsRescueApplicationTests)
+[StarwarsRebelsRescueApplicationTests](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/test/java/rebelsrescue/StarwarsRebelsRescueApplicationTests.java)
 test class uses a mock server based on [wiremock](https://wiremock.org/)
 
 Julien ends the presentation by deliberately introducing a regression. Following the addition of the `cargoCapacity` field,
@@ -307,7 +318,7 @@ This breaks the consumers of our REST API. At this stage of the demo, the REST c
 The REST resources are the domain objects.
 We need to create a representation of what a REST resource is. Julien introduces the
 [FleetResource](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/controllers/FleetResource.java)
-record and adds a `deprecation` field to warn consumers about the renaming.
+record and adds a `deprecations` field to the `StarShipResource` record to warn consumers about the renaming.
 
 Final architecture of the Rebels Rescue application:
 

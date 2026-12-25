@@ -72,7 +72,7 @@ and create a cache, which is then used for production deployments. The benefit i
 
 ## 1\. Class Data Sharing (CDS)
 
-Available since **Java 9** (2017), **CDS** has kept evolving with each version of Java.
+Available since **Java 5**, **CDS** has kept evolving with each version of Java.
 
 For convenience (especially for the extraction feature), Sébastien recommends **Java 17** and **Spring Boot 3.3** or later as a prerequisite.
 
@@ -105,7 +105,7 @@ Sébastien gives a demo using the [Spring Petclinic](https://github.com/spring-p
 Command that uses the CDS archive when starting the application:
 
 ```bash
-java -XX :SharedArchiveFile=spring-petclinic.jsa – jar spring-petclinic.jar
+java -XX:SharedArchiveFile=spring-petclinic.jsa -jar spring-petclinic.jar
 ```
 
 The **startup gain** is **19%.** Note that using CDS can cause side effects if you do not follow these **best practices**:
@@ -117,7 +117,7 @@ The **startup gain** is **19%.** Note that using CDS can cause side effects if y
 
 The startup step needed to record the CDS archive is called the **training run**.
 This step can be integrated into the CI/CD pipeline that builds the Spring application.
-Spring uses an in-memory H2 database. An enterprise application will connect to PostgreSQL or MongoDB.
+Spring Petclinic uses an in-memory H2 database. An enterprise application will connect to PostgreSQL or MongoDB.
 The Spring settings differ depending on the external dependencies of the application. Sébastien recommends having a look at the
 [spring-lifecycle-smoke-tests](https://github.com/spring-projects/spring-lifecycle-smoke-tests/tree/main#training-run-configuration) repository,
 which gives various configuration examples for Spring Data, Spring Batch, Spring Cloud, Kafka, Spring Security...
@@ -144,7 +144,7 @@ turns a Spring Boot application into an OCI (Docker) image. Commands:
 
 ```bash
 mvn spring-boot:build-image
-gradle bootBuildImlage
+gradle bootBuildImage
 ```
 
 ![CDS support in Buildpacks](word-image-2482-6.png)
@@ -212,7 +212,7 @@ The **startup time of Spring Petclinic** **drops to 1.3 seconds**:
 Sébastien reminds us that this is only the beginning of the story, and that these startup times with AOT Cache can only get better in the future.
 Indeed, Project Leyden plans further improvements, including the 3 draft JEPs:
 
-1. [**Ahead-of-Time Method Profiling**](Ahead-of-Time%20Methode%20Profiling): improved warmup time
+1. [**Ahead-of-Time Method Profiling**](https://openjdk.org/jeps/515): improved warmup time
 1. [**Ahead-of-time Command Line Ergonomics**](https://openjdk.org/jeps/8350022): a single step instead of 2 to create the .aotconf and .aot files
 1. [**Ahead-of-time Code Compilation**](https://openjdk.org/jeps/8335368): retrieves the native code from the JIT to reuse it in production
 
@@ -237,7 +237,7 @@ The summary table below compares 3 technologies for optimizing a Java applicatio
 
 1. [**GraalVM**](https://www.graalvm.org/): the free version of GraalVM comes with the
    [serial Garbage Collector](https://www.graalvm.org/latest/reference-manual/native-image/optimizations-and-performance/MemoryManagement/),
-   suited to applications with a low memory footprint and a small heap. The G1 GC is only available in Oracle's commercial version of GraalVM.
+   suited to applications with a low memory footprint and a small heap. The G1 GC is only available in Oracle GraalVM.
    Advantage: memory consumption cut to the minimum. Not made for applications that are deployed / built several times a day.
    It depends on the size of the app: fine for a microservice, but not for a monolith. Spring does the work of preconfiguring GraalVM.
    But what about the other libraries that do not support GraalVM, and for which developers have to add metadata?
