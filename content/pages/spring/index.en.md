@@ -39,7 +39,7 @@ Most of these articles are written in French. Their titles are translated here t
    demystifying how auto-configuration works, then showing how Spring Boot makes testing even simpler.
 1. [Migrating to Spring Boot](/2016/08/migrer-vers-spring-boot/): the steps needed to migrate the Spring Petclinic demo application
    from Spring Framework to Spring Boot.
-1. [Migrating from Spring MVC to Spring WebFlux](/2017/12/migration-spring-web-mvc-vers-spring-webflux/): a case study on migrating
+1. [Migrating from Spring MVC to Spring WebFlux](/en/2017/12/migrating-from-spring-mvc-to-spring-webflux/): a case study on migrating
    a demo application based on Spring Boot 2.
 1. [An application skeleton generator based on Spring Initializr](/en/2022/07/application-skeleton-generator-based-on-spring-initializr/):
    how to create a specialized version of Spring Initializr, using the configuration of the openapi-generator-maven-plugin as an example.
@@ -88,7 +88,7 @@ Most of these articles are written in French. Their titles are translated here t
    React, AngularJS, microservices with Spring Boot, plain old Spring Framework...
 1. [A Docker image for Spring Boot Petclinic](/2016/11/image-docker-pour-spring-boot-petclinic/): how to build a Docker image of
    Spring Petclinic with the docker-maven-plugin developed by the Spotify team.
-1. [Discovering Kotlin by migrating a Spring Boot webapp](/2017/09/migrez-application-java-spring-boot-vers-kotlin/): a guide to
+1. [Discovering Kotlin by migrating a Spring Boot webapp](/en/2017/09/discover-kotlin-by-migrating-a-spring-boot-webapp/): a guide to
    migrating the Spring Petclinic demo application from Java to Kotlin.
 1. [Integrating a chatbot into a Java webapp with LangChain4j](/en/2024/11/integrating-a-chatbot-into-a-java-webapp-with-langchain4j/):
    a step-by-step guide to integrating a virtual assistant into a Java business application with the LangChain4j framework,

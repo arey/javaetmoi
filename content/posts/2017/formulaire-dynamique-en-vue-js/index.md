@@ -18,11 +18,11 @@ summary: |-
   La **validation** est **dynamique** : elle se fait au fur et à mesure de la saisie du formulaire.
   Voici un exemple de formulaire :
 
-  ![Formulaire dynamique en Vue.Js](/2017/05/formulaire-dynamique-en-vue-js/2017-05-Formulaire-dynamique-en-Vue.js.png)
+  ![Formulaire dynamique en Vue.js](/2017/05/formulaire-dynamique-en-vue-js/2017-05-Formulaire-dynamique-en-Vue.js.png)
 tags:
   - javascript
   - vue.js
-title: Formulaire dynamique en Vue.Js
+title: Formulaire dynamique en Vue.js
 url: /2017/05/formulaire-dynamique-en-vue-js/
 
 ---
@@ -38,15 +38,15 @@ Voici un exemple de formulaire :
 
 ## Démo live
 
-Avant de passer aux explications, mettons en action ce formulaire. HTML, code JavaScript et rendu graphique sont accessibles dans [ce snippet JSFiddle](https://jsfiddle.net/Elryk/dz3m4mpv/) codé avec Vue 2.2, VeeValidate 2.0 et Bootstrap 3.3 :
+Avant de passer aux explications, mettons en action ce formulaire. HTML, code JavaScript et rendu graphique sont accessibles dans [ce snippet JSFiddle](https://jsfiddle.net/Elryk/dz3m4mpv/) codé avec Vue 2.2, VeeValidate 2.0 et Bootstrap 3.3.
 
 ## Le modèle objet du formulaire
 
-Vue.js implémentant le **pattern MVC**, intéressons-nous au **modèle objet** sous-jacent à notre formulaire :
+Vue.js s’inspirant du **pattern MVVM**, intéressons-nous au **modèle objet** sous-jacent à notre formulaire :
 
 - Un **formulaire** est composé d'une **liste de questions**.
 - Chaque **question** comporte un **libellé** suivi d'un **champ de saisie**.
-- Le champ de saisie peut différer en fonction du type question : zone de saisie sur une ligne, radio bouton, liste déroulante, zone de texte multi-lignes ...
+- Le champ de saisie peut différer en fonction du type de question : zone de saisie sur une ligne, radio bouton, liste déroulante, zone de texte multi-lignes ...
 
 Le paramétrage du formulaire (et son état courant) est décrit sous forme d’un tableau de questions en notation littérale JavaScript :
 
@@ -71,8 +71,8 @@ var app = new Vue({
             questions: []
         },
         created: function () {
-            // Dynamic Form could be load from a REST API
-            this.questions.push(formParameters);
+            // Dynamic Form could be loaded from a REST API
+            this.questions = formParameters;
         }
     });
 ```
@@ -82,7 +82,7 @@ Le tableau de questions (notre modèle) est stocké dans l’objet data de l’i
 ## Arbre de composants
 
 Orienté composants, **Vue.js permet de structurer la génération du formulaire à l’aide de plusieurs composants**.
-| Le composant générique `<form-question>` est responsable d'afficher le libellé de la question puis de sélectionner le sous-composant approprié pour la zone de saisie. Exemple : un `<form-radio>` lorsque la question est de type radio. Il gère également l'affichage du caractère wildcard `*` lorsque la question est obligatoire.
+Le composant générique `<form-question>` est responsable d'afficher le libellé de la question puis de sélectionner le sous-composant approprié pour la zone de saisie. Exemple : un `<form-radio>` lorsque la question est de type radio. Il gère également l'affichage du caractère wildcard `*` lorsque la question est obligatoire.
 
 ## La page HTML
 
@@ -102,7 +102,7 @@ La majorité du code HTML est localisé dans les templates Vue.js des sous-compo
 
 La soumission du formulaire déclenche la fonction `displayForm` dont nous verrons l’implémentation par la suite.
 
-## Le composant <form-question>
+## Le composant `<form-question>`
 
 Le **composant `<form-question>`** accepte en paramètre l’une des questions de notre formulaire.
 Conditionnel, **son template est généré dynamiquement en JavaScript** par concaténation de String. Ne pouvant utiliser la propriété `template`, il est initialisé dans la **fonction `created`** au travers de la propriété **`this.$options.template`**.
@@ -152,7 +152,7 @@ Vue.component('form-input', {
 ```
 
 Les attributs `id`, `name` et `placeholder` sont attribués par **binding** en utilisant la syntaxe raccourcie de `v-bind:name="question.label"`.
-La valeur du champs de saisie référence le modèle question.answer.
+La valeur du champ de saisie référence le modèle question.answer.
 
 Les autres sous-composants sont conçus sur le même modèle.
 
@@ -166,7 +166,7 @@ Exemple sur le nom de famille qui est requis, ne doit comporter que des caractè
 {id: 2, label: 'Last Name', type: 'input', validate: "required|alpha|min:2"}
 ```
 
-Le template de chaque sous-composant est agrémenté avec un **attribut _v-validate_** bindé sur le modèle `validate`. En cas d'erreur de validation, le message d'erreur est affiché dans un `<span>` et la classe CSS `has-error` de Bootstrap et ajouté au `<div>` englobant de type `form-group`.
+Le template de chaque sous-composant est agrémenté avec un **attribut _v-validate_** bindé sur le modèle `validate`. En cas d'erreur de validation, le message d'erreur est affiché dans un `<span>` et la classe CSS `has-error` de Bootstrap est ajoutée au `<div>` englobant de type `form-group`.
 Complétons ainsi notre exemple du sous-composant `<form-input>`:
 
 ```js
@@ -174,7 +174,7 @@ Vue.component('form-input', {
     props: ['question'],
     template: '<div class="form-group" :class="{\'input\': true, \'has-error\': errors.has(question.label) }">' +
     '<input type="text" v-validate="question.validate" :id="question.id" :name="question.label"'+
-    'class="form-control" v-model="question.answer":placeholder="question.placeholder"/>' +
+    ' class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>' +
     '    <span v-show="errors.has(question.label)" class="help-block">{{ errors.first(question.label) }}</span>' +
     '</div>'
 });
@@ -185,8 +185,8 @@ Vue.component('form-input', {
 La gestion des **erreurs de validation** est identique sur chaque sous-composant.
 Le `<div class="form-group">` se voit ajouter la classe CSS Bootstrap `has-error` lorsque VeeValidate détecte une ou plusieurs erreurs.
 Le **`<span>`** affiche le 1er **message d'erreur** détecté.
-Ayant tous 2 besoins d'accéder à la propriété `errors` locale au sous-composant, ces balises HTML ne peuvent être remontées dans le composant `<form-question>`.
-Pour éviter la duplication de code HTML dans les template, il est néanmoins possible de factoriser le code dans une fonction `questionTemplate` :
+Ayant toutes 2 besoin d'accéder à la propriété `errors` locale au sous-composant, ces balises HTML ne peuvent être remontées dans le composant `<form-question>`.
+Pour éviter la duplication de code HTML dans les templates, il est néanmoins possible de factoriser le code dans une fonction `questionTemplate` :
 
 ```js
 function questionTemplate(customField) {
@@ -209,8 +209,8 @@ Vue.component('form-input', {
 Avant de soumettre au serveur le formulaire, une validation globale est réalisée côté client.
 En cas de succès, le snippet affiche au format JSON les données à transmettre. En cas d’erreur, il affiche leur nombre et les messages d’erreur à côté de chaque champ en erreur.
 
-La validation d’un formulaire composé de plusieurs sous-composants n’est pas native avec VeeValidate, preuve en est l’issue [Can't validate form with multiple child components](https://github.com/logaretm/vee-validate/issues/56). Plutôt que de passer par un composant faisant office de bus de messages, j’ai choisi d’utiliser l’ [API de validation](http://vee-validate.logaretm.com/api.html).
-L’instance `$validator` de l’application Vue est recyclée. Les contraintes de validation de chaque champ lui sont rattachées (méthode `attach`). L’objet _data_ référence les données du formulaire à valider. Cet objet est passé à la méthode de validation `validateAll` qui accepte 2 fonctions de callback :
+La validation d’un formulaire composé de plusieurs sous-composants n’est pas native avec VeeValidate, preuve en est l’issue [Can't validate form with multiple child components](https://github.com/logaretm/vee-validate/issues/56). Plutôt que de passer par un composant faisant office de bus de messages, j’ai choisi d’utiliser l’[API de validation](http://vee-validate.logaretm.com/api.html).
+L’instance `$validator` de l’application Vue est recyclée. Les contraintes de validation de chaque champ lui sont rattachées (méthode `attach`). L’objet _data_ référence les données du formulaire à valider. Cet objet est passé à la méthode de validation `validateAll` qui renvoie une promesse, à laquelle sont rattachées 2 fonctions de callback :
 
 1. En cas de succès (méthode `then`), un tableau contenant les données à soumettre au serveur est construit puis, dans le cadre de la démo, affiché simplement dans une popup.
 1. Lorsqu'un ou plusieurs champs sont invalides (méthode `catch`), un artifice consistant à itérer sur l'ensemble des sous-composants et à déclencher leur validation individuelle permet d'afficher le message d'erreur local et d'activer le style CSS approprié. Le nombre de champs invalides est affiché dans une popup.
