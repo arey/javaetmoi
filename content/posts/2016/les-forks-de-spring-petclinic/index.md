@@ -15,9 +15,9 @@ featureImage: spring-petclinic-screenshot.png
 summary: |-
   L’[**application démo Spring Petclinic**](https://github.com/spring-projects/spring-petclinic) a été conçue pour montrer comment le framework Spring peut être utilisé pour développer une **application web** secondée par une base de données relationnelle. En somme, rien de révolutionnaire. Mais c’est ce qui fait tout son intérêt : présenter une **architecture logicielle** respectant **l’état de l’art** d’une application conçue avec **Spring**.
 
-  Avec plus de 2000 forks sur GitHub, la communauté a créé de nombreux forks de Spring Petclinic : **Angular**, **React**, **REST**, **Spring Cloud** … Afin de fédérer cet engouement, l’ [**organisation GitHub Spring Petclinic**](https://github.com/spring-petclinic) a été créé sur GitHub en novembre 2016. La version de référence de Spring Petclinic reste sur [https://github.com/spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic). Les branches et les forks ont basculé sur [https://github.com/spring-petclinic](https://github.com/spring-petclinic).
+  Avec plus de 2000 forks sur GitHub, la communauté a créé de nombreux forks de Spring Petclinic : **Angular**, **React**, **REST**, **Spring Cloud** … Afin de fédérer cet engouement, l’ [**organisation GitHub Spring Petclinic**](https://github.com/spring-petclinic) a été créée sur GitHub en novembre 2016. La version de référence de Spring Petclinic reste sur [https://github.com/spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic). Les branches et les forks ont basculé sur [https://github.com/spring-petclinic](https://github.com/spring-petclinic).
 
-  Ce billet a pour objectif de vous présenter cette récente initiative puis de vous présenter les **différents forks** d’ores et déjà disponible dans l’organisation Spring Petclinic. Mais avant cela, remontons le temps.
+  Ce billet a pour objectif de vous présenter cette récente initiative puis de vous présenter les **différents forks** d’ores et déjà disponibles dans l’organisation Spring Petclinic. Mais avant cela, remontons le temps.
   
   ![Screenshot de l'application Spring Petclinic](/2016/12/les-forks-de-spring-petclinic/spring-petclinic-screenshot.png)
 tags:
@@ -35,9 +35,9 @@ url: /2016/12/les-forks-de-spring-petclinic/
 ---
 L’ [**application démo Spring Petclinic**](https://github.com/spring-projects/spring-petclinic) a été conçue pour montrer comment le framework Spring peut être utilisé pour développer une **application web** secondée par une base de données relationnelle. En somme, rien de révolutionnaire. Mais c’est ce qui fait tout son intérêt : présenter une **architecture logicielle** respectant **l’état de l’art** d’une application conçue avec **Spring**.
 
-Avec plus de 2000 forks sur GitHub, la communauté a créé de nombreux forks de Spring Petclinic : **Angular**, **React**, **REST**, **Spring Cloud** … Afin de fédérer cet engouement, l’ [**organisation GitHub Spring Petclinic**](https://github.com/spring-petclinic) a été créé sur GitHub en novembre 2016. La version de référence de Spring Petclinic reste sur [https://github.com/spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic). Les branches et les forks ont basculé sur [https://github.com/spring-petclinic](https://github.com/spring-petclinic).
+Avec plus de 2000 forks sur GitHub, la communauté a créé de nombreux forks de Spring Petclinic : **Angular**, **React**, **REST**, **Spring Cloud** … Afin de fédérer cet engouement, l’ [**organisation GitHub Spring Petclinic**](https://github.com/spring-petclinic) a été créée sur GitHub en novembre 2016. La version de référence de Spring Petclinic reste sur [https://github.com/spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic). Les branches et les forks ont basculé sur [https://github.com/spring-petclinic](https://github.com/spring-petclinic).
 
-Ce billet a pour objectif de vous présenter cette récente initiative puis de vous présenter les **différents forks** d’ores et déjà disponible dans l’organisation Spring Petclinic. Mais avant cela, remontons le temps.
+Ce billet a pour objectif de vous présenter cette récente initiative puis de vous présenter les **différents forks** d’ores et déjà disponibles dans l’organisation Spring Petclinic. Mais avant cela, remontons le temps.
 
 ## Les origines
 
@@ -54,7 +54,7 @@ Le mois dernier, j’ai passé la main à Dave Syer, qui n’est autre que le pa
 
 ## L’application Petclinic de référence
 
-Reprenant les rennes, Dave Syer a tout de suite mis sa griffe sur le repo [spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic/) :
+Reprenant les rênes, Dave Syer a tout de suite mis sa griffe sur le repo [spring-projects/spring-petclinic](https://github.com/spring-projects/spring-petclinic/) :
 
 1. **La version Spring Boot est désormais celle de référence**. La version Spring Framework est « archivée » dans un fork présenté plus loin.
 1. **Java 8** minimum
@@ -63,21 +63,21 @@ Reprenant les rennes, Dave Syer a tout de suite mis sa griffe sur le repo [sprin
 
 Ce dernier **changement d’architecture** est le fait le plus marquant. Quelle rupture avec 15 ans de découpage Contrôleur -> Service -> DAO. Afin d’éviter des dépendances circulaires entre packages Java, la conception objet est en quelque sorte dénormalisée. La classe [`Visit`](https://github.com/spring-projects/spring-petclinic/blob/master/src/main/java/org/springframework/samples/petclinic/visit/Visit.java) ne référence plus la classe `Pet`, mais seulement son identifiant.
 
-Maintenue par l’équipe **Pivotal**, cette **version « canonique » de Spring Petclinic** est celle à partir desquels les forks pourront être créés. Notons enfin que c’est la version **Spring Boot** qui est mise en avant. Cela implique qu’une nouvelle application Spring doit donc partir dans la majorité des cas sur du Spring Boot.
+Maintenue par l’équipe **Pivotal**, cette **version « canonique » de Spring Petclinic** est celle à partir de laquelle les forks pourront être créés. Notons enfin que c’est la version **Spring Boot** qui est mise en avant. Cela implique qu’une nouvelle application Spring doit donc partir dans la majorité des cas sur du Spring Boot.
 
 ## Spring Framework Petclinic
 
-L’application [spring-petclinic/spring-framework-petclinic](https://github.com/spring-petclinic/spring-framework-petclinic)  a pour objectif de maintenir une version de Spring Petclinic sans Spring Boot, à l’ancienne, avec de la **configuration Spring**, de bonnes vielles pages **JSP** et une **architecture 3-tiers**.
+L’application [spring-petclinic/spring-framework-petclinic](https://github.com/spring-petclinic/spring-framework-petclinic)  a pour objectif de maintenir une version de Spring Petclinic sans Spring Boot, à l’ancienne, avec de la **configuration Spring**, de bonnes vieilles pages **JSP** et une **architecture 3-tiers**.
 
-Comparée à son aînée, cette version présente de nombreux points d’intérêts :
+Comparée à son aînée, cette version présente de nombreux points d’intérêt :
 
-1. La **configuration Spring** en **XML** (branche master) ou en full **Java** (branch [`javaconfig`](https://github.com/spring-petclinic/spring-framework-petclinic/tree/javaconfig)) de l’ensemble des couches d’une application web : présentation (Spring MVC, ressources statiques, dépendances JavaScript récupérées avec webjar), service (cache et transaction) et persistance.
+1. La **configuration Spring** en **XML** (branche master) ou en full **Java** (branche [`javaconfig`](https://github.com/spring-petclinic/spring-framework-petclinic/tree/javaconfig)) de l’ensemble des couches d’une application web : présentation (Spring MVC, ressources statiques, dépendances JavaScript récupérées avec webjar), service (cache et transaction) et persistance.
 1. 3 implémentations de la couche de persistance : **Spring JDBC**, **Hibernate** et **Spring Data JPA**. Le choix se fait au démarrage de l’application web par l’usage d’un profile Spring.
 1. Des templates de pages et des composants graphiques avec **JSP**.
 1. L’usage de l'**AOP** avec l’aspect [`CallMonitoringAspect`](https://github.com/spring-petclinic/spring-framework-petclinic/blob/master/src/main/java/org/springframework/samples/petclinic/util/CallMonitoringAspect.java)
 1. Un support de **PostgreSQL** en plus de MySQL et HSQLDB.
 
-Le fichier [`README.MD`](https://github.com/spring-petclinic/spring-framework-petclinic/blob/master/readme.md) donne les points d’entrée vers les fichiers  de configurer et les classes Java les plus intéressantes.
+Le fichier [`README.MD`](https://github.com/spring-petclinic/spring-framework-petclinic/blob/master/readme.md) donne les points d’entrée vers les fichiers de configuration et les classes Java les plus intéressantes.
 
 ## Spring Petclinic AngularJS
 
@@ -95,7 +95,7 @@ L’application est décomposée en **2 modules Maven**, un client front-end et 
 Côté **serveur**, afin d’exposer une API REST au front-end Angular, les contrôleurs Spring MVC ont été convertis en `@RestController`, renommés pour les besoins de l'API REST et simplifiés car une partie de la logique est désormais traitée dans le navigateur (ex : [`OwnerResource.java`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-server/src/main/java/org/springframework/samples/petclinic/web/OwnerResource.java)).
 
 La partie **front** n’a rien à voir avec l’originale en JSP / Java. Elle bascule complètement dans le monde JavaScript (à l’exception d’un peu de Maven).
-Le [`spring-petclinic-client/pom.xml`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/pom.xml) est configuré pour installer Node JS et NPM, récupérer les librairies tierces JS avec bower (cf. `bower.json`) puis lancer la phase de build avec Gulp (cf. `gulpfile.js`). Le répertoire target/dist construit par Gulp et les librairies JS sont enfin packagés par Maven sous forme de webjar. A noter que Gulp est configuré pour générer des CSS à partir des fichiers LESS de Petclinic et à minifier JS et CSS.
+Le [`spring-petclinic-client/pom.xml`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/pom.xml) est configuré pour installer Node JS et NPM, récupérer les librairies tierces JS avec bower (cf. `bower.json`) puis lancer la phase de build avec Gulp (cf. `gulpfile.js`). Le répertoire target/dist construit par Gulp et les librairies JS sont enfin packagés par Maven sous forme de webjar. A noter que Gulp est configuré pour générer des CSS à partir des fichiers LESS de Petclinic et minifier JS et CSS.
 Le code AngularJS est centralisé dans le répertoire [spring-petclinic-client/src/scripts/.](https://github.com/spring-petclinic/spring-petclinic-angular1/tree/master/spring-petclinic-client/src/scripts) L’application Angular est bootstrapée dans le fichier [`app.js`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/app.js). Le module externe `ui-router` est chargé de la navigation entre vues. L’organisation de chaque vue se fait sur le même modèle. Voici en exemple celle listant les vétérinaires :
 
 1. [`vet-list.component.js`](https://github.com/spring-petclinic/spring-petclinic-angular1/blob/master/spring-petclinic-client/src/scripts/vet-list/vet-list.component.js): déclaration du composant `vetList`, du template `vet-list.template.html` et du contrôleur `VetListController`
@@ -118,7 +118,7 @@ Ce fork a été développé par [Nils Hartmann](http://nilshartmann.net/), co-au
 
 Comparé au fork AngularJS, front-end et backend disposent de leur propre serveur : l’un tournant sur **Node.JS** et l’autre sous **Spring Boot**.
 
-La partie **front-end** est localisée dans le sous-répertoire [client](https://github.com/spring-petclinic/spring-petclinic-reactjs/tree/master/client). Outre le code TypeScript (TS) et les ressources statiques, on retrouve la configuration d’un certain nombres d’outils JavaScript :
+La partie **front-end** est localisée dans le sous-répertoire [client](https://github.com/spring-petclinic/spring-petclinic-reactjs/tree/master/client). Outre le code TypeScript (TS) et les ressources statiques, on retrouve la configuration d’un certain nombre d’outils JavaScript :
 
 - **NPM** tire les dépendances
 - **Webpack** permet de modulariser le code JavaScript
@@ -134,14 +134,14 @@ La partie **serveur** se rapproche de celle d’AngularJS. Seule différence maj
 
 Fondée par Maciej Szarliński, la version **microservices** de Spring Petclinic est mon coup de cœur du moment : [spring-petclinic/spring-petclinic-microservices](https://github.com/spring-petclinic/spring-petclinic-microservices). Un grand nombre de modules de la stack **Spring Cloud** y sont mis en œuvre.
 
-Ce fork de la version AngularJS de Spring Petclinic a été décomposée en **3 micro-services** fonctionnels: **customers**, **vets** et **visits**. Autonomes, ces micro-services ne communiquent pas ensemble. Au démarrage, ils vont chercher leur configuration auprès du **serveur de config** (module [`spring-petclinic-config-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-config-server)). Par défaut, le serveur de config récupère la configuration depuis le repo GitHub [spring-petclinic-microservices-config](https://github.com/spring-petclinic/spring-petclinic-microservices-config/). Il est possible d’utiliser un repo Git local : `-Dspring.profiles.active=local -DGIT_REPO=/projects/spring-petclinic-microservices-config`
+Ce fork de la version AngularJS de Spring Petclinic a été décomposé en **3 micro-services** fonctionnels: **customers**, **vets** et **visits**. Autonomes, ces micro-services ne communiquent pas ensemble. Au démarrage, ils vont chercher leur configuration auprès du **serveur de config** (module [`spring-petclinic-config-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-config-server)). Par défaut, le serveur de config récupère la configuration depuis le repo GitHub [spring-petclinic-microservices-config](https://github.com/spring-petclinic/spring-petclinic-microservices-config/). Il est possible d’utiliser un repo Git local : `-Dspring.profiles.active=local -DGIT_REPO=/projects/spring-petclinic-microservices-config`
 
-Les 3 micro-services vont s’enregistrer auprès de l'**annuaire de Service**(module [`spring-petclinic-discovery-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-discovery-server)) basé sur **Eureka**. Ils peuvent ainsi être accédés à partir de leur nom de service (ex : [http://customers-service/owners/{ownerId})](http://customers-service/owners/%7BownerId%7D)). Leur nom est paramétré dans le fichier [`bootstrap.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-customers-service/src/main/resources/bootstrap.yml), au côté de l’URL du serveur de config.
+Les 3 micro-services vont s’enregistrer auprès de l'**annuaire de Service** (module [`spring-petclinic-discovery-server`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-discovery-server)) basé sur **Eureka**. Ils peuvent ainsi être accédés à partir de leur nom de service (ex : [http://customers-service/owners/{ownerId})](http://customers-service/owners/%7BownerId%7D)). Leur nom est paramétré dans le fichier [`bootstrap.yml`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-customers-service/src/main/resources/bootstrap.yml), aux côtés de l’URL du serveur de config.
 
 Le front-end Angular n’attaque pas directement les 3 micro-services. Il passe par une **API Gateway** dont le mécanisme de routage est assuré par **Zuul** (module [`spring-petclinic-api-gateway`](https://github.com/spring-petclinic/spring-petclinic-microservices/tree/master/spring-petclinic-api-gateway)). Cette gateway n’est pas réduite à un simple passe-plat. Elle s’occupe de :
 
 1. **Agréger** les réponses renvoyées par plusieurs micro-services avant de les retourner au client (se référer à la classe [`ApiGatewayController`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/ae7a717c153f67b1b844fb9d1be5da750063fd37/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java))
-1. **Load-balancer** les requêtes entre plusieurs instances du même micro-services (annotation `@LoadBalanced` dans la classe [`ApiGatewayApplication`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java)).
+1. **Load-balancer** les requêtes entre plusieurs instances du même micro-service (annotation `@LoadBalanced` dans la classe [`ApiGatewayApplication`](https://github.com/spring-petclinic/spring-petclinic-microservices/blob/master/spring-petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java)).
 
 Afin de pouvoir suivre les requêtes HTTP entre plusieurs microservices, un mécanisme de **traces distribuées** a été mis en œuvre avec **Spring Cloud Sleuth**. L’interface graphique du serveur **Zipkin** permet de les consulter.
 
@@ -158,13 +158,13 @@ Usage de DevTools.**[Spring Petclinic ReactJS](https://github.com/spring-petclin
 
 ## Conclusion
 
-Dans cet article, j’ai commencé par retracer l’historique de l’application de référence Spring Petclinic qui a fêté son 13ième anniversaire et qui comptabilise plus de 2000 forks. Parmi ces forks, une poignée a intégré la nouvelle **organisation Spring Petclinic**. On y retrouve des versions front-end basées sur AngularJS et ReactJS, une version distribuée avec des micro-services et du Spring Cloud, une version plus legacy n’utilisant pas Spring Boot mais de la configuration XML ou Java (au choix).
+Dans cet article, j’ai commencé par retracer l’historique de l’application de référence Spring Petclinic qui a fêté son 13e anniversaire et qui comptabilise plus de 2000 forks. Parmi ces forks, une poignée a intégré la nouvelle **organisation Spring Petclinic**. On y retrouve des versions front-end basées sur AngularJS et ReactJS, une version distribuée avec des micro-services et du Spring Cloud, une version plus legacy n’utilisant pas Spring Boot mais de la configuration XML ou Java (au choix).
 
 L’organisation Spring Petclinic demande à s’élargir, soit en proposant un nouveau fork (ex : sur [Angular 2](https://github.com/spring-petclinic/spring-petclinic-angular1/issues/6)) soit en contribuant à ceux existants. Toute personne intéressée peut en faire la demande via l’issue [Spring Petclinic Organization](https://github.com/spring-projects/spring-petclinic/issues/203). Alors : à vos claviers !!
 
-Resources :
+Ressources :
 
 - [Spring Petclinic community](https://github.com/spring-petclinic) (organisation GitHub)
-- [DevTools in Spring Boot 1.3](https://spring.io/blog/2015/06/17/devtools-in-spring-boot-1-3) par Phill Webb (Pivotal)
+- [DevTools in Spring Boot 1.3](https://spring.io/blog/2015/06/17/devtools-in-spring-boot-1-3) par Phil Webb (Pivotal)
 - [Distributed Tracing with Spring Cloud Sleuth and Spring Cloud Zipkin](https://spring.io/blog/2016/02/15/distributed-tracing-with-spring-cloud-sleuth-and-spring-cloud-zipkin) par Josh Long (Pivotal)
-- [Spring Boot 1.3 pour le web](https://www.youtube.com/watch?v=sR8PyhJa-Zw) par Biran Clozel et Stéphane Nicoll (Pivotal)
+- [Spring Boot 1.3 pour le web](https://www.youtube.com/watch?v=sR8PyhJa-Zw) par Brian Clozel et Stéphane Nicoll (Pivotal)

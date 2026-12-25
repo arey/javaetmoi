@@ -17,7 +17,7 @@ summary: |-
 
   Plus récemment, j’ai souhaité mettre à disposition une **image Docker de l’** [**application Spring Petclinic basée sur Angular 1 et Spring Boot.**](https://github.com/spring-petclinic/spring-petclinic-angular1) Ce billet explique :
 
-  1. Comment l’image Docker a été construire
+  1. Comment l’image Docker a été construite
   2. Et comment l’utiliser pour tester Petclinic
 
 tags:
@@ -37,8 +37,8 @@ Plus récemment, j’ai souhaité mettre à disposition une **image Docker de l�
 
 ## Automatisation de la construction
 
-Pour utiliser le **mécanisme de construction automatique** proposé par Docker Hub, une 1ière solution aurait consisté à télécharger le JAR de Petclinic depuis un repo Maven public. Or, ce n’est pas (encore ?) le cas.
-Une 2nde solution aurait été de faire construire le JAR par Docker. L’image aurait nécessité Git et Maven. Afin de garder une taille d’image raisonnable, le repo Maven local et le repo Git auraient dû être effacé après construction du JAR. Ce n’était pas la solution la plus optimale.
+Pour utiliser le **mécanisme de construction automatique** proposé par Docker Hub, une 1re solution aurait consisté à télécharger le JAR de Petclinic depuis un repo Maven public. Or, ce n’est pas (encore ?) le cas.
+Une 2nde solution aurait été de faire construire le JAR par Docker. L’image aurait nécessité Git et Maven. Afin de garder une taille d’image raisonnable, le repo Maven local et le repo Git auraient dû être effacés après construction du JAR. Ce n’était pas la solution la plus optimale.
 
 La solution que j’ai finalement retenue n’est pas basée sur le mécanisme proposé par Docker Hub mais sur l’utilisation du **plugin pour Maven** [**docker-maven-plugin**](https://github.com/spotify/docker-maven-plugin) développé par l’équipe de **Spotify**.
 
@@ -90,7 +90,7 @@ La balise `useConfigFile` précise au plugin d’aller rechercher les paramètre
 }
 ```
 
-Enfin, La propriété `docker.image.prefix` pointe sur mon compte personnel Docker Hub :
+Enfin, la propriété `docker.image.prefix` pointe sur mon compte personnel Docker Hub :
 
 ```xhtml
 <properties>
@@ -103,7 +103,7 @@ Enfin, La propriété `docker.image.prefix` pointe sur mon compte personnel Dock
 Pour des images simples, le plugin **docker-maven-plugin permet de se passer complètement de Dockerfile** : image de base, nom de l’image et point d’entrée sont directement configurés dans le `pom.xml`.
 Charge au plugin de générer le Dockerfile.
 
-Pour Petclinic, l’usage d’un Dockerfile été préféré. Facultatives, quelques directives spécifiques ont été ajoutées.
+Pour Petclinic, l’usage d’un Dockerfile a été préféré. Facultatives, quelques directives spécifiques ont été ajoutées.
 Par ailleurs, l’utilisation d’un `Dockerfile` présente l’avantage de pouvoir être utilisé en dehors de Maven.
 La propriété `dockerDirectory` référence le répertoire contenant le `Dockerfile`.
 
@@ -128,11 +128,11 @@ RUN sh -c 'touch /petclinic.jar'
 ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","/petclinic.jar"]
 ```
 
-Pointue, l’utilisation du répertoire `/tmp`, du `touch` et du `urandom` sont détaillées dans le [Starting Guide Spring Boot With Docker](https://spring.io/guides/gs/spring-boot-docker/). Je vous laisse vous y référer.
+Pointue, l’utilisation du répertoire `/tmp`, du `touch` et du `urandom` est détaillée dans le [Starting Guide Spring Boot With Docker](https://spring.io/guides/gs/spring-boot-docker/). Je vous laisse vous y référer.
 
 ## Construire l’image Docker
 
-La construction de l’image Docker passer par **une unique commande Maven** :
+La construction de l’image Docker passe par **une unique commande Maven** :
 
 ```xhtml
 mvn docker:build
@@ -148,7 +148,7 @@ INFOS: I/O exception (java.io.IOException) caught when processing request to {}-
 ERROR] Failed to execute goal com.spotify:docker-maven-plugin:0.4.13:build (default-cli) on project springboot-petclinic-server: Exception caught: java.util.concurrent.ExecutionException: com.spotify.docker.client.shaded.javax.ws.rs.ProcessingException: java.io.IOException: No such file or directory
 ```
 
-Techniquement, le plugin maven dialogue avec Docker par l’intermédiaire d’un [client Java Docker](https://github.com/spotify/docker-client) également développé par Spotify. Les échanges se font en REST / JSON.
+Techniquement, le plugin Maven dialogue avec Docker par l’intermédiaire d’un [client Java Docker](https://github.com/spotify/docker-client) également développé par Spotify. Les échanges se font en REST / JSON.
 
 Une fois la commande `mvn docker:build` exécutée, les étapes de construction de l’image apparaissent dans les logs Maven :
 
@@ -214,7 +214,7 @@ docker run -e "SPRING_PROFILES_ACTIVE=prod" -p 8080:8080 -t --name springboot-pe
 
 L’application web est alors disponible sur l’URL http://DOCKER\_HOST:8080/
 
-Le profile Spring de prod permet d’activer la mise en cache et le versionning des ressources statiques (cf. [`application-prod.properties`](https://github.com/spring-petclinic/spring-petclinic-angularjs/blob/master/springboot-petclinic-server/src/main/resources/application-prod.properties)).
+Le profile Spring de prod permet d’activer la mise en cache et le versioning des ressources statiques (cf. [`application-prod.properties`](https://github.com/spring-petclinic/spring-petclinic-angularjs/blob/master/springboot-petclinic-server/src/main/resources/application-prod.properties)).
 
 Pour arrêter le conteneur, utiliser la commande :
 
@@ -225,7 +225,7 @@ docker stop springboot-petclinic
 ## Conclusion
 
 Le packaging d’une application Spring Boot sous forme d’image Docker peut entièrement être automatisé avec Maven (mais également avec Gradle).
-Publier ensuite cette image sur Docker Hub et tout Internaute pourra tester votre application sans avoir à installer le moindre outil (mis à part Docker).
+Publier ensuite cette image sur Docker Hub et tout internaute pourra tester votre application sans avoir à installer le moindre outil (mis à part Docker).
 
 Concernant Petclinic, la prochaine étape pourrait consister à déployer cette image sur un Cloud public. À suivre ...
 
