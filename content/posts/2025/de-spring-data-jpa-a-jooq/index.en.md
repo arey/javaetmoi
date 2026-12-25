@@ -27,7 +27,7 @@ summary: |-
   What sets them apart is the syntax: no SQL, but a **fluent** and **type-safe Java API** specific to jOOQ, which you will have to get to grips with.
   Rest assured, this API stays close to SQL. You will find the familiar keywords:
   **select**, **update**, **insertInto**, **where**, **from**, **join**, **on**, **as**...
-  On top of these come keywords specific to jOOQ: **paginate**, **fetch**, **convertFrom**...
+  On top of these come keywords specific to jOOQ: **fetch**, **fetchInto**, **convertFrom**...
   The jOOQ [**documentation**](https://www.jooq.org/learn/) is very **thorough**.
   It teaches you how to write complex queries based on window functions or Common Table Expressions (CTE),
   and how to use advanced SQL features that few ORM frameworks support natively:
@@ -68,7 +68,7 @@ Using jOOQ is close to using JdbcTemplate. The developer controls the number of 
 What sets them apart is the syntax: no SQL, but a **fluent** and **type-safe Java API** specific to jOOQ, which you will have to get to grips with.
 Rest assured, this API stays close to SQL. You will find the familiar keywords:
 `select`, `update`, `insertInto`, `where`, `from`, `join`, `on`, `as`...
-On top of these come keywords specific to jOOQ: `paginate`, `fetch`, `convertFrom`...
+On top of these come keywords specific to jOOQ: `fetch`, `fetchInto`, `convertFrom`...
 The jOOQ [**documentation**](https://www.jooq.org/learn/) is very **thorough**.
 It teaches you how to write complex queries based on window functions or Common Table Expressions (CTE),
 and how to use advanced SQL features that few ORM frameworks support natively:
@@ -156,7 +156,7 @@ the one used by default when the application starts with the default Spring prof
 
 In the org.jooq.generated.tables package, running the jOOQ plugin generates a `Vets` class that extends the `TableImpl<VetsRecord>` class
 and models the table of the same name.
-The `VetsRecord` class is also generated, in the records subpackage. It represents a row of the pets table.
+The `VetsRecord` class is also generated, in the records subpackage. It represents a row of the vets table.
 
 We will see how they are used when we migrate the PetRepository class.
 
@@ -190,7 +190,7 @@ public class VetRepository {
 ```
 
 Let's continue by changing the implementation of a first simple SQL query that uses a SELECT.  
-Native SQL query used by Spring Data JPA:
+JPQL query used by Spring Data JPA:
 
 ```java
 @Query("SELECT ptype FROM PetType ptype ORDER BY ptype.name")
@@ -272,9 +272,9 @@ public Optional<Pet> findByIdWithoutVisits(Integer petId) {
 ```
 
 Note the use of an
-[**implicit join**](https://www.jooq.org/doc/latest/manual/sql-building/sql-statements/select-statement/from-clause/implicit-join/)
-based on the **foreign key**, which avoids having to add an **ON** clause between the PK of PETS and the FK of TYPES.  
-With a **1:1 association**, loading and mapping the pet type presents no difficulty:
+[**explicit path join**](https://www.jooq.org/doc/latest/manual/sql-building/sql-statements/select-statement/from-clause/explicit-path-join/)
+based on the **foreign key**, which avoids having to add an **ON** clause between the FK of PETS and the PK of TYPES.  
+With a **N:1 association**, loading and mapping the pet type presents no difficulty:
 
 ```java
 private static Pet toPet(org.jooq.Record row) {
@@ -283,7 +283,7 @@ private static Pet toPet(org.jooq.Record row) {
 }
 ```
 
-Loading **1:N associations** gets more complex.
+Loading **N:N associations** gets more complex.
 Using the SQL [**multiset() operator**](https://blog.jooq.org/jooq-3-15s-new-multiset-operator-will-change-how-you-think-about-sql/),
 which jOOQ supports, makes it possible to load the Vets and their Specialties in a single query:
 
@@ -291,7 +291,6 @@ which jOOQ supports, makes it possible to load the Vets and their Specialties in
 public List<Vet> findAll(){
     return dsl.select(VETS.ID, VETS.FIRST_NAME, VETS.LAST_NAME, MULTISET_SPECIALITIES)
        .from(VETS)
-       .leftJoin(VETS.vetSpecialties())
        .orderBy(VETS.ID)
        .fetch(VetRepository::toVet);
 }
@@ -314,16 +313,16 @@ I refer you to the [OwnerRepository](https://github.com/spring-petclinic/spring-
 
 Finally, the "Find Owners" and "Veterinarians" screens display paginated results.
 jOOQ supports pagination through the
-[Seek Method](https://github.com/spring-petclinic/spring-petclinic-jooq/blob/main/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java)
+[Seek Method](https://www.jooq.org/doc/latest/manual/sql-building/sql-statements/select-statement/seek-clause/)
 (also called [Keyset paging](https://blog.jooq.org/faster-sql-pagination-with-keysets-continued/)) or by
 [calculating the pagination metadata in a single SQL query](https://blog.jooq.org/calculating-pagination-metadata-without-extra-roundtrips-in-sql/).
-The latter approach was used in jOOQ Petclinic to keep the **paginated screens** functionally identical.
+The latter approach, based on `LIMIT` / `OFFSET`, was used in jOOQ Petclinic to keep the **paginated screens** functionally identical.
 The most curious among you can look at the implementation of the findAll(Pageable pageable) method of
 [VetRepository](https://github.com/spring-petclinic/spring-petclinic-jooq/blob/main/src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java)
 and at the paginate() method of
 [JooqHelper](https://github.com/spring-petclinic/spring-petclinic-jooq/blob/main/src/main/java/org/springframework/samples/petclinic/system/JooqHelper.java).
 Following the same model as Spring Data, `Pageable` and `Page` records were introduced into the code base.  
-![Example of pagination with jOOQ and the Seek Method (Keyset paging) in Spring Petclinic](word-image-2580-2.png)
+![Example of pagination with jOOQ (LIMIT / OFFSET) in Spring Petclinic](word-image-2580-2.png)
 
 ## Goodbye JPA
 
@@ -331,7 +330,7 @@ Once all the repositories were migrated, the last step was to remove the spring-
 as well as all the JPA annotations placed on the entities (@Entity, @Table, @ManyToMany...).
 
 Freed from JPA, we can partly revisit the design of the application, which JPA had constrained.
-Indeed, JPA entities cannot be modeled with Java records.
+Indeed, [JPA entities cannot be modeled with Java records](https://thorben-janssen.com/java-records-hibernate-jpa).
 Following the migration to jOOQ, the entities of the Spring Petclinic business domain are no longer coupled to the persistence layer.
 The **immutable classes** could be converted to `record`s. Take the
 [Specialty](https://github.com/spring-petclinic/spring-petclinic-jooq/blob/v3.4.2/src/main/java/org/springframework/samples/petclinic/vet/Specialty.java)
