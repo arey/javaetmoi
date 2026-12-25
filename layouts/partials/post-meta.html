@@ -16,6 +16,8 @@
 {{- $scratch.Set "writeSeparator" false }}
 {{- if $showPostMeta }}
   <div class="post_meta">
+  {{- /* Language switch: single article pages only, like the share buttons */}}
+  {{- if $allowShare }}{{ partial "translation-link" $page }}{{ end }}
 {{- end }}
   {{- if $showDate }}
     <span>{{ partial "sprite" (dict "icon" "calendar") }}</span>
