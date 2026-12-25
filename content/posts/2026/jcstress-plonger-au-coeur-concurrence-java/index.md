@@ -21,7 +21,7 @@ summary: |-
   Date : 24 avril 2026<br>
   Speakers : Riad Maouchi (Société Générale CIB) et Christopher Etancelin (Société Générale)<br>
   Format : Tools in action (30 min)<br>
-  Supports : [repo GitHub jcstress-devoxx-demo](https://github.com/christopher-etancelin/jcstress-devoxx-demo) / [replay Youtube](https://www.youtube.com/watch?v=JzWex1hBZdE)
+  Supports : [repo GitHub jcstress-devoxx-demo](https://github.com/christopher-etancelin/jcstress-devoxx-demo) / [replay YouTube](https://www.youtube.com/watch?v=JzWex1hBZdE)
 
   Au cours de ce Tools in action, Riad et Christopher nous font découvrir un outil bien pratique
   à utiliser sur notre code multi-threads.
@@ -41,7 +41,7 @@ Conférence : [Devoxx France 2026](https://www.devoxx.fr/)<br>
 Date : 24 avril 2026<br>
 Speakers : Riad Maouchi (Société Générale CIB) et Christopher Etancelin (Société Générale)<br>
 Format : Tools in action (30 min)<br>
-Supports : [repo GitHub jcstress-devoxx-demo](https://github.com/christopher-etancelin/jcstress-devoxx-demo) / [replay Youtube](https://www.youtube.com/watch?v=JzWex1hBZdE)
+Supports : [repo GitHub jcstress-devoxx-demo](https://github.com/christopher-etancelin/jcstress-devoxx-demo) / [replay YouTube](https://www.youtube.com/watch?v=JzWex1hBZdE)
 
 Au cours de ce Tools in action, Riad et Christopher nous font découvrir un outil bien pratique
 à utiliser sur notre code multi-threads.
@@ -77,7 +77,7 @@ L'outil **JCStress** est recommandé pour reproduire et observer expérimentalem
 **interleavings** (entrelacements) qui sont autrement difficiles à déclencher de manière déterministe
 lors de tests (tests unitaires, QA, tests de charge).
 
-![Slide problème de visibilité mémoire: votes++ non atomique entre deux threads partageant la JVM Heap](memoire-partagee.jpeg)
+![Slide : problème de visibilité mémoire : votes++ non atomique entre deux threads partageant la JVM Heap](memoire-partagee.jpeg)
 
 Un autre facteur à connaître est la **hiérarchie des caches CPU** et son impact direct sur la
 concurrence en Java.
@@ -92,7 +92,7 @@ registre et un accès RAM (facteur **100 à 300x**) explique pourquoi le CPU pr�
 caches locaux, au risque de lire des valeurs obsolètes.
 C'est précisément cette architecture matérielle qui justifie l'existence du Java Memory Model :
 sans mécanismes explicites comme `volatile`, `synchronized` ou `AtomicLong`,
-la JVM ne garantit aucune visibilité inter-coeurs des écritures mémoire.
+la JVM ne garantit aucune visibilité inter-cœurs des écritures mémoire.
 Par ailleurs, la **latence entre les différents sockets** d'un serveur est difficilement reproductible
 en local, sur un poste de développeur.
 
@@ -111,7 +111,7 @@ C'est là qu'intervient la relation **Happens-Before** que tout développeur Jav
 Sans cette relation, le thread B peut lire une valeur périmée, ou même ne jamais voir la mise à jour
 car compilateur et CPU sont libres de réordonner les instructions.
 
-![Slide la règle d'or du JMM : comparaison sans volatile (comportement indéterminé) vs avec volatile (Happens-Before garanti)](happens-before.jpeg)
+![Slide : la règle d'or du JMM : comparaison sans volatile (comportement indéterminé) vs avec volatile (Happens-Before garanti)](happens-before.jpeg)
 
 - Dans l'exemple de **gauche sans volatile**, `flag = 1` dans le Thread A n'établit aucune relation
   Happens-Before avec la lecture dans le Thread B. Thread B peut lire `0` ou `1`.
@@ -125,7 +125,7 @@ car compilateur et CPU sont libres de réordonner les instructions.
 
 Écrire des programmes Java multi-threadés est difficile. Les déboguer encore plus.
 En 2013, alors qu'il travaillait dans l'équipe OpenJDK au sein de Red Hat,
-Aleksey Shipilёv a créé **JCStress**, un framework de test combinatoire dédié à la conformité
+Aleksey Shipilëv a créé **JCStress**, un framework de test combinatoire dédié à la conformité
 au Java Memory Model.
 Son principe est le suivant : un grand tableau d'objets à usage unique portant l'état du test est
 parcouru par des **_actors_** s'exécutant en concurrence.
@@ -135,7 +135,7 @@ JCStress se charge de maximiser les collisions entre threads tout en restant suf
 pour que les résultats soient fiables.
 
 La mise en place de JCStress avec Maven ou Gradle est simple.
-Exemple sur Gradle exrtrait de [build.gradle.kts](https://github.com/christopher-etancelin/jcstress-devoxx-demo/blob/main/build.gradle.kts) :
+Exemple sur Gradle extrait de [build.gradle.kts](https://github.com/christopher-etancelin/jcstress-devoxx-demo/blob/main/build.gradle.kts) :
 ```kotlin
 plugins {
     java
@@ -175,7 +175,7 @@ quatre verdicts déclarés via l'annotation `@Outcome` :
 
 - **`ACCEPTABLE`** : résultat valide et attendu dans le cadre d'une exécution concurrente correcte.
 - **`FORBIDDEN`** : résultat qui ne devrait jamais se produire.
-  Une seule occurrence suffit à confirmer un bug, une violation du JMM ou faille dans le code concurrent testé.
+  Une seule occurrence suffit à confirmer un bug, une violation du JMM ou une faille dans le code concurrent testé.
 - **`INTERESTING`** : résultat rare mais théoriquement permis par le JMM.
   Son apparition révèle un entrelacement subtil qui mérite une analyse approfondie.
 - **`ACCEPTABLE_INTERESTING`** : résultat valide mais inhabituel, dont l'apparition dépend fortement
@@ -186,7 +186,7 @@ quatre verdicts déclarés via l'annotation `@Outcome` :
 
 L'application démo [jcstress-devoxx-demo](https://github.com/christopher-etancelin/jcstress-devoxx-demo)
 utilisée dans la suite de ce Tools in Action s'appuie sur Java 17, Gradle et [Javalin](https://javalin.io/).
-Comme le montre la capture d'écran suivant, elle permet de voter pour sa pizza préférée :
+Comme le montre la capture d'écran suivante, elle permet de voter pour sa pizza préférée :
 
 ![Interface web de l'application de vote pour la pizza préférée, utilisée comme démo JCStress](demo-vote-pizza.png)
 
@@ -379,13 +379,13 @@ qui acquiert le verrou du segment correspondant à la clé, garantissant ainsi l
 
 Les speakers ont réalisé une seconde démo avec l'implémentation SQL du compteur de vote.
 Avec un stress manuel depuis l'IHM web avec une base PostgreSQL, on perd 40 % des votes.
-Sans surprise, JCStress voit beaucoup plus d'entrelacement d'instructions et détecte 99 % d'erreurs.
+Sans surprise, JCStress voit beaucoup plus d'entrelacements d'instructions et détecte 99 % d'erreurs.
 
 ## Systèmes distribués
 
 Avant de conclure leur talk, Riad et Christopher comparent ce qui se passe au sein de la JVM
 avec les systèmes distribués dans le Cloud.
-Ils prennent l'exemple d'une application comptant **deux instances de JVM** et avec
+Ils prennent l'exemple d'une application comptant **deux instances de JVM** et un
 **load-balancer** en frontal.
 Sans mécanisme de synchronisation (cache distribué ou base de données),
 chaque instance stocke un compteur de vote indépendant en RAM.
@@ -394,11 +394,11 @@ On peut faire le parallèle avec deux threads travaillant sur leurs caches CPU s
 Les solutions sont symétriques : là où la JVM utilise `AtomicLong` ou `synchronized`,
 une application distribuée peut utiliser un compteur **Redis** avec
 [INCR](https://redis.io/docs/latest/commands/incr/) ou **PostgreSQL** pour l'atomicité.
-Pour la visibilité, elles peuvent utiliser **Redis pub/sub** ou un **cache distribué**.
+Pour la visibilité, elle peut utiliser **Redis pub/sub** ou un **cache distribué**.
 Enfin, **Kafka** peut garantir l'ordre des messages, d'une manière similaire au JMM
 qui garantit l'ordre des écritures mémoire.
 
-![Slide les mêmes bugs de concurrence à l'échelle du cloud : parallèle entre les problèmes JVM et leurs solutions distribuées](systemes-distribues.jpeg)
+![Slide : les mêmes bugs de concurrence à l'échelle du cloud : parallèle entre les problèmes JVM et leurs solutions distribuées](systemes-distribues.jpeg)
 
 ## Takeaways
 
@@ -413,11 +413,11 @@ En guise de conclusion, ils nous laissent réfléchir à cette citation de Kent 
 > Make it work, make it right, make it fast (in that order!)
 
 La méthodologie de développement proposée par Kent Beck se décompose en 3 étapes ordonnées que l'on retrouve dans le TDD :
-1. **Make it work** : d'abord, faire fonctionner le code, faire passez les tests et  couvrir le cas nominal. Pas de perfection à ce stade. 
+1. **Make it work** : d'abord, faire fonctionner le code, faire passer les tests et couvrir le cas nominal. Pas de perfection à ce stade. 
    L'implémentation du compteur de votes avec `HashMap` est fonctionnelle, passe les TU, mais buggée.
 2. **Make it right** : ensuite on refactore le code pour améliorer la lisibilité et le design.
    **C'est ici qu'on règle les bugs de race conditions détectées par JCStress**.
-   On corrige l'implémentation avec le mot clé `synchronized` puis la méthode `ConcurrentHashMap.merge()`.
+   On corrige l'implémentation avec le mot-clé `synchronized` puis la méthode `ConcurrentHashMap.merge()`.
 3. **Make it fast** : seulement après, on optimise les performances. Inutile d'optimiser du code incorrect ou illisible.
 
 Cet ordre est primordial : on n'optimise jamais en premier, et on ne "fait propre" qu'une fois que ça tourne.

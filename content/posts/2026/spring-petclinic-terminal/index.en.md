@@ -20,7 +20,7 @@ featureImageAlt: "Spring Petclinic Terminal welcome screen"
 thumbnail: logo-tamboui.jpg
 toc: true
 summary: |-
-  In [a previous article published in May](/2026/05/tamboui-java-in-the-terminal/) (in French),
+  In [a previous article published in May](/en/2026/05/tamboui-java-in-the-terminal/),
   I looked back at how I discovered **[TamboUI](https://tamboui.dev/)** at the Devoxx France 2026 conference:
   a modern Java framework for building terminal user interfaces (known as **TUIs**).
 
@@ -31,7 +31,7 @@ summary: |-
   ![Spring Petclinic Terminal welcome screen](/2026/08/spring-petclinic-terminal/screenshot-welcome-screen.png)
 ---
 
-In [a previous article published in May](/2026/05/tamboui-java-in-the-terminal/) (in French),
+In [a previous article published in May](/en/2026/05/tamboui-java-in-the-terminal/),
 I looked back at how I discovered **[TamboUI](https://tamboui.dev/)** at the Devoxx France 2026 conference:
 a modern Java framework for building terminal user interfaces (known as **TUIs**).
 I covered its origins, its 3-layer architecture, some of its widgets and
@@ -149,7 +149,7 @@ and the terminal version of Spring Petclinic:
 
 ## Modeling a TUI screen
 
-In [my previous article](/2026/05/tamboui-java-in-the-terminal/) (in French), I described the **three API levels** offered by TamboUI:
+In [my previous article](/en/2026/05/tamboui-java-in-the-terminal/), I described the **three API levels** offered by TamboUI:
 1. Low-level `Backend`
 2. Intermediate `TuiRunner`
 3. Declarative `Toolkit`
@@ -645,5 +645,5 @@ The "tambouille" (French slang for home cooking) has turned out just right.
 ## References
 
 * 📦 **Source code**: [github.com/spring-petclinic/spring-petclinic-terminal](https://github.com/spring-petclinic/spring-petclinic-terminal)
-* 🔗 **Previous article**: [TamboUI : Java dans le terminal](https://javaetmoi.com/2026/05/tamboui-java-in-the-terminal/) (in French)
+* 🔗 **Previous article**: [TamboUI: Java in the terminal](https://javaetmoi.com/en/2026/05/tamboui-java-in-the-terminal/)
 * 📚 **TamboUI documentation**: [tamboui.dev](https://tamboui.dev/)

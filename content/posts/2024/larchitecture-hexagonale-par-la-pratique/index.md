@@ -17,7 +17,7 @@ summary: |-
 
   Conférence : [Devoxx France 2024](https://www.devoxx.fr/)<br>Date : 19 avril 2024 <br>Speakers : [Julien Topçu](https://twitter.com/JulienTopcu) ( [Shodo](https://shodo.io/)) <br>Format : Conférence (45mn) <br>Repo GitLab : [https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot)<br>Vidéo Youtube : [https://www.youtube.com/watch?v=-dXN8wkN0yk](https://www.youtube.com/watch?v=-dXN8wkN0yk)
 
-  Cette session de live coding se déroule dans l’univers de Starwars et commence par une **citation de Maitre Yoda**.
+  Cette session de live coding se déroule dans l’univers de Star Wars et commence par une **citation de Maitre Yoda**.
  
   En 45mn, Julien doit développer le système **Rebels Rescue** visant à reconstituer des flottes de sauvetage. N’en déplaise à l’Empire, les technos seront Spring Boot et Java 21.
 
@@ -43,7 +43,7 @@ Format : Conférence (45mn)
 Repo GitLab : [https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot)  
 Vidéo Youtube : [https://www.youtube.com/watch?v=-dXN8wkN0yk](https://www.youtube.com/watch?v=-dXN8wkN0yk)
 
-Cette session de live coding se déroule dans l’univers de Starwars et commence par une **citation de Maitre Yoda** :
+Cette session de live coding se déroule dans l’univers de Star Wars et commence par une **citation de Maitre Yoda** :
 
 ![Citation de Maître Yoda en introduction du live coding d'architecture hexagonale](word-image-2317-1.png)  
 
@@ -58,14 +58,14 @@ Julien commence par rappeler les inconvénients d’une **architecture 3-tiers**
 
 Très utile, cette architecture n-tiers vieillit mal.   
  En théorie, la **logique métier** doit être centralisée dans la couche service. Mais en pratique, on la voit **diluée** partout, jusque dans les procédures stockées ...
-Autre problème de taille : **les responsabilités techniques leaks** de tous les côtés.
-Julien prend un exemple de code GitHub avec une classe `Exercice` mélangeant annotations JPA (ex: `@Column`) liée à la persistance de données et
+Autre problème de taille : **les responsabilités techniques leakent** de tous les côtés.
+Julien prend un exemple de code GitHub avec une classe `Exercice` mélangeant des annotations JPA (ex: `@Column`) liées à la persistance de données et
 des annotations Jackson (ex : `@JsonProperty`) liées à la couche de présentation. Le couplage est évident.
 Le code métier casse si on migre d’une base relationnelle à MongoDB ou bien d’une API REST à GraphQL.
-Un upgrade de la version de Spring Boot ne devrait pas casser le code fonctionnel. C’est trop malheureusement le cas avec ce type d’architecture.
+Un upgrade de la version de Spring Boot ne devrait pas casser le code fonctionnel. C’est malheureusement trop souvent le cas avec ce type d’architecture.
 
 Les applications legacy sont souvent construites sur des stacks très vieilles. Opérationnelles, elles font tourner le business.
-Leur couplage à de vieux frameworks comme Servlets et EJB les rend particulièrement difficile à migrer vers Spring Boot ou Quarkus.   
+Leur couplage à de vieux frameworks comme Servlets et EJB les rend particulièrement difficiles à migrer vers Spring Boot ou Quarkus.   
 **Le couplage amène de la fragilité**.
 
 A contrario, l'**architecture hexagonale sacralise ce qui apporte de la valeur métier.**
@@ -112,7 +112,7 @@ Dans une architecture hexagonale, l’extérieur du Domain est appelé l’**inf
 
 ![Schéma de l'infrastructure dans l'architecture hexagonale](word-image-2317-3.jpeg)
 
-Les interfaces d’entrée et de sorties du domaine sont rangées au niveau des frontières nommées **API** et **SPI** :
+Les interfaces d’entrée et de sortie du domaine sont rangées au niveau des frontières nommées **API** et **SPI** :
 \- **Application Programming Interface** Java à ne pas confondre avec API REST.
 \- **Service Providing Interface** : le SPI ne dépend que des objets du domaine. De cette manière, les annotations ORM ne polluent pas le Domaine.
 La structuration de la base de données n’a pas d’impact sur la modélisation du domain métier.
@@ -130,7 +130,7 @@ public record Fleet (UUID id, List<StarShip> starships){
 }
 ```
 
-Ce n’était pas une pratique courante il y’a 10 ans, mais en 2024, **Julien recommande de créer un test fonctionnel** permettant de vérifier le contrat d’entrée dans le domaine.
+Ce n’était pas une pratique courante il y a 10 ans, mais en 2024, **Julien recommande de créer un test fonctionnel** permettant de vérifier le contrat d’entrée dans le domaine.
 À cet effet, la méthode `should_assemble_a_fleet_for_1050_passengers` de la classe [AssembleAFleetFunctionalTest](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/test/java/rebelsrescue/fleet/AssembleAFleetFunctionalTest.java) assemble une flotte de 1050 passagers.
 
 ```java
@@ -182,7 +182,7 @@ private final StarShipInventory starshipsInventory;public FleetAssembler(StarShi
 }
 ```
 
-L’écriture du TU nécessite une instance de `FleetAssembler`. Pour simuler l’extérieur, on un **stub**. Technique intéressante : Julien se passe ici de Mockito et **crée le stub à l’aide d’une fonction lambda** :
+L’écriture du TU nécessite une instance de `FleetAssembler`. Pour simuler l’extérieur, on utilise un **stub**. Technique intéressante : Julien se passe ici de Mockito et **crée le stub à l’aide d’une fonction lambda** :
 
 ```java
 //Given
@@ -215,7 +215,7 @@ L’IDE ne trouve pas d’instance de bean `AssembleAFleet`. Ce qui est normal c
 et la classe `FleetAssembler` ne peut donc pas être annotée par l’annotation `@Component` de Spring.
 Pour résoudre cette problématique, certains développeurs utilisent des fabriques de bean. Julien n’est pas fan
 et préfère l’usage du **component scan**. **Il fait en sorte que ce soit Spring qui connaisse notre domaine et non l’inverse**.
-Pour cela, il introduit les DEUX annotations customs [@DomainService](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/ddd/DomainService.java) et [@Stub](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/ddd/Stub.java) qu’il place dans un package `ddd`.
+Pour cela, il introduit les DEUX annotations custom [@DomainService](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/ddd/DomainService.java) et [@Stub](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/ddd/Stub.java) qu’il place dans un package `ddd`.
 
 ```java
 /**
@@ -249,23 +249,23 @@ Cette approche est intéressante. Une autre approche consiste à intégrer le je
 Dans un premier temps, pour faire fonctionner l’application, on peut stubber l’implémentation de `StarShipInventory` en réutilisant le stub du test [StarShipInventoryStub](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/domain/src/main/java/rebelsrescue/fleet/spi/stubs/StarShipInventoryStub.java) qui est donc placé dans le code de prod et annoté avec l’annotation `@Stub`.
 L’ajout de ce stub permet de déployer l’application en prod ou en préprod. Julien a exploité cette technique chez Expedia pour gagner du temps avec l’équipe mobile.
 
-Pour terminer l’application, il reste à développer le client Swapi à l’aide de l'**API StarWars** [https://swapi.dev/](https://swapi.dev/), référentiel sur l’univers de Starwars utilisable par tous.
+Pour terminer l’application, il reste à développer le client Swapi à l’aide de l'**API StarWars** [https://swapi.dev/](https://swapi.dev/), référentiel sur l’univers de Star Wars utilisable par tous.
 
 La classe [SwapiClient](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/SwapiClient.java) implémente l’interface `StarShipInventory`. A noter que dans l’infrastructure, on peut utiliser l’annotation Spring `@Component`. L’API REST de Swapi est paginée. Le domaine ne sera pas pollué par le choix technique de Swapi. 
- De la même manière, les données inutilisées renvoyées Swapi n’auront pas leur place dans le Domain. L’usage de Swapi n’aura pas d’impact sur le Domain : type String de passengers alors que Julien veut un integer dans le Domain, champs nommés différemment ...
+ De la même manière, les données inutilisées renvoyées par Swapi n’auront pas leur place dans le Domain. L’usage de Swapi n’aura pas d’impact sur le Domain : type String de passengers alors que Julien veut un integer dans le Domain, champs nommés différemment ...
 
 La classe `SwapiClient` modélise le modèle de Swapi à l’aide des deux records [SwapiReponse](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiResponse.java) et [SwapiStarship](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/swapi/model/SwapiStarShip.java).
-Elle utilise le `RestTemplate` de Spring et convertit le modèle Swapi vers domaine (notion d'**adaptateurs**).
-Elle traite également les cas particuliers comme les chaines `n/a` et `unknnown` renvoyées par l’API Swapi dans le nombre de passengers mais aussi le séparateur de millier. Ces traitements sont gérés dans l’adaptateur.
+Elle utilise le `RestTemplate` de Spring et convertit le modèle Swapi vers le domaine (notion d'**adaptateurs**).
+Elle traite également les cas particuliers comme les chaines `n/a` et `unknnown` renvoyées par l’API Swapi dans le nombre de passengers mais aussi le séparateur de milliers. Ces traitements sont gérés dans l’adaptateur.
 
 
-L’adaptateur agit comme une **anticorruption layer** et retire les `n/a` et `unknnown` . Il nettoie les données pour avoir un Domain propre.
+L’adaptateur agit comme une **anticorruption layer** et retire les `n/a` et `unknnown`. Il nettoie les données pour avoir un Domain propre.
 
 Pour simuler de vraies réponses de SWAPI dans les TU, la classe de test [StarwarsRebelsRescueApplicationTests](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/test/java/rebelsrescue/StarwarsRebelsRescueApplicationTests) utilise un serveur de mock basé sur [wiremock](https://wiremock.org/)
 
 Julien termine sa présentation en introduisant volontairement une régression. Suite à l’ajout du champ `cargoCapacity`, on renomme `capacity` en `passengersCapacity`.
 On casse les consommateurs de notre API REST. A ce stade de la démo, le contrôleur REST est couplé avec le domaine métier. Les ressources REST sont les objets du domaine.
-Il y'a nécessité de créer une représentation de ce qu’est une ressource REST. Julien introduit le record [FleetResource](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/controllers/FleetResource.java) et ajoute un champ `deprecation` permettant de prévenir les consommateurs du renommage.
+Il y a nécessité de créer une représentation de ce qu’est une ressource REST. Julien introduit le record [FleetResource](https://gitlab.com/beyondxscratch/hexagonal-architecture-java-springboot/-/blob/main/infrastructure/src/main/java/rebelsrescue/controllers/FleetResource.java) et ajoute un champ `deprecation` permettant de prévenir les consommateurs du renommage.
 
 Architecture finale de l’application Rebels Rescue :
 

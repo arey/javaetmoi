@@ -12,13 +12,13 @@ parent_post_id: null
 post_id: "2612"
 toc: true
 summary: |-
-  Lors de la conférence [Devfest Nantes 2025](https://devfest2025.gdgnantes.com/), j'ai assisté au talk d' **[Hoani Cross](https://linktr.ee/hoani.cross)** portant sur la **prise de notes**. Loin d'être nouveau, ce sujet m'a particulièrement interpellé. Figurez-vous en effet qu'une partie des **articles publiés sur ce blog** (dont celui que vous avez sous les yeux) vient des notes rédigées lors de conférences, de projets personnels ou bien encore de ma veille techno.
+  Lors de la conférence [Devfest Nantes 2025](https://devfest2025.gdgnantes.com/), j'ai assisté au talk d'**[Hoani Cross](https://linktr.ee/hoani.cross)** portant sur la **prise de notes**. Loin d'être nouveau, ce sujet m'a particulièrement interpellé. Figurez-vous en effet qu'une partie des **articles publiés sur ce blog** (dont celui que vous avez sous les yeux) vient des notes rédigées lors de conférences, de projets personnels ou bien encore de ma veille techno.
 
   Dans son talk, Hoani nous présente le logiciel **[Obsidian](https://obsidian.md/)**, la manière dont **il l'utilise au quotidien** pour **noter** et **gérer son activité**, qu'elle soit professionnelle ou personnelle.<br>Je suis sorti de sa présentation quelque peu désarçonné. Hoani utilise Obsidian comme un **Bullet Journal** (qu'on appelle aussi « **bujo** ») numérique pour compiler **notes**, **pense-bêtes**, **objectifs**, **rappels**, **tracking**, **plannings** et **coups de coeur**. Son utilisation est vraiment avancée et très régulière. Je ne me voyais pas passer autant de temps que lui sur Obsidian.
 
-  L'autre domaine dans lequel Obsidian semble exceller consiste en la possibilité de se créer un **Second Cerveau**. Les notes peuvent être reliées ensemble à l'aide de **Map Of Content** (MOC). Une alternative aux **hashtags** et l'organisation hiérarchisée en **dossiers** et sous-dossiers.<br>Une note de type Map of Content s'assimile à une thématique, un sujet principal, auquel on rattache bidirectionnellement des notes et qui va faire office de table de matières et de tableau de bord. La création de sous-MOCs spécialisés reste possible. On se rapproche du web, des liens hypertextes et du **mind mapping**.<br>Dans ce billet, j'aimerais vous restituer la prestation d'Hoani et vous laisser découvrir son utilisation Obsidian.
+  L'autre domaine dans lequel Obsidian semble exceller consiste en la possibilité de se créer un **Second Cerveau**. Les notes peuvent être reliées ensemble à l'aide de **Map Of Content** (MOC). Une alternative aux **hashtags** et à l'organisation hiérarchisée en **dossiers** et sous-dossiers.<br>Une note de type Map of Content s'assimile à une thématique, un sujet principal, auquel on rattache bidirectionnellement des notes et qui va faire office de table des matières et de tableau de bord. La création de sous-MOCs spécialisés reste possible. On se rapproche du web, des liens hypertextes et du **mind mapping**.<br>Dans ce billet, j'aimerais vous restituer la prestation d'Hoani et vous laisser découvrir son utilisation d'Obsidian.
   
-  ![Photo du talk de oani Cross à DevFest Nantes 2025](/2025/10/revolutionnez-votre-prise-de-notes-du-bullet-journal-a-obsidian/DevFest-Nantes-2025-Obsidian.jpg)
+  ![Photo du talk de Hoani Cross à DevFest Nantes 2025](/2025/10/revolutionnez-votre-prise-de-notes-du-bullet-journal-a-obsidian/DevFest-Nantes-2025-Obsidian.jpg)
 tags:
   - devfest
   - obsidian
@@ -26,20 +26,20 @@ title: 'Révolutionnez votre prise de notes : du Bullet Journal à Obsidian'
 url: /2025/10/revolutionnez-votre-prise-de-notes-du-bullet-journal-a-obsidian/
 
 ---
-Lors de la conférence [Devfest Nantes 2025](https://devfest2025.gdgnantes.com/), j'ai assisté au talk d' **[Hoani Cross](https://linktr.ee/hoani.cross)** portant sur la **prise de notes**. Loin d'être nouveau, ce sujet m'a particulièrement interpellé. Figurez-vous en effet qu'une partie des **articles publiés sur ce blog** (dont celui que vous avez sous les yeux) vient des notes rédigées lors de conférences, de projets personnels ou bien encore de ma veille techno.
+Lors de la conférence [Devfest Nantes 2025](https://devfest2025.gdgnantes.com/), j'ai assisté au talk d'**[Hoani Cross](https://linktr.ee/hoani.cross)** portant sur la **prise de notes**. Loin d'être nouveau, ce sujet m'a particulièrement interpellé. Figurez-vous en effet qu'une partie des **articles publiés sur ce blog** (dont celui que vous avez sous les yeux) vient des notes rédigées lors de conférences, de projets personnels ou bien encore de ma veille techno.
 
 Dans son talk, Hoani nous présente le logiciel **[Obsidian](https://obsidian.md/)**, la manière dont **il l'utilise au quotidien** pour **noter** et **gérer son activité**, qu'elle soit professionnelle ou personnelle.  
 Je suis sorti de sa présentation quelque peu désarçonné. Hoani utilise Obsidian comme un **Bullet Journal** (qu'on appelle aussi « **bujo** ») numérique pour compiler **notes**, **pense-bêtes**, **objectifs**, **rappels**, **tracking**, **plannings** et **coups de coeur**. Son utilisation est vraiment avancée et très régulière. Je ne me voyais pas passer autant de temps que lui sur Obsidian.
 
-L'autre domaine dans lequel Obsidian semble exceller consiste en la possibilité de se créer un **Second Cerveau**. Les notes peuvent être reliées ensemble à l'aide de **Map Of Content** (MOC). Une alternative aux **hashtags** et l'organisation hiérarchisée en **dossiers** et sous-dossiers.  
-Une note de type Map of Content s'assimile à une thématique, un sujet principal, auquel on rattache bidirectionnellement des notes et qui va faire office de table de matières et de tableau de bord. La création de sous-MOCs spécialisés reste possible. On se rapproche du web, des liens hypertextes et du **mind mapping**.  
-Dans ce billet, j'aimerais vous restituer la prestation d'Hoani et vous laisser découvrir son utilisation Obsidian.
+L'autre domaine dans lequel Obsidian semble exceller consiste en la possibilité de se créer un **Second Cerveau**. Les notes peuvent être reliées ensemble à l'aide de **Map Of Content** (MOC). Une alternative aux **hashtags** et à l'organisation hiérarchisée en **dossiers** et sous-dossiers.  
+Une note de type Map of Content s'assimile à une thématique, un sujet principal, auquel on rattache bidirectionnellement des notes et qui va faire office de table des matières et de tableau de bord. La création de sous-MOCs spécialisés reste possible. On se rapproche du web, des liens hypertextes et du **mind mapping**.  
+Dans ce billet, j'aimerais vous restituer la prestation d'Hoani et vous laisser découvrir son utilisation d'Obsidian.
 
 ![Présentation Obsidian par Hoani au DevFest Nantes 2025](DevFest-Nantes-2025-Obsidian.jpg)
 
 ## Du papier à Obsidian
 
-Senior backend architect chez Sfeir, Hoani Cross nous explique avoir utilisé de nombreux carnets manuscrits pour apprendre et structurer sa pensée. Hoani pratique le Bullet Journal et son talk se veut être un partage de ses résultats après des années de pratiques.  
+Senior backend architect chez Sfeir, Hoani Cross nous explique avoir utilisé de nombreux carnets manuscrits pour apprendre et structurer sa pensée. Hoani pratique le Bullet Journal et son talk se veut être un partage de ses résultats après des années de pratique.  
 Hoani commence par nous rappeler les **bienfaits** de prendre des notes :
 
 - **Ralentir** pour assimiler, poser son téléphone pour se focaliser
@@ -55,12 +55,12 @@ Première limitation : les Bujo ne permettent pas de faire de recherche textuell
 Hoani a essayé de basculer sur des carnets numériques avec le [reMarkable](https://remarkable.com/) et a testé différents logiciels : OneNote, EverNote, Notion, Keep, Joplin. Nul n'est arrivé à la hauteur d'Obsidian qui est presque parfait pour les raisons suivantes :
 
 - Basé sur le langage de balisage léger **Markdown**, ce qui permet à l'auteur de rester propriétaire de ses données
-- Rendu basé le **moteur web Electron** (comme VS Code)
+- Rendu basé sur le **moteur web Electron** (comme VS Code)
 - Logiciel **gratuit**, créé pendant le confinement de la Covid19, mais pas Open Source
 - Plus de **2 500 plugins** OpenSource
 - **Multiplateforme** : Windows, Linux, MacOS, Android, iOS
 
-Obsidian intègre les **fonctionnalités** suivantes  :
+Obsidian intègre les **fonctionnalités** suivantes :
 
 - **Coffre avec navigateur de fichiers** : toutes les notes sont stockées localement dans un dossier (appelé "coffre"), consultable via un explorateur intégré.
 - **Éditeur de Markdown intelligent** : éditeur fluide combinant texte brut et mise en forme instantanée, avec gestion des liens internes, blocs de code, formules et tableaux.
@@ -70,7 +70,7 @@ Obsidian intègre les **fonctionnalités** suivantes  :
 - **Enregistrement audio** : capture vocale intégrée pour enregistrer des idées, réunions ou commentaires, directement stockés et liés dans le coffre.
 - **Vue graphique de l’arborescence des notes** : représentation visuelle du réseau de liens entre notes, offrant une cartographie claire et dynamique de son écosystème de connaissances.
 
-L'une des forces du logiciel Obsidian réside dans le fait qu'il soit multiplafeforme : on peut commencer une note oralement sur son Smartphone puis la reprendre plus tard avec un clavier sur son laptop. Plusieurs [techniques de synchronisation des coffres](https://help.obsidian.md/sync-notes) entre différents devices existent :
+L'une des forces du logiciel Obsidian réside dans le fait qu'il soit multiplateforme : on peut commencer une note oralement sur son Smartphone puis la reprendre plus tard avec un clavier sur son laptop. Plusieurs [techniques de synchronisation des coffres](https://help.obsidian.md/sync-notes) entre différents devices existent :
 
 1. Offre de service intégré payant : **Sync** (4$ par mois)
 1. Stockage Cloud avec **iCloud**, **OneDrive**, **Google Drive**
@@ -87,7 +87,7 @@ L'organisation de son coffre comporte 8 grands dossiers :
 
 - Notes persos
 - Notes pros
-- Notes de lecture (livres ou vidéo youtube)
+- Notes de lecture (livres ou vidéos YouTube)
 - Notes non classées (temporaire)
 - Second Brain : wiki perso
 - Bullet Journal (Bujo)
@@ -118,10 +118,10 @@ Le tableau suivant présente la [syntaxe Markdown supportée par Obsidian](https
 | > [!note]     | Callout (note, info…) |
 | (see link)    | Tableaux              |
 
-Dans son dossier **Bujo**, Hoani s'appuie sur le plugin [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes) pour gérer ses notes périodiques et les hiérarchise en année / trimestre / mois / jours.
+Dans son dossier **Bujo**, Hoani s'appuie sur le plugin [Periodic Notes](https://github.com/liamcain/obsidian-periodic-notes) pour gérer ses notes périodiques et les hiérarchise en année / trimestre / mois / jour.
 
 Le plugin [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) permet de gérer les **tâches** dans Obsidian. La syntaxe Markdown \[x\] et \[\] permet de reconnaitre une tâche terminée d'une tâche à faire. L'utilisation d'Emojis est possible pour les méta-données.  
-A noter la possibilité de créer des **tableaux dynamiques** à l’aide de requête, par exemple pour créer une **liste de TODO** à faire aujourd’hui.
+À noter la possibilité de créer des **tableaux dynamiques** à l’aide de requêtes, par exemple pour créer une **liste de TODO** à faire aujourd’hui.
 
 Son **daily** est centré autour d’une simple bullet list renseignée tout au long de la journée.  
 Chaque sujet commence par un tag (ex : #perso, #tech). Hoani utilise les sous-listes pour détailler le sujet.  
@@ -134,7 +134,7 @@ Chaque jour, Hoani ouvre son Daily du jour et
 
 ## Le bénéfice du numérique
 
-Comparé au manuscrit, les bénéfices du numérique sont nombreux :
+Par rapport au manuscrit, les bénéfices du numérique sont nombreux :
 
 - Personnaliser son daily en ajoutant toutes les infos qui lui passent par la tête
 - Suivre des variables quotidiennes (comme le temps passé à s'entrainer au [Kendama](https://fr.wikipedia.org/wiki/Kendama))
@@ -150,7 +150,7 @@ Le contenu du Daily peut être très riche et comporter :
 - Rappel des **tâches** via un filtre de recherche et un report facilité des tâches
 - Le **journal** en lui-même  
 - Entrainement au Kendama
-- Des métriques sur livres (page en cours) et jeux vidéo (temps, winrate)
+- Des métriques sur les livres (page en cours) et jeux vidéo (temps, winrate)
 
 Exemples de métadonnées d'un Daily permettant de suivre des variables quotidiennes :
 
@@ -166,14 +166,14 @@ working_place_morning : HOME
 La **barre de navigation** du Daily permet de passer rapidement du daily précédent au suivant, à la semaine associée …  
 L'ajout de **barres de progression** est possible via le plugin [Progressbar](https://github.com/zwpaper/obsidian-progressbar).
 
-Le numérique permet de créer d' **autres types de notes périodiques** que le daily. On peut, par exemple, se fixer des objectifs annuels (ex: courir un marathon), suivre visuellement leurs avancements puis, une fois la période écoulée, faire un bilan de la période et définir de nouveaux objectifs. Hoani insiste sur le fait que l'ouverture et la fermeture d'une période doit être vécue comme un rituel.  
+Le numérique permet de créer d'**autres types de notes périodiques** que le daily. On peut, par exemple, se fixer des objectifs annuels (ex: courir un marathon), suivre visuellement leur avancement puis, une fois la période écoulée, faire un bilan de la période et définir de nouveaux objectifs. Hoani insiste sur le fait que l'ouverture et la fermeture d'une période doivent être vécues comme un rituel.  
 Pour automatiser la création de ces différentes notes périodiques, on peut s'aider du plugin [Templater](https://silentvoid13.github.io/Templater/) qui ajoute à Obsidian un langage de **templating** permettant d'exécuter des **fonctions** **JavaScript**. Ce plugin permet de pré-sélectionner un template en fonction du nom du fichier créé.
 
 ## Conclusion
 
 Après la démonstration de son **utilisation avancée d'Obsidian**, Hoani reconnaît que le **démarrage peut être long**, qu'il peut être **difficile** de décider quoi noter et surtout **comment organiser son coffre**. Son conseil est de rester rigoureux, y noter ce que l'on souhaite et faire en sorte que cela reste amusant et donc pas une corvée. Ses slides sont en ligne : [\[Devfest Nantes 25\] Révolutionnez votre prise de notes - du Bullet Journal à Obsidian](https://docs.google.com/presentation/d/1PGu22MX_v3q34QKaUvci7ug9hPScYXPSIjAyAhgfToY/edit). Son [repo GitHub](https://github.com/hcross/obsidian) rend public ses templates Obsidian.
 
-Pour ma part, j’ **expérimente Obsidian** depuis seulement **deux semaines**, dans un cadre purement personnel — ce billet a d’ailleurs été rédigé avec l’application. J’ai choisi de débuter sans installer le moindre plugin, histoire de me faire une idée précise de ce que le logiciel propose “out of the box”.  
+Pour ma part, j’**expérimente Obsidian** depuis seulement **deux semaines**, dans un cadre purement personnel — ce billet a d’ailleurs été rédigé avec l’application. J’ai choisi de débuter sans installer le moindre plugin, histoire de me faire une idée précise de ce que le logiciel propose “out of the box”.  
 Pour l’instant, l’expérience est très agréable : l’ergonomie est soignée, la prise en main rapide et la rédaction des notes en Markdown particulièrement efficace.  
 Au travail, pour ma prise de notes, je reste néanmoins sur **OneNote**, qui s’intègre parfaitement à l’écosystème Microsoft 365 et tire parti de **Copilot** pour la recherche et la synthèse de contenus.
 

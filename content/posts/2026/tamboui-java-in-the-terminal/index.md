@@ -22,7 +22,7 @@ summary: |-
   Lors de la conférence **Devoxx France 2026**, j'ai assisté à un talk venu tout droit d'une comète :
   la présentation de **[TamboUI](https://tamboui.dev/)** (prononcer "**tambouille**"),
   un tout nouveau framework Java dédié aux **interfaces utilisateur dans le terminal** (ou *Terminal User Interface* TUI
-  en anglais, plus anciennement connus sous le nom de *Text-based User Interface*).
+  en anglais, plus anciennement connues sous le nom de *Text-based User Interface*).
   
   Derrière ce nom amusant, deux pointures de l'écosystème Java : **Cédric Champeau** (longtemps lead de **Gradle**,
   aujourd'hui dans les équipes **Micronaut** et **GraalVM** chez Oracle) et **Max Rydahl Andersen**
@@ -44,7 +44,7 @@ Supports : [slides](https://tamboui.github.io/devoxx-france-2026/) / [replay You
 Lors de la conférence **Devoxx France 2026**, j'ai assisté à un talk venu tout droit d'une comète :
 la présentation de **[TamboUI](https://tamboui.dev/)** (prononcer "**tambouille**", façon française),
 un tout nouveau framework Java dédié aux **interfaces utilisateur dans le terminal** (ou *Terminal User Interface* TUI
-en anglais, plus anciennement connus sous le nom de *Text-based User Interface*).
+en anglais, plus anciennement connues sous le nom de *Text-based User Interface*).
 Derrière ce nom amusant, deux pointures de l'écosystème Java : **Cédric Champeau** (longtemps lead de **Gradle**,
 aujourd'hui dans les équipes **Micronaut** et **GraalVM** chez Oracle) et **Max Rydahl Andersen**
 (créateur de **JBang**, co-dirige le projet **Quarkus** chez Red Hat). Autant dire que la généalogie du projet est
@@ -63,7 +63,7 @@ L'application star de 2025, j'ai nommé **Claude Code**, s'appuie sur la lib Jav
 **[Ratatui](https://ratatui.rs/)** en Rust, **[Bubble Tea](https://github.com/charmbracelet/bubbletea/)** et
 **[Charm](https://charm.land/)** en Go, **[Rich](https://github.com/textualize/rich)** et
 **[Textual](https://textual.textualize.io/)** en Python ... Bref, **tout le monde avait son framework TUI moderne, sauf Java**.
-Le langage Java fait tourner les plus grands systèmes financiers et les applications Android, mais paradoxallement, avant TamboUI,
+Le langage Java fait tourner les plus grands systèmes financiers et les applications Android, mais paradoxalement, avant TamboUI,
 il n'existait aucun framework permettant de faciliter le développement d'applications dans le terminal.
 
 Pas tout à fait, puisque Java disposait jusqu'ici de :
@@ -77,9 +77,9 @@ L'histoire est amusante : Cédric s'interrogeait sur **[Bluesky](https://bsky.ap
 sur les frameworks TUI utilisés par Claude
 Code. Max lui répond "*probablement Ratatui*". Conclusion : ils utilisent **Claude Code** pour porter Ratatui en Java,
 puis s'émancipent rapidement du portage initial pour concevoir **un framework pensé pour les développeurs Java**,
-multi-couches et compatible **GraalVM Native Image**. Première release publique annoncée le **17 février 2026** annoncé
-dans l'article conjoint de ([Cédric](https://melix.github.io/blog/2026/02/17-announcing-tamboui.html)
-et [Max](https://xam.dk/blog/announcing-tamboui/)).
+multi-couches et compatible **GraalVM Native Image**. Première release publique annoncée le **17 février 2026**
+dans l'article conjoint de [Cédric](https://melix.github.io/blog/2026/02/17-announcing-tamboui.html)
+et [Max](https://xam.dk/blog/announcing-tamboui/).
 
 Au passage, les vieilles excuses sont balayées :
 
@@ -144,8 +144,8 @@ Quelques détails à apprécier :
 
 Une des forces de TamboUI est de proposer **trois niveaux d'abstraction**, qu'on choisit en fonction de son besoin :
 
-- **High** :  basé sur  **Toolkit DSL**, déclaratif, API builder, utilisation possible de widgets
-- **Mid** : classe `TuiRunner` gérant la boucle d'évènements et le rendu du terminal
+- **High** : basé sur **Toolkit DSL**, déclaratif, API builder, utilisation possible de widgets
+- **Mid** : classe `TuiRunner` gérant la boucle d'événements et le rendu du terminal
 - **Low** : API bas niveau nommée **Immediate Mode**, pour les puristes
 
 ### 1. Low level : `Backend` + Immediate Mode
@@ -159,7 +159,7 @@ TamboUI propose **trois implémentations interchangeables** selon le contexte d'
 
 | Backend                      | Spécialité                                                                                                                                | Version de Java |
 |------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
-| **`tamboui-jline3-backend`** | Le choix **par défaut**, basé sur la Java Console Librairie [**JLine 3**](https://github.com/jline/jline3)                                | 8+              |
+| **`tamboui-jline3-backend`** | Le choix **par défaut**, basé sur la Java Console Library [**JLine 3**](https://github.com/jline/jline3)                                  | 8+              |
 | **`tamboui-aesh-backend`**   | Terminal distant accessible par **SSH** ou le **Web** (via la librairie Another Extendable SHell [Aesh](https://github.com/aeshell/aesh)) | 8+              |
 | **`tamboui-panama-backend`** | Accès natif via le [**project Panama / FFM**](https://www.roray.dev/blog/java-io-uring-ffm/)                                              | 22+             |
 
@@ -179,14 +179,14 @@ pour ne transmettre au terminal que les cellules qui ont réellement changé, li
 Ces deux paradigmes coexistent donc : l'Immediate Mode gouverne la façon dont les widgets écrivent dans le buffer,
 tandis que le Retained Mode gouverne la façon dont ce buffer est transmis au terminal.
 
-S'en suit l'exécution de la **colors-rgb-demo** avec jbang :
+S'ensuit l'exécution de la **colors-rgb-demo** avec jbang :
 ![Démo colors_rgb tournant à 62 fps dans le terminal](colors-rgb.png)
 Le framerate est de 62 fps sur mon laptop.
 Naturellement, plus la fenêtre du terminal est grande, plus le framerate descend.
 Ce n'est pas Java qui fait baisser la fréquence de rafraîchissement, mais les IO du terminal.
 
 La classe [`ColorsRgbDemo`](https://github.com/tamboui/tamboui/blob/v0.2.0/tamboui-widgets/demos/colors-rgb-demo/src/main/java/dev/tamboui/demo/ColorsRgbDemo.java)
-montre un exemple de code bas niveau initialisant manuellement un terminal en mode raw (plein écran et curseur caché)
+montre un exemple de code bas niveau qui initialise manuellement un terminal en mode raw (plein écran et curseur caché)
 puis tourne dans une boucle qui redessine l'interface utilisateur à chaque frame.
 
 ```java
@@ -208,7 +208,7 @@ int c = backend.read(1); // timeout 1ms
 
 ### 2. Middle level : `TuiRunner`
 
-La majorité des dévs ne souhaitent pas écrire la boucle d'événements à la main et utiliser des API bas niveau.
+La majorité des dévs ne souhaitent pas écrire la boucle d'événements à la main ni utiliser des API bas niveau.
 C'est l'une des forces de TamboUI. Ils peuvent choisir le niveau d'abstraction et se rabattre sur 2 autres approches :
 1. `TuiRunner` : boucle d'événements, gestion du redimensionnement, ticks d'animation
 2. `Toolkit` : interface utilisateur déclarative, gestion du focus
@@ -218,8 +218,8 @@ prend en charge :
 
 - la boucle d'événements poll / parse / dispatch,
 - la **gestion du redimensionnement**,
-- les **ticks d'évènements** pour les animations (désactivés si on n'en a pas besoin)
-- un **thread de rendu dédié** (comme Swing ou JavaFX) avec un `runOnRenderThread()` thread-safe,
+- les **ticks d'événements** pour les animations (désactivés si on n'en a pas besoin)
+- un **thread de rendu dédié** (comme Swing ou JavaFX) avec un `runOnRenderThread()` thread-safe
 
 Voici un code de 17 lignes créant un compteur interactif : les touches haut/bas incrémentent ou décrémentent une valeur
 centrée à l'écran et la touche `q` quitte l'application.
@@ -252,7 +252,7 @@ pour rafraîchir le terminal à un délai fixe.
 ### 3. High level : `Toolkit` (DSL déclaratif)
 
 **`Toolkit`** est l'API Java la plus *moderne*, pensée pour construire des applis sans plomberie.
-Elle offre un niveau d'abstraction supérieur au `TuiRunner`:
+Elle offre un niveau d'abstraction supérieur au `TuiRunner` :
 
 * **Interface utilisateur déclarative** basée sur des composants
 * **Gestion automatique du focus** (Tab / Maj+Tab)
@@ -300,9 +300,9 @@ et comment réagir aux événements.
 
 Dans la méthode `render()`, on a la possibilité de faire de la composition en utilisant des composants à état.
 
-Le DSL du Tookit fournit :
-- des méthodes factory: (`text`, `panel`, `row`, `column`, `spacer`, `gauge`, `list`, `table`, `tabs`, `barChart`, `chart`, `canvas`, 
-`calendar`, `sparkline`, `textInput` ...
+Le DSL du Toolkit fournit :
+- des méthodes factory (`text`, `panel`, `row`, `column`, `spacer`, `gauge`, `list`, `table`, `tabs`, `barChart`, `chart`, `canvas`, 
+`calendar`, `sparkline`, `textInput` ...)
 - une **API fluent** pour le style : `.bold()`, `.cyan()`, `.onBlue()`, `.rounded()`, `.borderColor()` ...
 
 
@@ -336,7 +336,7 @@ Voici quelques widgets de base :
   zone de saisie de texte d'un formulaire
 
 L'utilisation d'un `Widget` passe par le **pattern builder**.
-L'application `HelloWorld présentée précédemment montre l'appel au `builder()` du widget
+L'application `HelloWorld` présentée précédemment montre l'appel au `builder()` du widget
 [`Paragraph`](https://github.com/tamboui/tamboui/blob/v0.2.0/tamboui-widgets/src/main/java/dev/tamboui/widgets/paragraph/Paragraph.java) :
 
 ```java
@@ -345,7 +345,7 @@ Paragraph.builder()
         .build()
 ```
 
-Exemple des widgets calendar, gauge et table  :
+Exemple des widgets calendar, gauge et table :
 ![Widget calendrier mensuel Avril 2026](widget-calendar.png)
 ![Widget jauge affichant 44%](widget-gauge.png)
 ![Widget tableau affichant une liste d'employés avec sélection et panneau de détail](widget-table.png)
@@ -356,7 +356,7 @@ Consulter la page [Widgets Demos](https://tamboui.dev/docs/main/demos-widgets.ht
 
 [Inspiré de Ratatui](https://ratatui.rs/concepts/layout/), le layout repose sur un système de **contraintes** plutôt que
 sur du flexbox / grid.
-Voici un example de coce montrant comment découper un écran horizontalement en sidebar + contenu :
+Voici un exemple de code montrant comment découper un écran horizontalement en sidebar + contenu :
 
 ```java
 Layout layout = Layout.horizontal()
@@ -372,7 +372,7 @@ Les contraintes disponibles sur l'interface
 Le [`Solver`](https://github.com/tamboui/tamboui/blob/v0.2.0/tamboui-core/src/main/java/dev/tamboui/layout/cassowary/Solver.java)
 calcule les tailles en respectant les priorités.
 
-Nous avons ensuite eu le droit à une démo de **drag and drop**.
+Nous avons ensuite eu droit à une démo de **drag and drop**.
 
 ## TachyonFX : le sucre visuel
 
@@ -381,10 +381,10 @@ Surprise sympa : TamboUI embarque un module
 (port Java de **[tachyonfx](https://github.com/junkdog/tachyonfx)**) compatible **Java 8**
 et qui apporte des **effets et animations** dans le terminal.
 Au menu : **effets de transition** (fade-in / fade-out), **transition de texte**,
-**patterns spatiaux** (radiaux, diagonal, balayage) et **composition d'effets** (pour des animations encore plus
+**patterns spatiaux** (radiaux, diagonaux, balayage) et **composition d'effets** (pour des animations encore plus
 travaillées).
 
-Effet visuel composé enchaînant une transition de couleur suivi d'une dissolution avec une interpolation quadratique :
+Effet visuel composé enchaînant une transition de couleur suivie d'une dissolution avec une interpolation quadratique :
 
 ```java
 Effect chained = Fx.sequence(
@@ -412,7 +412,7 @@ Commande pour builder puis lancer une application terminale native :
 ./build/native/nativeCompile/myapp 
 ```
 
-Le binaire fait environ 10Mo et démarre en quelques ms.
+Le binaire fait environ 10 Mo et démarre en quelques ms.
 
 ## Un écosystème naissant
 
@@ -423,7 +423,7 @@ En quelques mois, plusieurs outils OSS sont déjà construits sur TamboUI :
 - **[jskills](https://github.com/maxandersen/jskills)** : recherche et installation d'agent skills.
 - **[jabtop](https://github.com/maxandersen/jabtop)** : moniteur d'agents IA pour le terminal (comme htop mais pour vos
   sessions Claude Code, Codex CLI ...),
-- **[JFR Shell](https://github.com/btraceio/jafar/tree/main/jfr-shell)** : permet d'explorer et d'analyser des fichiers  Java Flight Recorder (JFR)
+- **[JFR Shell](https://github.com/btraceio/jafar/tree/main/jfr-shell)** : permet d'explorer et d'analyser des fichiers Java Flight Recorder (JFR)
 
 ## Conclusion
 
@@ -431,9 +431,9 @@ TamboUI est encore **expérimental** (version `0.2.0` au 02/05/2026) et les APIs
 Cédric et Max se sont inspirés du meilleur de l'écosystème Java (DSL, annotations, pattern matching) et du meilleur de l'écosystème TUI (Ratatui, React Ink).
 L'**architecture** est saine. Les **trois niveaux d'API** rendent le framework accessible aussi bien pour un *Hello World* que pour une appli complexe.
 La combinaison **JBang + GraalVM + JReleaser** rend la diffusion d'une appli Java en terminal aussi simple qu'en Go ou en Rust.
-Java rattrape son retard comme il l'a fait avec Langchain4j et Spring AI il y a quelques années afin que Java embrasse l'IA Gen.
+Java rattrape son retard comme il l'a fait avec LangChain4j et Spring AI il y a quelques années afin que Java embrasse l'IA Gen.
 
-Personnellement, je ne sais pas encore si j'aurais prochainement l'occasion de coder un outil dans le terminal,
+Personnellement, je ne sais pas encore si j'aurai prochainement l'occasion de coder un outil dans le terminal,
 mais je suis ravi de voir que Java dispose enfin d'un framework moderne pour ça.
 Je pourrai continuer à utiliser Picocli pour mes CLI puisque le module `tamboui-picocli` fournit une intégration transparente :
 on hérite de `TuiCommand` puis on ajoute ses `@Option` / `@Command` comme d'habitude.
@@ -454,7 +454,7 @@ on hérite de `TuiCommand` puis on ajoute ses `@Option` / `@Command` comme d'hab
 - [Ratatui - l'inspiration Rust](https://ratatui.rs/)
 - [JBang](https://www.jbang.dev/) - [JReleaser](https://jreleaser.org/) - [Picocli](https://picocli.info/)
 
-Trailer de sortie de TamboUI:
+Trailer de sortie de TamboUI :
 {{< youtube ERAp2vRHX3M >}}
 
 

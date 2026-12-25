@@ -11,7 +11,7 @@ thumbnail: hugo-logo-wide.svg
 featureImage: banniere-wordpress-vers-hugo.svg
 featureImageAlt: "Migration de WordPress vers Hugo"
 summary: |-
-  Après **14 ans sous WordPress**, j'ai migré le blog **Java & Moi** vers le **[Hugo](https://gohugo.io/)**, un générateur de sites statiques écrit en Go.
+  Après **14 ans sous WordPress**, j'ai migré le blog **Java & Moi** vers **[Hugo](https://gohugo.io/)**, un générateur de sites statiques écrit en Go.
   En deux semaines, les **114 articles**, les **175 commentaires** et les **taxonomies** ont été migrés.
   L'outil **[wp2hugo](https://github.com/ashishb/wp2hugo)** a servi de point de départ, puis **GitHub Copilot** m'a accompagné tout au long du processus : 
   génération de scripts de migration/rattrapage, personnalisation du thème et rédaction de la documentation.
@@ -71,7 +71,7 @@ J'utilise désormais Obsidian pour organiser mes notes personnelles. Le format n
 Pouvoir facilement exploiter mes notes Obsidian en markdown vers un billet de blog en markdown me simplifierait la vie.
 
 Dernier point, les **LLM** parlent couramment le markdown. Même si je tiens à écrire personnellement (ou presque) chaque phrase de mes articles, 
-cela m'arrive fréquemment de faire appel aux LLM pour des corrections orthographiques, des reformulations, l'ajout des méta-données ou bien 
+il m'arrive fréquemment de faire appel aux LLM pour des corrections orthographiques, des reformulations, l'ajout des métadonnées ou bien 
 encore la génération d'illustrations.
 
 ## Le choix de Hugo
@@ -81,12 +81,12 @@ Mon site WordPress était hébergé sur un serveur mutualisé OVH.
 Pour limiter les frais d'hébergement et me simplifier la vie, je voulais utiliser les **[GitHub Pages](https://docs.github.com/fr/pages)** pour héberger mon blog.
 Lorsque le repo GitHub est public, l'hébergement est **gratuit**. Et pour un blog personnel à faible trafic (100 vues par jour), c'était suffisant.
 Le choix de Hugo s'est rapidement imposé à moi. Réputé pour sa rapidité, le résultat est sans appel : pour générer 623 pages, 
-le temps de build en local sur mon Macbook est de l'ordre de la seconde (environ 800 ms à 1,8 s selon le cache).
+le temps de build en local sur mon MacBook est de l'ordre de la seconde (environ 800 ms à 1,8 s selon le cache).
 
-J'avais déjà eu une expérience personnelle avec Jekyll que j'avais utilisé en 2018 pour créer le site de [l'organisation Spring Petlcinic](https://spring-petclinic.github.io/).
+J'avais déjà eu une expérience personnelle avec Jekyll que j'avais utilisé en 2018 pour créer le site de [l'organisation Spring Petclinic](https://spring-petclinic.github.io/).
 Je voulais changer. L'écosystème de Hugo est mature et complet : thèmes, modules, shortcodes, templating, multilingue (si un jour je décidais de traduire mes articles), catégories, taxonomies, tags ...
 
-En ce qui concerne le thème, j'ai choisi **[Hugo Clarity](https://github.com/chipzoller/hugo-clarity)** (celui par Chip Zoller) pour son design épuré, 
+En ce qui concerne le thème, j'ai choisi **[Hugo Clarity](https://github.com/chipzoller/hugo-clarity)** (celui de Chip Zoller) pour son design épuré, 
 la gestion des tags et catégories, sa table des matières en sidebar, sa gestion des images et sa barre de recherche intégrée.
 
 Dans les paragraphes suivants, je vous détaille les principales étapes de la migration.
@@ -94,12 +94,12 @@ Dans les paragraphes suivants, je vous détaille les principales étapes de la m
 
 ## Étape 1 - Conversion initiale avec wp2hugo
 
-L'outil **[wp2hugo](https://github.com/ashishb/wp2hugo)** convertit un export WordPress (fichier XML + téléchargement de média) en un site Hugo.
+L'outil **[wp2hugo](https://github.com/ashishb/wp2hugo)** convertit un export WordPress (fichier XML + téléchargement de médias) en un site Hugo.
 Il génère :
 
 - Un fichier Markdown par article avec le front matter YAML (titre, date, catégories, tags)
 - Les métadonnées WordPress (`post_id`, `guid`, `_edit_last` ...) préservées dans le front matter
-- Les images référencées dans les articles, téléchargées dans `static/wp-content/uploads/` (que j'ai ensuite déplacées dans les pages bundles).
+- Les images référencées dans les articles, téléchargées dans `static/wp-content/uploads/` (que j'ai ensuite déplacées dans les page bundles).
 
 Le résultat brut de wp2hugo a ensuite nécessité un travail de nettoyage et de reformatage conséquent.
 Comme bien souvent, ces outils de conversion automatique font le gros du travail (ici sans doute 90 %).
@@ -122,7 +122,7 @@ Le paramétrage du thème a lieu dans les différents fichiers [TOML](https://fr
 
 L'adaptation du thème Hugo Clarity a ensuite été réalisée pour :
 - Ajouter le **bandeau Java & Moi** au-dessus de la barre de navigation, avec un override partiel du header dans `layouts/partials/header.html` et un ajustement du CSS dans `assets/sass/_custom.sass`
-- Personnaliser la **sidebar** avec les widgets **Devoxx France** et **Blogs Java**, via un override partiel du sidebar dans `layouts/partials/sidebar.html`
+- Personnaliser la **sidebar** avec les widgets **Devoxx France** et **Blogs Java**, via un override partiel de la sidebar dans `layouts/partials/sidebar.html`
 - Configurer le **favicon** ☕ (très important)
 
 ## Étape 3 - Restructuration du contenu
@@ -144,7 +144,7 @@ Généré par GitHub Copilot, le script shell [`migrate_to_page_bundles.sh`](htt
 5. Correction des chemins d'images dans le `summary` (chemins absolus requis pour le rendu sur la page d'accueil)
 6. Ajout de `usePageBundles: true` dans le front matter Markdown
 
-Au final, **93 articles** utilisent des pages bundles et **21 articles** sans images restent en fichiers `.md` plats.
+Au final, **93 articles** utilisent des page bundles et **21 articles** sans images restent en fichiers `.md` plats.
 
 Je conserve volontairement ce script pour les lecteurs de ce billet qui souhaiteraient migrer leur blog WordPress vers Hugo.
 
@@ -205,7 +205,7 @@ Le script Python [`generate_wordpress_taxonomy_redirects.py`](https://github.com
 ```html
 <meta http-equiv="refresh" content="0; url=/categories/retour-dexpérience/">
 ```
-GitHub Pages ne supportant pas les redirections côté serveur (pas de `.htaccess` ni de `nginx.conf`), ces pages HTML de redirection côté cliente représentent la seule option que j'ai trouvées. 
+GitHub Pages ne supportant pas les redirections côté serveur (pas de `.htaccess` ni de `nginx.conf`), ces pages HTML de redirection côté client représentent la seule option que j'ai trouvée. 
 Je suis preneur de toute suggestion pour améliorer ce mécanisme.
 
 ## Étape 7 - Déploiement sur GitHub Pages
@@ -227,7 +227,7 @@ La dernière étape a été de reconfigurer les enregistrements DNS du domaine `
 
 Avant de pouvoir utiliser le nom de domaine `javaetmoi.com`, GitHub exige une vérification de propriété via un enregistrement **TXT** 
 dédié (`_github-pages-challenge-arey.javaetmoi.com`) généré depuis les paramètres du repository.
-Sans ce pré-requis, GitHub refusera d'associer le domaine au site.
+Sans ce prérequis, GitHub refusera d'associer le domaine au site.
 
 Vient ensuite la configuration des enregistrements DNS.
 Un domaine apex (sans sous-domaine) comme `javaetmoi.com` ne peut pas utiliser un simple **CNAME**.
@@ -244,7 +244,7 @@ On peut ensuite faire le lien entre un nom de domaine `www.javaetmoi.com` et un 
 
 La [documentation de GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) détaille cette procédure complète.
 
-Après propagation DNS (constaté personnellement au bout de quelques minutes mais possiblement jusqu'à 24h), le certificat HTTPS est généré automatiquement par GitHub et
+Après propagation DNS (constatée personnellement au bout de quelques minutes mais possiblement jusqu'à 24h), le certificat HTTPS est généré automatiquement par GitHub et
 l'URL `https://arey.github.io/javaetmoi/` redirige désormais vers `https://javaetmoi.com/`.
 
 
@@ -253,9 +253,9 @@ l'URL `https://arey.github.io/javaetmoi/` redirige désormais vers `https://java
 ![Logo GitHub Copilot:right](github-copilot.svg)
 
 En tant que développeur Open Source, Microsoft m'accorde gracieusement une licence GitHub Copilot Pro.
-J'ai profité d'une semaine de congés pour me lancer dans ce travail de migration sur laquelle je voulais passer
+J'ai profité d'une semaine de congés pour me lancer dans ce travail de migration sur lequel je voulais passer
 le moins de temps possible. Le fait de pouvoir compter à tout moment sur le **mode agent** de GitHub Copilot pour
-m'aider dans les différentes étapes m'a permis de me lancer à l'eau.
+m'aider dans les différentes étapes m'a permis de me jeter à l'eau.
 
 En parlant d'eau, je n'ai ni comptabilisé le nombre de requêtes Premium (le mode de facturation alors en vigueur) 
 ni le nombre de tokens. Mais je me demande si les ressources utilisées pour avoir décommissionné mon site WordPress 
