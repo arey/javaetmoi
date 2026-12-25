@@ -46,7 +46,7 @@ Vue.js implémentant le **pattern MVC**, intéressons-nous au **modèle objet** 
 
 - Un **formulaire** est composé d'une **liste de questions**.
 - Chaque **question** comporte un **libellé** suivi d'un **champ de saisie**.
-- Le champ de saisie peut différer en fonction du type question : zone de saisie sur une ligne, radio bouton, liste déroulante, zone de texte multi-lignes ...
+- Le champ de saisie peut différer en fonction du type de question : zone de saisie sur une ligne, radio bouton, liste déroulante, zone de texte multi-lignes ...
 
 Le paramétrage du formulaire (et son état courant) est décrit sous forme d’un tableau de questions en notation littérale JavaScript :
 
@@ -82,7 +82,7 @@ Le tableau de questions (notre modèle) est stocké dans l’objet data de l’i
 ## Arbre de composants
 
 Orienté composants, **Vue.js permet de structurer la génération du formulaire à l’aide de plusieurs composants**.
-| Le composant générique `<form-question>` est responsable d'afficher le libellé de la question puis de sélectionner le sous-composant approprié pour la zone de saisie. Exemple : un `<form-radio>` lorsque la question est de type radio. Il gère également l'affichage du caractère wildcard `*` lorsque la question est obligatoire.
+Le composant générique `<form-question>` est responsable d'afficher le libellé de la question puis de sélectionner le sous-composant approprié pour la zone de saisie. Exemple : un `<form-radio>` lorsque la question est de type radio. Il gère également l'affichage du caractère wildcard `*` lorsque la question est obligatoire.
 
 ## La page HTML
 
@@ -152,7 +152,7 @@ Vue.component('form-input', {
 ```
 
 Les attributs `id`, `name` et `placeholder` sont attribués par **binding** en utilisant la syntaxe raccourcie de `v-bind:name="question.label"`.
-La valeur du champs de saisie référence le modèle question.answer.
+La valeur du champ de saisie référence le modèle question.answer.
 
 Les autres sous-composants sont conçus sur le même modèle.
 
@@ -166,7 +166,7 @@ Exemple sur le nom de famille qui est requis, ne doit comporter que des caractè
 {id: 2, label: 'Last Name', type: 'input', validate: "required|alpha|min:2"}
 ```
 
-Le template de chaque sous-composant est agrémenté avec un **attribut _v-validate_** bindé sur le modèle `validate`. En cas d'erreur de validation, le message d'erreur est affiché dans un `<span>` et la classe CSS `has-error` de Bootstrap et ajouté au `<div>` englobant de type `form-group`.
+Le template de chaque sous-composant est agrémenté avec un **attribut _v-validate_** bindé sur le modèle `validate`. En cas d'erreur de validation, le message d'erreur est affiché dans un `<span>` et la classe CSS `has-error` de Bootstrap est ajoutée au `<div>` englobant de type `form-group`.
 Complétons ainsi notre exemple du sous-composant `<form-input>`:
 
 ```js
@@ -185,8 +185,8 @@ Vue.component('form-input', {
 La gestion des **erreurs de validation** est identique sur chaque sous-composant.
 Le `<div class="form-group">` se voit ajouter la classe CSS Bootstrap `has-error` lorsque VeeValidate détecte une ou plusieurs erreurs.
 Le **`<span>`** affiche le 1er **message d'erreur** détecté.
-Ayant tous 2 besoins d'accéder à la propriété `errors` locale au sous-composant, ces balises HTML ne peuvent être remontées dans le composant `<form-question>`.
-Pour éviter la duplication de code HTML dans les template, il est néanmoins possible de factoriser le code dans une fonction `questionTemplate` :
+Ayant toutes 2 besoin d'accéder à la propriété `errors` locale au sous-composant, ces balises HTML ne peuvent être remontées dans le composant `<form-question>`.
+Pour éviter la duplication de code HTML dans les templates, il est néanmoins possible de factoriser le code dans une fonction `questionTemplate` :
 
 ```js
 function questionTemplate(customField) {

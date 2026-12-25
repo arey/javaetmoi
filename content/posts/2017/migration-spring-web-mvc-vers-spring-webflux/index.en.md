@@ -86,8 +86,8 @@ fun showOwner(@PathVariable("ownerId") ownerId: Int, model: Model): String {
 }
 ```
 
-During the migration, some incompatibilities only showed up at runtime and when running the unit tests.
-This was notably the case of the `ModelMap` class, which caused an error during parameter resolution:
+During the migration, some incompatibilities were detected at runtime and when running the unit tests.
+This was notably the case with the `ModelMap` class, which caused an error during parameter resolution:
 
 _java.lang.IllegalStateException: Failed to invoke handler method with resolved arguments: \[0\]\[type=java.lang.Integer\]\[value=1\],\[1\]\[type=org.springframework.validation.support.BindingAwareConcurrentModel\]\[value={owner=org.springframework.samples.petclinic.owner.Owner@373c0f9b, types=\[bird, cat, dog, hamster, lizard, snake\]}\] on public java.lang.String org.springframework.samples.petclinic.owner.PetController.initUpdateForm(int,org.springframework.ui.ModelMap)_ _at org.springframework.web.reactive.result.method.InvocableHandlerMethod.lambda$invoke$0(InvocableHandlerMethod.java:160) ~\[spring-webflux-5.0.1.RELEASE.jar:5.0.1.RELEASE\]_ _at reactor.core.publisher.MonoFlatMap$FlatMapMain.onNext(MonoFlatMap.java:118) \[reactor-core-3.1.1.RELEASE.jar:3.1.1.RELEASE\]_
 
@@ -203,9 +203,9 @@ fun testProcessCreationFormHasErrors() {
 }
 ```
 
-I then migrated the [CrashControllerTest](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/d52b733dc1eabded1677622879a380b6a7b2ab3d/src/test/kotlin/org/springframework/samples/petclinic/system/CrashControllerTest.kt)
-test, which checks that throwing a technical exception leads to a generic error page.
-After importing the **ErrorWebFluxAutoConfiguration** configuration class, the **error.html template** could not be found.
+When I migrated the [CrashControllerTest](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/d52b733dc1eabded1677622879a380b6a7b2ab3d/src/test/kotlin/org/springframework/samples/petclinic/system/CrashControllerTest.kt)
+test, which checks that throwing a technical exception leads to a generic error page,
+the **error.html template** could not be found after I had imported the **ErrorWebFluxAutoConfiguration** configuration class.
 A (temporary?) workaround was to **rename it to 5xx.html**.
 
 ## Startup
@@ -236,7 +236,7 @@ When a reactive application uses Spring WebFlux, 2 programming models are availa
 ## Postscript
 
 As Sébastien Deleuze pointed out in [Pull Request #9](https://github.com/spring-petclinic/spring-petclinic-kotlin/pull/9),
-using Spring WebFlux with JPA can lead to scalability problems. JPA is indeed a blocking API. A rollback to Spring MVC was carried out.
+using Spring WebFlux with JPA can lead to scalability problems. JPA is a blocking API. A rollback to Spring MVC was carried out.
 A complete migration to WebFlux would therefore require moving to a NoSQL database that supports non-blocking calls.
 The UI would also have to be reworked to take advantage of data streaming.
 Functionally, Petclinic does not really need it, so it is not a good fit for the WebFlux use case.

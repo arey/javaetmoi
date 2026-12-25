@@ -23,7 +23,7 @@ summary: |-
 
   Le Lab était construit autour d’un support de présentation et de 5 exercices pratiques. Les **slides** [Devoxx France – Initiation à Apache Cassandra - Avril 2018.pdf](https://github.com/thelastpickle/devoxxfr2018/raw/master/Devoxx%20France-%20Initiation%20%C3%A0%20Apache%20Cassandra%20-%20Avril%202018.pdf) et les **exercices** sont disponibles sur le dépôt GitHub [thelastpickle/devoxxfr2018](https://github.com/thelastpickle/devoxxfr2018/).
 
-  Ce billet a pour objectif de permettre aux développeurs n’ayant pas eu la chance de suivre ce Lab de profiter du travail préparatif des 2 speakers (un grand merci à eux) en lui donnant de la visibilité. Vous pourrez ainsi vous former par vous-même à Cassandra. Les explications données dans ce billet complètent les slides mais ne remplacent pas leur lecture.
+  Ce billet a pour objectif de permettre aux développeurs n’ayant pas eu la chance de suivre ce Lab de profiter du travail préparatoire des 2 speakers (un grand merci à eux) en lui donnant de la visibilité. Vous pourrez ainsi vous former par vous-même à Cassandra. Les explications données dans ce billet complètent les slides mais ne remplacent pas leur lecture.
 
   [![Photo du Lab d'initiation Apache Cassandra à Devoxx France 2018](/2018/04/lab-initiation-apache-cassandra/IMG_20180418_132919.jpg)](IMG_20180418_132919.jpg)
 tags:
@@ -39,7 +39,7 @@ Lors de **Devoxx France 2018**, j’ai participé au **[Hands-on Lab d’initiat
 ![logo-apache-cassandra.png:right](logo-apache-cassandra.png)
 Le Lab était construit autour d’un support de présentation et de 5 exercices pratiques. Les **slides** [Devoxx France – Initiation à Apache Cassandra - Avril 2018.pdf](https://github.com/thelastpickle/devoxxfr2018/raw/master/Devoxx%20France-%20Initiation%20%C3%A0%20Apache%20Cassandra%20-%20Avril%202018.pdf) et les **exercices** sont disponibles sur le dépôt GitHub [thelastpickle/devoxxfr2018](https://github.com/thelastpickle/devoxxfr2018/).
 
-Ce billet a pour objectif de permettre aux développeurs n’ayant pas eu la chance de suivre ce Lab de profiter du travail préparatif des 2 speakers (un grand merci à eux) en lui donnant de la visibilité. Vous pourrez ainsi vous former par vous-même à Cassandra. Les explications données dans ce billet complètent les slides mais ne remplacent pas leur lecture.
+Ce billet a pour objectif de permettre aux développeurs n’ayant pas eu la chance de suivre ce Lab de profiter du travail préparatoire des 2 speakers (un grand merci à eux) en lui donnant de la visibilité. Vous pourrez ainsi vous former par vous-même à Cassandra. Les explications données dans ce billet complètent les slides mais ne remplacent pas leur lecture.
 
 ## Installation de CCM
 
@@ -64,13 +64,13 @@ D’autres cas d’usage de CCM sont :
 
 Slides : 6 à 48
 
-Avant de pouvoir commencer le Lab, il est nécessaire d’acquérir quelques connaissances sur Cassandra et le Cassandra Query Language ( **CQL**). Ce dernier ressemble à du SQL.
+Avant de pouvoir commencer le Lab, il est nécessaire d’acquérir quelques connaissances sur Cassandra et le Cassandra Query Language (**CQL**). Ce dernier ressemble à du SQL.
 
 Dans Cassandra, l’unité de stockage et de réplication est le **Keyspace**. Il s’apparente au schéma du monde des bases de données relationnelles.
 Lors de la création du Keyspace, on spécifie le **facteur de réplication** sur les nœuds du cluster. De ce paramétrage, va dépendre la montée en charge et la tolérance aux pannes de l’application.
 A noter que la réplication multi-datacenter est native dans Cassandra.
 
-La création d’une **Table** requiert la déclaration d’une **clé primaire** composée d’une **partition key** (id\_flux dans la suite de l’article) et d’un **clustering key**. Comme en SQL, la clé primaire est unique.
+La création d’une **Table** requiert la déclaration d’une **clé primaire** composée d’une **partition key** (id\_flux dans la suite de l’article) et d’une **clustering key**. Comme en SQL, la clé primaire est unique.
 Le système de partition est basé sur des hashs. Chaque clé de partition est hachée.
 L’algorithme de hashing Murmur3 permet d’utiliser toute la plage des Long en Java.
 Avant Cassandra 1.2 et l’apparition des VNodes, un cluster de 4 nœuds se répartissait les tokens (hash) par plage (range). Le nœud A était responsable d’une des 4 plages. Lorsqu’on ajoutait des nœuds, le nœud A devenait responsable d’une plus petite plage.
@@ -210,7 +210,7 @@ Dans cette seconde partie, vous allez coder en Java 2 classes main :
 Pour vous y aider, vous pourrez vous référer aux exemples de code des slides précédents.
 La branche [part2-first-design-squelette](https://github.com/thelastpickle/devoxxfr2018/tree/part2-first-design-squelette) met à votre disposition un projet Maven ainsi que des squelettes de classes qui sont à compléter.
 
-Le correctif est disponible dans la branche [part2-first-design](https://github.com/thelastpickle/devoxxfr2018/tree/part2-first-design). Pour le tester en local, pensez à changer le ContactPoint.
+Le corrigé est disponible dans la branche [part2-first-design](https://github.com/thelastpickle/devoxxfr2018/tree/part2-first-design). Pour le tester en local, pensez à changer le ContactPoint.
 
 En l’état, cette implémentation pose 2 problèmes :
 

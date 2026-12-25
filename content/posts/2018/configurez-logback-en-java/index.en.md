@@ -21,7 +21,7 @@ summary: |-
   - Expose access to the loggers through a REST API
 
   The logging configuration can still be customized through an external properties file.
-  Indeed, settings may differ from one deployment environment to another (e.g. the path of the log directory).
+  Settings may differ from one deployment environment to another (e.g. the path of the log directory).
   The Logback configuration also remains extensible by including an XML file in Joran format.
 
   In this article, I will show you a few simplified code snippets that use the Logback Java API.
@@ -50,7 +50,7 @@ This time, I used it to declare the various appenders and configure the entire *
 - Expose access to the loggers through a REST API
 
 The logging configuration can still be customized through an external properties file.
-Indeed, settings may differ from one deployment environment to another (e.g. the path of the log directory).
+Settings may differ from one deployment environment to another (e.g. the path of the log directory).
 The Logback configuration also remains extensible by including an XML file in Joran format.
 
 In this article, I will show you a few simplified code snippets that use the Logback Java API.
@@ -105,7 +105,7 @@ It implements the `ContextAware` interface. It brings 2 features:
 - Providing internal logging methods: `addInfo`, `addWarn` and `addError`. This may seem strange at first, but you will soon find out why.
 
 In the code of the Logback framework, as in the application code in charge of initializing Logback, we cannot yet use the SLF4J/Logback
-logging system to trace errors or simply useful information. At this stage, SLF4J/Logback is indeed not ready yet.
+logging system to trace errors or simply useful information. At this stage, SLF4J/Logback is not ready yet.
 
 To work around this problem, Logback offers a status mechanism embodied by the `ch.qos.logback.core.status.Status` interface.
 The `addInfo`, `addWarn` and `addError` methods add a status to a list of statuses internal to Logback and managed by the
@@ -177,7 +177,7 @@ synchronized (getLogbackContext().getConfigurationLock()) {
 
 Before you can programmatically configure the appenders and the logger levels, you need to **reset Logback**.
 On the face of it, this does not seem necessary since the application has only just started.
-But that is forgetting that before reaching the listener code, the JVM will already have instantiated many classes.
+But this overlooks the fact that, by the time the listener code is reached, the JVM will already have instantiated many classes.
 And **the very first instantiation of a logger automatically triggers the initialization of SLF4J**
 (`LoggerFactory::performInitialization` method), which in turn calls the initialization of Logback
 (instantiation of the `LoggerContext` by the `StaticLoggerBinder` class).

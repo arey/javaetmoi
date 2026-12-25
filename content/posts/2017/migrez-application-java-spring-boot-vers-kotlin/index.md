@@ -18,7 +18,7 @@ parent_post_id: null
 post_id: "1753"
 post_views_count: "7609"
 summary: |-
-  Lors la dernière conférence Google I/O qui s’est tenue en mai 2017, Google a officialisé le **support de Kotlin sur Android**.
+  Lors de la dernière conférence Google I/O qui s’est tenue en mai 2017, Google a officialisé le **support de Kotlin sur Android**.
   Google n’est pas le seul acteur de l’IT à miser sur ce nouveau langage créé par JetBrains (l’éditeur de l’IDE IntelliJ) et s’exécutant sur la JVM (mais pas que).
   En effet, dès février 2016, [Pivotal proposait de développer des applications **Spring Boot** avec Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin).
   En janvier 2017, ils annonçaient que [la version 5 du **framework Spring** proposerait des **fonctionnalités exclusives à Kotlin**](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0).
@@ -35,7 +35,7 @@ url: /2017/09/migrez-application-java-spring-boot-vers-kotlin/
 ---
 ![Logo Kotlin:right](Kotlin_logo.png)
 
-Lors la dernière conférence Google I/O qui s’est tenue en mai 2017, Google a officialisé le **support de Kotlin sur Android**. Google n’est pas le seul acteur de l’IT à miser sur ce nouveau langage créé par JetBrains (l’éditeur de l’IDE IntelliJ) et s’exécutant sur la JVM (mais pas que). En effet, dès février 2016, [Pivotal proposait de développer des applications **Spring Boot** avec Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin). En janvier 2017, ils annonçaient que [la version 5 du **framework Spring** proposerait des **fonctionnalités exclusives à Kotlin**](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0). Chez Gradle, le langage Kotlin est désormais privilégié au détriment de Groovy.
+Lors de la dernière conférence Google I/O qui s’est tenue en mai 2017, Google a officialisé le **support de Kotlin sur Android**. Google n’est pas le seul acteur de l’IT à miser sur ce nouveau langage créé par JetBrains (l’éditeur de l’IDE IntelliJ) et s’exécutant sur la JVM (mais pas que). En effet, dès février 2016, [Pivotal proposait de développer des applications **Spring Boot** avec Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin). En janvier 2017, ils annonçaient que [la version 5 du **framework Spring** proposerait des **fonctionnalités exclusives à Kotlin**](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0). Chez Gradle, le langage Kotlin est désormais privilégié au détriment de Groovy.
 
 Pour découvrir ce nouveau venu dans la galaxie des langages de programmation, je me suis intéressé à migrer vers Kotlin l’application démo Spring Petclinic développée en Java et Spring Boot. Je souhaitais ici partager son code source : [**spring-petclinic-kotlin**](https://github.com/spring-petclinic/spring-petclinic-kotlin) et énumérer les différences notables avec sa version Java.
 
@@ -43,13 +43,13 @@ Pour découvrir ce nouveau venu dans la galaxie des langages de programmation, j
 
 En m’appuyant sur le [manuel de référence de Kotlin](https://kotlinlang.org/docs/reference/), j’ai pu migrer l’application sans trop de difficulté et en quelques heures. IntelliJ m’a grandement facilité la tâche puisqu’un copier/coller d’une classe Java dans un fichier Kotlin (extension `.kt`) lançait le plugin de conversion automatique. Quelques adaptations manuelles restaient néanmoins nécessaires.
 
-Grâce à l’interopérabilité de Kotlin avec Java, j’ai pu faire cohabiter classes Kotlin et classes Java dans le même projet IntelliJ. Au cours de la migration, cela m’a permis de vérifier régulièrement le bon fonctionnement l’application.
+Grâce à l’interopérabilité de Kotlin avec Java, j’ai pu faire cohabiter classes Kotlin et classes Java dans le même projet IntelliJ. Au cours de la migration, cela m’a permis de vérifier régulièrement le bon fonctionnement de l’application.
 
 ## Des conventions qui changent
 
-Kotlin changent certaines conventions du langage Java :
+Kotlin change certaines conventions du langage Java :
 
-**1.** Les **classes** et les **méthodes** sont par défaut **finales** et ne peuvent être **héritées / redéfinies** sans l’utilisation du mot clé `open` Dans Petclinic, la classe [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt) parente de toutes les entités JPA est déclarée ainsi :
+**1.** Les **classes** et les **méthodes** sont par défaut **finales** et ne peuvent être **héritées / redéfinies** sans l’utilisation du mot clé `open`. Dans Petclinic, la classe [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt) parente de toutes les entités JPA est déclarée ainsi :
 
 ```java
 @MappedSuperclass
@@ -61,7 +61,7 @@ L’omission du paramètre `open` déclenche une erreur de compilation des class
 
 Ce changement de comportement impacte le fonctionnement de certaines librairies tierces.
 En effet, lors de l’utilisation d’annotations telles que `@Cacheable` ou `@Configuration`, le framework Spring utilise l’héritage pour instrumenter le code.
-La configuration du [plugin Spring pour le compilateur Kotlin](https://kotlinlang.org/docs/reference/compiler-plugins.html#kotlin-spring-compiler-plugin) dans le [pom.xml](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/pom.xml) permet de s’affranchir de l’ajout du mot clé open sur les beans Spring de type `@Component.
+La configuration du [plugin Spring pour le compilateur Kotlin](https://kotlinlang.org/docs/reference/compiler-plugins.html#kotlin-spring-compiler-plugin) dans le [pom.xml](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/pom.xml) permet de s’affranchir de l’ajout du mot clé open sur les beans Spring de type `@Component`.
 
 **2.** La **visibilité** des méthodes et des classes est par défaut **publique**
 Appartenant au package `visit`, la classe [Visit](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/visit/Visit.kt) est référencée par la classe [Pet](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Pet.kt) du package de même niveau `owner`:
@@ -73,7 +73,7 @@ class Visit : BaseEntity()
  **3.** Les **types primitifs** de Java disparaissent. Plus besoin de choisir entre un int et un Integer : vous utiliserez un `Int`.
 
 **4.** Le **type des variables** et de **retour de méthode** n’est plus **déclaré** à gauche mais **à droite**.
-Extrait de l’interface` OwnerRepository` :
+Extrait de l’interface `OwnerRepository` :
 ```kotlin
 fun findById(@Param("id") id: Int): Owner
 ```
@@ -98,7 +98,7 @@ en Kotlin, on affecte directement la valeur à la propriété :
 james.lastName = "Carter"
 ```
 
-Bien entendu, Kotlin offre la possibilité de ne générer qu’un des 2 mutateurs et/ou de redéfinir leur implémentation. Par exemple, dans la [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt).kt, la propriété isNew est évaluée à partie de l’ID de l’entité :
+Bien entendu, Kotlin offre la possibilité de ne générer qu’un des 2 mutateurs et/ou de redéfinir leur implémentation. Par exemple, dans la [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt).kt, la propriété isNew est évaluée à partir de l’ID de l’entité :
 
 ```kotlin
 val isNew: Boolean
@@ -107,10 +107,10 @@ val isNew: Boolean
 
 ## Une syntaxe allégée
 
-Par rapport à Java, Kotlin se veut apporter de la **concision** sans perdre en lisibilité, et ceci par le biais de léger changements syntaxiques.
+Par rapport à Java, Kotlin veut apporter de la **concision** sans perdre en lisibilité, et ceci par le biais de légers changements syntaxiques.
 
 **1.** Le signe **point-virgule `;`** en fin d’instruction devient facultatif. Et lorsqu’une méthode ne comporte qu’une seule instruction, 
-l’utilisation d'**accolades** et du mot clé **`return`** ne sont plus nécessaires.
+l’utilisation d'**accolades** et du mot clé **`return`** n’est plus nécessaire.
 Extrait du PetController Java :
 
 ```java
@@ -178,7 +178,7 @@ data class Vets(var vetList: Collection<Vet>? = null)
 ```
 
  **2.** Dans les contrôleurs Spring MVC écrits en Java, il est courant d’avoir une **suite de conditions _if else_** dont chaque bloc renvoie sur une page différente.
-Extrait de la méthode `processFindForm de la classe Java `OwnerController`:
+Extrait de la méthode `processFindForm` de la classe Java `OwnerController`:
 
 ```java
 if (results.isEmpty()) {
@@ -229,7 +229,7 @@ return when {
 }
 ```
 
- **3.** Compatible avec Java 6, Kotlin avait introduit les **lambda** avant Java 8. Les **collections** ont été **enrichies** de **méthodes** permettant d’itérer, de filtrer, de trier, trouver un élément, récupérer le dernier … On peut y accéder directement, à savoir passer par un stream.
+ **3.** Compatible avec Java 6, Kotlin avait introduit les **lambda** avant Java 8. Les **collections** ont été **enrichies** de **méthodes** permettant d’itérer, de filtrer, de trier, trouver un élément, récupérer le dernier … On peut y accéder directement, sans passer par un stream.
 
 Extrait de la classe Owner codée en Java 6 :
 
@@ -262,7 +262,7 @@ findPetTypes.find { it.name == text } ?:
 val compName = pet.name?.toLowerCase()
 ```
 
-Kotlin proposent d’autres fonctionnalités fortes intéressantes que je n’ai pas eu l’occasion de mettre en œuvre dans Spring Petclinic. Je pense notamment aux [**extension functions**](https://kotlinlang.org/docs/reference/extensions.html) qui permettent d’ajouter dynamiquement des méthodes à une classe.
+Kotlin propose d’autres fonctionnalités fort intéressantes que je n’ai pas eu l’occasion de mettre en œuvre dans Spring Petclinic. Je pense notamment aux [**extension functions**](https://kotlinlang.org/docs/reference/extensions.html) qui permettent d’ajouter dynamiquement des méthodes à une classe.
 
 ## Des changements plus discutables
 
@@ -284,7 +284,7 @@ companion object {
 }
 ```
 
- **2.** Un développeur Spring et JPA utilise massivement les **annotations**. Or, lorsque la propriété est multi-valuée (tableau), Kotlin requière l’utilisation du mot clé **arrayOf**
+ **2.** Un développeur Spring et JPA utilise massivement les **annotations**. Or, lorsque la propriété est multi-valuée (tableau), Kotlin requiert l’utilisation du mot clé **arrayOf**
 Exemple d’un mapping `@OneToMany` JPA extrait de [Owner.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Owner.kt) :
 
 ```kotlin
@@ -297,7 +297,7 @@ Pour le coup, on perd en lisibilité par rapport à Java. Heureusement, ce désa
 ## Conclusion
 
 Pour un développeur Java, l’apprentissage de Kotlin se fera sans trop d’effort.
-Sans révolutionner Java, Kotlin permet de moderniser sa syntaxe. Il apporte quelques nouveautés fortes appréciables une fois qu’on y a goûté.
+Sans révolutionner Java, Kotlin permet de moderniser sa syntaxe. Il apporte quelques nouveautés fort appréciables une fois qu’on y a goûté.
 
 Débutant sur Kotlin, je suis preneur de toute suggestion d’amélioration (et il doit y en avoir !!). Tout contributeur est le bienvenu.
 
@@ -306,7 +306,7 @@ Pour aller jusqu’au bout de l’exercice, il serait intéressant de migrer le 
 Ressources :
 
 - [Kotlin version of Spring Petclinic](https://github.com/spring-petclinic/spring-petclinic-kotlin)
-- [Documentation de référence du language Kotlin](https://kotlinlang.org/docs/reference)
+- [Documentation de référence du langage Kotlin](https://kotlinlang.org/docs/reference)
 - [Developing Spring Boot applications with Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin)
 - [Introducing Kotlin support in Spring Framework 5.0](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0)
 - [Java vs Kotlin : le comparatif des langages natifs Android](https://blog.kreactive.com/java-vs-kotlin-le-comparatif-des-langages-natifs-android)

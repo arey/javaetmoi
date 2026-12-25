@@ -215,7 +215,7 @@ export default {
 
 Le composant Beer est responsable d’afficher le détail d’un article/item (dans notre cas une bière) et permet à l’utilisateur de l’ajouter à son panier. Sa déclaration se rapproche de celle du composant Menu.
 Son template est créé à partir du div « thumbnail » récupéré du fichier `home.html`.
-Le composant Beer accepte la propriété `item` (qui n’est autre que la bière à afficher). Un item possède 5 propriétés : label, price, image, description et note. Ces propriétés sont affichées dans le template par la syntaxe `{{item. _<propriété>_}}`
+Le composant Beer accepte la propriété `item` (qui n’est autre que la bière à afficher). Un item possède 5 propriétés : label, price, image, description et note. Ces propriétés sont affichées dans le template par la syntaxe `{{item.<propriété>}}`
 
 ```xhtml
 <template lang="html">

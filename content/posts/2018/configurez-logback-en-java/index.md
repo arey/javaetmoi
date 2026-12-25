@@ -197,7 +197,7 @@ StatusListenerConfigHelper.addOnConsoleListenerInstance(loggerContext, new OnCon
 
 ## Déclaration des appenders
 
-Logback délègue la tâche d’écriture des logs à des composants appelés « **appenders**». Implémentant l’interface [Appender](https://github.com/qos-ch/logback/blob/master/logback-core/src/main/java/ch/qos/logback/core/Appender.java), les appenders permettent d’afficher les logs sur la console, de les archiver dans des fichiers ou bien encore de les stocker en base de données.
+Logback délègue la tâche d’écriture des logs à des composants appelés « **appenders** ». Implémentant l’interface [Appender](https://github.com/qos-ch/logback/blob/master/logback-core/src/main/java/ch/qos/logback/core/Appender.java), les appenders permettent d’afficher les logs sur la console, de les archiver dans des fichiers ou bien encore de les stocker en base de données.
 
 La déclaration des appenders communs à tous les loggers non exclusifs passe par la configuration du **logger racine** (le « root logger »). La méthode utilitaire `root` permet de spécifier son niveau et la liste des appenders :
 
@@ -337,7 +337,7 @@ private void enableJMX(ServletContext servletContext) {
 }
 ```
 
-Lorsque plusieurs WAR sont déploés dans une JVM, il est préférable de nommer le `LoggerContext` de chaque web app à partir du nom déclaré dans le web.xml.
+Lorsque plusieurs WAR sont déployés dans une JVM, il est préférable de nommer le `LoggerContext` de chaque web app à partir du nom déclaré dans le web.xml.
 
 L’exposition des MBeans sur HTTP est possible à l’aide de librairies tierces tel [Jolokia](https://jolokia.org/).
 
