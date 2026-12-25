@@ -21,7 +21,7 @@ summary: |-
   This change of Maven GAV is not as trivial as it looks: through the transitive dependency mechanism, our build tool may end up
   putting the same artifact on the classpath twice, under different groupIds. Maven exclusions let you put things right.
 
-  In December 2020, the Java community was shaken by the release of **Java EE 9**. 20 years of backward compatibility came tumbling down.
+  In December 2020, the Java community was shaken by the release of **Jakarta EE 9**. 20 years of backward compatibility came tumbling down.
   Oracle wanted to keep the **Java trademark**. The `javax.*` packages of the Java EE specification were renamed to `jakarta.*`.
   Some sub-packages were also renamed.
 
@@ -51,7 +51,7 @@ to `javax.faces:javax.faces-api:2.3`. This change of Maven GAV is not as trivial
 our build tool may end up putting the same artifact on the classpath twice, under different groupIds.
 Maven exclusions let you put things right.
 
-In December 2020, the Java community was shaken by the release of **Java EE 9**. 20 years of backward compatibility came tumbling down.
+In December 2020, the Java community was shaken by the release of **Jakarta EE 9**. 20 years of backward compatibility came tumbling down.
 Oracle wanted to keep the **Java trademark**. The `javax.*` packages of the Java EE specification were renamed to `jakarta.*`.
 Some sub-packages were also renamed. For example, the `Marshaller` class of the JAXB API changes package:
 from `javax.xml.bind.Marshaller` to `jakarta.xml.bind.Marshaller`.
@@ -61,7 +61,7 @@ The Jakarta EE 8 Maven coordinates of the JSF API, `jakarta.faces:jakarta.faces-
 become `jakarta.faces:jakarta.faces-api:3.0.0` in Jakarta EE 9.
 
 Note that the **javax packages of the JDK**, which are therefore not part of Java EE, are **not renamed**.
-Examples include `javax.sql`, `javax.swing`, `javax.naming`, `javax.transaction.xa` and `javax.naming`.
+Examples include `javax.sql`, `javax.swing`, `javax.transaction.xa` and `javax.naming`.
 
 The impact of this Java package change could hardly be greater:
 
@@ -106,9 +106,10 @@ It relies on the `javax.servlet.http.HttpServlet` API from the `javax.servlet` p
 The Tomcat 10 web container, for its part, works with the `jakarta.servlet.http.HttpServlet` class.
 The same goes for **RichFaces**, abandoned by JBoss since 2016.
 
-Migrating the screens of an application from Struts 1 to Struts 6, React or Angular is an option. It will cost significantly more. And take longer.
+Migrating the screens of an application from Struts 1 to Struts 7 (released in December 2024, Struts 6 still being on `javax`), React or Angular
+is an option. It will cost significantly more. And take longer.
 Automation will have its limits. Another solution: use [Struts 1 Reloaded](https://github.com/weblegacy/struts1),
-whose version 1.5.0 is compatible with Jakarta EE 9.
+whose version 1.5.0, available as a release candidate, is compatible with Jakarta EE 9.
 It is maintained by a single developer, and its code base has diverged from the original. There could be regressions.
 
 Without a substantial budget, are these applications doomed to stay on Spring Boot 2 for all eternity?
@@ -129,19 +130,19 @@ Not all `javax.*` packages are part of Java EE. Only those defined by Java EE ar
 It is not necessary to migrate references to XML schemas. The schemas do not directly reference javax packages, and
 Jakarta EE 9 will continue to support the use of schemas from Java EE 8 and earlier.
 
-This tool offers [2 profiles](https://github.com/apache/tomcat-jakartaee-migration/blob/main/src/main/java/org/apache/tomcat/jakartaee/EESpecProfiles.java):
+This tool notably offers [2 profiles](https://github.com/apache/tomcat-jakartaee-migration/blob/main/src/main/java/org/apache/tomcat/jakartaee/EESpecProfiles.java):
 the partial **TOMCAT** profile, targeting web containers such as Tomcat and Jetty, and the **EE profile**, targeting all Java EE 8 dependencies.
 
 
 The tool can walk through different types of archives: jar, zip, war...
 Through its converters ([TextConverter](https://github.com/apache/tomcat-jakartaee-migration/blob/1.0.8/src/main/java/org/apache/tomcat/jakartaee/TextConverter.java),
 [ClassConverter](https://github.com/apache/tomcat-jakartaee-migration/blob/1.0.8/src/main/java/org/apache/tomcat/jakartaee/ClassConverter.java),
-[ManifestConvert](https://github.com/apache/tomcat-jakartaee-migration/blob/1.0.8/src/main/java/org/apache/tomcat/jakartaee/ManifestConverter.java)),
+[ManifestConverter](https://github.com/apache/tomcat-jakartaee-migration/blob/1.0.8/src/main/java/org/apache/tomcat/jakartaee/ManifestConverter.java)),
 it can also handle several file formats: compiled classes contained in JARs as well as Java source code, XML, JSON and properties files,
-JSP pages (jsp, jspxf, jspx), JSP tags (tag, tld, tagx)...
+JSP pages (jsp, jspf, jspx), JSP tags (tag, tld, tagx)...
 
 The **tomcat-jakartaee-migration tool** can therefore **work** on **third-party library JARs** as well as on
-**business source code that you want to migrate to Jakarta EE 9 and even Jakarta EE 10**.
+**business source code that you want to migrate to Jakarta EE 9**, a first step towards Jakarta EE 10.
 
 ## User guide
 
@@ -169,8 +170,8 @@ Excerpt from the `FacesServlet` class:
 3\. Repeat the operation for the source code JAR.  
 Example with jsf-api-1.2\_14-sources.jar:
 
-```bash
-java -jar $MIGRATION_TOOL -profile=EE $M2_REPO/javax/faces/jsf-api/1.2_14/jsf-api-1.2_14-sources.jar $M2_REPO/javax/faces/jsf-api/1.2_14-jakarta/jsf-api-1.2_14-jakarta-sources.jar
+```batch
+java -jar %MIGRATION_TOOL% -profile=EE %M2_REPO%\javax\faces\jsf-api\1.2_14\jsf-api-1.2_14-sources.jar %M2_REPO%\javax\faces\jsf-api\1.2_14-jakarta\jsf-api-1.2_14-jakarta-sources.jar
 ```
 
 4\. Upload the JAR and its sources to the enterprise binary repository (e.g. [Artifactory](https://jfrog.com/fr/artifactory/)
@@ -206,13 +207,14 @@ To do so, we have 4 options:
 - Use [IntelliJ IDEA's migration tool](https://www.jetbrains.com/guide/java/tutorials/migrating-javax-jakarta/use-migration-tool/)
 - Use the **tomcat-jakartaee-migration** tool once again
 
-```bash
+```batch
 java -jar %MIGRATION_TOOL% -logLevel=FINEST -profile=EE C:\dev\project\my-webapp C:\dev\project\my-webapp-jakarta
 ```
 
-This last option is the preferred one. We are still waiting for [PR #60](https://github.com/apache/tomcat-jakartaee-migration/pull/60)
-from my colleague [Marco](https://github.com/marcosemiao) to be accepted, in order to exclude the .git subdirectory
-and use the source directory as the target.
+This last option is the preferred one. My colleague [Marco](https://github.com/marcosemiao) helped make it easier to exclude the .git subdirectory
+and use the source directory as the target: version 1.0.9 of the tool includes part of [PR #60](https://github.com/apache/tomcat-jakartaee-migration/pull/60)
+(the `matchExcludesAgainstPathName` option now applies to files) and version 1.0.10, building on [PR #78](https://github.com/apache/tomcat-jakartaee-migration/pull/78),
+no longer rewrites unconverted files during an in-place migration.
 
 4\. Check that everything compiles
 
