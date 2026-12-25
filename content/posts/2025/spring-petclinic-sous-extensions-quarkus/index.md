@@ -24,9 +24,9 @@ summary: |-
 
   Les **extensions Spring pour Quarkus** utilisées sont au nombre de quatre : **Spring DI**, **Spring Web**, **Spring Data JPA** et **Spring Cache**.<br>Le changement majeur aura été de porter le templating des pages HTML de **Thymeleaf** vers **Qute**.
 
-  Comme je débute en Quarkus, le code proposé ne respecte peut-être pas toutes les règles de l’art prônées par l’équipe de dév Quarkus. Je m’en excuse par avance. Si vous voulez contribuer et corriger le tir : [issue](https://github.com/spring-petclinic/quarkus-spring-petclinic/issues) et [Pull Request](https://github.com/spring-petclinic/quarkus-spring-petclinic/pulls) sont les bienvenues.
+  Comme je débute en Quarkus, le code proposé ne respecte peut-être pas toutes les règles de l’art prônées par l’équipe de dév Quarkus. Je m’en excuse par avance. Si vous voulez contribuer et corriger le tir : [issue](https://github.com/arey/quarkus-spring-petclinic/issues) et [Pull Request](https://github.com/arey/quarkus-spring-petclinic/pulls) sont les bienvenues.
 
-  Le [différentiel complet](https://github.com/spring-petclinic/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0) entre la version Spring Boot et la version Quarkus de Petclinic peut être visualisé sur GitHub.
+  Le [différentiel complet](https://github.com/arey/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0) entre la version Spring Boot et la version Quarkus de Petclinic peut être visualisé sur GitHub.
   
   ![Liste des propriétaires dans la version Quarkus de Spring Petclinic](/2025/04/spring-petclinic-sous-extensions-quarkus/word-image-2443-1.png)
 tags:
@@ -46,11 +46,11 @@ Figurez-vous qu’il y a quelques mois, la lecture du très bon **livre [Underst
 Les **extensions Spring pour Quarkus** utilisées sont au nombre de quatre : **Spring DI**, **Spring Web**, **Spring Data JPA** et **Spring Cache**.  
 Le changement majeur aura été de porter le templating des pages HTML de **Thymeleaf** vers **Qute**.
 
-Comme je débute en Quarkus, le code proposé ne respecte peut-être pas toutes les règles de l’art prônées par l’équipe de dév Quarkus. Je m’en excuse par avance. Si vous voulez contribuer et corriger le tir : [issue](https://github.com/spring-petclinic/quarkus-spring-petclinic/issues) et [Pull Request](https://github.com/spring-petclinic/quarkus-spring-petclinic/pulls) sont les bienvenues.
+Comme je débute en Quarkus, le code proposé ne respecte peut-être pas toutes les règles de l’art prônées par l’équipe de dév Quarkus. Je m’en excuse par avance. Si vous voulez contribuer et corriger le tir : [issue](https://github.com/arey/quarkus-spring-petclinic/issues) et [Pull Request](https://github.com/arey/quarkus-spring-petclinic/pulls) sont les bienvenues.
 
 ![Liste des propriétaires dans la version Quarkus de Spring Petclinic](word-image-2443-1.png)
 
-Le [différentiel complet](https://github.com/spring-petclinic/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0) entre la version Spring Boot et la version Quarkus de Petclinic peut être visualisé sur GitHub.
+Le [différentiel complet](https://github.com/arey/quarkus-spring-petclinic/compare/spring-boot-version...v3.21.0) entre la version Spring Boot et la version Quarkus de Petclinic peut être visualisé sur GitHub.
 
 ## Configuration du build Maven et Gradle
 
@@ -97,7 +97,7 @@ Les messages d’erreur ne sont pas explicites. Aussi, pour debugger et trouver 
 </dependency>
 ```
 
-Le moyen de contournement a consisté tout simplement à découper en deux l’interface [OwnerRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java). L’interface [PetTypeRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java) a été ajoutée et a pour responsabilité l'accès aux PetType. On a ainsi un meilleur découplage.
+Le moyen de contournement a consisté tout simplement à découper en deux l’interface [OwnerRepository](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java). L’interface [PetTypeRepository](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java) a été ajoutée et a pour responsabilité l'accès aux PetType. On a ainsi un meilleur découplage.
 
 Second cas dysfonctionnant sous Quarkus :
 
@@ -117,7 +117,7 @@ La méthode **findAll()** n'est générée par Quarkus que si son type de retour
 
 Dernier changement mineur apporté à la couche de persistance : l’exception non checkée **DataAccessException** n’est pas supportée par Quarkus. Elle a donc été retirée de l’interface des méthodes des Repositories.
 
-Une fois migrée, l’interface [OwnerRepository](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) n’a aucune adhérence à Quarkus ou Panache. Elle conserve ses **imports** sur les classes de **Spring Data Commons** et **Spring Data JPA** :
+Une fois migrée, l’interface [OwnerRepository](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java) n’a aucune adhérence à Quarkus ou Panache. Elle conserve ses **imports** sur les classes de **Spring Data Commons** et **Spring Data JPA** :
 
 ```java
 package org.springframework.samples.petclinic.owner;
@@ -141,7 +141,7 @@ public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 ## Adaptation des scripts SQL
 
 Migrer les Repositories Spring Data JPA, c’est bien. Les tester, c’est mieux. Les tests unitaires de Quarkus Spring Petclinic utilisent la base de données embarquée H2.   
-L’exécution du script [data.sql](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/data.sql) échouait avec l’erreur suivante :
+L’exécution du script [data.sql](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/data.sql) échouait avec l’erreur suivante :
 
 ```text
 Caused by: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Intégrité référentielle violation de contrainte: "FK35UIBOYRPFN1BNDRR5JORCJ0M: PUBLIC.VET_SPECIALTIES FOREIGN KEY(SPECIALTY_ID) REFERENCES PUBLIC.SPECIALTIES(ID) (4)"
@@ -149,7 +149,7 @@ Referential integrity constraint violation: "FK35UIBOYRPFN1BNDRR5JORCJ0M: PUBLIC
 INSERT INTO vet_specialties VALUES (4, 2) [23506-230]
 ```
 
-Cette différence de comportement s’explique par le fait que Quarkus utilise Hibernate pour générer le script DDL de création du schéma et non pas directement le script DDL [schema.sql](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/schema.sql). L’ordre des colonnes diffère entre le script DDL généré par Hibernate et le script SQL existant. Je n’ai pas trouvé la possibilité d’utiliser le script schema.sql. [Je ne suis apparemment pas le seul](https://github.com/quarkusio/quarkus/discussions/30193). Si vous avez une idée, vous pouvez contribuer à l’[issue #8](https://github.com/spring-petclinic/quarkus-spring-petclinic/issues/8).
+Cette différence de comportement s’explique par le fait que Quarkus utilise Hibernate pour générer le script DDL de création du schéma et non pas directement le script DDL [schema.sql](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/schema.sql). L’ordre des colonnes diffère entre le script DDL généré par Hibernate et le script SQL existant. Je n’ai pas trouvé la possibilité d’utiliser le script schema.sql. [Je ne suis apparemment pas le seul](https://github.com/quarkusio/quarkus/discussions/30193). Si vous avez une idée, vous pouvez contribuer à l’[issue #8](https://github.com/arey/quarkus-spring-petclinic/issues/8).
 
 En attendant de trouver une solution, j’ai modifié le script SQL en précisant le nom des colonnes dans l’instruction INSERT, ce qui est une bonne pratique :
 
@@ -161,7 +161,7 @@ Pour les tests unitaires, Quarkus recommande l’utilisation de **JUnit 5** déj
 
 Migrer des matchers Hamcrest vers les assertions AssertJ peut être facilité par la recette OpenRewrite [MigrateHamcrestToAssertJ](https://docs.openrewrite.org/recipes/java/testing/hamcrest/migratehamcresttoassertj). L’inverse n’est pas vrai. C’est là où GitHub Copilot ou Codeium facilitent la tâche. On migre un premier test, et l’IA vous assiste pour la suite.
 
-Exemple avec la méthode `shouldFindSingleOwnerWithPet()` extraite de la classe [ClinicServiceTests](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
+Exemple avec la méthode `shouldFindSingleOwnerWithPet()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
 
 Avant migration sous AssertJ :
 
@@ -199,7 +199,7 @@ Dans les classes de tests faisant appel à des Repositories, l’annotation `org
 par `io.quarkus.test.TestTransaction` du module `quarkus-test-common`.
 Ces annotations permettent de rollbacker la transaction à la fin de l’exécution d’une méthode de test, laissant ainsi la base de données inchangée pour le prochain test.
 
-Exemple avec la méthode `shouldInsertOwner()` extraite de la classe [ClinicServiceTests](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
+Exemple avec la méthode `shouldInsertOwner()` extraite de la classe [ClinicServiceTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/service/ClinicServiceTests.java):
 
 ```java
 @Test
@@ -238,7 +238,7 @@ class ClinicServiceTests {
 L’annotation `@QuarkusTestResource` permet de référencer la classe `H2DatabaseTestResource` (fournie par l’artefact `io.quarkus:quarkus-test-h2`) chargée de démarrer / arrêter un serveur H2.
 
 Par défaut, l’application Spring Petclinic démarre une base de données H2, la même que celle utilisée pour les tests.
-La propriété `quarkus.datasource.db-kind` du fichier [application.properties](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties) a été positionnée sur **h2** :
+La propriété `quarkus.datasource.db-kind` du fichier [application.properties](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties) a été positionnée sur **h2** :
 
 ```properties
 quarkus.datasource.db-kind=h2
@@ -246,18 +246,18 @@ quarkus.hibernate-orm.log.sql=true
 quarkus.hibernate-orm.sql-load-script=db/${quarkus.datasource.db-kind}/data.sql
 ```
 
-La propriété `quarkus.hibernate-orm.sql-load-script` a quant à elle permis de réutiliser le script DML existant [data.sql](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/data.sql) insérant quelques **données de test**.
+La propriété `quarkus.hibernate-orm.sql-load-script` a quant à elle permis de réutiliser le script DML existant [data.sql](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/db/h2/data.sql) insérant quelques **données de test**.
 
 À ce stade de la migration vers Quarkus, les tests unitaires de la couche de persistance et de la couche service sont passants.
 
 ## Internationalisation
 
 Le support de l’internationalisation (**i18n** pour les intimes) est incomplet dans Spring Petclinic (cf. issue [#1854](https://github.com/spring-projects/spring-petclinic/issues/1854)).
-Le **resource bundle** [**messages**](https://github.com/spring-petclinic/quarkus-spring-petclinic/tree/v3.21.0/src/main/resources/messages) contient différents fichiers properties de traduction.
+Le **resource bundle** [**messages**](https://github.com/arey/quarkus-spring-petclinic/tree/v3.21.0/src/main/resources/messages) contient différents fichiers properties de traduction.
 Les clés sont utilisées dans certains templates Thymeleaf (ex : welcome) et pour les messages d’erreur (ex : required, typeMismatch.birthDate).
 Ce resource bundle a pu être réutilisé dans la version Quarkus.
 
-Qute propose un [**mécanisme typesafe de resource bundle**](https://quarkus.io/guides/qute-reference#type-safe-message-bundles) basé sur l’annotation `@MessageBundle`. La classe [AppMessages](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/AppMessages.java) a été ajoutée à Petclinic. En voici un extrait contenant 3 clés :
+Qute propose un [**mécanisme typesafe de resource bundle**](https://quarkus.io/guides/qute-reference#type-safe-message-bundles) basé sur l’annotation `@MessageBundle`. La classe [AppMessages](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/AppMessages.java) a été ajoutée à Petclinic. En voici un extrait contenant 3 clés :
 
 ```java
 import io.quarkus.qute.i18n.Message;
@@ -291,7 +291,7 @@ Au runtime, l’usage du resource bundle Quarkus peut être utilisé dans un tem
 {/for}
 ```
 
-Ce même resource bundle peut également être exploité depuis un contrôleur REST. La création de la classe [I18nHelper](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/I18nHelper.java) permet d’exploiter dynamiquement l’en-tête HTTP **Accept-Language** :
+Ce même resource bundle peut également être exploité depuis un contrôleur REST. La création de la classe [I18nHelper](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/I18nHelper.java) permet d’exploiter dynamiquement l’en-tête HTTP **Accept-Language** :
 
 ```java
 @GetMapping("/")
@@ -431,7 +431,7 @@ public TemplateInstance processCreationForm(Owner owner) {
 
 On retrouve l’annotation Spring **@PostMapping** supportée par l’extension Quarkus. Le type de retour n’est plus une String correspondant à la vue MVC à afficher, mais une **TemplateInstance**.
 
-Pour binder la classe Owner, un changement a dû être opéré au niveau de la classe [Owner](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java) et de sa classe parente [Person](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/Person.java), ainsi que de [NamedEntity](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java), classe parente de `Pet` : **ajouter l’annotation JAX-RS @FormParam** sur les attributs bindés comme address. Extrait de la classe [Owner](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java) :
+Pour binder la classe Owner, un changement a dû être opéré au niveau de la classe [Owner](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java) et de sa classe parente [Person](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/Person.java), ainsi que de [NamedEntity](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java), classe parente de `Pet` : **ajouter l’annotation JAX-RS @FormParam** sur les attributs bindés comme address. Extrait de la classe [Owner](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/Owner.java) :
 
 ```java
 public class Owner extends Person {
@@ -470,7 +470,7 @@ ViolationReport{title='Constraint Violation', status=400, violations=[Violation{
 Dans Petclinic, on souhaite renvoyer le formulaire HTML en erreur avec le message d’erreur à côté de chaque champ erroné.
 
 Dans la documentation Quarkus Qute, je n’ai pas trouvé l’équivalent de ce que propose Spring Web MVC, grâce notamment à la classe `BindingResult`.
-Pour contourner cette limitation, j’ai introduit le record [**Result**](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/Result.java). L’appel au **Validator** Bean Validation est fait de manière impérative. Son résultat (un ensemble de ConstraintViolation) permet de construire une instance de Result.
+Pour contourner cette limitation, j’ai introduit le record [**Result**](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/Result.java). L’appel au **Validator** Bean Validation est fait de manière impérative. Son résultat (un ensemble de ConstraintViolation) permet de construire une instance de Result.
 
 Exemple en Spring :
 
@@ -513,8 +513,8 @@ Dans la version Quarkus, cette classe a été supprimée au profit de l’utilis
 
 ## Templates Qute type-safe
 
-Dans la version Quarkus de Petclinic, on note l’introduction de 3 nouvelles classes annotées chacune avec `@CheckedTemplate` : [OwnerTemplates](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerTemplates.java), [PetTemplates](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTemplates.java) et [VetTemplates](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetTemplates.java).
-Appelées depuis les contrôleurs REST, leurs méthodes natives permettent de sélectionner le template à rendre, ceci de manière type-safe. Exemple de la classe [OwnerTemplates](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerTemplates.java) :
+Dans la version Quarkus de Petclinic, on note l’introduction de 3 nouvelles classes annotées chacune avec `@CheckedTemplate` : [OwnerTemplates](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerTemplates.java), [PetTemplates](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTemplates.java) et [VetTemplates](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetTemplates.java).
+Appelées depuis les contrôleurs REST, leurs méthodes natives permettent de sélectionner le template à rendre, ceci de manière type-safe. Exemple de la classe [OwnerTemplates](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/OwnerTemplates.java) :
 
 ```java
 @CheckedTemplate(basePath = "owners")
@@ -612,14 +612,14 @@ void testProcessCreationFormSuccess() {
 
 ## Du formatter Spring au ParamConverter JAX-RS
 
-Dans la version Spring, la classe [PetTypeFormatter](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java) est chargée de parser et d’afficher une instance de [PetType](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetType.java).
+Dans la version Spring, la classe [PetTypeFormatter](https://github.com/spring-projects/spring-petclinic/blob/main/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java) est chargée de parser et d’afficher une instance de [PetType](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetType.java).
 Elle s’appuie sur l’interface [Formatter](https://github.com/spring-projects/spring-framework/blob/v6.2.5/spring-context/src/main/java/org/springframework/format/Formatter.java) de Spring Framework supportée par Spring MVC.
 
 La migration de cette classe vers Quarkus a consisté à utiliser l’interface [**ParamConverter**](https://docs.redhat.com/en/documentation/red_hat_fuse/6.3/html/apache_cxf_development_guide/restparamconverter#RESTParamConverter) de JAX-RS.
 Le paragraphe [Parameter mapping](https://quarkus.io/guides/rest#parameter-mapping) du guide [Writing REST Services with Quarkus REST](https://quarkus.io/guides/rest) explique comment implémenter une telle classe et la mettre à disposition 
-via un provider implémentant l’interface `ParamConverterProvider`, ce qui a été fait à travers la classe [PetclinicParamConverterProvider](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/PetclinicParamConverterProvider.java).
+via un provider implémentant l’interface `ParamConverterProvider`, ce qui a été fait à travers la classe [PetclinicParamConverterProvider](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/PetclinicParamConverterProvider.java).
 
-Exemple de la classe [PetTypeFormatter](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java):
+Exemple de la classe [PetTypeFormatter](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java):
 
 ```java
 @Component
@@ -666,15 +666,15 @@ Or, la classe `org.jboss.resteasy.reactive.server.core.parameters.converters.Loc
 > at org.jboss.resteasy.reactive.server.core.parameters.converters.LocalDateParamConverter.convert(LocalDateParamConverter.java:6) 
 > at org.jboss.resteasy.reactive.server.core.parameters.converters.TemporalParamConverter.convert(TemporalParamConverter.java:29) ... 14 more
 
-Sur le même modèle que le PetTypeFormatter vu précédemment, la classe [LocalDateParamConverter](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/LocalDateParamConverter.java)
-implémentant l'interface `ParamConverter` a été introduite puis déclarée dans le provider [PetclinicParamConverterProvider](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/PetclinicParamConverterProvider.java).
+Sur le même modèle que le PetTypeFormatter vu précédemment, la classe [LocalDateParamConverter](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/LocalDateParamConverter.java)
+implémentant l'interface `ParamConverter` a été introduite puis déclarée dans le provider [PetclinicParamConverterProvider](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/system/PetclinicParamConverterProvider.java).
 
 ## Cache applicatif
 
 Spring Petclinic utilise Spring Cache et **Caffeine** pour mettre en cache la liste des vétérinaires. La version Quarkus s'appuie sur l'[Extension Quarkus for Spring Cache API](https://quarkus.io/guides/spring-cache) qui permet de conserver l'usage de l'annotation `@Cacheable` de **Spring Cache**.
 
 Une **différence de comportement** entre Quarkus et Spring Boot a été identifiée lors des tests. En effet, apposées initialement sur les méthodes du repository VetRepository, les annotations `@Cacheable` n'étaient pas prises en compte par Quarkus.
-Une correction a consisté à déplacer l'annotation `@Cacheable` au niveau du contrôleur [VetController](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetController.java) :
+Une correction a consisté à déplacer l'annotation `@Cacheable` au niveau du contrôleur [VetController](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetController.java) :
 
 ```java
 @GetMapping
@@ -696,7 +696,7 @@ L'extension [Narayana JTA](https://quarkus.io/extensions/io.quarkus/quarkus-nara
 L'annotation Spring `org.springframework.transaction.annotation.Transactional` a été remplacée par son équivalent JTA `jakarta.transaction.Transactional`.
 
 Comme pour l'annotation `@Cacheable`, l'annotation `@Transactional` n'est pas prise en compte par Quarkus lorsqu'elle est utilisée au niveau du `VetRepository`.
-Spring Petclinic n'ayant plus de couche service, l'annotation `@Transactional` a été déplacée au niveau du contrôleur [VetController](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetController.java) :
+Spring Petclinic n'ayant plus de couche service, l'annotation `@Transactional` a été déplacée au niveau du contrôleur [VetController](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/java/org/springframework/samples/petclinic/vet/VetController.java) :
 
 ```java
 @GetMapping
@@ -713,7 +713,7 @@ public TemplateInstance showVetList(@RequestParam(defaultValue = "1") int page) 
 ## Propriétés Spring Boot
 
 Déclarée pour la migration et toujours présente dans la version 3.21.0, l'[extension Quarkus for Spring Boot properties](https://quarkus.io/extensions/io.quarkus/quarkus-spring-boot-properties/) a permis d'identifier
-les clés Quarkus à convertir dans le fichier [application.properties](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties).
+les clés Quarkus à convertir dans le fichier [application.properties](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties).
 C'est le cas par exemple de la **durée du cache des ressources statiques**, configurée par défaut à 24h dans Quarkus, ramenée à 12h dans Petclinic.
 
 ```properties
@@ -730,7 +730,7 @@ C'est par exemple le cas du test `@SpringBootTest` [MySqlIntegrationTests](https
 Le test [PostgresIntegrationTests](https://github.com/spring-projects/spring-petclinic/blob/main/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) démarre quant à lui une base PostgreSQL configurée dans le fichier [docker-compose.yml](https://github.com/spring-projects/spring-petclinic/blob/main/docker-compose.yml), utilisant à ce titre la dépendance `spring-boot-docker-compose`.
 
 Le support par Quarkus de la bibliothèque Testcontainers est particulièrement bien abouti et presque transparent.
-La version `@QuarkusTest` de [PostgresIntegrationTests](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) ressemble à un test sans Docker :
+La version `@QuarkusTest` de [PostgresIntegrationTests](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/test/java/org/springframework/samples/petclinic/PostgresIntegrationTests.java) ressemble à un test sans Docker :
 
 ```java
 @QuarkusTest
@@ -788,7 +788,7 @@ public class Profiles {
 ```
 
 Notez la présence de **2 profils Quarkus** `postgres-it` et `mysql-it` dédiés aux tests d'intégration.  
-Dans le fichier [application.properties](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties), une ligne a été ajoutée pour chacun de ces profils :
+Dans le fichier [application.properties](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/src/main/resources/application.properties), une ligne a été ajoutée pour chacun de ces profils :
 
 ```properties
 %postgres-it.quarkus.datasource.db-kind=postgresql
@@ -802,7 +802,7 @@ Ces 2 profils ont été ajoutés afin que l'URL JDBC de la base de données ne s
 Grâce aux plugins `native-maven-plugin` et `spring-boot-maven-plugin`, la version Spring Boot de Petclinic permet de générer un binaire natif en s'appuyant sur GraalVM.
 
 Le [guide Building a Native Executable](https://quarkus.io/guides/building-native-image) a permis de mettre en place facilement la génération d'un **exécutable natif de Quarkus Spring Petclinic**.
-Dans le [pom.xml](https://github.com/spring-petclinic/quarkus-spring-petclinic/blob/v3.21.0/pom.xml), la configuration d'un profil Maven `native` permet d'activer la propriété `quarkus.native.enabled`.
+Dans le [pom.xml](https://github.com/arey/quarkus-spring-petclinic/blob/v3.21.0/pom.xml), la configuration d'un profil Maven `native` permet d'activer la propriété `quarkus.native.enabled`.
 
 Contrairement à la version Spring Boot qui s'appuyait sur une base H2, la version Quarkus requiert le démarrage d'une base PostgreSQL ou MySQL.
 

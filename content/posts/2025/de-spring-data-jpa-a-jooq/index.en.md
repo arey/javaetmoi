@@ -11,7 +11,7 @@ usePageBundles: true
 featureImageAlt: "jOOQ: The easiest way to write SQL in Java"
 summary: |-
   At the Devoxx France 2025 conference, I attended a 2-hour hands-on lab called
-  [Sortir des ORMs avec jOOQ](https://www.devoxx.fr/agenda-2025/talk/sortir-des-orms-avec-jooq/) (Moving away from ORMs with jOOQ).
+  [Sortir des ORMs avec jOOQ](https://m.devoxx.com/events/devoxxfr2025/talks/20019/sortir-des-orms-avec-jooq) (Moving away from ORMs with jOOQ).
   Short for "**Java Object Oriented Querying**", **jOOQ** presents itself as an **alternative to JPA**
   that lets you **write SQL queries** in Java through a **fluent API**.
   Led by Sylvain Decout and Samuel Lefebvre, the workshop was about migrating a Spring Boot / JPA application to jOOQ
@@ -52,7 +52,7 @@ url: 2025/06/from-spring-data-jpa-to-jooq/
 ![:left](logo-jooq.png)
 
 At the Devoxx France 2025 conference, I attended a 2-hour hands-on lab called
-[Sortir des ORMs avec jOOQ](https://www.devoxx.fr/agenda-2025/talk/sortir-des-orms-avec-jooq/) (Moving away from ORMs with jOOQ).
+[Sortir des ORMs avec jOOQ](https://m.devoxx.com/events/devoxxfr2025/talks/20019/sortir-des-orms-avec-jooq) (Moving away from ORMs with jOOQ).
 Short for "**Java Object Oriented Querying**", **jOOQ** presents itself as an **alternative to JPA**
 that lets you **write SQL queries** in Java through a **fluent API**.
 Led by Sylvain Decout and Samuel Lefebvre, the workshop was about migrating a Spring Boot / JPA application to jOOQ
