@@ -116,7 +116,7 @@ Dans sa version 1.0.0, le projet **_JavaBean marshaller_** supporte :
 - JDK 7 et 8
 - Collections
 - Maps
-- Tableaux à 1 et 2 dimensions
+- Tableaux d’objets à 1 et 2 dimensions
 - Relations unidirectionnelles et bidirectionnelles
 - Graphe cyclique
 - Nombreux types du JDK :

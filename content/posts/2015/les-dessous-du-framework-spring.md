@@ -9,7 +9,7 @@ parent_post_id: null
 post_id: "1493"
 post_views_count: "3384"
 summary: |-
-  Chaque jour, de nombreux développeurs utilisent le **framework Spring** pour **l’injection de dépendances** et la **gestion des transactions**. Majeures, ces 2 fonctionnalités ne nécessitent pas un gros effort d’apprentissage. Pour autant, leurs mises en œuvre par le framework est complexe. Par curiosité intellectuelle, mais également afin d’éviter certains pièges et de profiter pleinement des capacités de Spring, il est intéressant de comprendre les **mécanismes internes du framework** qu’on utilise au quotidien : **cycle de vie** d’un bean, **proxy**, **intercepteur**, **post-processeur**, **fabrique** de beans, **hiérarchie de contextes**, **portée** …
+  Chaque jour, de nombreux développeurs utilisent le **framework Spring** pour **l’injection de dépendances** et la **gestion des transactions**. Majeures, ces 2 fonctionnalités ne nécessitent pas un gros effort d’apprentissage. Pour autant, leur mise en œuvre par le framework est complexe. Par curiosité intellectuelle, mais également afin d’éviter certains pièges et de profiter pleinement des capacités de Spring, il est intéressant de comprendre les **mécanismes internes du framework** qu’on utilise au quotidien : **cycle de vie** d’un bean, **proxy**, **intercepteur**, **post-processeur**, **fabrique** de beans, **hiérarchie de contextes**, **portée** …
   Les slides de cette présentation ont pour objectif de vous les introduire.
 
 tags:
@@ -20,7 +20,7 @@ thumbnail: logo/logo-spring-framework.svg
 
 ---
 Chaque jour, de nombreux développeurs utilisent le **framework Spring** pour **l’injection de dépendances** et la **gestion des transactions**.
-Majeures, ces 2 fonctionnalités ne nécessitent pas un gros effort d’apprentissage. Pour autant, leurs mises en œuvre par le framework est complexe.
+Majeures, ces 2 fonctionnalités ne nécessitent pas un gros effort d’apprentissage. Pour autant, leur mise en œuvre par le framework est complexe.
 Par curiosité intellectuelle, mais également afin d’éviter certains pièges et de profiter pleinement des capacités de Spring,
 il est intéressant de comprendre les **mécanismes internes du framework** qu’on utilise au quotidien : 
 **cycle de vie** d’un bean, **proxy**, **intercepteur**, **post-processeur**, **fabrique** de beans, **hiérarchie de contextes**, **portée** …
