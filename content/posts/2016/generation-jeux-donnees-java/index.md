@@ -15,7 +15,7 @@ post_id: "1553"
 post_views_count: "6162"
 summary: |-
   Les **jeux de données** font partie intégrante des tests. Elaborer un jeu de données demande une **connaissance fonctionnelle**, aussi bien sur la nature des données que sur le scénario de test envisagé. Utiliser des jeux de **données** **réalistes** participe à la compréhension du **scénario de test** et, donc, à sa documentation.
-  S’il vous était possible de **générer** ces fameux jeux de données, seriez-vous intéressés ?C’est précisément l’objet de ce billet et d’un modeste **outil** baptisé **JavaBean Marshaller**.
+  S’il vous était possible de **générer** ces fameux jeux de données, seriez-vous intéressés ? C’est précisément l’objet de ce billet et d’un modeste **outil** baptisé **JavaBean Marshaller**.
 
   ![artist](/2016/03/generation-jeux-donnees-java/artist.png)
 tags:
@@ -26,30 +26,30 @@ url: /2016/03/generation-jeux-donnees-java/
 
 ---
 Les **jeux de données** font partie intégrante des tests. Elaborer un jeu de données demande une **connaissance fonctionnelle**, aussi bien sur la nature des données que sur le scénario de test envisagé. Utiliser des jeux de **données** **réalistes** participe à la compréhension du **scénario de test** et, donc, à sa documentation.
-S’il vous était possible de **générer** ces fameux jeux de données, seriez-vous intéressés ?C’est précisément l’objet de ce billet et d’un modeste **outil** baptisé **JavaBean Marshaller**.
+S’il vous était possible de **générer** ces fameux jeux de données, seriez-vous intéressés ? C’est précisément l’objet de ce billet et d’un modeste **outil** baptisé **JavaBean Marshaller**.
 
 ## Contexte
 
-Au cours de mes missions, j’ai rencontré plusieurs **outils maisons de génération de jeux de données**(souvent abusivement appelés mocks). Leur fonctionnement consiste à pouvoir **sauvegarder** des grappe d’objets au format XML ou JSON, puis à les **recharger**. Ces jeux de données sont utilisés dans des tests ou pour bouchonner des adhérences indisponibles.
-Le déclenchement de la sauvegarde des jeux de données peut-être réalisé en AOP.
+Au cours de mes missions, j’ai rencontré plusieurs **outils maison de génération de jeux de données** (souvent abusivement appelés mocks). Leur fonctionnement consiste à pouvoir **sauvegarder** des grappes d’objets au format XML ou JSON, puis à les **recharger**. Ces jeux de données sont utilisés dans des tests ou pour bouchonner des adhérences indisponibles.
+Le déclenchement de la sauvegarde des jeux de données peut être réalisé en AOP.
 
-Forts pratiques, ces outils souffrent malgré tout de certaines **limitations**:
+Fort pratiques, ces outils souffrent malgré tout de certaines **limitations**:
 
-- Relative lenteur de rechargement des fichier XML et JSON, en particulier pour des tests unitaires dont l’exécution doit rester rapide
+- Relative lenteur de rechargement des fichiers XML et JSON, en particulier pour des tests unitaires dont l’exécution doit rester rapide
 - Impossibilité de factoriser des morceaux de jeux de données entre plusieurs tests
 - Maintenance et refactoring rendus difficiles
 - Complexité des graphes d’objets cycliques (IDREF en XML ou XStream JSON)
 - Complexité des relations bidirectionnelles
 - Format des jeux de données couplé à une technologie de marshalling (ex : JAXB, Jackson)
 
-Partant de ce constat, je me suis demandé s’il était possible de remédier à ces limitations. La solution qui m’est instantanément venue à l’esprit fut d’utiliser un autre format que le XML ou le JSON, à savoir le **Java**. Après tout, lorsqu’on écrit manuellement des jeux de données, c’est en Java qu’on le fait (sauf si on passe par des outils tels DbUnit). Le langage Java reste ce qu’il y’a de plus naturel pour des développeurs Java. Qui plus est, vérifiés à la compilation, les jeux de données seront simples à maintenir.
+Partant de ce constat, je me suis demandé s’il était possible de remédier à ces limitations. La solution qui m’est instantanément venue à l’esprit fut d’utiliser un autre format que le XML ou le JSON, à savoir le **Java**. Après tout, lorsqu’on écrit manuellement des jeux de données, c’est en Java qu’on le fait (sauf si on passe par des outils tels DbUnit). Le langage Java reste ce qu’il y a de plus naturel pour des développeurs Java. Qui plus est, vérifiés à la compilation, les jeux de données seront simples à maintenir.
 
 ## JavaBean Marshaller
 
 Disponible en Open Source sur github, le [**projet JavaBean Marshaller**](https://github.com/arey/javabean-marshaller) fournit la classe utilitaire [JavaBeanMarshaller](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/JavaBeanMarshaller.java). En paramètre de la méthode `generateJavaCode`, vous passez l’objet racine de votre grappe d’objets Java. En sortie, **une classe Java permettant de réinstancier votre grappe sera créée.**
 
 Un exemple sera bien plus parlant. Prenons le diagramme de classes ci-dessous.![artist](artist.png)
-Non représentés sur ce diagramme, les classes `Album` et `Artiste` possèdent des getter / setter et constructeur sans argument.
+Non représentés sur ce diagramme, les classes `Album` et `Artiste` possèdent des getters / setters et un constructeur sans argument.
 
 Imaginons l'instance d'une classe `Artist` référençant un seul et unique `Album`.
 Voici le bout de code correspondant et volontairement très compact :
@@ -72,7 +72,7 @@ Ajoutons la dépendance maven :
 
 Appelons ensuite la méthode `JavaBeanMarshaller.generateJavaCode(u2)`;
 
-Une classe `ArtistFactory` contenant le code suivant est généré :
+Une classe `ArtistFactory` contenant le code suivant est générée :
 
 ```java
 import com.javaetmoi.javabean.domain.Album;
@@ -199,6 +199,6 @@ Les tests unitaires reposent tous sur la même stratégie :
 
 ## Conclusion
 
-Dans ce billet, vous avez fait la connaissance avec un tout jeune générateur de Dataset Java (sa 1ière release date du 19 mars 2016). Je compte sur vous pour me confirmer (ou non) son utilité. N’hésitez pas non plus à me soumettre les cas que je n’ai pas prévu. Et si vous souhaitez y contribuer, vous êtes les bienvenus.
+Dans ce billet, vous avez fait connaissance avec un tout jeune générateur de Dataset Java (sa 1ère release date du 19 mars 2016). Je compte sur vous pour me confirmer (ou non) son utilité. N’hésitez pas non plus à me soumettre les cas que je n’ai pas prévus. Et si vous souhaitez y contribuer, vous êtes les bienvenus.
 
 Une prochaine étape consistera à rendre ce générateur moins intrusif. En effet, une fois le dataset généré, il faut bien penser à retirer du code de prod l’appel au `JavaBeanMarshaller` ainsi que la dépendance maven. L’utilisation d’un agent et d’une annotation serait une solution. A suivre …

@@ -13,7 +13,7 @@ parent_post_id: null
 post_id: "1580"
 post_views_count: "5421"
 summary: |-
-  Pour vous aider à choisir quelle conférence visionner sur la **[chaîne Devoxx FR 2016 de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A)** ou pour vous remémorer certaines chose, je mets librement à votre disposition les différentes notes que j’ai pu prendre sur mon laptop.
+  Pour vous aider à choisir quelle conférence visionner sur la **[chaîne Devoxx FR 2016 de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A)** ou pour vous remémorer certaines choses, je mets librement à votre disposition les différentes notes que j’ai pu prendre sur mon laptop.
 
   Les sujets sont variés : des **Microservices** avec Spring Boot et Spring Cloud, du **Big Data** avec Kafka et Elasticsearch, du **Front End** avec ECMAScript 2015 et React, du **Java 8** et **9** ou bien encore de la **méthodologie** avec les revues de code et de la living documentation.
 
@@ -37,7 +37,7 @@ title: 16 prises de notes à Devoxx France 2016
 url: /2016/05/16-prises-de-notes-a-devoxx-france-2016/
 
 ---
-Pour vous aider à choisir quelle conférence visionner sur la **[chaîne Devoxx FR 2016 de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A)** ou pour vous remémorer certaines chose, je mets librement à votre disposition les différentes notes que j’ai pu prendre sur mon laptop.
+Pour vous aider à choisir quelle conférence visionner sur la **[chaîne Devoxx FR 2016 de Youtube](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A)** ou pour vous remémorer certaines choses, je mets librement à votre disposition les différentes notes que j’ai pu prendre sur mon laptop.
 
 Les sujets sont variés : des **Microservices** avec Spring Boot et Spring Cloud, du **Big Data** avec Kafka et Elasticsearch, du **Front End** avec ECMAScript 2015 et React, du **Java 8** et **9** ou bien encore de la **méthodologie** avec les revues de code et de la living documentation.
 
@@ -50,9 +50,9 @@ Sans plus attendre, voici donc mes 16 notes triées par ordre alphabétique :
 1. [Comment faire tourner une JVM de 16 To ?](Devoxx_France-2016-Comment_faire_tourner_une_JVM-de_16_To.pdf)
 1. [Comment rater ses revues de code ?](Devoxx_France-2016-Comment_rater_ses_revues_de_code.pdf)
 1. [DDD : et si on reprenait tout depuis le bon bout ?](Devoxx_France-2016-DDD_et_si_on_reprenait_tout_depuis_le_bon_bout.pdf)
-1. [E6+ maintenant !](Devoxx_France-2016-ECMAScript6_c_est_maintenant.pdf)
+1. [ES6+ maintenant !](Devoxx_France-2016-ECMAScript6_c_est_maintenant.pdf)
 1. [Elasticsearch et Hibernate sont sur un bateau](Devoxx_France-2016-Elasticsearch_et-Hibernate_sont_sur_un_bateau.pdf)
-1. [Hand's On Lab Kafka](Devoxx_France-2016-Hands_On_Lab-Kafka.pdf)
+1. [Hands-on Lab Kafka](Devoxx_France-2016-Hands_On_Lab-Kafka.pdf)
 1. [Hibernate tu connais ... mais en fait tu connais pas](Devoxx_France-2016-Hibernate_tu_connais_mais_en_fait_tu_connais_pas.pdf)
 1. [High Performance Hibernate](Devoxx_France-2016-High-Performance-Hibernate.pdf)
 1. [De Jenkins Maven/ Freestyle à Pipeline](Devoxx_France-2016-Jenkins-Pipeline.pdf)
