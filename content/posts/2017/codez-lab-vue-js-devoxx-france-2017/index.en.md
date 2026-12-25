@@ -10,7 +10,7 @@ usePageBundles: true
 summary: |-
   At previous editions of Devoxx France, I got acquainted with the JavaScript frameworks of the moment:
   [AngularJS](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/) in 2013,
-  then [Angular 2](http://javaetmoi.com/2016/04/angular-2-hands-on-lab-devoxx-france/)
+  then [Angular 2](http://javaetmoi.com/en/2016/04/angular-2-lab-at-devoxx-france-2016/)
   and [ReactJS](Devoxx_France-2016-Let_s_React.pdf) in 2016. This year, it was the turn of a newcomer, namely **Vue.js**.
   I tried it out in the [Hands-on Lab](http://cfp.devoxx.fr/2017/talk/USM-5688/Apres_Angular_et_React,_voici_..._VueJS)
   run by Emmanuel Demey and Aurélien Loyer. If you did not have the chance to attend, the humble **goal of this article is
@@ -38,7 +38,7 @@ url: 2017/04/code-the-vue-js-lab-from-devoxx-france-2017/
 ---
 At previous editions of Devoxx France, I got acquainted with the JavaScript frameworks of the moment:
 [AngularJS](/2013/04/angularjs-devoxx-france-2013/) in 2013,
-then [Angular 2](/2016/04/angular-2-hands-on-lab-devoxx-france/)
+then [Angular 2](/en/2016/04/angular-2-lab-at-devoxx-france-2016/)
 and [ReactJS](Devoxx_France-2016-Let_s_React.pdf) in 2016. This year, it was the turn of a newcomer, namely **Vue.js**.
 I tried it out in the [Hands-on Lab](http://cfp.devoxx.fr/2017/talk/USM-5688/Apres_Angular_et_React,_voici_..._VueJS)
 run by Emmanuel Demey and Aurélien Loyer. If you did not have the chance to attend, the humble **goal of this article is

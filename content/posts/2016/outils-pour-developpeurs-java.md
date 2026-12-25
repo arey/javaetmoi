@@ -10,8 +10,8 @@ post_id: "1549"
 post_views_count: "6906"
 thumbnail: logo/logo-java-duke.png
 summary: |-
-  Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin**, un **logiciel** ou une **fonctionnalité** avancée de son IDE.
-  Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
+  Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin** ou un **logiciel** qu’une **fonctionnalité** avancée de son IDE.
+  Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’en utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
   A vous de voir si vous souhaitez les tester puis les adopter, ou non.
 
 tags:
@@ -31,8 +31,8 @@ title: Ces outils qui nous font gagner du temps
 url: /2016/03/outils-pour-developpeurs-java/
 
 ---
-Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin**, un **logiciel** ou une **fonctionnalité** avancée de son IDE.
-Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
+Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin** ou un **logiciel** qu’une **fonctionnalité** avancée de son IDE.
+Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’en utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
 A vous de voir si vous souhaitez les tester puis les adopter, ou non.
 
 
@@ -44,6 +44,6 @@ Les outils présentés dans le support de présentation sont les suivants :
 - Expressions régulières : 2 applications web en ligne
 - Console et ligne de commande : Cmdr, le terminal IntelliJ et le plugin EasyShell pour Eclipse
 - Décompilateur Java : JD-GUI
-- Presse papiers : Ditto
+- Presse-papiers : Ditto
 - Client REST : Postman
 - Client SSH : Putty Connection Manager
