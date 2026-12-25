@@ -3,6 +3,16 @@
   url = "/"
   weight = 1
 
+[[main]]
+  name = "Spring"
+  url = "/spring/"
+  weight = 2
+
+[[main]]
+  name = "About"
+  url = "/about/"
+  weight = 3
+
 # Social links (icons in the header, next to the dark mode button)
 [[social]]
   name = "github"

@@ -177,7 +177,7 @@
   {{- $baseURL := .Site.BaseURL }}
   {{- $homeURL := .Site.Home.Permalink }}
   {{- $logo := absURL $s.logo }}
-  {{- $aboutURL := absURL "about/" }}
+  {{- $aboutURL := absLangURL "about/" }}
   {{- $authorPhoto := "" }}
   {{- if and (reflect.IsMap $s.author) $s.author.photo }}
     {{- $authorPhoto = absURL $s.author.photo }}
@@ -265,7 +265,7 @@
     {{- $ld := dict "@context" "https://schema.org" "@graph" (slice $blogPosting $breadcrumb) }}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 
-  {{- else if eq .RelPermalink "/about/" }}
+  {{- else if eq .Permalink $aboutURL }}
     {{- $profilePage := dict
       "@type" "ProfilePage"
       "url" $permalink

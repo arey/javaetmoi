@@ -23,6 +23,4 @@ description = "Antoine Rey's blog: hands-on experience with Java, Spring Boot, M
 introDescription = "Java & Spring craft developer. The art of coding changes, the passion remains."
 bannerTagline = "Java & Spring craft developer"
 bannerSubtitle = "The art of coding changes, the passion remains."
-# The About page only exists in French
-introURL = false
 giscusLang = "en"

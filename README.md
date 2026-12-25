@@ -133,7 +133,7 @@ Hugo résout les templates dans cet ordre de priorité : **projet > thème**. To
 | `layouts/partials/func/staticImage.html` | *(nouveau)* | Charge une image de `static/` comme ressource Hugo (dimensions, resize WebP) |
 | `assets/sass/_custom.sass` | `themes/.../sass/_custom.sass` | Styles bannière + nav sticky, listes dans les extraits, TOC en sidebar, `content-visibility: auto` (le contraste WCAG AA et le soulignement des liens sont intégrés dans le thème via [#537](https://github.com/chipzoller/hugo-clarity/pull/537)) |
 | `layouts/rss.xml` | `themes/.../rss.xml` | Feed servi en `/feed.xml` (compat. WordPress) |
-| `layouts/partials/translation-link.html` | *(nouveau)* | Bascule de langue en tête des métadonnées de l'article, avec Duke en curseur (`static/images/duke-avatar.webp`) ; absente si l'article n'est pas traduit |
+| `layouts/partials/translation-link.html` | *(nouveau)* | Bascule de langue en tête des métadonnées de l'article, avec Duke en curseur (`static/images/duke-avatar.webp`) ; absente si l'article n'est pas traduit et sur les pages statiques |
 | `layouts/partials/nav-language.html` | *(nouveau)* | Bascule de langue compacte dans la barre de navigation ; masquée sur les articles traduits, qui ont déjà celle du titre |
 | `i18n/fr.toml`, `i18n/en.toml` | *(complètent ceux du thème)* | Textes propres au blog (sidebar, descriptions SEO, titre d'accueil) |
 | `layouts/shortcodes/` | *(shortcodes custom)* | gallery, catlist, audio, googlemaps, parallaxblur |
