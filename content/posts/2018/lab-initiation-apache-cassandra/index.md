@@ -25,7 +25,7 @@ summary: |-
 
   Ce billet a pour objectif de permettre aux développeurs n’ayant pas eu la chance de suivre ce Lab de profiter du travail préparatoire des 2 speakers (un grand merci à eux) en lui donnant de la visibilité. Vous pourrez ainsi vous former par vous-même à Cassandra. Les explications données dans ce billet complètent les slides mais ne remplacent pas leur lecture.
 
-  [![Photo du Lab d'initiation Apache Cassandra à Devoxx France 2018](/2018/04/lab-initiation-apache-cassandra/IMG_20180418_132919.jpg)](IMG_20180418_132919.jpg)
+  [![Photo du Lab d'initiation Apache Cassandra à Devoxx France 2018](/2018/04/lab-initiation-apache-cassandra/photo-lab-apache-cassandra-devoxx-france-2018.jpg)](/2018/04/lab-initiation-apache-cassandra/photo-lab-apache-cassandra-devoxx-france-2018.jpg)
 tags:
   - cassandra
   - devoxx
@@ -49,7 +49,7 @@ Une partie du Lab repose sur l’utilisation du Cassandra Cluster Manager (CCM).
 
 Cassandra n’est pas encore compatible avec Java 9 (cf. [CASSANDRA-9608](https://issues.apache.org/jira/browse/CASSANDRA-9608)). Il est donc nécessaire d’utiliser un JDK 8 pour le démarrer.
 
-Pour tester son installation, vous pouvez simuler la création d’un cluster de 3 nœuds sur 3 DC via la commande suivante :
+Pour tester son installation, vous pouvez simuler la création d’un cluster de 2 DC de 3 nœuds chacun via la commande suivante :
 
 ```sh
 ccm create my_cluster_3016 -v binary:3.0.16 -n 3:3
@@ -75,7 +75,7 @@ Le système de partition est basé sur des hashs. Chaque clé de partition est h
 L’algorithme de hashing Murmur3 permet d’utiliser toute la plage des Long en Java.
 Avant Cassandra 1.2 et l’apparition des VNodes, un cluster de 4 nœuds se répartissait les tokens (hash) par plage (range). Le nœud A était responsable d’une des 4 plages. Lorsqu’on ajoutait des nœuds, le nœud A devenait responsable d’une plus petite plage.
 Problématique : on devait doubler le nombre de nœuds du cluster pour scaler proprement le cluster (chaque plage est alors de même taille).
-Avec les **VNodes**, chaque nœud s’attribue un range de tokens de manière aléatoire.
+Avec les **VNodes**, chaque nœud s’attribue plusieurs ranges de tokens de manière aléatoire.
 
 Comment déterminer la partition à laquelle appartient un enregistrement ?
 En appliquant la formule : Hash(id\_flux) = token
@@ -98,7 +98,7 @@ Limites du CQL par rapport au SQL (slide 18) :
 - Pas de OR dans les clauses WHERE (que des AND)
 - Limitations sur les champs du WHERE
 - Pas d’INSERT/SELECT. Cette limitation implique l’utilisation d’un programme pour transvaser les données d’une table à une autre. Il est nécessaire de bien prévoir le modèle de données.
-- Pas de vues. L’utilisation de Vues Dématérialisées est fortement déconseillée par Alexander
+- Pas de vues. L’utilisation de Vues Matérialisées est fortement déconseillée par Alexander
 - Index peu performants
 - Le GROUP BY introduit en 3.10 ne fonctionne que sur une partition.
 
@@ -153,7 +153,7 @@ Slides : 49 à 99
 
 Vous allez commencer par créer un cluster Cassandra 3.0.16, puis apprendre à le démarrer, à consulter son statut et à savoir comment accéder à la configuration de chaque nœud.
 
-La connexion à un cluster Cassandra repose sur le principe des **Seed** **Nodes**. C’est le même principe que sur les réseaux Peer-to-Peer type eMule. Pour accéder au cluster, il est nécessaire de connaître au moins un Seed Node. En règle générale, on configure 3 Seed Nodes par Data Center. Les Seed Nodes sont uniquement **utilisés au démarrage d’un client pour prendre connaissance de la topologie du cluster**.
+La connexion à un cluster Cassandra repose sur le principe des **Seed** **Nodes**. C’est le même principe que sur les réseaux Peer-to-Peer type eMule. Pour accéder au cluster, il est nécessaire de connaître au moins un Seed Node. En règle générale, on configure 3 Seed Nodes par Data Center. Les Seed Nodes sont **utilisés au démarrage d’un nœud pour prendre connaissance de la topologie du cluster**.
 Un nœud est identifié par son **Host ID** (et non son IP). On peut donc changer l’IP d’un nœud.
 Un Rack peut être assimilé à une zone de disponibilité AWS ou bien encore à un rack électrique. Cassandra place une réplique par rack. Il est recommandé d’avoir 3 racks au minimum.
 

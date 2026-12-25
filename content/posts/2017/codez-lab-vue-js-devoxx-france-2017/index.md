@@ -18,7 +18,7 @@ summary: |-
   ![Vue.js présenté par Emmanuel Demey au Hands-on Lab Devoxx France 2017](/2017/04/codez-lab-vue-js-devoxx-france-2017/vuejs-emmanuel.png)
   
   Emmanuel et Aurélien sont consultants web chez Zenika Lille. Familiarisés avec Angular, ils ont découvert VueJS au travers d’un projet personnel.
-  VueJS nous est présenté comme une librairie (et non un framework) dédiée à la création d’interfaces web HTML. Il se veut **simple** et efficace, idéal pour créer rapidement une application web. Ses concepts principaux sont les **Vues** (il ne s’appelle pas Vue.js pour rien), les **Directives**, les **Composants** et le **Binding**. Tels les Web Components, Vue.js utilise le **Shadow DOM** pour scoper le style CSS des composants.
+  VueJS nous est présenté comme une librairie (et non un framework) dédiée à la création d’interfaces web HTML. Il se veut **simple** et efficace, idéal pour créer rapidement une application web. Ses concepts principaux sont les **Vues** (il ne s’appelle pas Vue.js pour rien), les **Directives**, les **Composants** et le **Binding**. À l’image du **Shadow DOM** des Web Components, Vue.js permet de scoper le style CSS des composants.
   Après cette courte introduction, place au CodeLab.
 tags:
   - devoxx
@@ -31,7 +31,7 @@ url: /2017/04/codez-lab-vue-js-devoxx-france-2017/
 Au cours des précédentes éditions de Devoxx France, je me suis familiarisé avec les frameworks JavaScript du moment : [AngularJS](/2013/04/angularjs-devoxx-france-2013/) en 2013 puis [Angular 2](/2016/04/angular-2-hands-on-lab-devoxx-france/) et [ReactJS](Devoxx_France-2016-Let_s_React.pdf) en 2016. Cette année, ce fut au tour d’un nouveau venu, à savoir **Vue.js**. Je l’ai testé au travers du [Hands-on Lab](http://cfp.devoxx.fr/2017/talk/USM-5688/Apres_Angular_et_React,_voici_..._VueJS) animé par Emmanuel Demey et Aurélien Loyer. Si vous n’avez pas eu la chance d’y participer, cet article a pour humble **objectif de vous aider à réaliser ce Lab par vous-même**, tel un **tutoriel**. Il complète le code disponible sur le [dépôt GitHub du Lab](https://github.com/Gillespie59/devoxx-vuejs/) ainsi que [les slides consultables en ligne](http://slides.com/emmanueldemey-1/deck-13). Vous pouvez également l’utiliser pour étudier à quoi ressemble une application Vue.js et découvrir ses principaux concepts.
 
 Emmanuel et Aurélien sont consultants web chez Zenika Lille. Familiarisés avec Angular, ils ont découvert VueJS au travers d’un projet personnel.
-VueJS nous est présenté comme une librairie (et non un framework) dédiée à la création d’interfaces web HTML. Il se veut **simple** et efficace, idéal pour créer rapidement une application web. Ses concepts principaux sont les **Vues** (il ne s’appelle pas Vue.js pour rien), les **Directives**, les **Composants** et le **Binding**. Tels les Web Components, Vue.js utilise le **Shadow DOM** pour scoper le style CSS des composants.
+VueJS nous est présenté comme une librairie (et non un framework) dédiée à la création d’interfaces web HTML. Il se veut **simple** et efficace, idéal pour créer rapidement une application web. Ses concepts principaux sont les **Vues** (il ne s’appelle pas Vue.js pour rien), les **Directives**, les **Composants** et le **Binding**. À l’image du **Shadow DOM** des Web Components, Vue.js permet de scoper le style CSS des composants.
 Après cette courte introduction, place au CodeLab.
 
 ## L’application Zenika Ecommerce
@@ -47,11 +47,11 @@ La page est décomposée en 2 parties :
 Le template HTML et les ressources statiques de cette page nous sont fournis dans la [branche step0](https://github.com/Gillespie59/devoxx-vuejs/tree/step0). L’objectif du Lab sera de les dynamiser en les intégrant dans des composants Vue.js.
 Les données (à savoir les bières) seront tout d’abord hard-codées à la main dans le JS avant d’être récupérées d’un serveur Node.JS via une API REST.
 
-Ce Lab est développé en ECMAScript 6 (alias JavaScript 2015). L’utilisation de la syntaxe raccourcie de déclaration de méthodes est encouragée.
+Ce Lab est développé en ECMAScript 6 (alias ECMAScript 2015). L’utilisation de la syntaxe raccourcie de déclaration de méthodes est encouragée.
 
 ## Pré-requis
 
-Les **instructions** des différents exercices du Lab sont données dans le fichier [index.md](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md).
+Les **instructions** des différents exercices du Lab sont données dans le fichier [index.md](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md).
 Chaque exercice est reconnaissable au pattern PW _`<Numéro>`_ (pour Project Work ?).
 
 Avant de commencer à implémenter un exercice, vous devrez tout d’abord vous référer à la partie théorique [**des slides**](http://slides.com/emmanueldemey-1/deck-13).
@@ -71,10 +71,10 @@ Cette étape se résume à cloner le repo [https://github.com/Gillespie59/devoxx
 Voici les fichiers / répertoires qui vous intéresseront :
 
 - `docs/index.md`: instructions permettant de réaliser le Lab
-- `server/`: serveur Express / Node.JS utilisé à partir de l’exercice 4 pour exposer la liste de bières sous forme d’API REST. A noter que le fichier `server/beers.json` sera utilisé dès l’étape 2 pour hard-coder sous forme d’objet JavaScript le tableau de bières à afficher.
+- `server/`: serveur Express / Node.JS utilisé à partir de l’exercice 5 pour exposer la liste de bières sous forme d’API REST. A noter que le fichier `server/beers.json` sera utilisé dès l’étape 2 pour hard-coder sous forme d’objet JavaScript le tableau de bières à afficher.
 - `static/`: ressources statiques (CSS, fonts et images)
-- `html`: template statique HTML de la page d’accueil utilisé dès l’étape 2.
-- `html` : non utilisé lors du lab par faute de temps, ce template permet d’initier la page affichant le panier utilisateur (PW7)
+- `home.html`: template statique HTML de la page d’accueil utilisé dès l’étape 2.
+- `basket.html` : non utilisé lors du lab par faute de temps, ce template permet d’initier la page affichant le panier utilisateur (PW7)
 
 ## PW1 – Application blanche Vue.JS
 
@@ -120,12 +120,12 @@ Dans le fichier `index.html`, nous retrouvons le `<div>` portant l’identifiant
 Particulièrement simple, cette vue racine ne comporte ni données ni gestionnaire d’évènements.
 
 Le code source du composant App est localisé dans le fichier `src/App.vue`. **L’approche composant de Vue.js s’inspire très fortement du standard Web Components** dont Polymer est une implémentation. L’objectif d’un composant est d'**encapsuler du code** (HTML + JS + CSS) afin de pouvoir le **réutiliser**. Un composant est associé à une balise HTML. Ici, à la balise `<App/>`.
-Vous l’aurez remarqué, c’est le nom du fichier .vue qui détermine le nom de la balise HTML associée.
+Vous l’aurez remarqué, c’est le nom sous lequel le composant est enregistré (propriété `components`) qui détermine le nom de la balise HTML associée.
 Un composant peut être déclaré par programmation via la méthode `Vue.component()` ou bien décrit dans un fichier dédié portant l’extension `.vue`. Le fichier `App.vue` est scindé en 3 parties :
 
 1. `<template>`: code HTML templatisé à l’aide de la syntaxe Mustache.
-1. `<scripts>`: code JavaScript du composant : nom, données, comportement, méthode callback appelée lors des différentes étapes du cycle de vie du composant …
-1. `<style>`: style CSS global ou spécifique au composant. Pour un style spécifique, il faut ajouter l’attribut `scoped`. Le navigateur utilise alors le Shadow DOM.
+1. `<script>`: code JavaScript du composant : nom, données, comportement, méthode callback appelée lors des différentes étapes du cycle de vie du composant …
+1. `<style>`: style CSS global ou spécifique au composant. Pour un style spécifique, il faut ajouter l’attribut `scoped`. vue-loader ajoute alors un attribut unique aux balises et aux sélecteurs CSS du composant.
 
 Des **loaders Webpack** sont chargés de transformer le contenu des fichiers .vue en JavaScript.
 Dans la suite du Lab, vous aurez à personnaliser le fichier `App.vue`.
@@ -158,7 +158,7 @@ export default {
   },
 ```
 
-La balise `<menu>` étant déjà réservée par HTML 5, nous suffixons les balises avec v-. Ainsi, la balise HTML associée au composant Menu est `<v-menu>`.
+La balise `<menu>` étant déjà réservée par HTML 5, nous préfixons les balises avec v-. Ainsi, la balise HTML associée au composant Menu est `<v-menu>`.
 
 Le composant Menu encapsule le tag `<nav>` du fichier `home.html` récupéré lors du PW0 :
 
@@ -203,7 +203,7 @@ Ici on utilise la syntaxe raccourcie `:bieres` équivalente à `v-bind:bieres`. 
 
 ```js
 export default {
-  name: 'app'
+  name: 'app',
   ...
   data () {
    return {
@@ -318,7 +318,7 @@ Dans le template du composant `App`, n’ayant pas encore appris comment itérer
 Chaque bière est référencée par son index dans le tableau `produits`. Elles sont passées en paramètres du composant Beer par la propriété `item`.
 
 La directive `v-on` positionne le handler `ajoutPanier` sur l’écoute de l’événement _ajout_ émis par le composant Beer.
-L’implémentation de la méthode `ajouterPanier` ne pose aucune difficulté :
+L’implémentation de la méthode `ajoutPanier` ne pose aucune difficulté :
 
 ```js
 methods: {
@@ -335,7 +335,7 @@ Bravo, vous venez de terminer l’étape PW2.
 ## PW3 – Utilisation des directives
 
 Beaucoup plus simple et court que le précédent, ce 3ème exercice consiste à mettre en œuvre 3 directives proposées par Vue.js.
-Commencez par prendre connaissance des slides [4-1](http://slides.com/emmanueldemey-1/deck-13#/4/1) à [4-3](http://slides.com/emmanueldemey-1/deck-13#/4/3) puis suivez l’[énoncé](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md#pw3---les-directives).
+Commencez par prendre connaissance des slides [4-1](http://slides.com/emmanueldemey-1/deck-13#/4/1) à [4-3](http://slides.com/emmanueldemey-1/deck-13#/4/3) puis suivez l’[énoncé](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md#pw3---les-directives).
 
 **Solution**
 
@@ -347,10 +347,10 @@ La **directive v-for** permet d’itérer sur la liste des bières afin d'affich
 </div>
 ```
 
-Contrairement à Angular 2, Vue.js offre la possibilité d’utiliser directement les directives sur le tag `<v-beer>` (et non pas seulement sur le `<div>` englobant) :
+Comme Angular 2, Vue.js offre la possibilité d’utiliser directement les directives sur le tag `<v-beer>` (et non pas seulement sur le `<div>` englobant) :
 
 ```xhtml
-<v-beer v-for="beer in produits" v-on:ajout="ajoutPanier" :item="beer>
+<v-beer v-for="beer in produits" v-on:ajout="ajoutPanier" :item="beer"></v-beer>
 ```
 
 Dans le tableau de Beer, l’ajout d’une propriété `stock` initialisée à 5 pour tous les éléments se fait sans difficulté :
@@ -360,7 +360,7 @@ Dans le tableau de Beer, l’ajout d’une propriété `stock` initialisée à 5
   'label': 'Queue de Charrue',
   'price': '3.70',
   'image': '/static/images/queuedecharrue.jpg',
-  'description': '...'
+  'description': '...',
   'note': 4,
   'stock': 5
 },
@@ -397,7 +397,7 @@ Sur le div possédant la classe thumbnail, en utilisant la directive `v-bind:cla
 <div class="thumbnail" :class="{ last: item.stock == 1 }">
 ```
 
-Une seconde solution consiste à utiliser les **computed values**. Une computed value s’utilise comme une propriété mais se définit comme une méthode. Son résultat est mis en cache par Vue.js. Nous déclarons la computed value `thumbnailClass` dans `App.vue` :
+Une seconde solution consiste à utiliser les **computed values**. Une computed value s’utilise comme une propriété mais se définit comme une méthode. Son résultat est mis en cache par Vue.js. Nous déclarons la computed value `thumbnailClass` dans `Beer.vue` :
 
 ```js
 export default {
@@ -482,7 +482,7 @@ Puis, avec la même syntaxe qu’Angular, utilisez le filtre dans `Beer.vue` :
 
 ## PW5 – Les Ressources
 
- [Cet exercice](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md#pw5---les-ressources) propose d'**utiliser une API REST** pour récupérer la liste des bières à afficher. Le **module vue-resource** présenté dans les slides [6-1](http://slides.com/emmanueldemey-1/deck-13#/6/1) à [6-9](http://slides.com/emmanueldemey-1/deck-13#/6/9) va vous y aider.
+ [Cet exercice](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md#pw5---les-ressources) propose d'**utiliser une API REST** pour récupérer la liste des bières à afficher. Le **module vue-resource** présenté dans les slides [6-1](http://slides.com/emmanueldemey-1/deck-13#/6/1) à [6-9](http://slides.com/emmanueldemey-1/deck-13#/6/9) va vous y aider.
 Comme vous le verrez, l’API de **$http** ressemble beaucoup à celle de AngularJS. Les méthodes get, head, delete, post retournent une promesse. Elles acceptent 2 callbacks : l’une en cas de succès et l’autre en cas d’erreur.
 
 Les intercepteurs permettent de transformer une requête http, par exemple pour ajouter des headers HTTP.

@@ -189,7 +189,7 @@ fun testProcessCreationFormHasErrors() {
 }
 ```
 
-Lors de la migration du test [CrashControllerTest](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/d52b733dc1eabded1677622879a380b6a7b2ab3d/src/test/kotlin/org/springframework/samples/petclinic/system/CrashControllerTest.kt) chargé de vérifier que la levée d’une exception technique renvoie sur une page d’erreur générique, après avoir importé la classe de configuration **ErrorWebFluxAutoConfiguration**, le **template error.html** n’était pas retrouvé. Un palliatif (temporaire ?) a été de le **renommer en 5xx.html**.
+Lors de la migration du test [CrashControllerTest](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/d52b733dc1eabded1677622879a380b6a7b2ab3d/src/test/kotlin/org/springframework/samples/petclinic/system/CrashControllerTest.kt) chargé de vérifier que la levée d’une exception technique renvoie sur une page d’erreur générique, après avoir importé la classe de configuration **ErrorWebFluxAutoConfiguration**, le **template error.html** n’était pas retrouvé. Un palliatif (temporaire ?) a été de le **renommer en error/5xx.html**.
 
 ## Démarrage
 
@@ -200,7 +200,7 @@ Dans les logs, on note un changement d’importance :
 Netty started on port(s): 8080
 ```
 
-Ce n’est plus Jetty, mais Netty qui apparaît dans les logs de démarrage. Netty étant le serveur par défaut choisi par Pivotal dans Spring Boot pour faire exécuter les applications Spring WebFlux.
+Ce n’est plus Tomcat, mais Netty qui apparaît dans les logs de démarrage. Netty étant le serveur par défaut choisi par Pivotal dans Spring Boot pour faire exécuter les applications Spring WebFlux.
 
 ## Pour aller plus loin
 
@@ -218,6 +218,6 @@ Une migration complète vers WebFlux passerait donc par une migration vers une b
 
 - [Spring WebFlux](https://docs.spring.io/spring-framework/docs/5.0.1.RELEASE/spring-framework-reference/web-reactive.html#spring-webflux) (manuel de référence de Spring Framework)
 - [Projet Reactor](https://projectreactor.io/) (site web officiel)
-- [Commit GitHub](https://github.com/spring-petclinic/spring-petclinic-kotlin/commit/dc1eabded1677622879a380b6a7b2ab3d) montrant les différences entre l’utilisation de Spring MVC et Spring WebFlux
+- [Commit GitHub](https://github.com/spring-petclinic/spring-petclinic-kotlin/commit/279b2e7c58906d9a765e7229043c7d563f016b1c) montrant les différences entre l’utilisation de Spring MVC et Spring WebFlux
 - [Spring 5 WebClient](http://www.baeldung.com/spring-5-webclient) (Baeldung blog)
 - [WebFlux Functional DSL](https://docs.spring.io/spring-framework/docs/5.0.0.RELEASE/spring-framework-reference/kotlin.html#webflux-functional-dsl) (manuel de référence de Spring Framework)

@@ -18,11 +18,11 @@ summary: |-
   La **validation** est **dynamique** : elle se fait au fur et à mesure de la saisie du formulaire.
   Voici un exemple de formulaire :
 
-  ![Formulaire dynamique en Vue.Js](/2017/05/formulaire-dynamique-en-vue-js/2017-05-Formulaire-dynamique-en-Vue.js.png)
+  ![Formulaire dynamique en Vue.js](/2017/05/formulaire-dynamique-en-vue-js/2017-05-Formulaire-dynamique-en-Vue.js.png)
 tags:
   - javascript
   - vue.js
-title: Formulaire dynamique en Vue.Js
+title: Formulaire dynamique en Vue.js
 url: /2017/05/formulaire-dynamique-en-vue-js/
 
 ---
@@ -38,11 +38,11 @@ Voici un exemple de formulaire :
 
 ## Démo live
 
-Avant de passer aux explications, mettons en action ce formulaire. HTML, code JavaScript et rendu graphique sont accessibles dans [ce snippet JSFiddle](https://jsfiddle.net/Elryk/dz3m4mpv/) codé avec Vue 2.2, VeeValidate 2.0 et Bootstrap 3.3 :
+Avant de passer aux explications, mettons en action ce formulaire. HTML, code JavaScript et rendu graphique sont accessibles dans [ce snippet JSFiddle](https://jsfiddle.net/Elryk/dz3m4mpv/) codé avec Vue 2.2, VeeValidate 2.0 et Bootstrap 3.3.
 
 ## Le modèle objet du formulaire
 
-Vue.js implémentant le **pattern MVC**, intéressons-nous au **modèle objet** sous-jacent à notre formulaire :
+Vue.js s’inspirant du **pattern MVVM**, intéressons-nous au **modèle objet** sous-jacent à notre formulaire :
 
 - Un **formulaire** est composé d'une **liste de questions**.
 - Chaque **question** comporte un **libellé** suivi d'un **champ de saisie**.
@@ -71,8 +71,8 @@ var app = new Vue({
             questions: []
         },
         created: function () {
-            // Dynamic Form could be load from a REST API
-            this.questions.push(formParameters);
+            // Dynamic Form could be loaded from a REST API
+            this.questions = formParameters;
         }
     });
 ```
@@ -102,7 +102,7 @@ La majorité du code HTML est localisé dans les templates Vue.js des sous-compo
 
 La soumission du formulaire déclenche la fonction `displayForm` dont nous verrons l’implémentation par la suite.
 
-## Le composant <form-question>
+## Le composant `<form-question>`
 
 Le **composant `<form-question>`** accepte en paramètre l’une des questions de notre formulaire.
 Conditionnel, **son template est généré dynamiquement en JavaScript** par concaténation de String. Ne pouvant utiliser la propriété `template`, il est initialisé dans la **fonction `created`** au travers de la propriété **`this.$options.template`**.
@@ -174,7 +174,7 @@ Vue.component('form-input', {
     props: ['question'],
     template: '<div class="form-group" :class="{\'input\': true, \'has-error\': errors.has(question.label) }">' +
     '<input type="text" v-validate="question.validate" :id="question.id" :name="question.label"'+
-    'class="form-control" v-model="question.answer":placeholder="question.placeholder"/>' +
+    ' class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>' +
     '    <span v-show="errors.has(question.label)" class="help-block">{{ errors.first(question.label) }}</span>' +
     '</div>'
 });
@@ -209,8 +209,8 @@ Vue.component('form-input', {
 Avant de soumettre au serveur le formulaire, une validation globale est réalisée côté client.
 En cas de succès, le snippet affiche au format JSON les données à transmettre. En cas d’erreur, il affiche leur nombre et les messages d’erreur à côté de chaque champ en erreur.
 
-La validation d’un formulaire composé de plusieurs sous-composants n’est pas native avec VeeValidate, preuve en est l’issue [Can't validate form with multiple child components](https://github.com/logaretm/vee-validate/issues/56). Plutôt que de passer par un composant faisant office de bus de messages, j’ai choisi d’utiliser l’ [API de validation](http://vee-validate.logaretm.com/api.html).
-L’instance `$validator` de l’application Vue est recyclée. Les contraintes de validation de chaque champ lui sont rattachées (méthode `attach`). L’objet _data_ référence les données du formulaire à valider. Cet objet est passé à la méthode de validation `validateAll` qui accepte 2 fonctions de callback :
+La validation d’un formulaire composé de plusieurs sous-composants n’est pas native avec VeeValidate, preuve en est l’issue [Can't validate form with multiple child components](https://github.com/logaretm/vee-validate/issues/56). Plutôt que de passer par un composant faisant office de bus de messages, j’ai choisi d’utiliser l’[API de validation](http://vee-validate.logaretm.com/api.html).
+L’instance `$validator` de l’application Vue est recyclée. Les contraintes de validation de chaque champ lui sont rattachées (méthode `attach`). L’objet _data_ référence les données du formulaire à valider. Cet objet est passé à la méthode de validation `validateAll` qui renvoie une promesse, à laquelle sont rattachées 2 fonctions de callback :
 
 1. En cas de succès (méthode `then`), un tableau contenant les données à soumettre au serveur est construit puis, dans le cadre de la démo, affiché simplement dans une popup.
 1. Lorsqu'un ou plusieurs champs sont invalides (méthode `catch`), un artifice consistant à itérer sur l'ensemble des sous-composants et à déclencher leur validation individuelle permet d'afficher le message d'erreur local et d'activer le style CSS approprié. Le nombre de champs invalides est affiché dans une popup.

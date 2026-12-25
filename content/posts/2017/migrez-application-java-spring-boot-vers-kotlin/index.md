@@ -51,19 +51,19 @@ Kotlin change certaines conventions du langage Java :
 
 **1.** Les **classes** et les **méthodes** sont par défaut **finales** et ne peuvent être **héritées / redéfinies** sans l’utilisation du mot clé `open`. Dans Petclinic, la classe [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt) parente de toutes les entités JPA est déclarée ainsi :
 
-```java
+```kotlin
 @MappedSuperclass
 open class BaseEntity
 
 ```
 
-L’omission du paramètre `open` déclenche une erreur de compilation des classes filles : _« This type is final, so it cannot be inherited from »_.
+L’omission du mot clé `open` déclenche une erreur de compilation des classes filles : _« This type is final, so it cannot be inherited from »_.
 
 Ce changement de comportement impacte le fonctionnement de certaines librairies tierces.
 En effet, lors de l’utilisation d’annotations telles que `@Cacheable` ou `@Configuration`, le framework Spring utilise l’héritage pour instrumenter le code.
 La configuration du [plugin Spring pour le compilateur Kotlin](https://kotlinlang.org/docs/reference/compiler-plugins.html#kotlin-spring-compiler-plugin) dans le [pom.xml](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/pom.xml) permet de s’affranchir de l’ajout du mot clé open sur les beans Spring de type `@Component`.
 
-**2.** La **visibilité** des méthodes et des classes est par défaut **publique**
+**2.** La **visibilité** des méthodes et des classes est par défaut **publique**.
 Appartenant au package `visit`, la classe [Visit](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/visit/Visit.kt) est référencée par la classe [Pet](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Pet.kt) du package de même niveau `owner`:
 
 ```kotlin
@@ -172,7 +172,7 @@ La plus-value de Kotlin par rapport à Java dépasse les conventions et les chan
 (cette dernière étant propre à Kotlin) via un mécanisme appelé [**data class**](https://kotlinlang.org/docs/reference/data-classes.html).
 La classe [Vets](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/vet/Vets.kt) profite de cette simplification :
 
-```java
+```kotlin
 @XmlRootElement
 data class Vets(var vetList: Collection<Vet>? = null)
 ```
@@ -212,9 +212,9 @@ return if (results.isEmpty()) {
 Autant dire que Kotlin sait faire plaisir à SonarQube en limitant l’usage de l’instruction `return`.
 
 Une autre façon d’écrire ce code consiste à utiliser l’expression `when` qui est une sorte de super _switch_ _case_.
-Dans la classe [OwnerController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/OwnerController.kt) Kotlin, les `if` / `else` disparaissent au profit de lambdas :
+Dans la classe [OwnerController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/OwnerController.kt) Kotlin, les `if` / `else` disparaissent au profit de branches `->` :
 
-```java
+```kotlin
 return when {
     results.isEmpty() -> {
         result.rejectValue("lastName", "notFound", "not found")
@@ -229,9 +229,9 @@ return when {
 }
 ```
 
- **3.** Compatible avec Java 6, Kotlin avait introduit les **lambda** avant Java 8. Les **collections** ont été **enrichies** de **méthodes** permettant d’itérer, de filtrer, de trier, trouver un élément, récupérer le dernier … On peut y accéder directement, sans passer par un stream.
+ **3.** Compatible avec Java 6, Kotlin avait introduit les **lambdas** avant Java 8. Les **collections** ont été **enrichies** de **méthodes** permettant d’itérer, de filtrer, de trier, trouver un élément, récupérer le dernier … On peut y accéder directement, sans passer par un stream.
 
-Extrait de la classe Owner codée en Java 6 :
+Extrait de la classe Owner codée en Java 7 :
 
 ```java
 public List<Pet> getPets() {
@@ -249,20 +249,20 @@ fun getPets(): List<Pet> =
 ```
 
 La méthode `find()` permet de rechercher un élément dans une collection. A noter l’utilisation de l’opérateur `?:` qui permet de lever une exception si find renvoie null.
-Extrait de la classe [PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/165ce34e501da7a18ef4318edb16aafeb439145f/src/test/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatterTest.kt):
+Extrait de la classe [PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatter.kt):
 
 ```kotlin
 findPetTypes.find { it.name == text } ?:
             throw ParseException("type not found: " + text, 0)
 ```
 
- **4.** Bien que par défaut les variables ne puissent être null, nous avons vu qu’il était possible de les rendre nullable. L'**opérateur elvis ?.** permet d’accéder à des propriétés sans craindre des NullPointerException :
+ **4.** Bien que par défaut les variables ne puissent être null, nous avons vu qu’il était possible de les rendre nullable. L'**opérateur d’appel sûr `?.`** (_safe call_) permet d’accéder à des propriétés sans craindre des NullPointerException :
 
 ```kotlin
 val compName = pet.name?.toLowerCase()
 ```
 
-Kotlin propose d’autres fonctionnalités fort intéressantes que je n’ai pas eu l’occasion de mettre en œuvre dans Spring Petclinic. Je pense notamment aux [**extension functions**](https://kotlinlang.org/docs/reference/extensions.html) qui permettent d’ajouter dynamiquement des méthodes à une classe.
+Kotlin propose d’autres fonctionnalités fort intéressantes que je n’ai pas eu l’occasion de mettre en œuvre dans Spring Petclinic. Je pense notamment aux [**extension functions**](https://kotlinlang.org/docs/reference/extensions.html) qui permettent d’ajouter des méthodes à une classe sans la modifier.
 
 ## Des changements plus discutables
 
@@ -280,11 +280,11 @@ Constantes internes à une classe (extrait de [PetValidator.kt](https://github.c
 
 ```kotlin
 companion object {
-    const val TEST_PET_ID = 1
+    const val REQUIRED = "required"
 }
 ```
 
- **2.** Un développeur Spring et JPA utilise massivement les **annotations**. Or, lorsque la propriété est multi-valuée (tableau), Kotlin requiert l’utilisation du mot clé **arrayOf**
+ **2.** Un développeur Spring et JPA utilise massivement les **annotations**. Or, lorsque la propriété est multi-valuée (tableau), Kotlin requiert l’utilisation de la fonction **arrayOf**.
 Exemple d’un mapping `@OneToMany` JPA extrait de [Owner.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Owner.kt) :
 
 ```kotlin

@@ -59,7 +59,7 @@ One prerequisite of this Lab is therefore to install CCM by following its [insta
 Cassandra is not yet compatible with Java 9 (see [CASSANDRA-9608](https://issues.apache.org/jira/browse/CASSANDRA-9608)).
 You therefore need a JDK 8 to start it.
 
-To test your installation, you can simulate the creation of a cluster of 3 nodes across 3 DCs with the following command:
+To test your installation, you can simulate the creation of a cluster of 2 DCs (3 nodes each) with the following command:
 
 ```sh
 ccm create my_cluster_3016 -v binary:3.0.16 -n 3:3
@@ -88,7 +88,7 @@ The Murmur3 hashing algorithm makes it possible to use the whole range of Java L
 Before Cassandra 1.2 and the arrival of VNodes, a 4-node cluster split the tokens (hashes) by range.
 Node A was responsible for one of the 4 ranges. When nodes were added, node A became responsible for a smaller range.
 The problem: you had to double the number of nodes to scale the cluster cleanly (each range is then the same size).
-With **VNodes**, each node assigns itself a range of tokens at random.
+With **VNodes**, each node assigns itself several ranges of tokens at random.
 
 How do you determine which partition a record belongs to?
 By applying the formula: Hash(id\_flux) = token
@@ -177,7 +177,7 @@ You will start by creating a Cassandra 3.0.16 cluster, then learn how to start i
 
 Connecting to a Cassandra cluster relies on the principle of **Seed** **Nodes**. It is the same principle as in Peer-to-Peer networks like eMule.
 To access the cluster, you need to know at least one Seed Node. As a rule, 3 Seed Nodes are configured per Data Center.
-Seed Nodes are only **used when a client starts up, to discover the topology of the cluster**.
+Seed Nodes are **used when a node starts up, to discover the topology of the cluster**.
 A node is identified by its **Host ID** (and not its IP). You can therefore change the IP of a node.
 A Rack can be compared to an AWS availability zone or to an electrical rack. Cassandra places one replica per rack.
 It is recommended to have at least 3 racks.

@@ -206,7 +206,7 @@ fun testProcessCreationFormHasErrors() {
 When I migrated the [CrashControllerTest](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/d52b733dc1eabded1677622879a380b6a7b2ab3d/src/test/kotlin/org/springframework/samples/petclinic/system/CrashControllerTest.kt)
 test, which checks that throwing a technical exception leads to a generic error page,
 the **error.html template** could not be found after I had imported the **ErrorWebFluxAutoConfiguration** configuration class.
-A (temporary?) workaround was to **rename it to 5xx.html**.
+A (temporary?) workaround was to **rename it to error/5xx.html**.
 
 ## Startup
 
@@ -217,7 +217,7 @@ In the logs, one significant change stands out:
 Netty started on port(s): 8080
 ```
 
-It is no longer Jetty but Netty that appears in the startup logs.
+It is no longer Tomcat but Netty that appears in the startup logs.
 Netty is the default server chosen by Pivotal in Spring Boot to run Spring WebFlux applications.
 
 ## Going further
@@ -245,7 +245,7 @@ References:
 
 - [Spring WebFlux](https://docs.spring.io/spring-framework/docs/5.0.1.RELEASE/spring-framework-reference/web-reactive.html#spring-webflux) (Spring Framework reference manual)
 - [Project Reactor](https://projectreactor.io/) (official website)
-- [GitHub commit](https://github.com/spring-petclinic/spring-petclinic-kotlin/commit/dc1eabded1677622879a380b6a7b2ab3d)
+- [GitHub commit](https://github.com/spring-petclinic/spring-petclinic-kotlin/commit/279b2e7c58906d9a765e7229043c7d563f016b1c)
   showing the differences between using Spring MVC and Spring WebFlux
 - [Spring 5 WebClient](http://www.baeldung.com/spring-5-webclient) (Baeldung blog)
 - [WebFlux Functional DSL](https://docs.spring.io/spring-framework/docs/5.0.0.RELEASE/spring-framework-reference/kotlin.html#webflux-functional-dsl)

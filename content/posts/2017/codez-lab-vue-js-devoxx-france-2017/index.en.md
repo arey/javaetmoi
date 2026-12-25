@@ -25,7 +25,7 @@ summary: |-
   VueJS was presented to us as a library (and not a framework) dedicated to building HTML web interfaces.
   It aims to be **simple** and efficient, ideal for quickly creating a web application.
   Its main concepts are **Views** (it is not called Vue.js for nothing: "vue" is French for "view"), **Directives**, **Components** and **Binding**.
-  Like Web Components, Vue.js uses the **Shadow DOM** to scope the CSS style of components.
+  Much like the **Shadow DOM** of Web Components, Vue.js lets you scope the CSS style of components.
   After this short introduction, on to the CodeLab.
 tags:
   - devoxx
@@ -51,7 +51,7 @@ Emmanuel and Aurélien are web consultants at Zenika Lille. Already familiar wit
 VueJS was presented to us as a library (and not a framework) dedicated to building HTML web interfaces.
 It aims to be **simple** and efficient, ideal for quickly creating a web application.
 Its main concepts are **Views** (it is not called Vue.js for nothing: "vue" is French for "view"), **Directives**, **Components** and **Binding**.
-Like Web Components, Vue.js uses the **Shadow DOM** to scope the CSS style of components.
+Much like the **Shadow DOM** of Web Components, Vue.js lets you scope the CSS style of components.
 After this short introduction, on to the CodeLab.
 
 ## The Zenika Ecommerce application
@@ -69,11 +69,11 @@ The HTML template and the static resources of this page are provided in the [ste
 The goal of the Lab is to make them dynamic by integrating them into Vue.js components.
 The data (i.e. the beers) will first be hard-coded by hand in the JS, before being fetched from a Node.JS server through a REST API.
 
-This Lab is developed in ECMAScript 6 (a.k.a. JavaScript 2015). Using the shorthand syntax for method declarations is encouraged.
+This Lab is developed in ECMAScript 6 (a.k.a. ECMAScript 2015). Using the shorthand syntax for method declarations is encouraged.
 
 ## Prerequisites
 
-The **instructions** for the various exercises of the Lab are given in the [index.md](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md) file.
+The **instructions** for the various exercises of the Lab are given in the [index.md](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md) file.
 Each exercise can be recognized by the pattern PW _`<Number>`_ (for Project Work?).
 
 Before you start implementing an exercise, you should first refer to the theoretical part [**of the slides**](http://slides.com/emmanueldemey-1/deck-13).
@@ -94,11 +94,11 @@ and checking out the step0 branch.
 Here are the files / directories you will be interested in:
 
 - `docs/index.md`: instructions for completing the Lab
-- `server/`: Express / Node.JS server used from exercise 4 onwards to expose the list of beers as a REST API.
+- `server/`: Express / Node.JS server used from exercise 5 onwards to expose the list of beers as a REST API.
   Note that the `server/beers.json` file will be used as early as step 2 to hard-code the array of beers to display as a JavaScript object.
 - `static/`: static resources (CSS, fonts and images)
-- `html`: static HTML template of the home page, used from step 2 onwards.
-- `html`: not used during the lab for lack of time, this template is a starting point for the page displaying the user's basket (PW7)
+- `home.html`: static HTML template of the home page, used from step 2 onwards.
+- `basket.html`: not used during the lab for lack of time, this template is a starting point for the page displaying the user's basket (PW7)
 
 ## PW1 - Blank Vue.JS application
 
@@ -152,15 +152,15 @@ The source code of the App component is located in the `src/App.vue` file.
 **The component approach of Vue.js is very strongly inspired by the Web Components standard**, of which Polymer is an implementation.
 The purpose of a component is to **encapsulate code** (HTML + JS + CSS) so that it can be **reused**.
 A component is associated with an HTML tag. Here, with the `<App/>` tag.
-As you will have noticed, it is the name of the .vue file that determines the name of the associated HTML tag.
+As you will have noticed, it is the name under which the component is registered (`components` property) that determines the name of the associated HTML tag.
 A component can be declared programmatically with the `Vue.component()` method, or described in a dedicated file with the `.vue` extension.
 The `App.vue` file is divided into 3 parts:
 
 1. `<template>`: HTML code templated with the Mustache syntax.
-1. `<scripts>`: JavaScript code of the component: name, data, behavior,
+1. `<script>`: JavaScript code of the component: name, data, behavior,
    callback methods called at the various stages of the component's lifecycle...
 1. `<style>`: CSS style, either global or specific to the component. For a specific style, you have to add the `scoped` attribute.
-   The browser then uses the Shadow DOM.
+   vue-loader then adds a unique attribute to the tags and CSS selectors of the component.
 
 **Webpack loaders** are in charge of transforming the contents of the .vue files into JavaScript.
 In the rest of the Lab, you will have to customize the `App.vue` file.
@@ -195,7 +195,7 @@ export default {
   },
 ```
 
-Since the `<menu>` tag is already reserved by HTML 5, we suffix the tags with v-.
+Since the `<menu>` tag is already reserved by HTML 5, we prefix the tags with v-.
 The HTML tag associated with the Menu component is thus `<v-menu>`.
 
 The Menu component encapsulates the `<nav>` tag of the `home.html` file retrieved in PW0:
@@ -244,7 +244,7 @@ When the application starts, the customer's basket is empty:
 
 ```js
 export default {
-  name: 'app'
+  name: 'app',
   ...
   data () {
    return {
@@ -367,7 +367,7 @@ In the template of the `App` component, since we have not yet learned how to ite
 Each beer is referenced by its index in the `produits` array. They are passed as parameters to the Beer component through the `item` property.
 
 The `v-on` directive sets the `ajoutPanier` handler to listen for the _ajout_ event emitted by the Beer component.
-Implementing the `ajouterPanier` method is straightforward:
+Implementing the `ajoutPanier` method is straightforward:
 
 ```js
 methods: {
@@ -385,7 +385,7 @@ Congratulations, you have just completed step PW2.
 
 Much simpler and shorter than the previous one, this 3rd exercise consists of using 3 directives offered by Vue.js.
 Start by reading slides [4-1](http://slides.com/emmanueldemey-1/deck-13#/4/1) to [4-3](http://slides.com/emmanueldemey-1/deck-13#/4/3),
-then follow the [instructions](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md#pw3---les-directives).
+then follow the [instructions](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md#pw3---les-directives).
 
 **Solution**
 
@@ -397,10 +397,10 @@ The **v-for directive** lets you iterate over the list of beers in order to disp
 </div>
 ```
 
-Unlike Angular 2, Vue.js lets you use directives directly on the `<v-beer>` tag (and not only on the enclosing `<div>`):
+Like Angular 2, Vue.js lets you use directives directly on the `<v-beer>` tag (and not only on the enclosing `<div>`):
 
 ```xhtml
-<v-beer v-for="beer in produits" v-on:ajout="ajoutPanier" :item="beer>
+<v-beer v-for="beer in produits" v-on:ajout="ajoutPanier" :item="beer"></v-beer>
 ```
 
 In the Beer array, adding a `stock` property initialized to 5 for all elements poses no difficulty:
@@ -410,7 +410,7 @@ In the Beer array, adding a `stock` property initialized to 5 for all elements p
   'label': 'Queue de Charrue',
   'price': '3.70',
   'image': '/static/images/queuedecharrue.jpg',
-  'description': '...'
+  'description': '...',
   'note': 4,
   'stock': 5
 },
@@ -448,7 +448,7 @@ On the div with the thumbnail class, using the `v-bind:class` directive, we can 
 ```
 
 A second solution is to use **computed values**. A computed value is used like a property but defined like a method.
-Its result is cached by Vue.js. We declare the computed value `thumbnailClass` in `App.vue`:
+Its result is cached by Vue.js. We declare the computed value `thumbnailClass` in `Beer.vue`:
 
 ```js
 export default {
@@ -535,7 +535,7 @@ Then, with the same syntax as Angular, use the filter in `Beer.vue`:
 
 ## PW5 - Resources
 
-[This exercise](https://github.com/Gillespie59/devoxx-vuejs/blob/master/docs/index.md#pw5---les-ressources) asks you to **use a REST API**
+[This exercise](https://github.com/Gillespie59/devoxx-vuejs/blob/d3be134/docs/index.md#pw5---les-ressources) asks you to **use a REST API**
 to fetch the list of beers to display. The **vue-resource module** presented in slides [6-1](http://slides.com/emmanueldemey-1/deck-13#/6/1)
 to [6-9](http://slides.com/emmanueldemey-1/deck-13#/6/9) will help you do so.
 As you will see, the **$http** API is very similar to that of AngularJS. The get, head, delete and post methods return a promise.

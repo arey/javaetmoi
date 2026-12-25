@@ -73,7 +73,7 @@ public class LogbackListener extends ContextAwareBase implements ServletContextL
 
     @Override
     public void contextInitialized(ServletContextEvent servletContextEvent) {
-        setContext(getLobackContext());
+        setContext(getLogbackContext());
         // TODO : initialisation de Logback
     }
 ```
@@ -148,9 +148,9 @@ private boolean isBridgeHandlerAvailable() {
 
 ## Synchronisation
 
-Lorsque Logback est configuré à partir d’un fichier XML, Logback se prémunit de toute demande de configuration concurrente en utilisant le verrou `LogbackLock` (se référer à la méthode [`GenericConfigurator::doConfigure(List<SaxEvent>)`](https://github.com/qos-ch/logback/blob/master/logback-core/src/main/java/ch/qos/logback/core/joran/GenericConfigurator.java)).
+Lorsque Logback est configuré à partir d’un fichier XML, Logback se prémunit de toute demande de configuration concurrente en utilisant le verrou `LogbackLock` (se référer à la méthode [`GenericConfigurator::doConfigure(List<SaxEvent>)`](https://github.com/qos-ch/logback/blob/v_1.2.3/logback-core/src/main/java/ch/qos/logback/core/joran/GenericConfigurator.java)).
 
-Par précaution, toute la configuration du LogbackContext est réalisée dans un **bloc synchronisé** sur ce verrou :
+Par précaution, toute la configuration du LoggerContext est réalisée dans un **bloc synchronisé** sur ce verrou :
 
 ```java
 synchronized (getLogbackContext().getConfigurationLock()) {
@@ -170,7 +170,8 @@ Vous avez compris : lorsqu’on arrive dans le listener, Logback s’est déjà 
 Pour ce faire, on appelle successivement les méthodes `stop()` et `reset()` du `LoggerContext`. Et si le `SLF4JBridgeHandler` est installé, on propage à JUL les réinitialisations des niveaux des loggers :
 
 ```java
-private void stopAndReset(LoggerContext loggerContext) {
+private void stopAndReset() {
+    LoggerContext loggerContext = (LoggerContext) getContext();
     loggerContext.stop();
     loggerContext.reset();
     if (isBridgeHandlerAvailable()) {
@@ -187,7 +188,7 @@ private void stopAndReset(LoggerContext loggerContext) {
 Nous avons vu que Logback conserve en mémoire une liste de Status permettant d’historiser certains évènements.
 Lorsque le **mode debug** de Logback est activé, **les statuts sont affichés dans la sortie console standard** (qui dans un serveur d’application comme JBoss est redirigée vers le fichier server.log).
 
-En XML, l’activation du mode debug se fait au niveau de la balise racine <configuration> : <configuration debug="true">
+En XML, l’activation du mode debug se fait au niveau de la balise racine `<configuration>` : `<configuration debug="true">`
 
 En Java, on enregistre le listener [`OnConsoleStatusListener`](https://github.com/qos-ch/logback/blob/master/logback-core/src/main/java/ch/qos/logback/core/status/OnConsoleStatusListener.java) auprès du StatusManager du contexte Logback :
 
@@ -204,6 +205,9 @@ La déclaration des appenders communs à tous les loggers non exclusifs passe pa
 ```java
 private void root(Level level, List<Appender<ILoggingEvent>> rootAppenders) {
     ch.qos.logback.classic.Logger logger = this.getLogbackContext().getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+    if (level != null) {
+        logger.setLevel(level);
+    }
     rootAppenders.forEach(logger::addAppender);
 
 }
@@ -288,7 +292,7 @@ En complément du pattern d’affichage, la stratégie de journalisation doit ê
 Le pattern utilisé par cet appender diffère légèrement de celui de l’appender console en ajoutant le jour et le nom du thread et en n’utilisant pas les sous-patterns de couleur :
 
 ```java
-private static final String FILE_LOG_PATTERN =    "%d{yyyy/MM/dd HH:mm:ss.SSS} | %-50.50logger{49} | %-200m |  %-5thread |%C.%M\\(%F:%L\\) %n";
+private static final String FILE_LOG_PATTERN =    "%d{yyyy/MM/dd HH:mm:ss.SSS} | %-5level | %-50.50logger{49} | %-200m |  %-5thread |%C.%M\\(%F:%L\\) %n";
 
 ```
 
@@ -345,7 +349,7 @@ L’exposition des MBeans sur HTTP est possible à l’aide de librairies tierce
 
 La configuration Logback présentée dans cet article pourrait être complétée par :
 
-- La configuration d’un appender `LogstashEncoder` permettant de générer les logs au format JSON et de les indexer dans Elasticsearch
+- La configuration d’un appender utilisant l’encoder `LogstashEncoder` et permettant de générer les logs au format JSON et de les indexer dans Elasticsearch
 - La déclaration conditionnelle de l’appender Console sur le poste de dév (utilisation d’un fichier properties ou d’un paramètre de JVM)
 - L’utilisation du **contexte MDC** pour afficher systématiquement dans les logs le login de l’utilisateur authentifié et l’identifiant de la session
 - Un mécanisme d’extension de la configuration Logback par l’inclusion d’un fichier XML ou d’une classe Java externe.
@@ -355,7 +359,7 @@ La configuration Logback présentée dans cet article pourrait être complétée
 Au cours de cet article, nous aurons vu comment configurer Logback à travers son API Java. Les classes manipulées sont les mêmes que celles utilisées par la [syntaxe Groovy](https://logback.qos.ch/manual/groovy.html).
 Le **code complet des snippets** est disponible dans ce [Gist](https://gist.github.com/arey/bc09e0d77520dc97f12707c6064c8c4e).
 
-Le choix de privilégier la configuration Java a été fait par l’équipe de **Spring Boot**. Je vous recommande d’aller jeter un coup d’œil aux classes [`DefaultLogbackConfiguration`](https://github.com/spring-projects/spring-boot/blob/master/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/DefaultLogbackConfiguration.java) et [`LogbackConfigurator`](https://github.com/spring-projects/spring-boot/blob/master/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackConfigurator.java).
+Le choix de privilégier la configuration Java a été fait par l’équipe de **Spring Boot**. Je vous recommande d’aller jeter un coup d’œil aux classes [`DefaultLogbackConfiguration`](https://github.com/spring-projects/spring-boot/blob/v2.0.0.RELEASE/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/DefaultLogbackConfiguration.java) et [`LogbackConfigurator`](https://github.com/spring-projects/spring-boot/blob/v2.0.0.RELEASE/spring-boot-project/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackConfigurator.java).
 Étant donné qu’il n’y a plus de fichier XML à parser, le temps de démarrage de l’application est sensiblement amélioré (100 ms d’après la [documentation Logback](https://logback.qos.ch/manual/configuration.html)).
 
 Ressources :

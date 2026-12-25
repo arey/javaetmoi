@@ -40,11 +40,11 @@ Here is an example of a form:
 
 Before moving on to the explanations, let's see this form in action.
 The HTML, the JavaScript code and the rendered result are available in [this JSFiddle snippet](https://jsfiddle.net/Elryk/dz3m4mpv/),
-coded with Vue 2.2, VeeValidate 2.0 and Bootstrap 3.3:
+coded with Vue 2.2, VeeValidate 2.0 and Bootstrap 3.3.
 
 ## The form's object model
 
-Since Vue.js implements the **MVC pattern**, let's look at the **object model** underlying our form:
+Since Vue.js is inspired by the **MVVM pattern**, let's look at the **object model** underlying our form:
 
 - A **form** is made up of a **list of questions**.
 - Each **question** has a **label** followed by an **input field**.
@@ -73,8 +73,8 @@ var app = new Vue({
             questions: []
         },
         created: function () {
-            // Dynamic Form could be load from a REST API
-            this.questions.push(formParameters);
+            // Dynamic Form could be loaded from a REST API
+            this.questions = formParameters;
         }
     });
 ```
@@ -183,7 +183,7 @@ Vue.component('form-input', {
     props: ['question'],
     template: '<div class="form-group" :class="{\'input\': true, \'has-error\': errors.has(question.label) }">' +
     '<input type="text" v-validate="question.validate" :id="question.id" :name="question.label"'+
-    'class="form-control" v-model="question.answer":placeholder="question.placeholder"/>' +
+    ' class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>' +
     '    <span v-show="errors.has(question.label)" class="help-block">{{ errors.first(question.label) }}</span>' +
     '</div>'
 });
@@ -224,7 +224,7 @@ Validating a form made up of several sub-components is not natively supported by
 Rather than going through a component acting as a message bus, I chose to use the [validation API](http://vee-validate.logaretm.com/api.html).
 The `$validator` instance of the Vue application is reused. The validation constraints of each field are attached to it (`attach` method).
 The _data_ object references the form data to validate. This object is passed to the `validateAll` validation method,
-which accepts 2 callback functions:
+which returns a promise that 2 callback functions are attached to:
 
 1. On success (`then` method), an array containing the data to submit to the server is built
    and then, for the purposes of the demo, simply displayed in a popup.

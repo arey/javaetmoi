@@ -12,13 +12,13 @@ summary: |-
   Google is not the only IT player betting on this new language, created by JetBrains (the company behind the IntelliJ IDE)
   and running on the JVM (but not only there).
   Indeed, as early as February 2016,
-  [Pivotal was offering to develop **Spring Boot** applications with Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin).
+  [Pivotal was suggesting that developers build **Spring Boot** applications with Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin).
   In January 2017, they announced that
   [version 5 of the **Spring Framework** would offer **Kotlin-specific features**](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0).
   At Gradle, the Kotlin language is now favored over Groovy.
 
   To discover this newcomer in the galaxy of programming languages, I set out to migrate to Kotlin the Spring Petclinic demo application,
-  written in Java and Spring Boot.
+  written in Java with Spring Boot.
   Here I wanted to share its source code, [**spring-petclinic-kotlin**](https://github.com/spring-petclinic/spring-petclinic-kotlin),
   and list the notable differences from its Java version.
 tags:
@@ -35,13 +35,13 @@ At the last Google I/O conference, held in May 2017, Google made **Kotlin suppor
 Google is not the only IT player betting on this new language, created by JetBrains (the company behind the IntelliJ IDE)
 and running on the JVM (but not only there).
 Indeed, as early as February 2016,
-[Pivotal was offering to develop **Spring Boot** applications with Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin).
+[Pivotal was suggesting that developers build **Spring Boot** applications with Kotlin](https://spring.io/blog/2016/02/15/developing-spring-boot-applications-with-kotlin).
 In January 2017, they announced that
 [version 5 of the **Spring Framework** would offer **Kotlin-specific features**](https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0).
 At Gradle, the Kotlin language is now favored over Groovy.
 
 To discover this newcomer in the galaxy of programming languages, I set out to migrate to Kotlin the Spring Petclinic demo application,
-written in Java and Spring Boot.
+written in Java with Spring Boot.
 Here I wanted to share its source code, [**spring-petclinic-kotlin**](https://github.com/spring-petclinic/spring-petclinic-kotlin),
 and list the notable differences from its Java version.
 
@@ -63,7 +63,7 @@ Kotlin changes some of the conventions of the Java language:
 In Petclinic, the [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt)
 class, the parent of all the JPA entities, is declared as follows:
 
-```java
+```kotlin
 @MappedSuperclass
 open class BaseEntity
 
@@ -96,7 +96,7 @@ fun findById(@Param("id") id: Int): Owner
 ```
 It takes some getting used to, and brings back habits from the good old Turbo Pascal days.
 
-**5.** By default, no variable can be **null**. The compiler will call you to order.
+**5.** By default, no variable can be **null**. The compiler will keep you in line.
 When a variable can hold the value null, you have to say so explicitly by following its type with the **?** character
 
 ```kotlin
@@ -193,11 +193,11 @@ for (pet in pets) {
 The added value of Kotlin over Java goes beyond the conventions and syntax changes covered in the 2 previous sections.
 
 **1.** Kotlin can **automatically create** **POJOs** with getters, setters, and the `equals()`, `hashCode()`, `toString()` and `copy()` methods
-(the latter being specific to Kotlin) through a mechanism called [**data class**](https://kotlinlang.org/docs/reference/data-classes.html).
+(the last one being specific to Kotlin) through a mechanism called [**data class**](https://kotlinlang.org/docs/reference/data-classes.html).
 The [Vets](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/vet/Vets.kt)
 class benefits from this simplification:
 
-```java
+```kotlin
 @XmlRootElement
 data class Vets(var vetList: Collection<Vet>? = null)
 ```
@@ -240,9 +240,9 @@ Safe to say that Kotlin knows how to please SonarQube by limiting the use of the
 Another way to write this code is to use the `when` expression, which is a kind of super _switch_ _case_.
 In the Kotlin class
 [OwnerController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/OwnerController.kt),
-the `if` / `else` give way to lambdas:
+the `if` / `else` give way to `->` branches:
 
-```java
+```kotlin
 return when {
     results.isEmpty() -> {
         result.rejectValue("lastName", "notFound", "not found")
@@ -257,11 +257,11 @@ return when {
 }
 ```
 
-**3.** Compatible with Java 6, Kotlin had introduced **lambdas** before Java 8.
+**3.** Compatible with Java 6, Kotlin introduced **lambdas** before Java 8.
 **Collections** have been **enriched** with **methods** to iterate, filter, sort, find an element, get the last one...
 You can access them directly, without going through a stream.
 
-Excerpt from the Owner class written in Java 6:
+Excerpt from the Owner class written in Java 7:
 
 ```java
 public List<Pet> getPets() {
@@ -281,7 +281,7 @@ fun getPets(): List<Pet> =
 The `find()` method searches for an element in a collection.
 Note the use of the `?:` operator, which makes it possible to throw an exception if find returns null.
 Excerpt from the
-[PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/165ce34e501da7a18ef4318edb16aafeb439145f/src/test/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatterTest.kt)
+[PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatter.kt)
 class:
 
 ```kotlin
@@ -290,7 +290,7 @@ findPetTypes.find { it.name == text } ?:
 ```
 
 **4.** Although variables cannot be null by default, we have seen that it is possible to make them nullable.
-The **Elvis operator ?.** gives access to properties without fear of NullPointerExceptions:
+The **safe call operator `?.`** gives access to properties without fear of NullPointerExceptions:
 
 ```kotlin
 val compName = pet.name?.toLowerCase()
@@ -298,7 +298,7 @@ val compName = pet.name?.toLowerCase()
 
 Kotlin offers other very interesting features that I did not get the chance to use in Spring Petclinic.
 I am thinking in particular of [**extension functions**](https://kotlinlang.org/docs/reference/extensions.html),
-which let you dynamically add methods to a class.
+which let you add methods to a class without modifying it.
 
 ## More debatable changes
 
@@ -318,12 +318,12 @@ Constants internal to a class (excerpt from
 
 ```kotlin
 companion object {
-    const val TEST_PET_ID = 1
+    const val REQUIRED = "required"
 }
 ```
 
 **2.** A Spring and JPA developer makes heavy use of **annotations**.
-However, when the property is multi-valued (an array), Kotlin requires the **arrayOf** keyword.
+However, when the property is multi-valued (an array), Kotlin requires the **arrayOf** function.
 Example of a JPA `@OneToMany` mapping taken from
 [Owner.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Owner.kt):
 
