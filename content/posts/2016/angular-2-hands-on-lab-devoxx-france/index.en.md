@@ -44,16 +44,16 @@ In 7 steps, you will develop a Quiz application with beta 11 of Angular 2.
 
 ### Setting up the dev machine
 
-The [**angular2-codelab**](https://github.com/manekinekko/angular2-codelab) GitHub repository provides the final application on master,
+The [**angular2-codelab**](https://github.com/manekinekko/angular-codelab) GitHub repository provides the final application on master,
 as well as 2 branches per step:
 
-1. A starting branch (e.g. step1)
-1. A branch providing the solution to the step (e.g. step1-solution)
+1. A starting branch (e.g. step-1)
+1. A branch providing the solution to the step (e.g. step-1-solution)
 
-Watch out: the content of the step2 branch does not match that of the step1-solution branch.
+Watch out: the content of the step-2 branch does not match that of the step-1-solution branch.
 When moving on to the next step, you will therefore need to check out the corresponding branch.
 
-The [README.md](https://github.com/manekinekko/angular2-codelab/blob/master/README.md) file gives the instructions to:
+The [README.md](https://github.com/manekinekko/angular-codelab/blob/master/README.md) file gives the instructions to:
 
 1. Fork and then fetch the repo
 1. Build the application (JavaScript modules downloaded via npm)
@@ -72,7 +72,7 @@ This will give you a more precise idea of the goal to reach during the hands-on 
 ### A word about TypeScript
 
 Before starting to play with Angular 2, we need to pause on an important detail.
-Although it is a front-end framework, the primary language of Angular 2 is not JavaScript/ECMAScript but [**TypeScript**](https://www.typescriptlang.org/).
+Although Angular 2 is a front-end framework, its primary language is not JavaScript/ECMAScript but [**TypeScript**](https://www.typescriptlang.org/).
 Invented by Microsoft, TypeScript is a superset of ES5, ES2015 (ES6), ES2016 (ES7) and those to come.
 In the browser or via a build tool, TypeScript is transpiled to JavaScript.
 Angular 2 does not force you to use TypeScript. You can use ES5, ES6 and even Dart. But using TypeScript makes Angular 2 simpler to use.
@@ -91,9 +91,9 @@ Angular 2 is [presented as a development platform](http://slides.com/wassimchegh
 It covers far more [features](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/5) than Angular 1 (NG1).
 
 Interestingly, you can run an Angular 2 application on the server side with Node.
-Like React, Angular 2 can work without a DOM (with the shadow DOM), which opens it up to native applications.
+Like React, Angular 2 can work without a DOM (thanks to the `Renderer` abstraction), which opens it up to native applications.
 
-**Step 1 - Components**
+### Step 1 - Components
 
 This first step will have you create **your first component** and bootstrap the web application.
 
@@ -113,7 +113,8 @@ The Quiz application is made up of the following 7 components:
 1. **QuestionCard**: displays the question and receives the user's answers
 1. **Summary**: page listing the results of a quiz's questions
 
-These components are all located in the `src/app/components` directory of your project. Each component has its own directory.
+Apart from `Ng2CodelabApp` (`src/app/ng2-codelab.ts` file), these components are all located in the `src/app/components` directory of your project.
+Each component has its own directory.
 Technically, a component is a JavaScript class decorated with the `@Component` annotation and explicitly exported (ES6 **export** keyword).
 
 A component can have a **view**. It is declared as the `template` or `templateUrl` property of @Component.
@@ -121,14 +122,14 @@ The `templateUrl` attribute references an external HTML template (as in Angular 
 
 Through the `selector` property of `@Component`, a component can also be associated with an HTML tag, and even more broadly with a **CSS 3 selector**.
 
-To start a Bootstrap application, you have to call the `bootstrap` function, passing it the class of the parent component, in this case `Ng2CodelabApp`.
+To start an Angular 2 application, you have to call the `bootstrap` function, passing it the class of the parent component, in this case `Ng2CodelabApp`.
 
 The information above should help you **implement step-1** by following the instructions given in the
-[STEPS.md](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md) file. Over to you.
+[STEPS.md](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md) file. Over to you.
 Before starting step-2, here are a few explanations about the solution.
 
-In the `ng2-codelab.js` file, the declaration of the `selector`: `'app'` lets Angular 2 recognize the `<app>` tag that you added to the
-[index.html](https://github.com/manekinekko/angular2-codelab/blob/master/src/index.html) file:
+In the `ng2-codelab.ts` file, the declaration of the `selector`: `'app'` lets Angular 2 recognize the `<app>` tag that you added to the
+[index.html](https://github.com/manekinekko/angular-codelab/blob/master/src/index.html) file:
 
 ```xhtml
 <app>
@@ -158,9 +159,9 @@ System.import('app.js').then(null, console.error.bind(console));
 </script>
 ```
 
-In Angular 2 jargon, the `Ng2CodelabApp` component initiated in this step is called a **"dumb" component**.
+In Angular 2 jargon, the `Ng2CodelabApp` component created in this step is called a **"dumb" component**.
 
-Finally, in [`app.js`](https://github.com/manekinekko/angular2-codelab/blob/step-1-solution/src/app.ts),
+Finally, in [`app.ts`](https://github.com/manekinekko/angular-codelab/blob/step-1-solution/src/app.ts),
 the `Ng2CodelabApp` class exported earlier is imported:
 `import { Ng2CodelabApp } from './app/ng2-codelab';`
 
@@ -181,7 +182,7 @@ Angular 2 shorthand syntax:
 - Square brackets + parentheses **\[()\]**: two-way binding. Unlike in Angular 1, two-way binding is no longer the norm in Angular 2.
 - Asterisk **\***: directives that modify the DOM.
 
-At first glance, this new syntax can be confusing. The speakers make no secret of it. But they assured us that, with use, it improves readability.
+At first glance, this new syntax can be confusing. The speakers make no secret of it. But they assured us that, with practice, it improves readability.
 
 **Components have a life cycle**. Angular 2 lets developers hook into it with callback functions:
 _[ngOnInit, ngDoCheck, ngOnChanges...](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/18)_
@@ -211,7 +212,7 @@ The following naming convention must be followed for two-way data binding:
 
 The theory part ends here. In practice, step 2 asks you to create the new **ThemeCard** component and then use it in the Home component.
 As input, ThemeCard will accept a parameter of type `ITechnology`.
-The ThemeCard template will display the `titre` (title), the `description` and the `logo` of this technology.
+The ThemeCard template will display the `title`, the `description` and the `logo` of this technology.
 The Home component will be responsible for loading the list of technologies to display.
 It will rely on the `TechnologiesStore` provided to you. The notions of module and dependency injection will be covered later on.
 For now, just add the `themeCards` property and the following constructor to the Home class:
@@ -226,7 +227,7 @@ constructor(technologiesStore: TechnologiesStore){
 
 Note: to use the `TechnologiesStore`, you have to declare it in `providers` in the `@Component` annotation.
 Armed with this information,
-**you can start [step 2](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-2-home-and-theme-card-components)**.
+**you can start [step 2](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-2-home-and-theme-card-components)**.
 Before moving on to step 3, let's pause for a moment on the solution.
 
 The Home template is interesting:
@@ -240,7 +241,7 @@ The Home template is interesting:
 ```
 
 It loops over the `themeCards` collection loaded by the constructor of the Home component.
-The `#card` hash syntax lets you reference the component's `this`.
+The `#card` hash syntax lets you declare a local template variable that references the current item of the collection.
 
 As for the `theme-card.html` template, it references the component's properties:
 
@@ -271,13 +272,13 @@ illustrates the initialization of the router, which takes place in the main file
 3 components need to be imported:
 
 1. `ROUTER_PROVIDERS`: gives access to the router's services
-1. `PathLocationStragegy` or `HashLocationStrategie`: navigation type, by hash or URL
+1. `PathLocationStrategy` or `HashLocationStrategy`: navigation type, by hash or URL
 1. `LocationStrategy`: specifies the navigation strategy to use in the application
 
 According to the speakers, the ambition of this router module is to reach the same level as [UI Router](https://github.com/angular-ui/ui-router)
 with nested routes (abstract routes). It can in fact already be [used in Angular 1](https://docs.angularjs.org/guide/component-router).
-The goal of [**step3**](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-3-setting-up-the-router-and-question-component)
-is to initiate the QuestionCard component and then set up navigation between Home, ThemeCard and QuestionCard. Over to you.
+The goal of [**step3**](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-3-setting-up-the-router-and-question-component)
+is to create the QuestionCard component and then set up navigation between Home, ThemeCard and QuestionCard. Over to you.
 
 In the solution, 2 routes are declared in the parent component `Ng2CodelabApp`:
 
@@ -335,9 +336,9 @@ Angular 2 offers 2 types of providers:
 The `provide()` function from angular-core is used to configure providers.
 [The Providers Configuration slide](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/32) shows 3 different syntaxes.
 
-[**step-4**](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-4-technology-component)
+[**step-4**](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-4-technology-component)
 consists of displaying the questions of a technology, keeping track of the user's choices and navigating between the questions.
-To help you, the `QuestionStore` service is provided:
+To help you, the `QuestionsStore` service is provided:
 
 ```js
 @Injectable()
@@ -374,6 +375,10 @@ export class QuestionCard implements AfterViewInit {
  onCheckedChange($event, choice: IChoice) {
   this.checked.emit(choice);
  }
+
+ ngAfterViewInit() {
+  console.log(this.question);
+ }
 }
 ```
 
@@ -383,7 +388,11 @@ The template of the latter binds the event to the toggle function:
 
 ```js
 template: `
-  <question-card (checked)="toggle($event)"[question]="currentQuestion" class="mdl-cell mdl-cell--4-col" ></question-card> private toggle(choice: IChoice) {
+  <question-card (checked)="toggle($event)" [question]="currentQuestion" class="mdl-cell mdl-cell--4-col" ></question-card>
+  …
+`,
+…
+private toggle(choice: IChoice) {
   this.questions[this.currentQuestionId].toggle(choice);
 }
 ```
@@ -393,12 +402,12 @@ template: `
 No "Break time" slide precedes step 5. It requires no new concepts.
 However, you are going to implement another type of component: the `Summary` **"smart" component**.
 Smart components do not just exchange data with their parent component, they also read / write data through services.
-In this step, you will access the `QuestionStore` service from the `Summary` component.
-The `QuestionStore` will be made available by a `Provider` of type `Factory`.
+In this step, you will access the `QuestionsStore` service from the `Summary` component.
+The `QuestionsStore` will be made available by a `Provider` of type `Factory`.
 
-Your turn to implement [**step-5**](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-5-summary-component).
+Your turn to implement [**step-5**](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-5-summary-component).
 
-The solution presents no particular difficulty. The `QuestionStore` is injected through the constructor.
+The solution presents no particular difficulty. The `QuestionsStore` is injected through the constructor.
 And the questions are fetched asynchronously via a promise.
 
 ```js
@@ -444,11 +453,11 @@ constructor(questionsStore: QuestionsStore) {
 
 Angular 1 filters have been renamed **pipes**. The concept and the syntax remain unchanged. The way they work is inspired by Linux pipes.
 They are used in templates to transform or format a piece of data. A pipe can accept parameters.
-Angular 2 comes with a number of [built-in pipes](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/37): `DatePipe`, `UpperCase`...
+Angular 2 comes with a number of [built-in pipes](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/37): `DatePipe`, `UpperCasePipe`...
 Step 6 consists of creating your own Pipe.
 The [Custom Pipes](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/36) slide shows how to use the `@Pipe` annotation to declare a Pipe.
 Use this example as a basis for implementing
-[**step-6**](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-6-add-a-pipe).
+[**step-6**](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-6-add-a-pipe).
 
 As you can see, the implementation of **MarkPipe** is concise:
 
@@ -475,11 +484,11 @@ Here is how this pipe is used in the template of the QuestionCard component:
 ### Step 7 - Directives
 
 This last step of the Lab shows you how to create your own **Directive**.
-The concept of structural directive has not changed since Angular 1: a directive lets you attach behaviors to custom DOM elements.
+The concept of a directive has not changed since Angular 1: a directive lets you attach behaviors to custom DOM elements.
 An example will speak for itself: [MyHighlightDirective](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/41).
 Using the `Renderer` interface instead of accessing the DOM directly makes the application portable (e.g. server-side rendering).
 
-I will let you implement [**step-7**](https://github.com/manekinekko/angular2-codelab/blob/master/STEPS.md#step-7-add-a-directive).
+I will let you implement [**step-7**](https://github.com/manekinekko/angular-codelab/blob/master/STEPS.md#step-7-add-a-directive).
 And here is an excerpt from the solution:
 
 ```js
@@ -516,4 +525,4 @@ In my view, you need to master this framework well before you can use it effecti
 
 It remains to be seen whether Angular 2 will manage to establish itself against lighter frameworks such as ReactJS.
 At Devoxx France, I heard through the grapevine that Google Evangelists considered it already dead...
-Is this a troll? Only time will tell!
+Is this just trolling? Only time will tell!

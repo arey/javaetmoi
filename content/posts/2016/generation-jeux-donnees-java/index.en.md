@@ -12,7 +12,7 @@ summary: |-
   **Datasets** are an integral part of testing. Putting a dataset together requires **functional knowledge**,
   both of the nature of the data and of the test scenario you have in mind.
   Using **realistic** **datasets** helps people understand the **test scenario** and therefore contributes to its documentation.
-  What if you could **generate** these famous datasets: would you be interested?
+  If you could **generate** these very datasets, would you be interested?
   That is precisely the subject of this post and of a modest **tool** named **JavaBean Marshaller**.
 
   ![artist](/2016/03/generation-jeux-donnees-java/artist.png)
@@ -27,7 +27,7 @@ url: 2016/03/generating-test-data-in-java/
 **Datasets** are an integral part of testing. Putting a dataset together requires **functional knowledge**,
 both of the nature of the data and of the test scenario you have in mind.
 Using **realistic** **datasets** helps people understand the **test scenario** and therefore contributes to its documentation.
-What if you could **generate** these famous datasets: would you be interested?
+If you could **generate** these very datasets, would you be interested?
 That is precisely the subject of this post and of a modest **tool** named **JavaBean Marshaller**.
 
 ## Context
@@ -59,7 +59,7 @@ the [JavaBeanMarshaller](https://github.com/arey/javabean-marshaller/blob/master
 You pass the root object of your Java object graph as a parameter of the `generateJavaCode` method.
 As output, **a Java class that can reinstantiate your object graph is created.**
 
-An example will speak for itself. Let's take the class diagram below.
+An example will make things much clearer. Let's take the class diagram below.
 ![artist](artist.png)
 Although not shown on this diagram, the `Album` and `Artist` classes have getters / setters and a no-arg constructor.
 
@@ -72,13 +72,18 @@ Album joshuaTree = new Album("The Joshua Tree", LocalDate.of(1987, Month.MARCH, 
 u2.getAlbums().add(joshuaTree);
 ```
 
-Let's add the Maven dependency:
+Let's add the Maven dependency, along with `commons-logging`, which Commons BeanUtils needs at runtime:
 
 ```xhtml
 <dependency>
     <groupId>com.javaetmoi.util</groupId>
     <artifactId>javaetmoi-javabean-marshaller</artifactId>
     <version>1.0.3</version>
+</dependency>
+<dependency>
+    <groupId>commons-logging</groupId>
+    <artifactId>commons-logging</artifactId>
+    <version>1.2</version>
 </dependency>
 ```
 
@@ -131,7 +136,7 @@ In version 1.0.0, the **_JavaBean marshaller_** project supports:
   - Primitive types: `boolean`, `short`, `float`...
   - Wrapper types: `Boolean`, `String`, `BigDecimal`
   - Enums
-  - Dates: `util.Date`, `java.sql.Date`, `Calendar`, `XMLGregorianCalendar`
+  - Dates: `java.util.Date`, `java.sql.Date`, `Calendar`, `XMLGregorianCalendar`
   - Java 8 Date & Time API: `LocalDate`, `Period`, `Instant`...
 - Third-party libraries:
   - JodaTime: `DateTime`, `Period`, `Instant`...
@@ -154,7 +159,7 @@ Let's go back to the previous example and try to change the generated code.
 Instead of calling the no-arg constructor of the [`Album`](https://github.com/arey/javabean-marshaller/blob/master/src/test/java/com/javaetmoi/javabean/domain/Album.java) class,
 we want to use the constructor that takes its properties as parameters.
 To do so, we create an [`AlbumGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/test/java/com/javaetmoi/javabean/generator/AlbumGenerator.java) class
-implementing [`DefaultCodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/DefaultCodeGenerator.java).
+extending [`DefaultCodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/DefaultCodeGenerator.java).
 
 ```java
 public class AlbumGenerator extends DefaultCodeGenerator<Album> {
@@ -203,14 +208,14 @@ public static Artist newArtist() {
 ## How it works
 
 Internally, the `JavaBeanMarshaller` class performs a graph traversal. To do this, it relies on the `PropertyUtils` class
-from **Commons BeanUtils**. The properties already processed are remembered in a `Set`.
+from **Commons BeanUtils**. The beans already processed are remembered in a `Set`.
 
 Java code generation relies on the **Javapoet** library created by Square.
 Although the generated code is simple and could have been produced without a third-party library, Javapoet brings:
 
 1. Management of package imports
 1. The addition of the ; at the end of each statement
-A syntax inspired by `String.format()` that avoids string concatenation (`$T`, `$L` and `$N` tokens)
+1. A syntax inspired by `String.format()` that avoids string concatenation (`$T`, `$L` and `$N` tokens)
 
 A dataset generation tool that makes testing easier had a duty to be tested itself. And so it is.
 Its [test coverage is available on Coveralls.io](https://coveralls.io/github/arey/javabean-marshaller?branch=master).
@@ -221,12 +226,12 @@ The unit tests all rely on the same strategy:
 1. Call the `generateJavaCode` method, which generates the Java class
 1. Compile the class (using the JDK's `getSystemJavaCompiler` method)
 1. Call the static method that recreates the object graph
-1. Compare the 2 object graphs (Unitils' `assertReflectionEqual` method)
+1. Compare the 2 object graphs (Unitils' `assertReflectionEquals` method)
 
 ## Conclusion
 
 In this post, you have become acquainted with a very young Java dataset generator (its 1st release dates from March 19, 2016).
-I am counting on you to tell me whether it is useful (or not). Feel free to send me the cases I did not anticipate, too.
+I am counting on you to confirm (or not) that it is useful. Feel free to send me the cases I did not anticipate, too.
 And if you would like to contribute, you are most welcome.
 
 A next step will be to make this generator less intrusive. Indeed, once the dataset has been generated,

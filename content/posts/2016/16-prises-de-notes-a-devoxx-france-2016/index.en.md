@@ -18,7 +18,7 @@ summary: |-
   Some of the notes can be read on their own; I am thinking for example of the quickie
   [Comment rater ses revues de code ?](Devoxx_France-2016-Comment_rater_ses_revues_de_code.pdf) (How to botch your code reviews)
   and the talk [Stack Overflow behind the scenes](Devoxx_France-2016-Stack_Overflow_behind_the_scenes.pdf).
-  To be usable as is, other notes will require you to have attended the talk or to have got hold of the slides.
+  To be usable as is, other notes will require you to have attended the talk or to have gotten hold of the slides.
 
   ![Keynote at Devoxx France 2016](/2016/05/16-prises-de-notes-a-devoxx-france-2016/2016_04_21_Devoxx_France_2016_keynote.jpg)
 tags:
@@ -49,7 +49,7 @@ The topics are varied: **microservices** with Spring Boot and Spring Cloud, **Bi
 Some of the notes can be read on their own; I am thinking for example of the quickie
 [Comment rater ses revues de code ?](Devoxx_France-2016-Comment_rater_ses_revues_de_code.pdf) (How to botch your code reviews)
 and the talk [Stack Overflow behind the scenes](Devoxx_France-2016-Stack_Overflow_behind_the_scenes.pdf).
-To be usable as is, other notes will require you to have attended the talk or to have got hold of the slides.
+To be usable as is, other notes will require you to have attended the talk or to have gotten hold of the slides.
 
 Without further ado, here are my 16 sets of notes in alphabetical order:
 

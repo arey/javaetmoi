@@ -8,7 +8,7 @@ summary: |-
   Every **Java developer** uses an IDE, a JDK, a build tool and a browser on a daily basis. These are standards.
   Alongside them, each developer uses one or more small tools that make everyday life better.
   By tool, I mean a **plugin** or a piece of **software** as much as an advanced **feature** of their IDE.
-  In this presentation, I wanted to share some **tools that run on Windows** (but not only).
+  In this presentation, I wanted to share some **tools that run on Windows** (though not exclusively).
   I have been using some of them for years, and others for just a few weeks, following recommendations from colleagues.
   It's up to you to decide whether or not you want to try them out and then adopt them.
 
@@ -33,7 +33,7 @@ url: 2016/03/time-saving-tools-for-java-developers/
 Every **Java developer** uses an IDE, a JDK, a build tool and a browser on a daily basis. These are standards.
 Alongside them, each developer uses one or more small tools that make everyday life better.
 By tool, I mean a **plugin** or a piece of **software** as much as an advanced **feature** of their IDE.
-In this presentation, I wanted to share some **tools that run on Windows** (but not only).
+In this presentation, I wanted to share some **tools that run on Windows** (though not exclusively).
 I have been using some of them for years, and others for just a few weeks, following recommendations from colleagues.
 It's up to you to decide whether or not you want to try them out and then adopt them.
 

@@ -49,7 +49,7 @@ Partant de ce constat, je me suis demandé s’il était possible de remédier �
 Disponible en Open Source sur github, le [**projet JavaBean Marshaller**](https://github.com/arey/javabean-marshaller) fournit la classe utilitaire [JavaBeanMarshaller](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/JavaBeanMarshaller.java). En paramètre de la méthode `generateJavaCode`, vous passez l’objet racine de votre grappe d’objets Java. En sortie, **une classe Java permettant de réinstancier votre grappe sera créée.**
 
 Un exemple sera bien plus parlant. Prenons le diagramme de classes ci-dessous.![artist](artist.png)
-Non représentés sur ce diagramme, les classes `Album` et `Artiste` possèdent des getters / setters et un constructeur sans argument.
+Non représentés sur ce diagramme, les classes `Album` et `Artist` possèdent des getters / setters et un constructeur sans argument.
 
 Imaginons l'instance d'une classe `Artist` référençant un seul et unique `Album`.
 Voici le bout de code correspondant et volontairement très compact :
@@ -60,13 +60,18 @@ Album joshuaTree = new Album("The Joshua Tree", LocalDate.of(1987, Month.MARCH, 
 u2.getAlbums().add(joshuaTree);
 ```
 
-Ajoutons la dépendance maven :
+Ajoutons la dépendance maven, ainsi que `commons-logging` dont Commons BeanUtils a besoin à l’exécution :
 
 ```xhtml
 <dependency>
     <groupId>com.javaetmoi.util</groupId>
     <artifactId>javaetmoi-javabean-marshaller</artifactId>
     <version>1.0.3</version>
+</dependency>
+<dependency>
+    <groupId>commons-logging</groupId>
+    <artifactId>commons-logging</artifactId>
+    <version>1.2</version>
 </dependency>
 ```
 
@@ -118,7 +123,7 @@ Dans sa version 1.0.0, le projet **_JavaBean marshaller_** supporte :
   - Types primitifs : `boolean`, `short`, `float` …
   - Types wrappers : `Boolean`, `String`, `BigDecimal`
   - Enumérations
-  - Date : `util.Date`, `java.sql.Date`, `Calendar`, `XMLGregorianCalendar`
+  - Date : `java.util.Date`, `java.sql.Date`, `Calendar`, `XMLGregorianCalendar`
   - Java 8 Date & Time API : `LocalDate`, `Period`, `Instant` …
 - Librairies tierces :
   - JodaTime : `DateTime`, `Period`, `Instant` …
@@ -134,7 +139,7 @@ Ouvert aux extensions, le générateur **_JavaBean marshaller_** permet d’enri
 Le mécanisme d'extension repose sur l'interface [`CodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/CodeGenerator.java). Implémenter cette interface puis enregistrer l'instance auprès du [`JavaBeanMarshaller`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/JavaBeanMarshaller.java) suffisent. La classe abstraite [`DefaultCodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/DefaultCodeGenerator.java) allège l'implémentation.
 
 Repartons de l’exemple précédent. Essayons de modifier le code généré. Au lieu de faire appel au constructeur sans argument de la classe [`Album`](https://github.com/arey/javabean-marshaller/blob/master/src/test/java/com/javaetmoi/javabean/domain/Album.java), on souhaite utiliser le constructeur prenant en paramètres ses propriétés.
-Pour cela, on crée une classe [`AlbumGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/test/java/com/javaetmoi/javabean/generator/AlbumGenerator.java) implémentant la [`DefaultCodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/DefaultCodeGenerator.java).
+Pour cela, on crée une classe [`AlbumGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/test/java/com/javaetmoi/javabean/generator/AlbumGenerator.java) étendant la [`DefaultCodeGenerator`](https://github.com/arey/javabean-marshaller/blob/master/src/main/java/com/javaetmoi/javabean/generator/DefaultCodeGenerator.java).
 
 ```java
 public class AlbumGenerator extends DefaultCodeGenerator<Album> {
@@ -152,7 +157,7 @@ public class AlbumGenerator extends DefaultCodeGenerator<Album> {
 Comme vous pouvez le constater, l’implémentation de la méthode `generateSetter` demande à manier l’API du générateur. Les tokens `$T` et `$L` et la classe `MethodSpec.Builder` viennent du framework [Javapoet](https://github.com/square/javapoet) sur lequel le générateur s’appuie. Nous en reparlerons dans le chapitre suivant.
 Les nombreuses [implémentations existantes](https://github.com/arey/javabean-marshaller/tree/master/src/main/java/com/javaetmoi/javabean/generator) peuvent servir de documentation.
 
-En reprenant la même grappe et en utilisant l' `AlbumGenerator`,
+En reprenant la même grappe et en utilisant l'`AlbumGenerator`,
 
 ```default
 Artist u2 = new Artist(1, "U2", ArtistType.GROUP);
@@ -162,7 +167,7 @@ JavaBeanMarshaller.register(new AlbumGenerator());
 JavaBeanMarshaller.generateJavaCode(u2);
 ```
 
-La méthode `newArtist` gagne en concision :
+la méthode `newArtist` gagne en concision :
 
 ```default
 public static Artist newArtist() {
@@ -179,13 +184,13 @@ public static Artist newArtist() {
 
 ## Le fonctionnement
 
-En interne, la classe `JavaBeanMarshaller` effectue un parcours de graphe. Pour y arriver, elle s'appuie sur la classe `PropertyUtils` de **Commons BeanUtils**. Les propriétés déjà traitées sont mémorisées dans un `Set`.
+En interne, la classe `JavaBeanMarshaller` effectue un parcours de graphe. Pour y arriver, elle s'appuie sur la classe `PropertyUtils` de **Commons BeanUtils**. Les beans déjà traités sont mémorisés dans un `Set`.
 
 La génération de code Java s’appuie sur la librairie **Javapoet** créée par Square. Bien que le code généré soit simple et aurait pu être fait sans librairie tierce, Javapoet apporte :
 
 1. La gestion de l’import des packages
 1. L’ajout des ; à la fin de chaque instruction
-Une syntaxe inspirée de `String.format()` permettant d'éviter la concaténation de chaînes de caractères (tokens `$T`, `$L` et `$N`)
+1. Une syntaxe inspirée de `String.format()` permettant d'éviter la concaténation de chaînes de caractères (tokens `$T`, `$L` et `$N`)
 
 Un outil de génération de jeux de données facilitant les tests avait le devoir d’être testé. C’est chose faite. Sa [couverture de test est accessible sur Coveralls.io](https://coveralls.io/github/arey/javabean-marshaller?branch=master).
 
@@ -195,7 +200,7 @@ Les tests unitaires reposent tous sur la même stratégie :
 1. Appel à la méthode `generateJavaCode` chargée de générer la classe Java
 1. Compilation de la classe (via la méthode `getSystemJavaCompiler` du JDK)
 1. Appel à la méthode statique permettant de recréer la grappe d’objets
-1. Comparaison des 2 grappes d'objets (méthode `assertReflectionEqual` de Unitils)
+1. Comparaison des 2 grappes d'objets (méthode `assertReflectionEquals` de Unitils)
 
 ## Conclusion
 

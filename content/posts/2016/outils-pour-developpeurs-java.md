@@ -10,7 +10,7 @@ post_id: "1549"
 post_views_count: "6906"
 thumbnail: logo/logo-java-duke.png
 summary: |-
-  Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin**, un **logiciel** ou une **fonctionnalité** avancée de son IDE.
+  Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin** ou un **logiciel** qu’une **fonctionnalité** avancée de son IDE.
   Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’en utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
   A vous de voir si vous souhaitez les tester puis les adopter, ou non.
 
@@ -31,7 +31,7 @@ title: Ces outils qui nous font gagner du temps
 url: /2016/03/outils-pour-developpeurs-java/
 
 ---
-Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin**, un **logiciel** ou une **fonctionnalité** avancée de son IDE.
+Au quotidien, tout **développeur Java** utilise un IDE, un JDK, un outil de build et un navigateur. Ce sont des standards. A côté, chaque développeur utilise un ou plusieurs petits outils permettant d’améliorer son quotidien. Par outil, j’entends aussi bien un **plugin** ou un **logiciel** qu’une **fonctionnalité** avancée de son IDE.
 Dans cette présentation, j’ai eu envie de partager des **outils fonctionnant sous Windows** (mais pas que). J’en utilise certains depuis des années, d’autres depuis seulement quelques semaines suite aux recommandations de collègues.
 A vous de voir si vous souhaitez les tester puis les adopter, ou non.
 
