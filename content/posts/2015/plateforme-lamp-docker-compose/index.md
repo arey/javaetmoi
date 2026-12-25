@@ -82,10 +82,10 @@ database:
 
 Voici quelques explications :
 
-- Le conteneur **site** est créé à partir d’un Dockerfile que nous étudierons par la suite. Le port 80 d’Apache est exposé à l’hôte sur le port 80. Le répertoire _/Users/arey/dev/mysite/_ www contenant les pages PHP est monté dans le répertoire _/var/www/html/_ correspondant au répertoire home d’Apache. Enfin, ce conteneur dépend du conteneur database.
-- Le conteneur **database** utilise l’image officielle [**mysql** **:5.5**](https://registry.hub.docker.com/_/mysql/). Le port par défaut 3306 de MySQL est exposé aux autres conteneurs et à l’hôte. La base de données **mysite** est crée au démarrage du conteneur. Les credentials de l’administrateur et d’un utilisateur sont paramétrés.
+- Le conteneur **site** est créé à partir d’un Dockerfile que nous étudierons par la suite. Le port 80 d’Apache est exposé à l’hôte sur le port 80. Le répertoire _/Users/arey/dev/mysite/www_ contenant les pages PHP est monté dans le répertoire _/var/www/html/_ correspondant au répertoire home d’Apache. Enfin, ce conteneur dépend du conteneur database.
+- Le conteneur **database** utilise l’image officielle [**mysql:5.5**](https://registry.hub.docker.com/_/mysql/). Le port par défaut 3306 de MySQL est exposé aux autres conteneurs et à l’hôte. La base de données **mysite** est créée au démarrage du conteneur. Les credentials de l’administrateur et d’un utilisateur sont paramétrés.
 
-- Le conteneur **phpmyadmin** utilise l’image [**corbinu/docker-phpmyadmin**](https://registry.hub.docker.com/u/corbinu/docker-phpmyadmin/dockerfile/). Il se connecte au conteneur database en utilisant les credential définis dans le conteneur **database**. L’IHM de phpMyAdmin est accessible depuis un navigateur sur le port 8080.
+- Le conteneur **phpmyadmin** utilise l’image [**corbinu/docker-phpmyadmin**](https://registry.hub.docker.com/u/corbinu/docker-phpmyadmin/dockerfile/). Il se connecte au conteneur database en utilisant les credentials définis dans le conteneur **database**. L’IHM de phpMyAdmin est accessible depuis un navigateur sur le port 8080.
 
 ## Dockerfile
 
@@ -137,14 +137,14 @@ docker-compose build
 docker-compose up
 ```
 
-Une fois démarrés, phpMyAdmin est accessible depuis votre hôte sur l’adresse [http://192.168.59.104:8080/index.php](http://192.168.59.104:8080/index.php) (renseigner l’adresse IP obtenue précédemment)
+Une fois démarré, phpMyAdmin est accessible depuis votre hôte sur l’adresse [http://192.168.59.104:8080/index.php](http://192.168.59.104:8080/index.php) (renseigner l’adresse IP obtenue précédemment)
 
 ## Chargement de la base de données
 
 Le site web ne peut pas fonctionner avec une **base vide**. La dernière étape consiste donc à **charger la base MySQL à partir d’un export de la base de données de production**.
 Une première solution est d’utiliser phpMyAdmin.
 Une seconde solution consiste à installer un client MySQL.
-Une 3ième est d’utiliser un conteneur docker doté d’un client MySQL :
+Une 3ème est d’utiliser un conteneur docker doté d’un client MySQL :
 
 ```sh
 docker run -v /Users/arey/dev/mysite/sql:/sql --link mysite_database_1:mysql -it arey/mysql-client -h mysql -ppassword -D mysite -e "source /sql/export.sql"
@@ -154,7 +154,7 @@ Voici quelques explications :
 
 - Le répertoire _/Users/arey/dev/mysite/sql_ contient le script _sql_
 - `mysite_database_1` correspond au nom de l’image docker attribué par docker-compose
-- L’image [arey/mysql-client](https://registry.hub.docker.com/u/arey/mysql-client/) est publiée sur Docker Hub. Je l’ai créé spécifiquement pour ce type de besoin. Son [code source](https://github.com/arey/mysql-client) est sur GitHub.
+- L’image [arey/mysql-client](https://registry.hub.docker.com/u/arey/mysql-client/) est publiée sur Docker Hub. Je l’ai créée spécifiquement pour ce type de besoin. Son [code source](https://github.com/arey/mysql-client) est sur GitHub.
 
 ## Conclusion
 

@@ -60,9 +60,9 @@ A noter que [l’IHM devrait être retirée de la version finale de Spring Batch
 
 ## Personnaliser le nom de l'application et de la société
 
-Les différents libellés affichés dans l'en-tête et le pied page de l'application Spring Batch Admin peuvent être chargés depuis un ressource bundle `messages`.
+Les différents libellés affichés dans l'en-tête et le pied de page de l'application Spring Batch Admin peuvent être chargés depuis un resource bundle `messages`.
 
-Pour se faire, créer un fichier `messsages.properties` dans le répertoire `src/main/resources` de votre projet. Puis ajouter et personnaliser les propriétés suivantes :
+Pour ce faire, créer un fichier `messsages.properties` dans le répertoire `src/main/resources` de votre projet. Puis ajouter et personnaliser les propriétés suivantes :
 
 ```java
 site.name=Java & Moi Blog
@@ -75,7 +75,7 @@ company.contact.url=/about/
 company.contact=Contact
 ```
 
-Créer  ensuite le fichier de configuration Spring _src/main/resources/META-INF/spring/batch/servlet/override/ **manager-context.xml**_ et déclarer le bean `messageSource` :
+Créer ensuite le fichier de configuration Spring _src/main/resources/META-INF/spring/batch/servlet/override/ **manager-context.xml**_ et déclarer le bean `messageSource` :
 
 ```xhtml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -100,7 +100,7 @@ Pour changer de logo :
 
 ## Paramétrer le nombre de jobs exécutés en parallèle
 
-Pour exécuter les jobs, Spring Batch Admin s'appuie sur la classe `SimpleJobLauncher` de Spring Batch. Son pool de threads est dimensionné à 6 threads. De ce fait, un maximum de 6 jobs peuvent être exécutés simultanément. Pour augmenter ou diminuer le nombre de thread, il est nécessaire de redéfinir le bean `jobLauncherTaskExecutor`
+Pour exécuter les jobs, Spring Batch Admin s'appuie sur la classe `SimpleJobLauncher` de Spring Batch. Son pool de threads est dimensionné à 6 threads. De ce fait, un maximum de 6 jobs peuvent être exécutés simultanément. Pour augmenter ou diminuer le nombre de threads, il est nécessaire de redéfinir le bean `jobLauncherTaskExecutor`.
 
 Ajouter un fichier `META-INF/spring/batch/override/execution-context.xml` contenant la définition de bean :
 
@@ -130,7 +130,7 @@ Remarque : un autre moyen de contrôler le nombre de traitements réalisés en p
 Pour fonctionner, Spring Batch Admin nécessite une base de données. C'est la base qui lui permet de suivre l'exécution des batchs. Tous les jobs à monitorer, qu'ils soient exécutés dans Spring Batch Admin ou depuis un autre serveur, doivent utiliser un `JobRepository` persistant. Et ceci, même si vos jobs ne font que de la manipulation de fichiers.
 
 Si vos batchs n'ont pas besoin de base de données pour fonctionner, la création de la base peut être confiée à Spring Batch Admin lors de son démarrage.
-Nativement, Spring Batch Admin ne sait pas automatiquement détecter si la base existe. L’utilisateur doit lui spécifier ou non de (re)créer la base via la propriété `batch.data.source.init` exploitée dans le fichier `/META-INF/spring/batch/bootstrap/manager/data-source-context.xml` de spring- `batch-admin-manager-2.0.0.M1.jar`
+Nativement, Spring Batch Admin ne sait pas automatiquement détecter si la base existe. L’utilisateur doit lui spécifier ou non de (re)créer la base via la propriété `batch.data.source.init` exploitée dans le fichier `/META-INF/spring/batch/bootstrap/manager/data-source-context.xml` de `spring-batch-admin-manager-2.0.0.M1.jar`.
 
 En redéfinissant le bean `initialize-database`, Spring Batch Admin peut être configuré pour ne créer le schéma que s’il n’existe pas. L’exécution du script de destruction du schéma est retirée et on précise à Spring d’ignorer les erreurs. Ainsi, si une table existe, l’exécution du CREATE TABLE ne fera pas échouer l’exécution du script.
 
@@ -148,7 +148,7 @@ Pour supprimer une base, supprimer le répertoire racine contenant ses fichiers.
 ## Packager Spring Batch Admin
 
 Au début de ce billet, nous avons vu comment distribuer Spring Batch Admin dans son propre WAR ou comment l’inclure dans une application web existante.
-Se posera ensuite la question de l’installation. L’installation de la base de données a déjà été abordée dans un paragraphe précédent. Concentrons nous à présent sur le conteneur de servlet. Au lieu de devoir installer préalablement sur le serveur un conteneur web comme Jetty ou Tomcat, je vous propose de l’embarquer directement dans le binaire de Spring Batch Admin. A la manière de Spring Boot, il est possible de démarrer Jetty depuis un simple main.
+Se posera ensuite la question de l’installation. L’installation de la base de données a déjà été abordée dans un paragraphe précédent. Concentrons-nous à présent sur le conteneur de servlet. Au lieu de devoir installer préalablement sur le serveur un conteneur web comme Jetty ou Tomcat, je vous propose de l’embarquer directement dans le binaire de Spring Batch Admin. A la manière de Spring Boot, il est possible de démarrer Jetty depuis un simple main.
 Pour y arriver, je vous invite à suivre le tutoriel [Embarquer Jetty dans une web app](/2015/06/web-app-jetty-standalone/) récemment publié sur ce blog.
 
 ## Exécuter un job suite à la réception d’un fichier
@@ -158,9 +158,9 @@ Spring Batch Admin offre une intégration poussée de Spring Integration avec Sp
 La UI et les endpoints REST de Spring Batch Admin offrent la possibilité d’uploader un fichier qui sera déposé dans le `pusblish-subscribe-channel` nommé `input-file` et déclaré dans le fichier `META-INF/spring/batch/bootstrap/integration/file-context.xml` du module `spring-batch-admin-manager`. Charge au développeur de s’abonner au channel pour, par exemple, déclencher un job.
 
 En combinant ces 2 fonctionnalités, il est possible de déclencher l’exécution d’un job Spring Batch lors de la réception d’un fichier dans un répertoire donné. Ce cas d’utilisation est particulièrement intéressant lorsque le job exécuté prend en entrée le fichier reçu.
-Pour exemple, on peut imaginer un batch chargé de prendre un fichier CSV et d’insérer chaque ligne dans une base de données NoSQL. Le chemin complet du fichier est passé au batch à l’aide du paramètre `input.file`. Le chemin du fichier est préfixé par `file://` Le nom du job à déclencher est déduit du nom du fichier à partir, par exemple, d’une convention de nommage.
+Pour exemple, on peut imaginer un batch chargé de prendre un fichier CSV et d’insérer chaque ligne dans une base de données NoSQL. Le chemin complet du fichier est passé au batch à l’aide du paramètre `input.file`. Le chemin du fichier est préfixé par `file://`. Le nom du job à déclencher est déduit du nom du fichier à partir, par exemple, d’une convention de nommage.
 
-La **première étape** consiste à créer le fichier `META-INF/spring/batch/override/admin-context.xml` et à déclarer toute une série d’espaces de nom :
+La **première étape** consiste à créer le fichier `META-INF/spring/batch/override/admin-context.xml` et à déclarer toute une série d’espaces de noms :
 
 ```xhtml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -189,7 +189,7 @@ La **seconde étape** consiste à brancher un `<file:inbound-channel-adapter>` s
 
 Le corps du message déposé dans le channel `input-files` est de type `File`.
 
-Une **3ième étape** consiste à transformer ce fichier en une demande d’exécution de job, à savoir un objet de type `JobLaunchRequest` (appartenant au module `spring-batch-integration`).
+Une **3ème étape** consiste à transformer ce fichier en une demande d’exécution de job, à savoir un objet de type `JobLaunchRequest` (appartenant au module `spring-batch-integration`).
 
 Une chaîne de 2 endpoints est nécessaire :
 
@@ -230,12 +230,12 @@ public class CsvFileToJobConverter implements FileToJobNameConverter {
 }
 ```
 
-A l’issu de l’exécution du `FilenameToJobLaunchRequestAdapter`, une instance de `JobLaunchRequest` est créée et envoyée sur le channel. Fourni par Spring Batch Admin, le transformeur `LastJobParametersJobLaunchRequestEnhancer` complète les paramètres de lancement du job en reprenant ceux utilisés lors de la dernière exécution du job.
+A l’issue de l’exécution du `FilenameToJobLaunchRequestAdapter`, une instance de `JobLaunchRequest` est créée et envoyée sur le channel. Fourni par Spring Batch Admin, le transformeur `LastJobParametersJobLaunchRequestEnhancer` complète les paramètres de lancement du job en reprenant ceux utilisés lors de la dernière exécution du job.
 L’infrastructure de Spring Batch Admin prend ensuite la relève : récupérant le `JobLaunchRequest` depuis le channel `job-requests`, elle fait appel à un `SimpleJobLauncher` pour exécuter immédiatement le job. Une instance de `JobExecution` est alors déposée dans le channel `job-operator`.
 
 ## Attendre la fin de l’exécution d’un batch
 
-La classe `SimpleJobLauncher` délègue l’exécution  des jobs à un pool de threads. Elle rend donc la main avant la fin de l’exécution du job.
+La classe `SimpleJobLauncher` délègue l’exécution des jobs à un pool de threads. Elle rend donc la main avant la fin de l’exécution du job.
 Dans la milestone 2.0.0-M1 de Spring Batch Admin, les messages déposés dans le channel `job-operator` sont simplement loggés. Un TODO présage que, dans une prochaine version, Spring Batch Admin proposera de réaliser des traitements en fonction de l’exécution du batch. Extrait de la configuration _[META-INF/spring/batch/bootstrap/integration/launcher-context.xml](https://github.com/spring-projects/spring-batch-admin/blob/2.0.0.M1/spring-batch-admin-manager/src/main/resources/META-INF/spring/batch/bootstrap/integration/launcher-context.xml)_:
 
 ```xhtml
@@ -256,13 +256,13 @@ En attendant, la classe [**JobExitStatusRouter**](https://github.com/arey/spring
 <int:publish-subscribe-channel id="job-error"/>
 ```
 
-Pour accéder au code de retour du job, la classe `JobExitStatusRouter` attend la fin de son exécution. L’implémentation est très sommaire puisqu’elle utilise la technique du pooling pour interroger à intervalle réguler le statut du job.
-Un mécanisme de notification aurait été préférable. Mais à ma connaissance, Spring Bach n’offre pas nativement une telle possibilité.
+Pour accéder au code de retour du job, la classe `JobExitStatusRouter` attend la fin de son exécution. L’implémentation est très sommaire puisqu’elle utilise la technique du polling pour interroger à intervalle régulier le statut du job.
+Un mécanisme de notification aurait été préférable. Mais à ma connaissance, Spring Batch n’offre pas nativement une telle possibilité.
 
 ## Envoi d’un mail en cas d’erreur
 
 Lorsque le batch tombe en erreur, si ce dernier ne propose pas déjà un système d’alertes, il est possible d’envoyer un mail à l’équipe en charge de sa supervision.
-Disponible dans le projet `spring-batch-toolkit`, la classe [**JobExecutionToMailOutTransformer**](https://github.com/arey/spring-batch-toolkit/blob/blog-spring-batch-admin/src/main/java/com/javaetmoi/core/batch/integration/JobExecutionToMailOutTransformer.java) permet de construire le corps du mail à partir du `JobExecution` récupérée dans le channel `job-error`. Est ensuite utilisé les endpoints du module `spring-integration-mail` pour compléter le mail puis l’envoyer :
+Disponible dans le projet `spring-batch-toolkit`, la classe [**JobExecutionToMailOutTransformer**](https://github.com/arey/spring-batch-toolkit/blob/blog-spring-batch-admin/src/main/java/com/javaetmoi/core/batch/integration/JobExecutionToMailOutTransformer.java) permet de construire le corps du mail à partir du `JobExecution` récupéré dans le channel `job-error`. Sont ensuite utilisés les endpoints du module `spring-integration-mail` pour compléter le mail puis l’envoyer :
 
 ```xhtml
 <chain input-channel="job-error" xmlns="http://www.springframework.org/schema/integration">
@@ -288,7 +288,7 @@ En fonction des besoins métiers, il est parfois nécessaire de devoir modifier 
 Qu’elles soient en RSS, XML ou JSON, les réponses sont templatisées avec FreeMarker.
 En attendant la prise en compte du ticket [BATCHADM-223](https://jira.spring.io/browse/BATCHADM-223), j’ai par exemple été contraint de transformer une map en un array. Issu du JAR `spring-batch-admin-manager-2.0.0-M1.jar`, le fichier `org/springframework/batch/admin/web/manager/jobs/json/executions.ftl` a été dupliqué puis renommé en `executions-custom.ftl`. Il a été placé dans un package identique.
 
-Une fois le template modifié, la redéfinition du bean **jobs/executions.json** a été réalisé dans le fichier `/META-INF/spring/batch/servlet/override/manager-context.xml`:
+Une fois le template modifié, la redéfinition du bean **jobs/executions.json** a été réalisée dans le fichier `/META-INF/spring/batch/servlet/override/manager-context.xml`:
 
 ```xhtml
 <!-- Override provided beans in order to use our custom FreeMarker template -->
@@ -303,7 +303,7 @@ Une fois le template modifié, la redéfinition du bean **jobs/executions.json**
 
 ## Empêcher l’exécution simultanée d’un même job
 
-Précédemment, nous avons vu comment la réception d’un fichier peut déclencher l’exécution d’un job. Mais que se passe-t-il lorsque 2 fichiers sont reçus et que ces 2 fichiers déclenchent le même job ? Et bien 2 instances du job sont créés puis exécutées en parallèle. Ce comportement peut introduire des effets de bord. Il peut alors être nécessaire de sérialiser le traitements de ces fichiers.
+Précédemment, nous avons vu comment la réception d’un fichier peut déclencher l’exécution d’un job. Mais que se passe-t-il lorsque 2 fichiers sont reçus et que ces 2 fichiers déclenchent le même job ? Eh bien 2 instances du job sont créées puis exécutées en parallèle. Ce comportement peut introduire des effets de bord. Il peut alors être nécessaire de sérialiser le traitement de ces fichiers.
 
 Comme son nom l’indique, la classe [**AcceptOnceFilePerJobListFilter**](https://github.com/arey/spring-batch-toolkit/blob/blog-spring-batch-admin/src/main/java/com/javaetmoi/core/batch/integration/AcceptOnceFilePerJobListFilter.java) du projet spring-batch-toolkit permet de n’exécuter à la fois qu’une seule instance du même job. Elle s’appuie sur l’interface [FileToJobNameConverter](https://github.com/arey/spring-batch-toolkit/blob/blog-spring-batch-admin/src/main/java/com/javaetmoi/core/batch/integration/FileToJobNameConverter.java) utilisée précédemment. Le nom du job que le fichier va déclencher est conservé en mémoire.
 
@@ -338,19 +338,19 @@ Une fois l’exécution du job terminée, il est nécessaire de notifier le bean
 
 ## Attendre la fin du chargement de la configuration XML des Jobs
 
-Lorsque Spring Batch Admin démarre, les fichiers préalablement déposés dans le répertoire `/data/sas-in` sont analysés par l’ `inbound-channel-adapter` alors que la configuration XML du job chargé de les traiter n’est pas encore chargé. Le fichier tombe alors en erreur et est déplacé dans le répertoire `/data/sas-error`
+Lorsque Spring Batch Admin démarre, les fichiers préalablement déposés dans le répertoire `/data/sas-in` sont analysés par l’ `inbound-channel-adapter` alors que la configuration XML du job chargé de les traiter n’est pas encore chargée. Le fichier tombe alors en erreur et est déplacé dans le répertoire `/data/sas-error`.
 
 Pour remédier à ce problème, une solution consiste à démarrer manuellement le bean de type `inbound-channel-adapter` du _« Root WebApplicationContext »_ initié par le `ContextLoaderListener` _._
-Pour se faire, la propriété **auto-startup** doit être positionnée à `false` et un **id** doit être renseigné :
+Pour ce faire, la propriété **auto-startup** doit être positionnée à `false` et un **id** doit être renseigné :
 
 ```xhtml
 <file:inbound-channel-adapter id="fileInboundChannelAdapter"
 directory="/data/sas-in" channel="input-files" filter="receivedFileListFilter" auto-startup="false">
 ```
 
-Pour chaque job, Spring Batch Admin crée un contexte Spring. Qui plus est, le `DispatcherServlet` de Spring MVC déclaré dans le `web.xml` crée également un contexte applicatif enfant du _« Root WebApplicationContext »_ Au total, N+2 contextes Spring sont créés.
+Pour chaque job, Spring Batch Admin crée un contexte Spring. Qui plus est, le `DispatcherServlet` de Spring MVC déclaré dans le `web.xml` crée également un contexte applicatif enfant du _« Root WebApplicationContext »_. Au total, N+2 contextes Spring sont créés.
 
-On démarre le bean `inbound-channel-adapter` une fois l’ensemble des contextes initialisés.  Le bean `ServerStartEventHandler` s’abonne aux évènements de type `ContextRefreshedEvent` émis par le conteneur Spring à chaque fois qu’un contexte applicatif est initialisé ou rafraichit :
+On démarre le bean `inbound-channel-adapter` une fois l’ensemble des contextes initialisés. Le bean `ServerStartEventHandler` s’abonne aux évènements de type `ContextRefreshedEvent` émis par le conteneur Spring à chaque fois qu’un contexte applicatif est initialisé ou rafraichit :
 
 ```java
 /**
@@ -384,7 +384,7 @@ La **première étape** consiste à ajouter un contrôleur Spring MVC respectant
 - Définir un chemin d’accès racine par l’annotation `@RequestMapping("/<nom ressource>")`
 - Ajouter autant de handlers de requêtes HTTP que souhaité
 
-Bien que tous les contrôleurs REST de Spring Batch Admin les utilisent, l’utilisation de Spring Data et Spring HATEOS est optionnelle.
+Bien que tous les contrôleurs REST de Spring Batch Admin les utilisent, l’utilisation de Spring Data et Spring HATEOAS est optionnelle.
 
 Afin que ces nouvelles API soient connues des utilisateurs et apparaissent sur la page d’accueil, une **seconde étape** consiste à les déclarer dans un fichier properties normalisé. La clé contient le verbe HTTP et l’URI de la ressource. La valeur correspond au commentaire affiché sur la page d’accueil.
 Voici un exemple de fichier `mycustom-json-resources.properties`:
@@ -394,7 +394,7 @@ POST/myresource/{id}.json=Update an existing resource
 GET/myresource.json=List all the resources, in order of the most recent to least.
 ```
 
-La **3ième et dernière étape** consiste à déclarer le contrôleur et le fichier properties dans le fichier `META-INF/spring/batch/servlet/override/controller-context.xml` :
+La **3ème et dernière étape** consiste à déclarer le contrôleur et le fichier properties dans le fichier `META-INF/spring/batch/servlet/override/controller-context.xml` :
 
 ```xhtml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -411,13 +411,13 @@ La **3ième et dernière étape** consiste à déclarer le contrôleur et le fic
 </beans>
 ```
 
-Le bean `jsonResources` fournit par Spring Batch Admin est ici redéfini afin de prendre en compte notre fichier properties personnalisé.
+Le bean `jsonResources` fourni par Spring Batch Admin est ici redéfini afin de prendre en compte notre fichier properties personnalisé.
 Le nom du répertoire `META-INF/spring/batch/servlet/override` est prédéfini par Spring Batch Admin. Ce dernier assure que les fichiers de configuration Spring s’y trouvant seront chargés après les siens, permettant ainsi au développeur de redéfinir des beans et/ou d’en ajouter.
 
 ## Conclusion
 
 Afin de pouvoir personnaliser de manière avancée Spring Batch Admin, une appropriation de son code source est nécessaire. Il est en effet fréquent de devoir identifier les beans qui devront être redéfinis.
 
-Pour la version 2.0.0, l’équipe de Spring Batch Admin ambitionne de déplacer le frontal web dans une application démo. Une fois réalisée, certaines explications données dans ce billet seront obsolètes. En contre partie, ce changement d’architecture devrait simplifier la personnalisation de l’interface utilisateur et permettre, par exemple, [l'internationalisation des IHM](https://jira.spring.io/browse/BATCHADM-215).
+Pour la version 2.0.0, l’équipe de Spring Batch Admin ambitionne de déplacer le frontal web dans une application démo. Une fois réalisée, certaines explications données dans ce billet seront obsolètes. En contrepartie, ce changement d’architecture devrait simplifier la personnalisation de l’interface utilisateur et permettre, par exemple, [l'internationalisation des IHM](https://jira.spring.io/browse/BATCHADM-215).
 
-Depuis janvier 2015 et la release de la 2.0.0-M1, le [repo github Spring Batch](https://github.com/spring-projects/spring-batch-admin/commits/master) recense peu d’activités. Le chemin vers la version 2.0.0 semble donc encore loin. Au cours de mes développements, j’ai soumis [7 pull request](https://github.com/spring-projects/spring-batch-admin/pulls/arey) et [8 tikets Jira](https://jira.spring.io/browse/BATCHADM-223?jql=project%20%3D%20BATCHADM%20AND%20reporter%20in%20(elryk)). Certaines ont dors et déjà acceptées pour la version 2.0.0. D’autres restent à valider et à planifier. J’ai hâte de les retrouver et de pouvoir ainsi simplifier mon code.
+Depuis janvier 2015 et la release de la 2.0.0-M1, le [repo github Spring Batch](https://github.com/spring-projects/spring-batch-admin/commits/master) recense peu d’activité. Le chemin vers la version 2.0.0 semble donc encore loin. Au cours de mes développements, j’ai soumis [7 pull requests](https://github.com/spring-projects/spring-batch-admin/pulls/arey) et [8 tickets Jira](https://jira.spring.io/browse/BATCHADM-223?jql=project%20%3D%20BATCHADM%20AND%20reporter%20in%20(elryk)). Certaines ont d’ores et déjà été acceptées pour la version 2.0.0. D’autres restent à valider et à planifier. J’ai hâte de les retrouver et de pouvoir ainsi simplifier mon code.
