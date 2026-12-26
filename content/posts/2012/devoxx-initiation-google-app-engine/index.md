@@ -61,7 +61,7 @@ Comme dans le monde relationnel, la création d’un index a un coût. C’est p
 Le DataStore est optimisé pour être le plus performant en lecture. Il assure la réplication des données, leurs accès simultanés et la montée en charge.
 
 Point d’attention, les clauses where sont limitées à un seul ordre de comparaison. Ceci amène quelques sophistications : système de classification par intervalle, coordonnées géographiques passées de 2D en 1D.
-Le DataStore peut être manipulé à l’aide d’une API Java, simple à prendre en main mais basique. Le projet [Objectify](http://code.google.com/p/objectify-appengine/) \[3\] permet d’apporter une surcouche ORM utilisant les annotations JPA.
+Le DataStore peut être manipulé à l’aide d’une API Java, simple à prendre en main mais basique. Le projet [Objectify](https://github.com/objectify/objectify) \[3\] permet d’apporter une surcouche ORM utilisant les annotations JPA.
 
 **Architecture d’AppEngine**
 
@@ -80,7 +80,7 @@ Les participants au code labs étaient tenus de venir avec un ordinateur portabl
 - Google Plugin for Eclipse 3.7 et Google App Engine Java SDK 1.6.4 disponibles depuis le [référentiel de plugins Google pour Eclipse](http://dl.google.com/eclipse/plugin/3.7) \[4\]
 - Un compte Gmail
 
-Evidemment, les organisateurs avaient paré à tout aléa : une clé USB contenant tous ces outils était à notre disposition. En complément, y figuraient les [slides des travaux pratiques](http://code.google.com/p/devoxx-france-appengine/source/browse/#svn%2Ftrunk%2FLePresidentEst%20presentation) \[5\]. Oh surprise : au **format html 5,** les slides ont été réalisés avec le projet open source [Google HTML5 slides template](http://code.google.com/p/html5slides/) \[6\]. Impressionnant, mais pas encore tout à fait au point : navigation nécessitant de mixer clavier et souris, bug d’affichage, nécessite Google Chrome pour aller au-delà du premier slide, bug de rendu avec les cartes graphiques des VAIO Sony  …
+Evidemment, les organisateurs avaient paré à tout aléa : une clé USB contenant tous ces outils était à notre disposition. En complément, y figuraient les [slides des travaux pratiques](https://github.com/patou/devoxx-france-appengine/tree/master/cloudpresident/war) \[5\]. Oh surprise : au **format html 5,** les slides ont été réalisés avec le projet open source [Google HTML5 slides template](https://code.google.com/archive/p/html5slides/) \[6\]. Impressionnant, mais pas encore tout à fait au point : navigation nécessitant de mixer clavier et souris, bug d’affichage, nécessite Google Chrome pour aller au-delà du premier slide, bug de rendu avec les cartes graphiques des VAIO Sony  …
 
 Bien pensés, les TP permettent de nous initier pas à pas à l’utilisation du SDK et aux différents services du Cloud de Google :
 
@@ -111,8 +111,8 @@ Références :
 
 1. Présentation du code labs « Le Président est … » : [http://www.devoxx.com/pages/viewpage.action?pageId=6128177](http://www.devoxx.com/pages/viewpage.action?pageId=6128177)
 1. Application d’exemple pour le code labs de Devoxx : [http://electionfr2012.appspot.com/](http://electionfr2012.appspot.com/)
-1. Site d’Objectify AppEngine : [http://code.google.com/p/objectify-appengine/](http://code.google.com/p/objectify-appengine/)
+1. Site d’Objectify AppEngine : [https://github.com/objectify/objectify](https://github.com/objectify/objectify)
 1. Référentiel des plugins Eclipse 3.7 de Google : [http://dl.google.com/eclipse/plugin/3.7](http://dl.google.com/eclipse/plugin/3.7)
-1. Code source de l’application exemple et de la présentation : [http://code.google.com/p/devoxx-france-appengine/source/browse/](http://code.google.com/p/devoxx-france-appengine/source/browse/)
-1. Projet Google HTML5 slides template : [http://code.google.com/p/html5slides/](http://code.google.com/p/html5slides/)
+1. Code source de l’application exemple et de la présentation : [https://github.com/patou/devoxx-france-appengine](https://github.com/patou/devoxx-france-appengine)
+1. Projet Google HTML5 slides template : [https://code.google.com/archive/p/html5slides/](https://code.google.com/archive/p/html5slides/)
 1. Mon premier site Google AppEngine : [http://lepresidentantoine.appspot.com/](http://lepresidentantoine.appspot.com/)
