@@ -76,7 +76,7 @@ Comme React, Angular 2 peut fonctionner sans DOM (grâce à l’abstraction `Ren
 
 Cette première étape va vous permettre de créer **votre premier composant** et d’initier l’application web.
 
-Une application Angular 2 est un [arbre de composants](http://slides.com/wassimchegham/getting-started-with-angular-2#/9/11) (au sens Web Components), là où Angular 1 était un arbre cyclique (dirty checking).
+Une application Angular 2 est un [arbre de composants](http://slides.com/wassimchegham/getting-started-with-angular-2#/9/11) (au sens Web Components), là où Angular 1 vérifiait les changements en boucle jusqu’à obtenir un état stable (dirty checking).
 Il s’agit du concept principal d’Angular 2. Un composant Angular 2 combine directive, contrôleur et scope d’Angular 1.
 
 L’application Quizz est constituée des 7 composants suivants :
@@ -154,7 +154,7 @@ Au premier abord, cette nouvelle syntaxe peut dérouter. Les speakers ne s’en 
 
 **Les composants ont un cycle de vie**. Angular 2 permet aux développeurs d’interagir à l’aide de fonctions callback : _[ngOnInit, ngDoCheck, ngOnChanges …](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/18)_  Ces fonctions sont à déclarer dans les composants. Angular 2 les appellera au moment approprié. Détail de 3 fonctions sur les 8 disponibles :
 
-- `ngOnInit`: déclenchée lorsque la directive a été compilée, que les métadonnées sont chargées et que la directive démarre
+- `ngOnInit`: appelée une seule fois, après le premier `ngOnChanges`, lorsque les propriétés d’entrée du composant sont initialisées
 - `ngOnChanges(records)`: écoute les changements d’état réalisés par un composant parent
 - `ngAfterViewInit`: appelée lorsque la vue a été chargée
 

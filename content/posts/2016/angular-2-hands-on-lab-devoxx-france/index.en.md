@@ -98,7 +98,7 @@ Like React, Angular 2 can work without a DOM (thanks to the `Renderer` abstracti
 This first step will have you create **your first component** and bootstrap the web application.
 
 An Angular 2 application is a [tree of components](http://slides.com/wassimchegham/getting-started-with-angular-2#/9/11) (in the Web Components sense),
-whereas Angular 1 was a cyclic tree (dirty checking).
+whereas Angular 1 checked for changes in a loop until it reached a stable state (dirty checking).
 This is the main concept of Angular 2. An Angular 2 component combines the directive, controller and scope of Angular 1.
 
 The Quiz application is made up of the following 7 components:
@@ -188,7 +188,7 @@ At first glance, this new syntax can be confusing. The speakers make no secret o
 _[ngOnInit, ngDoCheck, ngOnChanges...](http://slides.com/wassimchegham/getting-started-with-angular-2#/8/18)_
 These functions are to be declared in the components. Angular 2 will call them at the appropriate time. Details of 3 of the 8 available functions:
 
-- `ngOnInit`: triggered when the directive has been compiled, the metadata is loaded and the directive starts
+- `ngOnInit`: called only once, after the first `ngOnChanges`, when the input properties of the component are initialized
 - `ngOnChanges(records)`: listens for state changes made by a parent component
 - `ngAfterViewInit`: called when the view has been loaded
 
