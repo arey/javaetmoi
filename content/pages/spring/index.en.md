@@ -66,7 +66,7 @@ Most of these articles are written in French. Their titles are translated here t
 1. [Configuring Spring in Java](/en/2014/06/configure-spring-in-java/): how to configure the application context of a Spring
    application in Java, without XML. The @Configuration, @Bean, @Import, @ComponentScan, @Scope and @EnableXXX annotations are described.
    A demo application and a unit test based on Spring MVC, Spring Security, Spring Data JPA and Hibernate illustrate the article.
-1. [Architecture of an indexing engine](/2013/02/architecture-middle-indexation-elasticsearch/): the architecture used to index data
+1. [Architecture of an indexing engine](/en/2013/02/architecture-of-an-elasticsearch-indexing-middleware/): the architecture used to index data
    into Elasticsearch, with Spring AOP intercepting data updates and Spring Integration indexing them in real time.
 1. [DbSetup, an alternative to DbUnit](/en/2013/09/dbsetup-an-alternative-to-dbunit/): what the DbSetup framework offers to populate
    a database, and how to integrate it with Spring Test, notably by using the rollback pattern.
