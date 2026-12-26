@@ -174,11 +174,11 @@ On each frame, the widgets completely rewrite a 2D **`Buffer`** of cells in memo
 without keeping any memory of the previous state.
 This is the principle of **Immediate Mode**, a paradigm used for example in 1997 in the game Quake 2 running on
 OpenGL.
-TamboUI then adds a layer of **Retained Mode** on top:
+TamboUI then adds **double buffering** on top:
 it computes a **diff between the current buffer and the previous frame**
 so as to send the terminal only the cells that have actually changed, thereby limiting I/O.
-The two paradigms therefore coexist: Immediate Mode governs how the widgets write to the buffer,
-while Retained Mode governs how that buffer is sent to the terminal.
+The two mechanisms therefore coexist: Immediate Mode governs how the widgets write to the buffer,
+while double buffering governs how that buffer is sent to the terminal.
 
 Next came a run of the **colors-rgb-demo** with jbang:
 ![colors_rgb demo running at 62 fps in the terminal](colors-rgb.png)
@@ -220,7 +220,7 @@ takes care of:
 - the poll / parse / dispatch event loop,
 - **resize handling**,
 - **event ticks** for animations (disabled if you don't need them)
-- a **dedicated render thread** (like Swing or JavaFX) with a thread-safe `runOnRenderThread()`
+- a **single render thread** (like Swing or JavaFX) with a thread-safe `runOnRenderThread()`
 
 Here are 17 lines of code that create an interactive counter: the up/down keys increment or decrement a value
 centered on the screen, and the `q` key quits the application.
@@ -245,7 +245,8 @@ frame -> frame.renderWidget(
         }
 ```
 
-The `tickRate()` method of `TuiConfig.Builder` also lets you configure the number of frames per second (FPS).
+The `tickRate()` method of `TuiConfig.Builder` also lets you configure the interval between two ticks
+(e.g. `Duration.ofMillis(16)` for about 60 FPS).
 The `TuiRunner` relies on the JDK's `ScheduledExecutorService::scheduleAtFixedRate` method
 to refresh the terminal at a fixed interval.
 
