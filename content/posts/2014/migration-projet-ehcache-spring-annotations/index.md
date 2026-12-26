@@ -148,6 +148,12 @@ La dernière étape consiste à refactorer les classes Java utilisant les annota
 1. Modifier le package de l’annotation `@Cacheable` de `com.googlecode.ehcache.annotations` en `org.springframework.cache.annotation`. L’attribut `cacheName` de la précédente annotation devient `value`. L’annotation standardisée `javax.cache.annotation.CacheResult` peut également être employée.
 1. Remplacer l’annotation `@com.googlecode.ehcache.annotations.TriggersRemove` par `@org.springframework.cache.annotation.CacheEvict`. L’attribut `cacheName` devient `value`. Et l’attribut `removeAll` devient `allEntries`. L’annotation standardisée `javax.cache.annotation.CacheRemove` peut également être employée.
 
+Attention à trois différences de comportement :
+
+- `@TriggersRemove` vide le cache **avant** l’appel de la méthode, `@CacheEvict` **après**. Ajouter `beforeInvocation = true` pour garder l’ancien comportement.
+- La **clé par défaut** n’inclut plus le nom de la méthode, seulement ses paramètres. Deux méthodes qui partagent un cache et reçoivent les mêmes paramètres entrent en collision : préciser l’attribut `key` ou utiliser des caches distincts.
+- L’équivalent standard de `removeAll` est `@CacheRemoveAll`, et non `@CacheRemove` qui ne supprime qu’une entrée.
+
 ## Conclusion
 
 La migration ne pose aucune difficulté technique. L’équivalence des annotations nécessite de consulter la documentation des 2 projets.

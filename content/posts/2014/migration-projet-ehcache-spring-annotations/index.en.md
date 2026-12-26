@@ -164,6 +164,14 @@ The last step consists of refactoring the Java classes that use the annotations 
    The `cacheName` attribute becomes `value`. And the `removeAll` attribute becomes `allEntries`.
    The standardized `javax.cache.annotation.CacheRemove` annotation can also be used.
 
+Beware of three differences in behavior:
+
+- `@TriggersRemove` clears the cache **before** the method is called, `@CacheEvict` **after**.
+  Add `beforeInvocation = true` to keep the old behavior.
+- The **default key** no longer includes the method name, only its parameters.
+  Two methods that share a cache and receive the same parameters collide: specify the `key` attribute or use separate caches.
+- The standard equivalent of `removeAll` is `@CacheRemoveAll`, and not `@CacheRemove`, which removes only one entry.
+
 ## Conclusion
 
 The migration poses no technical difficulty. Finding the equivalent annotations requires consulting the documentation of both projects.
