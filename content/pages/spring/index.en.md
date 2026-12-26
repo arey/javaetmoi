@@ -27,7 +27,7 @@ Most of these articles are written in French. Their titles are translated here t
    that indexes data into the Elasticsearch search engine, this article explains step by step how to implement 2 of the
    parallelization and partitioning techniques natively provided by Spring Batch.
 1. [Spring Batch cleans up after itself](/2012/06/sprint-batch-sauto-nettoie/): a tasklet that cleans up the Spring Batch history.
-1. [Elasticsearch indexing with Spring Batch](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/): indexing the MusicBrainz
+1. [Elasticsearch indexing with Spring Batch](/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/): indexing the MusicBrainz
    music database illustrates the use of tasklets to delete, create and configure an Elasticsearch index.
    A JDBC reader, a processor and an Elasticsearch writer are also put to work in a chunk-oriented tasklet.
 1. [Spring Batch case study](/en/2015/02/spring-batch-workshop-case-studies/): slides sharing lessons learned from migrating
@@ -68,7 +68,7 @@ Most of these articles are written in French. Their titles are translated here t
    A demo application and a unit test based on Spring MVC, Spring Security, Spring Data JPA and Hibernate illustrate the article.
 1. [Architecture of an indexing engine](/2013/02/architecture-middle-indexation-elasticsearch/): the architecture used to index data
    into Elasticsearch, with Spring AOP intercepting data updates and Spring Integration indexing them in real time.
-1. [DbSetup, an alternative to DbUnit](/2013/09/dbsetup-spring-test-vs-dbunit/): what the DbSetup framework offers to populate
+1. [DbSetup, an alternative to DbUnit](/en/2013/09/dbsetup-an-alternative-to-dbunit/): what the DbSetup framework offers to populate
    a database, and how to integrate it with Spring Test, notably by using the rollback pattern.
 1. [JBoss 5 VFS 2 support in Spring 4](/en/2014/04/jboss-5-vfs-2-support-in-spring-4/): presentation of the
    [spring4-vfs2-support](https://github.com/arey/spring4-vfs2-support/) project, which makes it possible to deploy an application

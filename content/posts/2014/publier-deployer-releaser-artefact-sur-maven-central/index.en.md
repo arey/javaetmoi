@@ -50,7 +50,7 @@ In companies, when maven builds systematically go through a maven proxy, things 
 1. Give up on using the coveted code
 
 Without question, **the availability of artifacts in the Maven Central repository makes their adoption easier.**
-It is, in fact, a criterion that [convinced me to adopt DbSetup](/2013/09/dbsetup-spring-test-vs-dbunit/ "DbSetup, an alternative to DbUnit").
+It is, in fact, a criterion that [convinced me to adopt DbSetup](/en/2013/09/dbsetup-an-alternative-to-dbunit/ "DbSetup, an alternative to DbUnit").
 
 Another argument, and not the least: unlike a personal repository, **the durability of the Maven Central repository is guaranteed**.
 

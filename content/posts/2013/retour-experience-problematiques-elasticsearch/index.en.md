@@ -49,8 +49,8 @@ Here are some details about each of these 3 steps:
    uses a logical name (`produits`, i.e. products) materialized in Elasticsearch by an **alias**.
 1. The batch starts by determining the name of the index it has to build. It looks at which index the _produits_ alias is linked to.
    In the example above, it is `produits1`. The batch deduces that it has to build a new index, `produits2`.
-1. At the end of the indexing, the batch uses the Elasticsearch API to make the clients alias point to the new _clients2_ index.
-   The _clients1_ index is deleted. This change is transparent for the client application.
+1. At the end of the indexing, the batch uses the Elasticsearch API to make the _produits_ alias point to the new `produits2` index.
+   The `produits1` index is deleted. This change is transparent for the client application.
 
 Here is the Java code that switches the alias in a single Elasticsearch request:
 
@@ -102,7 +102,7 @@ We were nevertheless able to measure it by dint of stopping / restarting / sorti
 To give you an idea, **caching the postal codes** of the addresses required **94 MB**. And yet the number of postal codes is finite.
 As identifiers are all unique, the size they require is many times greater.
 
-With Elasticsearch installed on a 32-bit JVM and Linux, the 3 GB Xmx limit and the project constraints must have forced us to disable sorting
+With Elasticsearch installed on a 32-bit JVM and Linux, the 3 GB Xmx limit and the project constraints forced us to disable sorting
 in the V1 of our application.
 
 We only re-enabled sorting recently, taking advantage of an Elasticsearch upgrade, to **0.90.5** to be precise.
@@ -221,7 +221,7 @@ We noticed it by chance a few days before a new production release of the search
 After restarting one of the nodes, we carried out a complete reindexing of the data.
 While waiting to find a more lasting solution, the monitoring runbook was extended to alert us should it happen again.
 
-The solution to this problem is known and documented: move the cluster to 3 nodes and set the `discovery.zen.minimum_master_node` parameter to N/2 + 1,
+The solution to this problem is known and documented: move the cluster to 3 nodes and set the `discovery.zen.minimum_master_nodes` parameter to N/2 + 1,
 i.e. 2 in our case.  
 This parameter specifies that electing a new master requires an absolute majority.
 Split in two, a 2-node cluster would not have been able to elect a master.
@@ -270,7 +270,7 @@ In addition to possible performance losses or increased memory usage, a search q
 Moreover, it is known to the team in charge of developing Elasticsearch
 [that sharding and pagination do not mix well](https://groups.google.com/forum/#!searchin/elasticsearch/distributed$20sorting/elasticsearch/TJKfuEv9AbU/mKtCR2HIfVMJ).
 Indeed, [without efficient routing](http://www.elasticsearch.org/blog/customizing-your-document-routing/),
-the cost of sorting the documents grows exponentially with the requested page number.
+the cost of sorting the documents grows linearly with the requested page number.
 The diagram below highlights this complexity:
 
 ![Accessing the 1st and the 10th page of 20 results of an index spread over 2 shards](2013-12-problematiques-elastisearch-sharding.png)

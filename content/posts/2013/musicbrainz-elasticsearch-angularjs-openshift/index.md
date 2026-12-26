@@ -18,7 +18,7 @@ summary: |-
 
   Pour indexer les données depuis une base PostgreSQL, j’ai privilégié **Spring Batch** au détriment d'une river. Pour l’IHM, j’ai adapté un prototype basé sur **AngularJS**, jQuery et Bootstrap qu’avait réalisé [Lucian Precup](https://twitter.com/lucianprecup) pour la [Scrum Day 2013](http://agenda2013.scrumday.fr/event/149). La mise en ligne de l’index Elasticsearch m’aura permis de tester  la plateforme Cloud  **OpenShift** de Red Hat.
 
-  Cet article a pour objectif de décrire les différentes étapes qui m’ont été nécessaires pour réaliser ma démo et d’expliquer ce que j’ai librement rendu accessible sur [GitHub](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java) et [Internet](http://musicsearch.javaetmoi.com/).
+  Cet article a pour objectif de décrire les différentes étapes qui m’ont été nécessaires pour réaliser ma démo et d’expliquer ce que j’ai librement rendu accessible sur [GitHub](https://github.com/arey/musicbrainz-elasticsearch) et [Internet](http://musicsearch.javaetmoi.com/).
 tags:
   - angularjs
   - cloud
@@ -35,7 +35,7 @@ Comme source de données musicale, j’ai opté pour **[MusicBrainz](http://musi
 
 Pour indexer les données depuis une base PostgreSQL, j’ai privilégié **Spring Batch** au détriment d'une river. Pour l’IHM, j’ai adapté un prototype basé sur **AngularJS**, jQuery et Bootstrap qu’avait réalisé [Lucian Precup](https://twitter.com/lucianprecup) pour la [Scrum Day 2013](http://agenda2013.scrumday.fr/event/149). La mise en ligne de l’index Elasticsearch m’aura permis de tester  la plateforme Cloud  **OpenShift** de Red Hat.
 
-Cet article a pour objectif de décrire les différentes étapes qui m’ont été nécessaires pour réaliser ma démo et d’expliquer ce que j’ai librement rendu accessible sur [GitHub](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java) et [Internet](http://musicsearch.javaetmoi.com/).
+Cet article a pour objectif de décrire les différentes étapes qui m’ont été nécessaires pour réaliser ma démo et d’expliquer ce que j’ai librement rendu accessible sur [GitHub](https://github.com/arey/musicbrainz-elasticsearch) et [Internet](http://musicsearch.javaetmoi.com/).
 
 ## Vue d’ensemble
 
@@ -56,7 +56,7 @@ Parce que la base PostgreSQL du site MusicBrainz.org n’est pas accessible depu
 Pour ma part, j’ai opté pour la solution la plus simple : installer une VM. Disponible au format OVA, elle peut être déployée aussi bien dans VirtualBox que dans VMware. Le [guide d’installation de la VM](http://musicbrainz.org/doc/MusicBrainz_Server/Setup) terminé, 2 étapes seront ensuite nécessaires pour que le host puisse accéder à la base PostgreSQL :
 
 1. _[![2013-11-virtualbox-musicbrainz-nat](2013-11-virtualbox-musicbrainz-nat.png)](2013-11-virtualbox-musicbrainz-nat.png)_**Configurer la redirection de port** : VirtualBox permet de rediriger les connexions TCP établies sur un port de l’host vers un autre port de la VM. La base PostgreSQL écoutant sur le port 5432, la règle suivante peut être ajoutée via l’interface de VirtualBox : `PostgreSQL database - TCP - host : 5432 / guest : 5432`
-1. **Configurer PostgreSQL**: par mesure de sécurité, la base PostgreSQL ne permet pas d’accès distant. Pour que le batch exécuté depuis l’OS hôte puisse s’y connecter, [ces instructions](http://www.cyberciti.biz/tips/postgres-allow-remote-access-tcp-connection.html) doivent être suivies. Démarrer la VM, s’y connecter (login : vm / musicbrainz) et éditer les 2 fichiers de configuration `ph_hba.conf` et `postgresql.conf`.
+1. **Configurer PostgreSQL**: par mesure de sécurité, la base PostgreSQL ne permet pas d’accès distant. Pour que le batch exécuté depuis l’OS hôte puisse s’y connecter, [ces instructions](http://www.cyberciti.biz/tips/postgres-allow-remote-access-tcp-connection.html) doivent être suivies. Démarrer la VM, s’y connecter (login : vm / musicbrainz) et éditer les 2 fichiers de configuration `pg_hba.conf` et `postgresql.conf`.
 
 Depuis l’hôte, il est à présent possible de se connecter à la base à partir de n’importe quel client SQL (SQuirreL, pgAdmin …). Utiliser les paramètres de connexion suivants :
 
@@ -108,7 +108,7 @@ La définition du job ne comporte aucune difficulté :
   </job>
 ```
 
-A noter ligne 31 que le batch profite du mécanisme de partitionnement présenté dans le précédent billet [Parallélisation de traitements batchs](/2012/12/parallelisation-de-traitements-batchs-spring-batch/). Chacun des beans référencés par les steps est défini dans le même fichier de configuration Spring. Les 3 premières étapes sont implémentées à l’aide de tasklets :
+A noter ligne 13 que le batch profite du mécanisme de partitionnement présenté dans le précédent billet [Parallélisation de traitements batchs](/2012/12/parallelisation-de-traitements-batchs-spring-batch/). Chacun des beans référencés par les steps est défini dans le même fichier de configuration Spring. Les 3 premières étapes sont implémentées à l’aide de tasklets :
 
 ```xhtml
   <bean id="deleteIndexTasklet" class="com.javaetmoi.core.batch.tasklet.DeleteElasticIndexTasklet"
@@ -392,7 +392,7 @@ public class EsDocument {
 }
 ```
 
-Le type [`XContentBuilder`](https://github.com/elasticsearch/elasticsearch/blob/master/src/main/java/org/elasticsearch/common/xcontent/XContentBuilder.java) fait partie de l’API Java d’Elasticsearch. Il permet de construire en mémoire la représentation d’un objet JSON. La classe abstraite [`EsDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentProcessor.java) dont hérite [`MusicAlbumDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/elasticsearch/musicbrainz/batch/item/MusicAlbumDocumentProcessor.java) implémente le **pattern template method** et pilote la création du [`EsDocument`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocument.java). La construction de l’objet JSON a été réalisée manuellement en utilisant les méthodes `startObject`, `field`, `array` et `endObject` exposées par le `XContentBuilder`. Comme alternative, [Jackson](https://github.com/FasterXML/jackson) aurait  pu être utilisé pour sérialiser la classe [`Album`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/elasticsearch/musicbrainz/domain/Album.java) en JSON.
+Le type [`XContentBuilder`](https://github.com/elasticsearch/elasticsearch/blob/v0.90.5/src/main/java/org/elasticsearch/common/xcontent/XContentBuilder.java) fait partie de l’API Java d’Elasticsearch. Il permet de construire en mémoire la représentation d’un objet JSON. La classe abstraite [`EsDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentProcessor.java) dont hérite [`MusicAlbumDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/elasticsearch/musicbrainz/batch/item/MusicAlbumDocumentProcessor.java) implémente le **pattern template method** et pilote la création du [`EsDocument`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocument.java). La construction de l’objet JSON a été réalisée manuellement en utilisant les méthodes `startObject`, `field`, `array` et `endObject` exposées par le `XContentBuilder`. Comme alternative, [Jackson](https://github.com/FasterXML/jackson) aurait  pu être utilisé pour sérialiser la classe [`Album`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/elasticsearch/musicbrainz/domain/Album.java) en JSON.
 
 Le bean **musicAlbumWriter** termine le traitement batch. Il utilise la fonctionnalité de requêtes en masse (_bulk request_) d’Elasticsearch pour indexer simultanément tous les documents lus dans un chunk (soit ici 5000). Factorisée elle aussi dans le projet [spring-batch-toolkit](https://github.com/arey/spring-batch-toolkit), la classe [`EsDocumentWriter`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java) concentre le code :
 
@@ -481,6 +481,37 @@ public class EsDocumentWriter implements ItemWriter<EsDocument> {
 ```
 
 En sortie, voici un exemple du document JSON représentant l’album “Achtung Baby” du groupe U2 :
+
+```json
+{
+    "id": "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8",
+    "name": "Achtung Baby",
+    "year": 1991,
+    "tags": [
+        "rock",
+        "pop rock",
+        "pop",
+        "album rock",
+        "90s"
+    ],
+    "rating": {
+        "score": 84,
+        "count": 15
+    },
+    "artist": {
+        "name": "U2",
+        "id": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+        "type_id": 2,
+        "type_name": "Group",
+        "begin_date_year": "1976",
+        "country_name": "Ireland",
+        "rating": {
+            "score": 87,
+            "count": 21
+        }
+    }
+}
+```
 
 ## Mapping Elasticsearch
 
@@ -816,7 +847,7 @@ Voici un extrait du résultat retourné par Elasticsearch :
 
 ### Dans le Cloud avec OpenShift
 
-A la recherche d’un hébergeur me permettant d’installer mon index en ligne, je suis tombé sur le billet [Searching with ElasticSearch on OpenShift](https://www.openshift.com/blogs/searching-with-elasticsearch-on-openshift) de Marek Jelen, évangéliste **OpenShift**. C’était l’occasion de découvrir l’offre **Cloud de Red Hat**, et cela sans sortir ma carte bancaire. En effet, OpenShift offre 3 Gems limitées à 512 Mo de RAM et 1 Go d’espace disque. Avec un index de 160 Mo, c’était amplement suffisant.  
+A la recherche d’un hébergeur me permettant d’installer mon index en ligne, je suis tombé sur le billet [Searching with ElasticSearch on OpenShift](https://www.openshift.com/blogs/searching-with-elasticsearch-on-openshift) de Marek Jelen, évangéliste **OpenShift**. C’était l’occasion de découvrir l’offre **Cloud de Red Hat**, et cela sans sortir ma carte bancaire. En effet, OpenShift offre 3 gears limités à 512 Mo de RAM et 1 Go d’espace disque. Avec un index de 160 Mo, c’était amplement suffisant.  
 [![Elasticsearch et Nginx sur OpenShift](2013-11-musicbrainz-openshift.png)](2013-11-musicbrainz-openshift.png)
 
 Les explications du billet sont claires. Parti de la cartouche **_Do-It-Yourself 0.1_** contenant une simple distribution Linux, l’installation d’Elasticsearch se fait classiquement. Des variables système prédéfinies doivent être utilisées pour spécifier l’adresse IP (OPENSHIFT\_DIY\_IP), le port HTTP (OPENSHIFT\_DIY\_PORT) et le répertoire d’installation (OPENSHIFT\_DATA\_DIR).  
@@ -831,13 +862,13 @@ Un redémarrage d’Elasticsearch et l’index est visible via Eshead :
 
 Le [plugin Jetty](https://github.com/sonian/elasticsearch-jetty) pour Elasticsearch et la [cartouche Nginx](http://cartreflect-claytondev.rhcloud.com/reflect?github=gsterjov/openshift-nginx-cart#nginx) pour OpenShift permettent de **sécuriser** l’accès au serveur Elasticsearch, rendant possible la configuration d’un reverse proxy avec authentification basic HTTP.
 
-Pour terminer, OpenShift permet d’associer un **nom de domaine** à une Gem.  Ainsi, le nom de domaine es.javaetmoi.com pointe sur le serveur Nginx.
+Pour terminer, OpenShift permet d’associer un **nom de domaine** à un gear.  Ainsi, le nom de domaine es.javaetmoi.com pointe sur le serveur Nginx.
 
-L’application Angular [http://musicsearch.javaetmoi.com/](http://musicsearch.javaetmoi.com/)  fait appel à l’API REST d’Angular exposée sur l’URL http://es.javaetmoi.com/musicalbum/album/_search
+L’application Angular [http://musicsearch.javaetmoi.com/](http://musicsearch.javaetmoi.com/)  fait appel à l’API REST d’Elasticsearch exposée sur l’URL http://es.javaetmoi.com/musicalbum/album/_search
 
 ### Conclusion
 
 Ce billet nous aura permis d’aborder de bout en bout la **mise en ligne d’une application basée sur Elasticsearch** : de l’indexation des données par batch à [leur consultation dans votre  navigateur](http://musicsearch.javaetmoi.com/).  
 En moins d’une heure, l’index Elasticsearch aura été mis en ligne sur OpenShift, le PaaS / IaaS de Red Hat.  La disponibilité d’une cartouche OpenShift pour Elasticsearch permettrait d’accélérer son déploiement. A noter que mon cluster Elasticsearch n’est formé que d’un seul nœud. Je n’ai pas vérifié s’il était possible d’installer un cluster Elasticsearch sur plusieurs serveurs.
 
-Vous l’aurez remarqué, l’index musicalbum créé par le batch est figé. Pour aller plus loin, il aurait été intéressant d’automatiser sa **mise à jour régulière**. La base de données Musicbrainz est capable de [se synchroniser](http://musicbrainz.org/doc/Live_Data_Feed) toutes les heures avec la base principale. Il serait donc possible de reconstruire périodiquement l’index en utilisant, par exemple, un mécanisme d’alias pour ne pas interrompre le service de recherche. La base répliquée et le batch auraient pu être installés sur une 3e Gem OpenShift. Resterait alors à régler la communication entre le batch et le serveur Elasticsearch. Red Hat a dû prévoir la possibilité d’ouvrir un port entre 2 Gems. Dans le cas contraire, un client Java utilisant l’API REST d’indexation permettrait de contourner le blocage du port utilisé pour la communication TCP d’Elasticsearch.
+Vous l’aurez remarqué, l’index musicalbum créé par le batch est figé. Pour aller plus loin, il aurait été intéressant d’automatiser sa **mise à jour régulière**. La base de données MusicBrainz est capable de [se synchroniser](http://musicbrainz.org/doc/Live_Data_Feed) toutes les heures avec la base principale. Il serait donc possible de reconstruire périodiquement l’index en utilisant, par exemple, un mécanisme d’alias pour ne pas interrompre le service de recherche. La base répliquée et le batch auraient pu être installés sur un 3e gear OpenShift. Resterait alors à régler la communication entre le batch et le serveur Elasticsearch. Red Hat a dû prévoir la possibilité d’ouvrir un port entre 2 gears. Dans le cas contraire, un client Java utilisant l’API REST d’indexation permettrait de contourner le blocage du port utilisé pour la communication TCP d’Elasticsearch.

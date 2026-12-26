@@ -7,7 +7,7 @@ toc: true
 thumbnail: /logo/logo-angularjs.svg
 usePageBundles: true
 summary: |-
-  In the post [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/)
+  In the post [Elastifiez la base MusicBrainz sur OpenShift](/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/)
   (Elasticize the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
   in **Elasticsearch** with **Spring Batch**. The index had then been deployed on RedHat's **OpenShift** Cloud.<br>
   An HTML 5 application was available to browse the music albums indexed this way.
@@ -49,7 +49,7 @@ title: Developing and industrializing a web app with AngularJS
 url: 2014/02/developing-and-industrializing-a-web-app-with-angularjs/
 
 ---
-![AngularJS logo:right](/logo/logo-angularjs.svg)In the post [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/)
+![AngularJS logo:right](/logo/logo-angularjs.svg)In the post [Elastifiez la base MusicBrainz sur OpenShift](/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/)
 (Elasticize the MusicBrainz database on OpenShift), I explained how to index the **MusicBrainz** music encyclopedia
 in **Elasticsearch** with **Spring Batch**. The index had then been deployed on RedHat's **OpenShift** Cloud.  
 An HTML 5 application was available to browse the music albums indexed this way.

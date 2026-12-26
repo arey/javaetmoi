@@ -41,7 +41,7 @@ Voici quelques précisions concernant chacune de ces 3 étapes :
 
 1. Au lieu d’interroger un index directement à partir de son nom physique (ici `produits1`), l’application cliente d’Elasticsearch (ex : HTML ou Java) utilise un nom logique (`produits`) matérialisé dans Elasticsearch par un **alias**.
 1. Le batch commence par déterminer quel est le nom de l’index qu’il doit construire. Il regarde à quel index est lié l’alias _produits_. Dans l’exemple ci-dessus, il s’agit de `produits1`. Le batch en déduit qu’il doit construire un nouvel index `produits2`.
-1. A la fin de l’indexation, le batch utilise l’API d’Elasticsearch pour faire pointer l’alias clients vers le nouvel index _clients2_. L’index _clients1_ est supprimé. Ce changement est transparent pour l’application cliente.
+1. A la fin de l’indexation, le batch utilise l’API d’Elasticsearch pour faire pointer l’alias _produits_ vers le nouvel index `produits2`. L’index `produits1` est supprimé. Ce changement est transparent pour l’application cliente.
 
 Voici le code Java permettant de changer l’alias en une seule requête Elasticsearch :
 
@@ -160,7 +160,7 @@ Le Split Brain Elasticsearch est survenu après une coupure réseau d’1 mn 30.
 
 Ce problème est difficile à mettre en évidence car toutes les requêtes de recherche comme d’indexation répondent. Nous nous en sommes aperçus par hasard à quelques jours d’une nouvelle mise en production du middle de recherche, en vérifiant les logs Elasticsearch. Après redémarrage d’un des nœuds, une réindexation totale des données a été réalisée.  En attendant de trouver une solution plus pérenne, le dossier de supervision a été complété afin de nous alerter en cas de récidive.
 
-La solution à ce problème est connue et documentée : passer le cluster à 3 nœuds et fixer le paramètre `discovery.zen.minimum_master_node` à N/2 + 1, soit 2 dans notre cas.  
+La solution à ce problème est connue et documentée : passer le cluster à 3 nœuds et fixer le paramètre `discovery.zen.minimum_master_nodes` à N/2 + 1, soit 2 dans notre cas.  
 Ce paramètre permet de spécifier que l’élection d’un nouveau maître nécessite la majorité absolue. Scindé en deux, un cluster de 2 nœuds n’aurait pas pu élire de maître.  Jusque-là maître, le Nœud 1 se serait mis en attente de la reconnexion réseau. Le cluster aurait perdu sa haute-disponibilité : aucun des nœuds n’aurait pu desservir les requêtes de recherche.  
 Avec 3 nœuds, l’isolement d’un nœud vis-à-vis de ses 2 compères aurait permis de conserver un cluster actif. A noter que le 3e nœud peut être configuré pour ne pas héberger de données  (paramètre `node.data` à `false`). Il joue alors uniquement le rôle d'**arbitre**.
 
@@ -184,7 +184,7 @@ Pour autant, utiliser le partitionnement apporte un certain nombre d'**inconvén
 - Ordre incorrect des éléments d’une facette
 - Scoring potentiellement différent sur deux partitions
 
-Par ailleurs, il est connu par l’équipe en charge du développement d’Elasticsearch [que partitionnement et pagination ne font pas bon ménage](https://groups.google.com/forum/#!searchin/elasticsearch/distributed$20sorting/elasticsearch/TJKfuEv9AbU/mKtCR2HIfVMJ). En effet, [sans routage efficace](http://www.elasticsearch.org/blog/customizing-your-document-routing/), le coût nécessaire pour trier les documents croît exponentiellement en fonction du numéro de page demandé. Le diagramme ci-dessous met en évidence cette complexité :
+Par ailleurs, il est connu par l’équipe en charge du développement d’Elasticsearch [que partitionnement et pagination ne font pas bon ménage](https://groups.google.com/forum/#!searchin/elasticsearch/distributed$20sorting/elasticsearch/TJKfuEv9AbU/mKtCR2HIfVMJ). En effet, [sans routage efficace](http://www.elasticsearch.org/blog/customizing-your-document-routing/), le coût nécessaire pour trier les documents croît linéairement en fonction du numéro de page demandé. Le diagramme ci-dessous met en évidence cette complexité :
 
 ![2013-12-problematiques-elastisearch-sharding](2013-12-problematiques-elastisearch-sharding.png)
 

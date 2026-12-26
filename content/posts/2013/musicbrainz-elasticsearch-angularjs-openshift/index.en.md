@@ -19,7 +19,7 @@ summary: |-
   Putting the Elasticsearch index online gave me the opportunity to try out Red Hat's **OpenShift** Cloud platform.
 
   The purpose of this article is to describe the various steps I needed to go through to build my demo, and to explain what I have made freely available
-  on [GitHub](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java)
+  on [GitHub](https://github.com/arey/musicbrainz-elasticsearch)
   and on the [Internet](http://musicsearch.javaetmoi.com/).
 tags:
   - angularjs
@@ -44,7 +44,7 @@ had built for the [Scrum Day 2013](http://agenda2013.scrumday.fr/event/149).
 Putting the Elasticsearch index online gave me the opportunity to try out Red Hat's **OpenShift** Cloud platform.
 
 The purpose of this article is to describe the various steps I needed to go through to build my demo, and to explain what I have made freely available
-on [GitHub](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java)
+on [GitHub](https://github.com/arey/musicbrainz-elasticsearch)
 and on the [Internet](http://musicsearch.javaetmoi.com/).
 
 ## Overview
@@ -82,7 +82,7 @@ Once you have completed the [VM installation guide](http://musicbrainz.org/doc/M
 1. **Configure PostgreSQL**: as a security measure, the PostgreSQL database does not allow remote access.
    For the batch running on the host OS to be able to connect to it,
    [these instructions](http://www.cyberciti.biz/tips/postgres-allow-remote-access-tcp-connection.html) must be followed.
-   Start the VM, log in to it (login: vm / musicbrainz) and edit the 2 configuration files `ph_hba.conf` and `postgresql.conf`.
+   Start the VM, log in to it (login: vm / musicbrainz) and edit the 2 configuration files `pg_hba.conf` and `postgresql.conf`.
 
 From the host, it is now possible to connect to the database with any SQL client (SQuirreL, pgAdmin...). Use the following connection settings:
 
@@ -147,7 +147,7 @@ The job definition presents no particular difficulty:
   </job>
 ```
 
-Note on line 31 that the batch takes advantage of the partitioning mechanism presented in the previous post
+Note on line 13 that the batch takes advantage of the partitioning mechanism presented in the previous post
 [Parallelizing batch processing](/2012/12/parallelisation-de-traitements-batchs-spring-batch/).
 Each of the beans referenced by the steps is defined in the same Spring configuration file. The first 3 steps are implemented with tasklets:
 
@@ -457,7 +457,7 @@ public class EsDocument {
 }
 ```
 
-The [`XContentBuilder`](https://github.com/elasticsearch/elasticsearch/blob/master/src/main/java/org/elasticsearch/common/xcontent/XContentBuilder.java)
+The [`XContentBuilder`](https://github.com/elasticsearch/elasticsearch/blob/v0.90.5/src/main/java/org/elasticsearch/common/xcontent/XContentBuilder.java)
 type is part of the Elasticsearch Java API. It is used to build the representation of a JSON object in memory.
 The abstract class [`EsDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentProcessor.java), which
 [`MusicAlbumDocumentProcessor`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/elasticsearch/musicbrainz/batch/item/MusicAlbumDocumentProcessor.java) extends,
@@ -470,7 +470,7 @@ As an alternative, [Jackson](https://github.com/FasterXML/jackson) could have be
 The **musicAlbumWriter** bean completes the batch processing.
 It uses Elasticsearch's _bulk request_ feature to index all the documents read in a chunk (i.e. 5,000 here) at the same time.
 Also factored out into the [spring-batch-toolkit](https://github.com/arey/spring-batch-toolkit) project,
-the [`EsDocumentWriter`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java) class concentrates the code:
+the [`EsDocumentWriter`](https://github.com/arey/musicbrainz-elasticsearch/blob/musicbrainz-elasticsearch-1.0.0/src/main/java/com/javaetmoi/core/batch/item/EsDocumentWriter.java) class brings the code together:
 
 ```java
 /**
@@ -557,6 +557,37 @@ public class EsDocumentWriter implements ItemWriter<EsDocument> {
 ```
 
 As output, here is an example of the JSON document representing the album "Achtung Baby" by the band U2:
+
+```json
+{
+    "id": "744c7a1b-ac79-35c4-bd92-7e2c6a24c8d8",
+    "name": "Achtung Baby",
+    "year": 1991,
+    "tags": [
+        "rock",
+        "pop rock",
+        "pop",
+        "album rock",
+        "90s"
+    ],
+    "rating": {
+        "score": 84,
+        "count": 15
+    },
+    "artist": {
+        "name": "U2",
+        "id": "a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432",
+        "type_id": 2,
+        "type_name": "Group",
+        "begin_date_year": "1976",
+        "country_name": "Ireland",
+        "rating": {
+            "score": 87,
+            "count": 21
+        }
+    }
+}
+```
 
 ## Elasticsearch mapping
 
@@ -715,7 +746,7 @@ Before running the batch on the MusicBrainz database, the
 The schema structure of the MusicBrainz database is reproduced in an in-memory **[H2](http://www.h2database.com)** database.
 It is populated with the **U2 discography**.
 To do so, the open source library **[DbSetup](http://dbsetup.ninja-squad.com/)** was
-[called upon once again](/2013/09/dbsetup-spring-test-vs-dbunit/ "DbSetup, an alternative to DbUnit").
+[called upon once again](/en/2013/09/dbsetup-an-alternative-to-dbunit/ "DbSetup, an alternative to DbUnit").
 An embedded Elasticsearch instance is started by the test. The batch is executed.
 The test simply checks that the number of indexed documents matches the number of U2 albums.
 In addition, executing a search query would have made it possible to validate the mapping.
@@ -738,7 +769,7 @@ A few minutes later, some **265,169 albums are indexed**.
 ## Demo
 
 To make use of the newly created index, nothing beats a small HTML 5 interface.
-To that end, [Lucian Precup](https://twitter.com/lucianprecup) allowed me to adapt a page put together for the workshop
+To that end, [Lucian Precup](https://twitter.com/lucianprecup) allowed me to adapt a page he had developed for the workshop
 [Construisons un moteur de recherche](http://agenda2013.scrumday.fr/event/149) (Let's build a search engine) held during the Scrum Day 2013.
 Built with **AngularJS**, jQuery and Bootstrap, this page provides a full-text search box, offers autosuggestion and displays the search results
 page by page. A few Angular filters and directives were added, for example to handle the ratings given by music lovers.
@@ -921,8 +952,8 @@ Here is an extract from the result returned by Elasticsearch:
 While looking for a hosting provider where I could install my index online, I came across the post
 [Searching with ElasticSearch on OpenShift](https://www.openshift.com/blogs/searching-with-elasticsearch-on-openshift)
 by Marek Jelen, **OpenShift** evangelist.
-It was the opportunity to discover **Red Hat's Cloud** offering, and without getting my credit card out.
-Indeed, OpenShift offers 3 Gems limited to 512 MB of RAM and 1 GB of disk space. With a 160 MB index, that was more than enough.  
+It was an opportunity to discover **Red Hat's Cloud** offering, and without getting my credit card out.
+Indeed, OpenShift offers 3 gears limited to 512 MB of RAM and 1 GB of disk space. With a 160 MB index, that was more than enough.  
 [![Elasticsearch and Nginx on OpenShift](2013-11-musicbrainz-openshift.png)](2013-11-musicbrainz-openshift.png)
 
 The explanations in the post are clear. Starting from the **_Do-It-Yourself 0.1_** cartridge, which contains a plain Linux distribution,
@@ -946,9 +977,9 @@ The [Jetty plugin](https://github.com/sonian/elasticsearch-jetty) for Elasticsea
 and the [Nginx cartridge](http://cartreflect-claytondev.rhcloud.com/reflect?github=gsterjov/openshift-nginx-cart#nginx) for OpenShift
 make it possible to **secure** access to the Elasticsearch server, by allowing a reverse proxy with HTTP basic authentication to be configured.
 
-Finally, OpenShift lets you associate a **domain name** with a Gem. The domain name es.javaetmoi.com thus points to the Nginx server.
+Finally, OpenShift lets you associate a **domain name** with a gear. The domain name es.javaetmoi.com thus points to the Nginx server.
 
-The Angular application [http://musicsearch.javaetmoi.com/](http://musicsearch.javaetmoi.com/) calls the Angular REST API
+The Angular application [http://musicsearch.javaetmoi.com/](http://musicsearch.javaetmoi.com/) calls the Elasticsearch REST API
 exposed at the URL http://es.javaetmoi.com/musicalbum/album/_search
 
 ### Conclusion
@@ -964,8 +995,8 @@ As you will have noticed, the musicalbum index created by the batch is frozen.
 To go further, it would have been interesting to automate its **regular update**.
 The MusicBrainz database is able to [synchronize itself](http://musicbrainz.org/doc/Live_Data_Feed) every hour with the main database.
 It would therefore be possible to rebuild the index periodically by using, for example, an alias mechanism so as not to interrupt the search service.
-The replicated database and the batch could have been installed on a 3rd OpenShift Gem.
+The replicated database and the batch could have been installed on a 3rd OpenShift gear.
 The communication between the batch and the Elasticsearch server would then remain to be sorted out.
-Red Hat must have provided a way to open a port between 2 Gems.
+Red Hat must have provided a way to open a port between 2 gears.
 Failing that, a Java client using the REST indexing API would make it possible to work around the blocking of the port
 used for Elasticsearch's TCP communication.
