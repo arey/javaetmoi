@@ -605,7 +605,7 @@ The unit tests can be run in 2 ways:
 1. Or with a script: `scripts\test.bat`
 
 Karma runs the tests and then waits for changes.
-Indeed, like [infinitest](http://infinitest.github.com/), Karma reruns the tests every time the source code or the tests change.
+Indeed, like [infinitest](https://infinitest.github.io/), Karma reruns the tests every time the source code or the tests change.
 This proves very handy for catching any regression as early as possible, or for working in TDD.
 
 Another aspect of Karma: it can run the tests simultaneously in one or more browsers.
@@ -733,7 +733,7 @@ On more modest applications such as angular-musicbrainz, it has the merit of tra
 
 ## JavaScript software factory
 
-In the post [Ma petite usine logicielle](/2012/12/ma-petite-usine-logicielle-github-cloudbees/) (My little software factory),
+In the post [Ma petite usine logicielle](/en/2012/12/my-little-software-factory-with-github-and-cloudbees/) (My little software factory),
 I explained how to use [CloudBees](http://www.cloudbees.com/) and GitHub to industrialize your Java projects.
 As you will have gathered, continuous integration and task automation are close to my heart.
 So I naturally looked at what was available in the JavaScript world, which is not to be outdone.

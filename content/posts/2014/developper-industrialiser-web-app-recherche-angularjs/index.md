@@ -501,7 +501,7 @@ Les tests unitaires peuvent être exécutés de 2 manières :
 1. Par la commande grunt : `grunt karma`
 1. Ou par un script : `scripts\test.bat`
 
-Karma exécute les tests puis se met en attente de changements. En effet, tel [infinitest](http://infinitest.github.com/), Karma relance les tests à chaque modification du code source ou des tests. Cela s’avère très pratique pour lever au plus tôt toute régression ou bien travailler en TDD.
+Karma exécute les tests puis se met en attente de changements. En effet, tel [infinitest](https://infinitest.github.io/), Karma relance les tests à chaque modification du code source ou des tests. Cela s’avère très pratique pour lever au plus tôt toute régression ou bien travailler en TDD.
 
 Autre aspect de Karma : il permet de faire tourner les tests simultanément dans un ou plusieurs navigateurs. Dans le fichier de configuration [karma.conf.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/config/karma.conf.js), **Google Chrome** et le navigateur headless **[PhantomJS](http://phantomjs.org/)** ont été retenus.
 

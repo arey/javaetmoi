@@ -148,7 +148,7 @@ The job definition presents no particular difficulty:
 ```
 
 Note on line 13 that the batch takes advantage of the partitioning mechanism presented in the previous post
-[Parallelizing batch processing](/2012/12/parallelisation-de-traitements-batchs-spring-batch/).
+[Parallelizing batch processing](/en/2012/12/parallel-processing-with-spring-batch/).
 Each of the beans referenced by the steps is defined in the same Spring configuration file. The first 3 steps are implemented with tasklets:
 
 ```xhtml
