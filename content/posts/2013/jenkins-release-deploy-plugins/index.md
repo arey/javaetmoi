@@ -32,7 +32,7 @@ url: /2013/07/jenkins-release-deploy-plugins/
 
 ## CONTEXTE DE MISE EN ŒUVRE
 
-Prenons un exemple concret qui servira de trame à ce billet. Supposons que l’exploitation met à disposition de la MOE des **scripts shell** permettant de livrer leur application sur le serveur d’intégration et de préparer un package qui sera utilisé lors des livraisons sur les environnements suivants.
+Prenons un exemple concret qui servira de trame à ce billet. Supposons que l’exploitation mette à disposition de la MOE des **scripts shell** permettant de livrer leur application sur le serveur d’intégration et de préparer un package qui sera utilisé lors des livraisons sur les environnements suivants.
 Le **package de livraison** comprend :
 
 1. Le ou les **binaires de l’application** : **EAR**, WAR ou même JAR pour les batchs
@@ -47,7 +47,7 @@ Dans notre exemple, la MOE a la mainmise sur l’environnement d’intégration.
 Au quotidien, les développeurs Java utilisent [Jenkins](http://jenkins-ci.org/) comme plateforme d’intégration continue. Ils l’utilisent pour récupérer le code depuis SVN, le compiler, exécuter les tests unitaires, lancer l’analyse qualimétrique ou bien encore dérouler les tests fonctionnels. Est configuré un job Jenkins de build par branche de l’application.
 
 Les livraisons en intégration sont réalisées manuellement par commandes SFTP et SSH. Les binaires sont récupérés du repository maven d’Entreprise [Nexus](http://www.sonatype.org/nexus/). Au préalable, le [plugin release pour maven](http://maven.apache.org/maven-release/maven-release-plugin/) leur aura permis de construire les livrables et de les publier dans Nexus via la commande suivante :
-`mvn perform:prepare perform:release`
+`mvn release:prepare release:perform`
 
 Voyons à présent comment Jenkins va permettre d’améliorer ce process et de fluidifier les livraisons.
 
@@ -116,7 +116,7 @@ La figure suivante illustre la configuration de la recopie d’un EAR dans un r�
 ![jenkins-promotion-integration-action](jenkins-promotion-integration-action.png)
 
 En amont de cette action, le transfert de la configuration peut être configuré de la même manière.
-Dans la configuration proposée, l’EAR et les fichiers de configuration sont récupérés depuis l’archive des artefacts du build promu. Une alternative consisterait à récupérer le numéro de version de la release puis à utiliser l’[API REST du serveur Nexus](https://repository.sonatype.org/nexus-core-documentation-plugin/core/docs/index.html) et la commande `wget` pour récupérer le livrable dont les `groupId`, `artefactId` et `packaging` sont connus. Cette configuration pourrait s’appuyer sur le plugin [Jenkins Remote SSH](https://wiki.jenkins-ci.org/display/JENKINS/SSH+plugin).
+Dans la configuration proposée, l’EAR et les fichiers de configuration sont récupérés depuis l’archive des artefacts du build promu. Une alternative consisterait à récupérer le numéro de version de la release puis à utiliser l’[API REST du serveur Nexus](https://repository.sonatype.org/nexus-core-documentation-plugin/core/docs/index.html) et la commande `wget` pour récupérer le livrable dont les `groupId`, `artifactId` et `packaging` sont connus. Cette configuration pourrait s’appuyer sur le plugin [Jenkins Remote SSH](https://wiki.jenkins-ci.org/display/JENKINS/SSH+plugin).
 
 Une fois configuré, il est possible de **promouvoir un build** et de **déployer l’application sur l’environnement de son choix**, qu’il s’agisse du build d’une version SNAPSHOT ou d’une RELEASE. D’après l’historique des builds ci-dessous, le build #2451 correspond à une  version releasée de l’application qui a été déployée en intégration. Le build #2455 correspond à une version releasée qui a été déployée en intégration et en recette.
 

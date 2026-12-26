@@ -185,7 +185,7 @@ public void indexCustomerWithSimilarName() throws SQLException {
     // ...
 
     // Assertions
-      assertEquals(4,  jdbcTemplate.queryForObject("select count(*) from customer",
+    int count = jdbcTemplate.queryForObject("select count(*) from customer",
             Integer.class);
     assertEquals(4, count);
 }
@@ -228,7 +228,7 @@ and/or by creating your own [`Binder`](http://dbsetup.ninja-squad.com/apidoc/1.0
 
 Declaring your datasets in Java lets you **use constants**, here `CUSTOMER_1`.
 The same constant can be reused for several datasets, used in the assertions or while running the test. The code becomes more readable as a result.
-Constants are particularly interesting with foreign keys.  
+Constants are particularly useful with foreign keys.  
 These 2 examples only put into practice part of the DbSetup features. Default values, running SQL queries and chaining operations are others.
 
 ## Pros and cons

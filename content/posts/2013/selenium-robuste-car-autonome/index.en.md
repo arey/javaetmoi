@@ -14,7 +14,7 @@ summary: |-
   This difficulty is multiplied tenfold when your application relies on an **SOA architecture** whose SOAP, XML or REST services are hosted by third parties:
   you have no control over the data of the tested environment, nor over its stability.
   Tests that regularly fail because of data that has been modified make it laborious to detect real **regressions**.
-  This article proposes a solution applied for 2 years on an application of modest size (35,000 LOC for 20 screens).
+  This article proposes a solution that has been in use for 2 years on an application of modest size (35,000 LOC for 20 screens).
 
   ![Automating the execution of self-contained Selenium tests](/2013/06/selenium-robuste-car-autonome/deploiement-tests-selenium-autonomes.png)
 tags:
@@ -36,7 +36,7 @@ The **test data** has a lot to do with it.
 This difficulty is multiplied tenfold when your application relies on an **SOA architecture** whose SOAP, XML or REST services are hosted by third parties:
 you have no control over the data of the tested environment, nor over its stability.
 Tests that regularly fail because of data that has been modified make it laborious to detect real **regressions**.
-This article proposes a solution applied for 2 years on an application of modest size (35,000 LOC for 20 screens).
+This article proposes a solution that has been in use for 2 years on an application of modest size (35,000 LOC for 20 screens).
 
 ## **Building a dataset**
 
@@ -48,14 +48,14 @@ or when a copy of the production database removes the contract from the system? 
 A more advanced solution is to **dynamically sample** the test data.
 To do this, the third-party applications must either provide specific search services or give access to their database.
 The former require development and maintenance costs, which makes them hard to consider.
-The latter requires getting to grips with the model of the various third-party systems, or having a member of the team concerned
+The latter requires getting to grips with the model of the various third-party systems, or having a team member
 help write the SQL queries needed to retrieve the samples.
 Though less costly, this solution is not always well regarded. What's more, any later change to the schema risks making the tests fail.
 
 ## **Independence is your salvation**
 
 To make the **tests executable ad infinitum** without having to worry about the state of the partners
-(back offices, business repositories, SSO server, document generation, EDM...), the solution we put in place consists in mocking all the calls to them.
+(back offices, business reference data, SSO server, document generation, EDM...), the solution we put in place consists in mocking all the calls to them.
 In practice, we relied on the Mock Switcher component developed by [my illustrious predecessor](https://github.com/gdarmont).
 This component makes it possible to **record the partners' responses** according to the call parameters.
 Saved in XML or JSON format, these responses can be touched up for the needs of the test.
@@ -66,9 +66,9 @@ and [XStream](http://xstream.codehaus.org/ "XStream is a simple library to seria
 [Jackson](http://jackson.codehaus.org/ "Jackson streaming JSON parser").
 It can be likened to an application cache system that persists the data on disk and is used for testing purposes.
 Initially, the Mock Switcher had been developed to temporarily mock unavailable partners and thus avoid blocking the developers.
-Its use has been somewhat diverted here.
+It has been somewhat repurposed here.
 
-On the same principle, doing away with **infrastructure components** makes it possible to gain in stability and to better ensure the repeatability of the tests.
+On the same principle, doing away with **infrastructure components** improves stability and better ensures the repeatability of the tests.
 Nowadays, this virtualization is possible with the help of embedded databases ([H2](http://www.h2database.com/), [HSQLDB](http://hsqldb.org/)),
 in-memory JMS providers ([ActiveMQ](http://activemq.apache.org/)) or even mock SMTP mail servers
 ([Dumbster](http://quintanasoft.com/dumbster/) or [Wiser SubEtha SMTP](http://code.google.com/p/subethasmtp/wiki/Wiser))...

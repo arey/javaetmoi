@@ -69,7 +69,7 @@ public class TestSpringDbSetup { … }
 
 Le code source complet de la classe [`TestSpringDbSetup.java`](https://gist.github.com/arey/6460147) peut être consulté sur GitHub.
 
-La configuration du contexte Spring est déclarée en java, dans une nested class du test. A noter que cette classe de configuration pourrait être externalisée afin d’être utilisée par toutes les classes de tests unitaires. Y sont déclarés : une source de données, un gestionnaire de transaction, une instance de `JdbcTemplate` pouvant être utilisée par les assertions et une `Destination` DbSetup.
+La configuration du contexte Spring est déclarée en Java, dans une nested class du test. A noter que cette classe de configuration pourrait être externalisée afin d’être utilisée par toutes les classes de tests unitaires. Y sont déclarés : une source de données, un gestionnaire de transaction, une instance de `JdbcTemplate` pouvant être utilisée par les assertions et une `Destination` DbSetup.
 
 ```java
 @Configuration
@@ -100,7 +100,7 @@ static class Config {
 ```
 
 L’interface _Destination_ fournie par DbSetup permet à ce dernier d’accéder à une connexion JDBC. De base, DbSetup vient avec 2 implémentations : l’une pour récupérer une connexion depuis une `DataSource` et une autre pour la récupérer directement depuis le `DriverManager`.  
-Notre exemple utilise l’implémentation spécifique [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) dont le code source est disponible sous forme de Gist. Basé sur le proxy [`TransactionAwareDataSourceProxy`](http://static.springsource.org/spring/docs/3.2.4.RELEASE/javadoc-api/org/springframework/jdbc/datasource/TransactionAwareDataSourceProxy.html)  proposé par Spring, cette destination permet à DbSetup d’utiliser le contexte transactionnel géré par Spring pour récupérer et clôturer une connexion, commiter ou bien rollbacker. La classe [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) apporte une amélioration reportée dans la Jira [SPR-6441](https://jira.springsource.org/browse/SPR-6441).  
+Notre exemple utilise l’implémentation spécifique [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) dont le code source est disponible sous forme de Gist. Basée sur le proxy [`TransactionAwareDataSourceProxy`](http://static.springsource.org/spring/docs/3.2.4.RELEASE/javadoc-api/org/springframework/jdbc/datasource/TransactionAwareDataSourceProxy.html)  proposé par Spring, cette destination permet à DbSetup d’utiliser le contexte transactionnel géré par Spring pour récupérer et clôturer une connexion, commiter ou bien rollbacker. La classe [`TransactionAwareDestination`](https://gist.github.com/arey/6453086) apporte une amélioration reportée dans la Jira [SPR-6441](https://jira.springsource.org/browse/SPR-6441).  
 Afin de pouvoir être utilisés dans les méthodes de test, les beans `JdbcTemplate` et `Destination` sont injectés en tant que propriétés de la classe `TestSpringDbSetup` :
 
 ```java
@@ -143,7 +143,7 @@ public void indexCustomerWithSimilarName() throws SQLException {
     // ...
 
     // Assertions
-      assertEquals(4,  jdbcTemplate.queryForObject("select count(*) from customer",
+    int count = jdbcTemplate.queryForObject("select count(*) from customer",
             Integer.class);
     assertEquals(4, count);
 }

@@ -9,9 +9,9 @@ usePageBundles: true
 summary: |-
   At Devoxx France, when Axel Fontaine extols the virtues of **Continuous Delivery** and Ludovic Cinquin states that
   **Facebook is deployed to production twice a day**, admit it: doesn't that make you dream a little?
-  While waiting to work one day in organizations that have understood that **frequent** and **automated deliveries** make it possible to gain
-  in reliability and agility and to grow their business, you have no other choice than to make the established processes
-  of the places you work in your own, and to improve them at your level.
+  While waiting to work one day in organizations that have understood that **frequent** and **automated deliveries** help improve
+  reliability and agility and grow the business, you have no choice but to take ownership of the established processes
+  wherever you work, and to improve them at your own level.
 
   In the large companies I have worked for, the **DevOps** movement advocating such processes had not broken through yet.
   A few **tools** are indeed in place. But even so, the **project team** (the _MOE_ in French companies: those who build the application)
@@ -33,9 +33,9 @@ url: 2013/07/orchestrate-your-deployments-with-jenkins/
 [![jenkins-build-history](jenkins-build-history.png)](jenkins-build-history.png) At Devoxx France, when Axel Fontaine extols the virtues
 of **Continuous Delivery** and Ludovic Cinquin states that **Facebook is deployed to production twice a day**, admit it:
 doesn't that make you dream a little?
-While waiting to work one day in organizations that have understood that **frequent** and **automated deliveries** make it possible to gain
-in reliability and agility and to grow their business, you have no other choice than to make the established processes
-of the places you work in your own, and to improve them at your level.
+While waiting to work one day in organizations that have understood that **frequent** and **automated deliveries** help improve
+reliability and agility and grow the business, you have no choice but to take ownership of the established processes
+wherever you work, and to improve them at your own level.
 
 ![Jenkins logo:right](/logo/logo-jenkins.svg)In the large companies I have worked for, the **DevOps** movement advocating such processes
 had not broken through yet. A few **tools** are indeed in place.
@@ -47,10 +47,10 @@ It shows how to use a **continuous integration server** to release and then **de
 
 Let's take a concrete example that will serve as the thread of this post.
 Suppose that operations provides the project team with **shell scripts** to deliver their application to the integration server
-and to prepare a package that will be used for deliveries to the following environments.
+and to prepare a package that will be used for deliveries to the subsequent environments.
 The **delivery package** includes:
 
-1. The **application binary or binaries**: **EAR**, WAR or even JAR for batches
+1. The **application binary or binaries**: **EAR**, WAR or even JAR for batch jobs
 1. The **application configuration for each environment**
 
 These files make up the deliverables. One could imagine adding SQL scripts to update the database schema and/or the data.
@@ -62,7 +62,7 @@ In XML or .properties format, the configuration files are placed in the server's
 In our example, the project team has full control over the integration environment. It can deploy its application there at will.
 At any time (e.g. at the end of an iteration or a sprint), it can decide to create the package that will allow the business side
 (the _MOA_ in French companies: those who order the application) to run acceptance tests on the application.
-Once dropped into the UAT staging area, the delivery package is deployed to the UAT environment, and this automatically twice a day.
+Once dropped into the UAT staging area, the delivery package is deployed to the UAT environment, automatically, twice a day.
 Its installation in pre-production and in production is carried out at the request of the project team by the integration team, then by the production team.
 
 In their daily work, the Java developers use [Jenkins](http://jenkins-ci.org/) as their continuous integration platform.
@@ -73,14 +73,14 @@ Deliveries to integration are done manually with SFTP and SSH commands.
 The binaries are fetched from the [Nexus](http://www.sonatype.org/nexus/) enterprise Maven repository.
 Beforehand, the [release plugin for Maven](http://maven.apache.org/maven-release/maven-release-plugin/)
 will have made it possible to build the deliverables and publish them to Nexus with the following command:
-`mvn perform:prepare perform:release`
+`mvn release:prepare release:perform`
 
 Let's now see how Jenkins is going to improve this process and streamline deliveries.
 
 ## Releasing from Jenkins
 
 To guarantee the scope of a **version of a deliverable** and the repeatability of its build, the **release process** is encouraged
-as soon as a deliverable is likely to be deployed all the way to production.
+whenever a deliverable is likely to be deployed all the way to production.
 Among other things, this process checks that the application depends only on immutable artifacts, whose version is frozen.
 Simple but tedious, and hungry for hardware resources, this action can be made easier by the Jenkins
 [M2 Release plugin](https://wiki.jenkins-ci.org/display/JENKINS/M2+Release+Plugin).
@@ -100,7 +100,7 @@ This feature is particularly useful during a release. The **deliverables** can t
 ![jenkins-archiver-artefacts](jenkins-archiver-artefacts.png)
 
 The selection pattern for the files to archive is based on the **Ant syntax** (e.g. `**/*.ear` to archive all the EAR files of the workspace).
-In the previous example, the EAR of the web application, the zip archive containing the binaries of the application's batch
+In the previous example, the EAR of the web application, the zip archive containing the binaries of the application's batch job
 and all the configuration files (.xml, .properties...) are archived at the end of each build.
 
 Once configured, the release process is run on demand with a **single click**.
@@ -119,7 +119,7 @@ Here is the **procedure** to follow to **trigger the release manually**:
    1. Creation of the release tag in SVN
    1. Deployment to Nexus of the artifacts that were built (EAR)
    1. SVN commits updating the version in the pom.xml files
-1. If successful, in the build history, the ![jenkins-icon-package](jenkins-icon-package-1.png) icon must appear next to the released build.
+1. If successful, in the build history, the ![jenkins-icon-package](jenkins-icon-package-1.png) icon should appear next to the released build.
    The version of the release (e.g. 3.0.5) is available as a tooltip:
    ![jenkins-package-version](jenkins-package-version.png)
 1. Selecting the build lets you view the archived deliverables
@@ -134,11 +134,11 @@ Once the integration sign-off is given, this version can then be deployed to the
 so that the business side can launch its acceptance test campaign.
 Once the UAT sign-off is given, this same version will be ready to be **delivered to production**.
 This workflow describes the most optimistic scenario, in which the first version of the application contains no defects.
-In practice, there will very certainly be several round trips with the development team,
+In practice, there will most certainly be several round trips with the development team,
 which will lead to several cycles of releasing and redelivering the application.
-Here is an already more realistic scenario:
+Here is a rather more realistic scenario:
 
-1. _End of the V2 developments of the application_ -> _release of version 2.0.0_ -> _deployment to integration_ -> _bugs reported by the project team_
+1. _End of development of V2 of the application_ -> _release of version 2.0.0_ -> _deployment to integration_ -> _bugs reported by the project team_
 1. _Fixes_ -> _Release of version 2.0.1_ -> _deployment to integration_ -> _integration sign-off_ -> _deployment to UAT_
    -> _bugs reported by the business side_
 1. _Fixes_ -> _Release of version 2.0.2_ -> _deployment to integration_ -> _deployment to UAT_ -> _functional UAT sign-off_
@@ -175,11 +175,11 @@ The following figure illustrates the configuration for copying an EAR into a ded
 then running 3 commands to install the EAR, stop the application server and restart it.
 ![jenkins-promotion-integration-action](jenkins-promotion-integration-action.png)
 
-Upstream of this action, the transfer of the configuration can be configured in the same way.
+Ahead of this action, the transfer of the configuration can be configured in the same way.
 In the proposed configuration, the EAR and the configuration files are fetched from the artifact archive of the promoted build.
 An alternative would be to get the version number of the release and then use the
 [REST API of the Nexus server](https://repository.sonatype.org/nexus-core-documentation-plugin/core/docs/index.html) and the `wget` command
-to fetch the deliverable, whose `groupId`, `artefactId` and `packaging` are known.
+to fetch the deliverable, whose `groupId`, `artifactId` and `packaging` are known.
 This configuration could rely on the [Jenkins Remote SSH](https://wiki.jenkins-ci.org/display/JENKINS/SSH+plugin) plugin.
 
 Once everything is configured, it is possible to **promote a build** and to **deploy the application to the environment of your choice**,
@@ -194,7 +194,7 @@ It also lets you deliver a previous version in one click, for example to check w
 
 ## Conclusion
 
-This article has let us discover a less common use of a continuous integration server.
+In this article, we have discovered a less common use of a continuous integration server.
 No longer limited to the development and testing stage, **Jenkins makes it possible to manage the life cycle of an application's releases
 as well as their deployment**.
 

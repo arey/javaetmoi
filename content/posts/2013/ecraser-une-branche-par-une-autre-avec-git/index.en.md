@@ -11,7 +11,7 @@ summary: |-
   and that the second has to be overwritten by the first.
   Take the example of an application where, by convention, master (or the trunk in SVN) is considered the development branch (focused on the future)
   and where branches are usually reserved for maintenance.
-  In certain circumstances (e.g. new developments to start for version N+2, technical migration to carry out...), a branch can take over from master.
+  In certain circumstances (e.g. new development work to start for version N+2, technical migration to carry out...), a branch can take over from master.
   To get back to the original convention, **copying the branch over to master** will eventually become necessary.
   Whether with Git or git-svn, we are going to see how **[Git](http://git-scm.com/)** can help us do this in **a few command lines**.
 tags:
@@ -25,7 +25,7 @@ url: 2013/08/overwrite-a-branch-with-another-one-in-git/
 and that the second has to be overwritten by the first.
 Take the example of an application where, by convention, master (or the trunk in SVN) is considered the development branch (focused on the future)
 and where branches are usually reserved for maintenance.
-In certain circumstances (e.g. new developments to start for version N+2, technical migration to carry out...), a branch can take over from master.
+In certain circumstances (e.g. new development work to start for version N+2, technical migration to carry out...), a branch can take over from master.
 To get back to the original convention, **copying the branch over to master** will eventually become necessary.
 Whether with Git or git-svn, we are going to see how **[Git](http://git-scm.com/)** can help us do this in **a few command lines**.
 
@@ -44,7 +44,7 @@ Feature G would properly solve the problem encountered by the users, but waiting
 a workaround to temporarily mitigate the problem is therefore created on `master`.
 This `Hotfix` is deployed to production. Being of no interest in the next versions of the application,
 **this `Hotfix` must under no circumstances be merged into `maBranche`**.
-Once the development of feature H is finished and deployed to production, the team decides to bring the developments of `maBranche` back to `master`.
+Once the development of feature H is finished and deployed to production, the team decides to bring the work done on `maBranche` back to `master`.
 The **last 2 commits** in the history carry out this operation.
 
 ## Commands
@@ -68,11 +68,11 @@ Console output of Git command no. 4 on our example:
 [![Log of git merge --no-ff maBranche](2013-08-ecraser-branche-avec-git-svn-2.png)](2013-08-ecraser-branche-avec-git-svn-2.png)
 
 As expected, the `Hotfix.txt` file that was added in the `Hotfix` commit is removed from `master`.
-If, in another example, the `Hotfix` commit had modified a line of the `FeatureE.txt` file, that modification would then have undergone a `revert`.
+If, in another example, the `Hotfix` commit had modified a line of the `FeatureE.txt` file, a `revert` of that modification would then have been performed.
 
 ## Conclusion
 
-This article explains how **Git lets you overwrite the content of branch A with a branch B** when branch B has taken precedence over branch A
+This article explains how **Git lets you overwrite the content of branch A with branch B** when branch B has taken precedence over branch A
 and none of the modifications present in branch A needs to be kept (everything has been merged beforehand, carried over by
 [cherry-pick](http://think-like-a-git.net/sections/rebase-from-the-ground-up/cherry-picking-explained.html),
 copied by hand or deliberately ignored because it should not be carried over).
