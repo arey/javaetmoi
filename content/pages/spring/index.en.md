@@ -30,7 +30,7 @@ Most of these articles are written in French. Their titles are translated here t
 1. [Elasticsearch indexing with Spring Batch](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/): indexing the MusicBrainz
    music database illustrates the use of tasklets to delete, create and configure an Elasticsearch index.
    A JDBC reader, a processor and an Elasticsearch writer are also put to work in a chunk-oriented tasklet.
-1. [Spring Batch case study](/2015/02/worskshop-etudes-de-cas-spring-batch/): slides sharing lessons learned from migrating
+1. [Spring Batch case study](/en/2015/02/spring-batch-workshop-case-studies/): slides sharing lessons learned from migrating
    an existing batch job to Spring Batch.
 
 ## Spring Boot
@@ -73,7 +73,7 @@ Most of these articles are written in French. Their titles are translated here t
 1. [JBoss 5 VFS 2 support in Spring 4](/2014/04/support-vfs2-jboss5-spring4/): presentation of the
    [spring4-vfs2-support](https://github.com/arey/spring4-vfs2-support/) project, which makes it possible to deploy an application
    based on Spring Framework 4.0 to JBoss AS 5 or JBoss EAP 5.x.
-1. [Modern Enterprise Java Architecture with Spring 4.1](/2015/04/18-prises-de-notes-a-devoxx-france-2015/): notes from the talk given
+1. [Modern Enterprise Java Architecture with Spring 4.1](/en/2015/04/18-sets-of-notes-from-devoxx-france-2015/): notes from the talk given
    by Juergen Hoeller at Devoxx France 2015 on the state of the art of Spring-based applications and the new features of
    Spring Framework 4.0 and 4.1.
 1. [Moving off the ehcache-spring-annotations project](/2014/12/migration-projet-ehcache-spring-annotations/): a guide to migrating

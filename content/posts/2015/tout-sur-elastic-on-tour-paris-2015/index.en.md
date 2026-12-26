@@ -252,7 +252,7 @@ the [YARN](http://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/YA
 **ES-Hadoop** is certified to work with the main Hadoop distributions: Cloudera, Hortonworks, MapR, Concurrent, Databricks.
 
 Costin continued the talk with a slide showing an example of integrating Spark and ES with Scala.
-An [introduction to Spark](/2015/04/initiation-apache-spark-en-java-devoxx/) was needed to understand it.
+An [introduction to Spark](/en/2015/04/introduction-to-apache-spark-in-java-at-devoxx/) was needed to understand it.
 What I took away from it is that importing the _org.elasticsearch.spark_ package of ES-Spark adds 2 methods to `SparkContext` and to RDDs:
 
 1. `esRDD` to load an RDD from ES
