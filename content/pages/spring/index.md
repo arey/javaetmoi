@@ -20,7 +20,7 @@ Développant des applications basées sur le framework Spring depuis 2006 et aya
 ## Certifications Spring
 
 1. [Core Spring 3.0 Certification Mock Exam](/2012/02/core-spring-3-0-certification-mock-exam/ "Core Spring 3.0 Certification Mock Exam") : examen blanc de 50 questions, en ligne ou au format PDF, permettant de préparer la Certification Core Spring 3.0.
-1. [Enterprise Spring Integration Certification Mock Exam](/2012/10/enterprise-spring-integration-certification-mock-exam/ "Enterprise Spring Integration Certification Mock Exam") : examen blanc permettant de préparer la certification Enterprise Integration with Spring (EIwS 1.x). Au programme, 25 questions réparties sur les thématiques Web Services, REST, Remoting, JMS, Transaction, Spring Batch et Spring Integration.
+1. [Enterprise Spring Integration Certification Mock Exam](/en/2012/10/enterprise-spring-integration-certification-mock-exam/ "Enterprise Spring Integration Certification Mock Exam") : examen blanc permettant de préparer la certification Enterprise Integration with Spring (EIwS 1.x). Au programme, 25 questions réparties sur les thématiques Web Services, REST, Remoting, JMS, Transaction, Spring Batch et Spring Integration.
 1. [Certified Spring Enterprise Integration Specialist Study Notes](/2012/09/certified-spring-enterprise-integration-specialist-study-notes/ "Certified Spring Enterprise Integration Specialist Study Notes"): guide de révision permettant de préparer la certification Spring Enterprise Integration Specialist. Les sujets couverts sont Spring Batch, Spring Integration, Spring Remoting, Spring WS, Srping REST, Spring JMS et les transactions XA.
 
 ## Spring Batch
