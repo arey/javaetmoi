@@ -12,12 +12,12 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring certifications
 
-1. [Core Spring 3.0 Certification Mock Exam](/2012/02/core-spring-3-0-certification-mock-exam/): a mock exam with 50 questions
+1. [Core Spring 3.0 Certification Mock Exam](/en/2012/02/core-spring-3-0-mock-exam-and-feedback/): a mock exam with 50 questions
    in English, online or as a PDF, to prepare for the Core Spring 3.0 certification.
 1. [Enterprise Spring Integration Certification Mock Exam](/2012/10/enterprise-spring-integration-certification-mock-exam/):
    a mock exam to prepare for the Enterprise Integration with Spring certification (EIwS 1.x). It includes 25 questions covering
    web services, REST, remoting, JMS, transactions, Spring Batch and Spring Integration.
-1. [Certified Spring Enterprise Integration Specialist Study Notes](/2012/09/certified-spring-enterprise-integration-specialist-study-notes/):
+1. [Certified Spring Enterprise Integration Specialist Study Notes](/en/2012/09/spring-enterprise-integration-specialist-certification-study-notes/):
    a study guide for the Spring Enterprise Integration Specialist certification. The topics covered are Spring Batch,
    Spring Integration, Spring Remoting, Spring WS, Spring REST, Spring JMS and XA transactions.
 

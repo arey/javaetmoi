@@ -89,7 +89,7 @@ To be able to integrate a mavenized project into the development factory, you fi
 - The **credentials** for write access to the **webdav**, again used during the deployment phase of an artifact.
 
 All this configuration is detailed in a previous post entitled
-[Release Maven sous Windows d'un projet GitHub déployé sur CloudBees](/2012/04/release-maven-windows-github-deploy-cloudbees/)
+[Release Maven sous Windows d'un projet GitHub déployé sur CloudBees](/en/2012/04/maven-release-on-windows-of-a-github-project-deployed-on-cloudbees/)
 (Maven release on Windows of a GitHub project deployed on CloudBees).
 In particular, you will find out how to configure the different maven tags across 2 files:
 
