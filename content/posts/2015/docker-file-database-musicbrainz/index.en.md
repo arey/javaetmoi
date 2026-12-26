@@ -20,7 +20,7 @@ summary: |-
   [The Guardian](http://www.theguardian.com/open-platform/blog/linked-data-open-platform)
   and even the [BBC](http://www.bbc.co.uk/music/brainz/) interface with MusicBrainz.
 
-  In the article [Elasticize the MusicBrainz database on OpenShift](http://javaetmoi.com/2013/11/musicbrainz-elasticsearch-angularjs-openshift/),
+  In the article [Elasticize the MusicBrainz database on OpenShift](http://javaetmoi.com/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/),
   I suggested 2 methods for installing the database: getting a VM or a dump of the PostgreSQL database.
   In both cases, the installation procedure required human intervention.
   This post offers you a 3rd one: automating the installation of the database with [**Docker**](https://www.docker.com/).
@@ -49,7 +49,7 @@ This platform consists of a relational database and a web interface for searchin
 and even the [BBC](http://www.bbc.co.uk/music/brainz/) interface with MusicBrainz.
 
 ![musicbrainz-logo:left](musicbrainz-logo.svg)
-In the article [Elasticize the MusicBrainz database on OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/),
+In the article [Elasticize the MusicBrainz database on OpenShift](/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/),
 I suggested 2 methods for installing the database: getting a VM or a dump of the PostgreSQL database.
 In both cases, the installation procedure required human intervention.
 This post offers you a 3rd one: automating the installation of the database with [**Docker**](https://www.docker.com/).
