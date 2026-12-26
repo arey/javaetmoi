@@ -60,7 +60,7 @@ During the migration, this let me check regularly that the application was still
 Kotlin changes some of the conventions of the Java language:
 
 **1.** **Classes** and **methods** are **final** by default and cannot be **inherited / overridden** without the `open` keyword.
-In Petclinic, the [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt)
+In Petclinic, the [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt)
 class, the parent of all the JPA entities, is declared as follows:
 
 ```kotlin
@@ -74,13 +74,13 @@ Omitting the `open` keyword triggers a compilation error in the child classes: _
 This change of behavior affects how some third-party libraries work.
 Indeed, when annotations such as `@Cacheable` or `@Configuration` are used, the Spring Framework relies on inheritance to instrument the code.
 Configuring the [Spring plugin for the Kotlin compiler](https://kotlinlang.org/docs/reference/compiler-plugins.html#kotlin-spring-compiler-plugin)
-in the [pom.xml](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/pom.xml)
+in the [pom.xml](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/pom.xml)
 saves you from adding the open keyword to Spring beans of type `@Component`.
 
 **2.** The **visibility** of methods and classes is **public** by default.
-The [Visit](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/visit/Visit.kt)
+The [Visit](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/visit/Visit.kt)
 class, which belongs to the `visit` package, is referenced by the
-[Pet](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Pet.kt)
+[Pet](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/Pet.kt)
 class from the sibling package `owner`:
 
 ```kotlin
@@ -118,7 +118,7 @@ james.lastName = "Carter"
 ```
 
 Of course, Kotlin lets you generate only one of the 2 accessors and/or redefine their implementation.
-For example, in [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt).kt,
+For example, in [BaseEntity](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/model/BaseEntity.kt).kt,
 the isNew property is evaluated from the entity's ID:
 
 ```kotlin
@@ -142,7 +142,7 @@ public Collection<PetType> populatePetTypes() {
 ```
 
 Excerpt from the Kotlin
-[PetController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/PetController.kt):
+[PetController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/PetController.kt):
 
 ```kotlin
 @ModelAttribute("types")
@@ -194,7 +194,7 @@ The added value of Kotlin over Java goes beyond the conventions and syntax chang
 
 **1.** Kotlin can **automatically create** **POJOs** with getters, setters, and the `equals()`, `hashCode()`, `toString()` and `copy()` methods
 (the last one being specific to Kotlin) through a mechanism called [**data class**](https://kotlinlang.org/docs/reference/data-classes.html).
-The [Vets](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/vet/Vets.kt)
+The [Vets](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/vet/Vets.kt)
 class benefits from this simplification:
 
 ```kotlin
@@ -239,7 +239,7 @@ Safe to say that Kotlin knows how to please SonarQube by limiting the use of the
 
 Another way to write this code is to use the `when` expression, which is a kind of super _switch_ _case_.
 In the Kotlin class
-[OwnerController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/OwnerController.kt),
+[OwnerController](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/OwnerController.kt),
 the `if` / `else` give way to `->` branches:
 
 ```kotlin
@@ -281,7 +281,7 @@ fun getPets(): List<Pet> =
 The `find()` method searches for an element in a collection.
 Note the use of the `?:` operator, which makes it possible to throw an exception if find returns null.
 Excerpt from the
-[PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatter.kt)
+[PetTypeFormatter.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/PetTypeFormatter.kt)
 class:
 
 ```kotlin
@@ -306,7 +306,7 @@ which let you add methods to a class without modifying it.
 Instead, Kotlin offers constants with global scope or **companion** objects.
 
 Global constants (excerpt from
-[PetControllerTest.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/test/kotlin/org/springframework/samples/petclinic/owner/PetControllerTest.kt)):
+[PetControllerTest.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/test/kotlin/org/springframework/samples/petclinic/owner/PetControllerTest.kt)):
 
 ```kotlin
 const val TEST_OWNER_ID = 1
@@ -314,7 +314,7 @@ const val TEST_PET_ID = 1
 ```
 
 Constants internal to a class (excerpt from
-[PetValidator.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/PetValidator.kt)):
+[PetValidator.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/PetValidator.kt)):
 
 ```kotlin
 companion object {
@@ -325,7 +325,7 @@ companion object {
 **2.** A Spring and JPA developer makes heavy use of **annotations**.
 However, when the property is multi-valued (an array), Kotlin requires the **arrayOf** function.
 Example of a JPA `@OneToMany` mapping taken from
-[Owner.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/master/src/main/kotlin/org/springframework/samples/petclinic/owner/Owner.kt):
+[Owner.kt](https://github.com/spring-petclinic/spring-petclinic-kotlin/blob/3e376fc529021c2a44ee235d6d5616ff4c95fe35/src/main/kotlin/org/springframework/samples/petclinic/owner/Owner.kt):
 
 ```kotlin
 @OneToMany(cascade = arrayOf(CascadeType.ALL), mappedBy = "owner")
