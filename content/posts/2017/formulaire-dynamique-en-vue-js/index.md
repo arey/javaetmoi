@@ -173,7 +173,7 @@ Complétons ainsi notre exemple du sous-composant `<form-input>`:
 Vue.component('form-input', {
     props: ['question'],
     template: '<div class="form-group" :class="{\'input\': true, \'has-error\': errors.has(question.label) }">' +
-    '<input type="text" v-validate="question.validate" :id="question.id" :name="question.label"'+
+    '<input type="text" v-validate="question.validate || \'\'" :id="question.id" :name="question.label"'+
     ' class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>' +
     '    <span v-show="errors.has(question.label)" class="help-block">{{ errors.first(question.label) }}</span>' +
     '</div>'
@@ -198,7 +198,7 @@ function questionTemplate(customField) {
 
 Vue.component('form-input', {
     props: ['question'],
-    template: questionTemplate('<input v-validate="question.validate" :name="question.label" :id="question.id" type="text" class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>')
+    template: questionTemplate('<input v-validate="question.validate || \'\'" :name="question.label" :id="question.id" type="text" class="form-control" v-model="question.answer" :placeholder="question.placeholder"/>')
 });
 ```
 
