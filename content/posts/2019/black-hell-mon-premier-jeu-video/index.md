@@ -439,3 +439,7 @@ Pour le plaisir, voici quelques souvenirs d’un autre siècle :
 ![Souvenir de l'équipe Soft La Nuit, créatrice du jeu Black Hell](2019-02-Black-Hell-Soft-La-Nuit-1.png)
 
 ![Souvenir de l'équipe Soft La Nuit, créatrice du jeu Black Hell](2019-02-Black-Hell-Soft-La-Nuit-4.jpg)
+
+## Post-scriptum
+
+Décembre 2026 : plus besoin d’installer DOSBox, Black Hell se joue désormais **[dans votre navigateur](https://arey.github.io/black-hell/)**. C’est bien le `BH.EXE` de 1995 qui tourne, sans recompilation, grâce à [js-dos](https://js-dos.com/), une version de DOSBox compilée en **WebAssembly**. Un clavier est nécessaire.
