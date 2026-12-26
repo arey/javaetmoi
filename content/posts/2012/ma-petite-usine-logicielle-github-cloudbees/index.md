@@ -80,7 +80,7 @@ Toute cette configuration est détaillée dans un précédent billet intitulé [
 - `pom.xml` : `<scm>`, `<distributionManagement>`, `<repositories>` et `<extensions>`
 - `settings.xml` : `<servers>`
 
-Gage de son intérêt, le projet github [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) à l’origine de l’article a été forké par [Ryan Campbell](http://www.cloudbees.com/company-team.cb) et est désormais proposé dans la [Cloudbees Community](https://github.com/CloudBees-community) de GitHub.
+Gage de son intérêt, le projet github [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) à l’origine de l’article a été forké par [Ryan Campbell](http://www.cloudbees.com/company-team.cb) et est désormais proposé dans la Cloudbees Community de GitHub.
 
 Une fois le pom.xml commité dans GitHub avec le reste du code source, le build Jenkins correspondant peut être configuré.
 

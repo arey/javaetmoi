@@ -98,7 +98,7 @@ In particular, you will find out how to configure the different maven tags acros
 
 As proof of its usefulness, the [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) github project
 behind that article was forked by [Ryan Campbell](http://www.cloudbees.com/company-team.cb)
-and is now offered in GitHub's [Cloudbees Community](https://github.com/CloudBees-community).
+and is now offered in GitHub's Cloudbees Community.
 
 Once the pom.xml is committed to GitHub with the rest of the source code, the corresponding Jenkins build can be configured.
 
