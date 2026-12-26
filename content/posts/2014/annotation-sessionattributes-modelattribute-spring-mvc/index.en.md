@@ -278,7 +278,7 @@ class:
 @SessionAttributes({"myBean1", "myBean3"})
 public class OtherController {
 
-    private static final Logger LOG = LoggerFactory.getLogger(MyController.class);
+    private static final Logger LOG = LoggerFactory.getLogger(OtherController.class);
 
     @ModelAttribute("myBean3")
     public MyBean addMyBean3ToSessionScope() {
@@ -453,7 +453,8 @@ public class SessionAttributesTest {
 
 ## Conclusion
 
-Introduced in Spring 2.5, the **`@SessionAttributes` annotation** has no equivalent in other MVC frameworks. I am thinking of Struts, for example.
+Introduced in Spring 2.5, the **`@SessionAttributes` annotation** has few equivalents that are as flexible in other MVC frameworks.
+Struts 1, for example, only lets you keep the form of an action in the session (`scope="session"`).
 Using it requires understanding how it works and the "magic" that can be attributed to it.
 I hope this article has helped you demystify these mechanisms.
 The next time you use it, I invite you to refer to the diagram shown in the middle of this post.
