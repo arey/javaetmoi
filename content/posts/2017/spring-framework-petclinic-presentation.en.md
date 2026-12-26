@@ -23,7 +23,8 @@ tags:
   - transaction
   - webjar
 title: Up-to-date Spring Framework Petclinic presentation
-url: /2017/02/spring-framework-petclinic-presentation/
+# No leading slash: Hugo then adds the /en/ prefix. The former address redirects here from static/ (a Hugo alias would stay under /en/).
+url: 2017/02/spring-framework-petclinic-presentation/
 
 ---
 Spring Petclinic is a sample application that has been designed to show how the Spring Framework can be used to build simple but powerful database-oriented applications.
