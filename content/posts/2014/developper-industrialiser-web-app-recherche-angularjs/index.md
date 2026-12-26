@@ -12,16 +12,16 @@ parent_post_id: null
 post_id: "898"
 post_views_count: "18884"
 summary: |-
-  Au travers du billet [Elastifiez la base MusicBrainz sur OpenShift](https://github.com/angular/angular-seed/blob/master/README.md), je vous ai expliqué comment indexer dans **Elasticsearch** et avec **Spring Batch** l’encyclopédie musicale **MusicBrainz.** L’index avait ensuite été déployé sur le Cloud **OpenShift** de RedHat.<br>Une application HTML 5 était mise à disposition pour consulter les albums de musique ainsi indexés. Pour m’y aider, [Lucian Precup](https://twitter.com/lucianprecup) m’avait autorisé à adapter l’application qu’il avait mise au point pour l’atelier [Construisons un moteur de recherche](http://agenda2013.scrumday.fr/event/149)  de la conférence Scrum Day 2013.<br>Afin d’approfondir mes connaissances de l'**écosystème JavaScript,** je me suis amusé à recoder cette **application front-end** en partant de zéro. Ce fut l’occasion d’adopter les meilleures pratiques en vigueur : framework JavaScript MV\*, outils de builds, tests,  qualité du code, packaging …<br>Au travers de ce article, je vous présenterai comment :
+  Au travers du billet [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/), je vous ai expliqué comment indexer dans **Elasticsearch** et avec **Spring Batch** l’encyclopédie musicale **MusicBrainz.** L’index avait ensuite été déployé sur le Cloud **OpenShift** de RedHat.<br>Une application HTML 5 était mise à disposition pour consulter les albums de musique ainsi indexés. Pour m’y aider, [Lucian Precup](https://twitter.com/lucianprecup) m’avait autorisé à adapter l’application qu’il avait mise au point pour l’atelier [Construisons un moteur de recherche](http://agenda2013.scrumday.fr/event/149)  de la conférence Scrum Day 2013.<br>Afin d’approfondir mes connaissances de l'**écosystème JavaScript,** je me suis amusé à recoder cette **application front-end** en partant de zéro. Ce fut l’occasion d’adopter les meilleures pratiques en vigueur : framework JavaScript MV\*, outils de builds, tests,  qualité du code, packaging …<br>Au travers de cet article, je vous présenterai comment :
 
-  1. Mettre en place un projet Anguler à l’aise d'**Angular Seed**, **Node.js** et **Bower**
+  1. Mettre en place un projet Angular à l’aide d'**Angular Seed**, **Node.js** et **Bower**
   2. Développer en full **AngularJS** et **Angular UI Bootstrap**
   3. Utiliser le framework **elasticsearch-js**
   4. **Internationaliser** une application Angular
   5. Tester unitairement et fonctionnellement une application JS avec **Jasmine** et **Karma**
   6. Analyser du code source JavaScript avec **jshint**
   7. Packager avec **Grunt** le livrable à déployer
-  8. Utiliser l'**usine de développement** JavaScript disponible sur le Cloud : Travis CI, Coversall.io et David
+  8. Utiliser l'**usine de développement** JavaScript disponible sur le Cloud : Travis CI, Coveralls.io et David
 
   Le code source de l’application est bien entendu [disponible sur GitHub](https://github.com/arey/angular-musicbrainz) et [testable en ligne](http://angular-musicbrainz.javaetmoi.com/).
 
@@ -44,19 +44,19 @@ title: Développer et industrialiser une web app avec AngularJS
 url: /2014/02/developper-industrialiser-web-app-recherche-angularjs/
 
 ---
-![logo AngularJS:right](/logo/logo-angularjs.svg)Au travers du billet [Elastifiez la base MusicBrainz sur OpenShift](https://github.com/angular/angular-seed/blob/master/README.md), je vous ai expliqué comment indexer dans **Elasticsearch** et avec **Spring Batch** l’encyclopédie musicale **MusicBrainz.** L’index avait ensuite été déployé sur le Cloud **OpenShift** de RedHat.  
+![logo AngularJS:right](/logo/logo-angularjs.svg)Au travers du billet [Elastifiez la base MusicBrainz sur OpenShift](/2013/11/musicbrainz-elasticsearch-angularjs-openshift/), je vous ai expliqué comment indexer dans **Elasticsearch** et avec **Spring Batch** l’encyclopédie musicale **MusicBrainz.** L’index avait ensuite été déployé sur le Cloud **OpenShift** de RedHat.  
 Une application HTML 5 était mise à disposition pour consulter les albums de musique ainsi indexés. Pour m’y aider, [Lucian Precup](https://twitter.com/lucianprecup) m’avait autorisé à adapter l’application qu’il avait mise au point pour l’atelier [Construisons un moteur de recherche](http://agenda2013.scrumday.fr/event/149)  de la conférence Scrum Day 2013.  
 Afin d’approfondir mes connaissances de l'**écosystème JavaScript,** je me suis amusé à recoder cette **application front-end** en partant de zéro. Ce fut l’occasion d’adopter les meilleures pratiques en vigueur : framework JavaScript MV\*, outils de builds, tests,  qualité du code, packaging …  
-Au travers de ce article, je vous présenterai comment :
+Au travers de cet article, je vous présenterai comment :
 
-1. Mettre en place un projet Anguler à l’aise d'**Angular Seed**, **Node.js** et **Bower**
+1. Mettre en place un projet Angular à l’aide d'**Angular Seed**, **Node.js** et **Bower**
 1. Développer en full **AngularJS** et **Angular UI Bootstrap**
 1. Utiliser le framework **elasticsearch-js**
 1. **Internationaliser** une application Angular
 1. Tester unitairement et fonctionnellement une application JS avec **Jasmine** et **Karma**
 1. Analyser du code source JavaScript avec **jshint**
 1. Packager avec **Grunt** le livrable à déployer
-1. Utiliser l'**usine de développement** JavaScript disponible sur le Cloud : Travis CI, Coversall.io et David
+1. Utiliser l'**usine de développement** JavaScript disponible sur le Cloud : Travis CI, Coveralls.io et David
 
 Le code source de l’application est bien entendu [disponible sur GitHub](https://github.com/arey/angular-musicbrainz) et [testable en ligne](http://angular-musicbrainz.javaetmoi.com/).
 
@@ -81,7 +81,7 @@ L’application blanche fournie dans Angular Seed étant une application full HT
 Les utilisateurs de **Firefox** pourront même se passer de serveur web et ouvrir directement le fichier _app/index.html_ à partir de leur disque.  
 Chrome n’ayant pas cette faculté (les requêtes Ajax chargées de récupérer un fichier sur disque sont bloquées), vous pouvez utiliser le serveur web installé sur votre poste de développement.
 
-En guise de serveur web, vous pourrez utiliser le script _scripts\\web-server.js_ pour en démarrer un en full JavaScript. Le seul pré-requis est l’ [**installation de NodeJS**](http://nodejs.org/) qui intègre le moteur JavaScript V8 de Google. A noter que NodeJS et son gestionnaire de paquets [**npm**](https://npmjs.org/) seront nécessaires dans la suite de cet article pour installer les outils, construire l’application, monter de version les dépendances ou bien encore exécuter les tests.
+En guise de serveur web, vous pourrez utiliser le script _scripts\\web-server.js_ pour en démarrer un en full JavaScript. Le seul pré-requis est l’[**installation de NodeJS**](http://nodejs.org/) qui intègre le moteur JavaScript V8 de Google. A noter que NodeJS et son gestionnaire de paquets [**npm**](https://npmjs.org/) seront nécessaires dans la suite de cet article pour installer les outils, construire l’application, monter de version les dépendances ou bien encore exécuter les tests.
 
 Une fois NodeJS installé et ajouté au PATH du système, exécuter la commande suivante pour démarrer le serveur:
 
@@ -104,47 +104,94 @@ GET /app/lib/angular-resource/angular-resource.js Mozilla/5.0 (Windows NT 6.1; W
 
 La structure des répertoires du projet reprend celle d’Angular Seed.  Le tableau ci-dessous liste les librairies tierces utilisées par l’application.
 
-**Répertoires / fichiers****Description****app/**Code source et ressources de l’application**css/**Feuilles de styles CSS**i18n/**Fichiers JSON de traduction de l’application**img/**Images et icône**index.html**Page principale de la Single Page Application**js/**Fichiers JavaScript spécifiques à l’application**app.js**Déclaration des modules et démarrage de l’application**controllers.js**Contrôleurs Angular spécifiques à l’application**directives.js**Directives Angular spécifiques à l’application**filters.js**Filtres / formateurs Angular spécifiques à l’application**routes.js**Configuration des routes**services.js**Services spécifiques à l’application**lib/**Librairies tierces déclarées dans bower.json**angular/**Module principal d’Angular**angular-i18n/**Fichiers de traductions fournis par Angular**angular-mocks/**Mocks permettant de bouchonner des services Angular**angular-resource/**Accès REST aux ressources serveur**angular-route/**Routage des vues en fonction de l’URL**angular-sanitize/**Filtres standards**angular-scenario/**DSL des scénarios de tests end-to-end**angular-ui-boostrap-bower/**Widgets Angular basés sur Bootstrap**bootstrap/**Mise en page et charte graphique**elasticsearch-js/**Client JavaScript pour Elasticsearch**jquery/**Manipulation de DOM**partials/**Template HTML des vues de l’application**directives/**Template HTML des directives de l’application**conf/**Configuration Karma des tests unitaires et e2e**dist/**Répertoire de destination du livrable de production**node\_modules/**Modules NodeJS utilisées par Grunt**scripts/**Scripts shell, JS et batch permettant de lancer les tests et de démarrer un serveur web**test/**Code source des tests**e2e/**Tests end-to-end**unit/**Tests unitaires
+| Répertoires / fichiers | Description |
+|---|---|
+| **app/** | Code source et ressources de l’application |
+| **css/** | Feuilles de styles CSS |
+| **i18n/** | Fichiers JSON de traduction de l’application |
+| **img/** | Images et icônes |
+| **index.html** | Page principale de la Single Page Application |
+| **js/** | Fichiers JavaScript spécifiques à l’application |
+| **app.js** | Déclaration des modules et démarrage de l’application |
+| **controllers.js** | Contrôleurs Angular spécifiques à l’application |
+| **directives.js** | Directives Angular spécifiques à l’application |
+| **filters.js** | Filtres / formateurs Angular spécifiques à l’application |
+| **routes.js** | Configuration des routes |
+| **services.js** | Services spécifiques à l’application |
+| **lib/** | Librairies tierces déclarées dans bower.json |
+| **angular/** | Module principal d’Angular |
+| **angular-i18n/** | Fichiers de traductions fournis par Angular |
+| **angular-mocks/** | Mocks permettant de bouchonner des services Angular |
+| **angular-resource/** | Accès REST aux ressources serveur |
+| **angular-route/** | Routage des vues en fonction de l’URL |
+| **angular-sanitize/** | Filtres standards |
+| **angular-scenario/** | DSL des scénarios de tests end-to-end |
+| **angular-ui-bootstrap-bower/** | Widgets Angular basés sur Bootstrap |
+| **bootstrap/** | Mise en page et charte graphique |
+| **elasticsearch/** | Client JavaScript pour Elasticsearch |
+| **jquery/** | Manipulation de DOM |
+| **partials/** | Templates HTML des vues de l’application |
+| **directives/** | Templates HTML des directives de l’application |
+| **config/** | Configuration Karma des tests unitaires et e2e |
+| **dist/** | Répertoire de destination du livrable de production |
+| **node\_modules/** | Modules NodeJS utilisés par Grunt |
+| **scripts/** | Scripts shell, JS et batch permettant de lancer les tests et de démarrer un serveur web |
+| **test/** | Code source des tests |
+| **e2e/** | Tests end-to-end |
+| **unit/** | Tests unitaires |
 
 ## Automatisation avec Grunt
 
-**[Grunt](http://gruntjs.com/)** peut être comparé au [Gradle](http://www.gradle.org/) du monde JavaScript. Il permet d’exécuter des tâches sous NodeJS et est particulièrement utile pour automatiser certaines tâches de développement. Son installation nécessite une seule commande :  
-npm install -g grunt-cli
+**[Grunt](http://gruntjs.com/)** peut être comparé au [Gradle](http://www.gradle.org/) du monde JavaScript. Il permet d’exécuter des tâches sous NodeJS et est particulièrement utile pour automatiser certaines tâches de développement. Son installation nécessite une seule commande :
 
-Le gestionnaire **npm** permet ensuite de télécharger et d’installer les modules NodeJS nécessaires au fonctionnement du script Grunt. Commande à exécuter à la racine du répertoire, au même niveau que le fichier [package.json](https://github.com/arey/angular-musicbrainz/blob/master/package.json "package.json") :  
+```sh
+npm install -g grunt-cli
+```
+
+Le gestionnaire **npm** permet ensuite de télécharger et d’installer les modules NodeJS nécessaires au fonctionnement du script Grunt. Commande à exécuter à la racine du répertoire, au même niveau que le fichier [package.json](https://github.com/arey/angular-musicbrainz/blob/master/package.json "package.json") :
+
+```sh
 npm install
+```
 
 Le sous-répertoire `node_modules` est alimenté par les modules déclarés dans le fichier [package.json](https://github.com/arey/angular-musicbrainz/blob/v1.0/package.json).
 
-Angular Seed ne configurant pas Grunt, je me suis inspiré de [différents exemples](http://gruntjs.com/sample-gruntfile) pour mettre au point le [script Gruntfile.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/package.json).
+Angular Seed ne configurant pas Grunt, je me suis inspiré de [différents exemples](http://gruntjs.com/sample-gruntfile) pour mettre au point le [script Gruntfile.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/Gruntfile.js).
 
 Voici quelques commandes utiles :
 
-- **grunt test**: lance successivement les tests unitaires et les tests end-to-end
-- **grunt server**: démarre un serveur web, ouvre la page dans l’application et, à l’instar de JRebel, recharge à chaud le code modifié depuis votre IDE.
-- **grunt jshint**: vérifie que la qualité du code de production JavaScript
+- **grunt test**: lance les tests unitaires
+- **grunt server**: démarre un serveur web, ouvre la page de l’application et, à l’instar de JRebel, recharge à chaud le code modifié depuis votre IDE.
+- **grunt jshint**: vérifie la qualité du code de production JavaScript
 - **grunt build**: construit le livrable à installer sur le serveur web. Les fichiers générés sont mis à disposition dans le sous-répertoire `dist`.
 - **grunt karma:coverage**: génère le taux de couverture des tests unitaires. Au format HTML, le rapport est accessible depuis le sous-répertoire _coverage\\PhantomJS 1.9.2 (Windows 7)\\lcov-report_
 
 Pendant le développement de l’application web, à des fins de débogage, le code JavaScript est non minifié et séparé dans plusieurs fichiers, de même pour les feuilles de style CSS.  
 Sur un principe similaire à ce que propose [Jawr](https://jawr.java.net/) dans le monde Java, l’étape de build va permettre d’obtenir un livrable le plus léger possible. Voici les opérations effectuées :
 
-1. Le code JavaScript et les feuilles de styles CSS sont concaténées puis minifiés. Exemple de directive à placer dans le code HTML :  
+1. Le code JavaScript et les feuilles de styles CSS sont concaténés puis minifiés. Exemple de directive à placer dans le code HTML :  
 
-   ```default
-   Directive build:js sur la page index.html
+   ```html
+   <!-- build:js({.tmp,app}) scripts/application.js -->
+   <script src="js/app.js"></script>
+   <script src="js/routes.js"></script>
+   <script src="js/services.js"></script>
+   <script src="js/controllers.js"></script>
+   <script src="js/filters.js"></script>
+   <script src="js/directives.js"></script>
+   <!-- endbuild -->
    ```
 
 
 
 1. Les images bitmaps et vectorielles sont réduites.
-1. Les pages HTML référençant ces ressources statiques sont mises à jour en conséquences.
+1. Les pages HTML référençant ces ressources statiques sont mises à jour en conséquence.
 
 ## Dépendances Bower
 
 Comme vu au paragraphe précédent, les modules nécessaires au fonctionnement de l’infrastructure de build basé sur Grunt sont récupérés à l’aide de npm et du fichier package.json.
 
-Les librairies nécessaires au développement de l’application (Angular, Bootstrap) et de ses tests sont gérées par un second système de dépendances, à savoir [**Bower**](http://bower.io/). Cet outil permet de rechercher des librairies via la commande  **_bower search <nom-librairie>_**. L’instruction **_bower install <nom- librairie> –save(-dev)_** permet de la télécharger et de la référencer dans le fichier **[bower.json](https://github.com/arey/angular-musicbrainz/blob/v1.0/bower.json)**. Les librairies sont installées dans le répertoire _app/lib_ configuré dans le fichier [.bowerrc](https://github.com/arey/angular-musicbrainz/blob/v1.0/.bowerrc).
+Les librairies nécessaires au développement de l’application (Angular, Bootstrap) et de ses tests sont gérées par un second système de dépendances, à savoir [**Bower**](http://bower.io/). Cet outil permet de rechercher des librairies via la commande  **`bower search <nom-librairie>`**. L’instruction **`bower install <nom-librairie> --save(-dev)`** permet de la télécharger et de la référencer dans le fichier **[bower.json](https://github.com/arey/angular-musicbrainz/blob/v1.0/bower.json)**. Les librairies sont installées dans le répertoire _app/lib_ configuré dans le fichier [.bowerrc](https://github.com/arey/angular-musicbrainz/blob/v1.0/.bowerrc).
 
 S'appuyant sur le fichier [bower.json](https://github.com/arey/angular-musicbrainz/blob/master/bower.json "bower.json"), la commande **_bower install_** permet de récupérer toutes les dépendances utilisées par l’application. Elle permet également de mettre à jour les dépendances lors d’une montée de version.
 
@@ -157,36 +204,50 @@ En avril 2013, je découvrais Angular à Devoxx France. Je vous en [présentais 
 D’un point de vue de l’architecture applicative, cette single page application est composée de **3 fichiers HTML** principaux :
 
 1. [index.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/index.html) : bootstrape l’application en initiant le gabarit HTML (essentiellement le menu) et en téléchargeant les fichiers JavaScript, HTML et CSS nécessaires à son fonctionnement
-1. [partials\\search.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/search.html) : vue de recherche et de restitution des résultats. C’est l’implémentation de cette vue que nous allons présenter dans la suite de se billet.
+1. [partials\\search.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/search.html) : vue de recherche et de restitution des résultats. C’est l’implémentation de cette vue que nous allons présenter dans la suite de ce billet.
 1. [partials\\info.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/info.html) : vue référençant quelques URLs utiles.
 
 Le code JavaScript de l’application est découpé techniquement. A une couche technique (contrôleurs, services, filtres et directives) correspond un fichier JavaScript et un module Angular.  
-Simple,  cette organisation est pratique pour de petites applications. Sur des applications plus conséquences, [un découpage fonctionnel est à privilégier](https://medium.com/opinionated-angularjs/9f01b594bf06s).
+Simple,  cette organisation est pratique pour de petites applications. Sur des applications plus conséquentes, [un découpage fonctionnel est à privilégier](https://medium.com/opinionated-angularjs/9f01b594bf06).
 
 ### Services
 
 L’application repose sur 4 **services** implémentés dans le fichier [services.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/services.js):
 
-**Nom du service****Fonctionnalités****es**Crée et configure un client Elasticsearch. S’appuie sur la fabrique mise à disposition par la librairie [elasticsearch-js](http://www.elasticsearch.org/guide/en/elasticsearch/client/javascript-api/current/index.html).**searchService**Code métier regroupant les requêtes JSON de recherche Elasticsearch. 2 méthodes sont disponibles : l’une pour la recherche full text et l’autre pour l’auto-complétion.**userLanguage**Permet d’accéder à la locale de l’utilisateur.**translation**Récupère le fichier de traduction de l’application.
+| Nom du service | Fonctionnalités |
+|---|---|
+| **es** | Crée et configure un client Elasticsearch. S’appuie sur la fabrique mise à disposition par la librairie [elasticsearch-js](http://www.elasticsearch.org/guide/en/elasticsearch/client/javascript-api/current/index.html). |
+| **searchService** | Code métier regroupant les requêtes JSON de recherche Elasticsearch. 2 méthodes sont disponibles : l’une pour la recherche full text et l’autre pour l’auto-complétion. |
+| **userLanguage** | Permet d’accéder à la locale de l’utilisateur. |
+| **translation** | Récupère le fichier de traduction de l’application. |
 
 ### Filtres
 
 Les templates HTML reposent sur 5 **filtres** personnalisés
 
-**Nom du filtre****Utilisation****Rendu****interpolate**{ 'v%VERSION%' \| interpolate }V1.0**joinBy**{{hit.\_source.tags \| joinBy:' - '}}pop - rock - blues**reverse**ng-repeat="rating in facets.rating.entries \| reverse"[![angular-musicbrainz-rating](angular-musicbrainz-rating.png)](angular-musicbrainz-rating.png)**artistTypeLabel**{{type.term \| artistTypeLabel}}Artiste (fr) ou Artist (en)**yearFormat**{{range \| yearFormat}}Avant 1970 (fr)
+| Nom du filtre | Utilisation | Rendu |
+|---|---|---|
+| **interpolate** | `{{ 'v%VERSION%' \| interpolate }}` | v1.0 |
+| **joinBy** | `{{hit._source.tags \| joinBy:' - '}}` | pop - rock - blues |
+| **reverse** | `ng-repeat="rating in searchResp.facets.album_rating.entries \| reverse"` | [![angular-musicbrainz-rating](angular-musicbrainz-rating.png)](angular-musicbrainz-rating.png) |
+| **artistTypeLabel** | `{{type.term \| artistTypeLabel}}` | Groupe (fr) ou Group (en) |
+| **yearFormat** | `{{range \| yearFormat}}` | Avant 1970 (fr) |
 
-Pour les détails d’implémentation, se référer au code source [filters.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/filters.js) et aux tests unitaires qui les documentent [filterSpecs.js.](https://github.com/arey/angular-musicbrainz/blob/v1.0/test/unit/filtersSpec.js)
+Pour les détails d’implémentation, se référer au code source [filters.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/filters.js) et aux tests unitaires qui les documentent [filtersSpec.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/test/unit/filtersSpec.js).
 
 ### Directives
 
 2 **widgets graphiques** ont été réalisés à l’aide de **directives**:
 
-**Directive****Utilisation****Rendu****Cover**<cover album-id="hit.\_source.id"> </cover>[![angular-musicbrainz-cover](angular-musicbrainz-cover.png)](angular-musicbrainz-cover.png)**Rank**<rank score="hit.\_source.rating.score"> </rank>[![angular-musicbrainz-rank](angular-musicbrainz-rank1.png)](angular-musicbrainz-rank1.png)
+| Directive | Utilisation | Rendu |
+|---|---|---|
+| **Cover** | `<cover album-id="hit._source.id"> </cover>` | [![angular-musicbrainz-cover](angular-musicbrainz-cover.png)](angular-musicbrainz-cover.png) |
+| **Rank** | `<rank score="hit._source.rating.score"> </rank>` | [![angular-musicbrainz-rank](angular-musicbrainz-rank1.png)](angular-musicbrainz-rank1.png) |
 
-A noter que la [directive rating d’Angular Bootsrap](http://angular-ui.github.io/bootstrap/#/rating) offre une alternative à la directive rank. Cette dernière reprend la CSS de [MusicBrainz](http://musicbrainz.org/artist/a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432/ratings) permettant d’ajuster le dégradé des étoiles au pixel près.
+A noter que la [directive rating d’Angular Bootstrap](http://angular-ui.github.io/bootstrap/#/rating) offre une alternative à la directive rank. Cette dernière reprend la CSS de [MusicBrainz](http://musicbrainz.org/artist/a3cb23fc-acd3-4ce0-8f36-1e5aa6a18432/ratings) permettant d’ajuster le dégradé des étoiles au pixel près.
 
 Afin de rendre le code des directives plus lisible et maintenable, les templates HTML de ces 2 directives ont été externalisés dans des fichiers html dédiés.  
-Exemple [rating.xml](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html) :
+Exemple [rating.html](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html) :
 
 ```markup
 <span class="inline-rating">
@@ -196,7 +257,7 @@ Exemple [rating.xml](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/p
 </span>
 ```
 
-La configuration des tests unitaires Karma a dû être ajustée en conséquences :
+La configuration des tests unitaires Karma a dû être ajustée en conséquence :
 
 ```java
 // generate js files from html templates to expose them during testing.
@@ -208,8 +269,8 @@ La configuration des tests unitaires Karma a dû être ajustée en conséquences
 
 ### Contrôleurs
 
-A  chaque vue de l’application, correspond un **contrôleur**. Le fichier [controller.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/partials/directives/rating.html) en défini donc deux : `SearchCtrl` et `InfoCtrl`.  
-Trivial, le contrôleur `InfoCtrl` met à disposition dans le scope de le **vue _info_** les 2 URLs affichées et formatées  à l’aide de la directive Angular [ngLinky](http://docs.angularjs.org/api/ngSanitize.filter:linky)
+A  chaque vue de l’application, correspond un **contrôleur**. Le fichier [controllers.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/controllers.js) en définit donc deux : `SearchCtrl` et `InfoCtrl`.  
+Trivial, le contrôleur `InfoCtrl` met à disposition dans le scope de la **vue _info_** les 2 URLs affichées et formatées  à l’aide du filtre Angular [linky](http://docs.angularjs.org/api/ngSanitize.filter:linky)
 
 Contrôleur :
 
@@ -225,22 +286,29 @@ Template :
 
 Le **contrôleur `SearchCtrl`** embarque toute la logique applicative de l’application. Il offre à la fois des **fonctions** réagissant aux actions utilisateurs et les **données** utilisées par Angular lors du rendu de la vue `search`. En voici les principales :
 
-**Propriété****Type****Description****fullTextSearch**fonctionExécute une recherche full text lors du clic sur le bouton « Recherche MusicBrainz».**autocomplete**fonctionExécute une requête d’auto-complétion à chaque frappe de l’utilisateur dans le zone de recherche.**selectPage**FonctionPermet à l’utilisateur de sélectionner une plage de résultats. Exécute une recherche Elasticsearch sur la plage indiquée.**searchResp**DonnéeRésultats Elasticsearch d’une recherche fulltext.**pageSize**DonnéeNombre de résultats à afficher à l’écran.**currentPage**DonnéePlage de résultats actuellement affichée.**pageSizes**DonnéeTailles de plages que l’utilisateur peut choisir.
+| Propriété | Type | Description |
+|---|---|---|
+| **fullTextSearch** | fonction | Exécute une recherche full text lors du clic sur le bouton « Recherche MusicBrainz ». |
+| **autocomplete** | fonction | Exécute une requête d’auto-complétion à chaque frappe de l’utilisateur dans la zone de recherche. |
+| **selectPage** | Fonction | Permet à l’utilisateur de sélectionner une plage de résultats. Exécute une recherche Elasticsearch sur la plage indiquée. |
+| **searchResp** | Donnée | Résultats Elasticsearch d’une recherche fulltext. |
+| **pageSize** | Donnée | Nombre de résultats à afficher à l’écran. |
+| **currentPage** | Donnée | Plage de résultats actuellement affichée. |
+| **pageSizes** | Donnée | Tailles de plages que l’utilisateur peut choisir. |
 
 ### Routes
 
 Par rapport au template angular-seed, la **configuration des routes** a été externalisée dans un fichier dédié [routes.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/routes.js).
 
-### **Application  
-**
+### Application
 
-Le 6ième et dernier module Angular correspond  **au module applicatif** `musicAlbumApp` déclaré dans le fichier [app.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/app.js). Outre la déclaration des **modules Angular** nécessaires au fonctionnement de l'application, ce module est chargé de déterminer la langue dans laquelle l'interface doit s'afficher puis charger les données adéquates. Nous y reviendrons dans la suite de cet article.
+Le 6e et dernier module Angular correspond  **au module applicatif** `musicAlbumApp` déclaré dans le fichier [app.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/app/js/app.js). Outre la déclaration des **modules Angular** nécessaires au fonctionnement de l'application, ce module est chargé de déterminer la langue dans laquelle l'interface doit s'afficher puis charger les données adéquates. Nous y reviendrons dans la suite de cet article.
 
 ## Utilisation d’elasticsearch-js
 
 Pour interroger le cluster Elasticsearch depuis le navigateur, j’ai étudié 3 possibilités : le [service natif $http](http://docs.angularjs.org/api/ng.$http) d’Angular, la librairie [elastic.js](http://www.fullscale.co/elasticjs/) et la librairie **[elasticsearch-js](https://github.com/elasticsearch/elasticsearch-js)**. Sortie en décembre 2013 et [mise en avant par Elasticsearch.org](http://www.elasticsearch.org/blog/client-for-node-js-and-the-browser/), j’ai choisi d’utiliser cette dernière. Via la création de [tickets GitHub](https://github.com/elasticsearch/elasticsearch-js/issues/created_by/arey), j’ai eu la chance de pouvoir  contribuer à l’amélioration de cette jeune librairie déjà très mature.
 
-Le **module esFactory** permet de déclarer en quelques lignes un client JavaScript Elasticsearch. Voici les paramètres renseignés :
+Le **service esFactory** permet de déclarer en quelques lignes un client JavaScript Elasticsearch. Voici les paramètres renseignés :
 
 ```java
 angular.module('musicAlbumApp.services', ['ngResource'])
@@ -259,7 +327,7 @@ angular.module('musicAlbumApp.services', ['ngResource'])
     }])
 ```
 
-J’ai volontairement désactivé la fonctionnalité de **sniffOnStart**. En effet, j’ai configuré le reverse proxy Nginx pour ne laisser passer que les requêtes de _\_search_. Les requêtes HTTP de type HEAD envoyées par le client pour déterminer la disponibilité des différents nœuds du cluster étaient donc rejetées.
+J’ai volontairement désactivé la fonctionnalité de **sniffOnStart**. En effet, j’ai configuré le reverse proxy Nginx pour ne laisser passer que les requêtes de _\_search_. Les requêtes HTTP `GET /_cluster/nodes` envoyées par le client pour découvrir les différents nœuds du cluster étaient donc rejetées.
 
 L’appel au service de recherche Elasticsearch est également très simple. Dans l’attribut `body` de la fonction _[search](http://www.elasticsearch.org/guide/en/elasticsearch/client/javascript-api/current/api-reference-1-0.html#api-search-1-0)_ proposée par l’API, est utilisé le formalisme standard de déclaration des requêtes au format JSON. En complément, les attributs `index` et `type` permettent respectivement d’indiquer sur quel index Elasticsearch et sur quel type de document lancer la recherche. Voici un exemple d’appel :
 
@@ -328,10 +396,6 @@ La fonction _[search](http://www.elasticsearch.org/guide/en/elasticsearch/client
 
 ```js
 searchService.fullTextSearch(from, $scope.pageSize.count, text).then(
-                function (resp) {
-                    $scope.searchResp = resp;
-                    $scope.totalItems = resp.hits.total;
-searchService.fullTextSearch(from, $scope.pageSize.count, text).then(
     function (resp) {
         $scope.searchResp = resp;
         $scope.totalItems = resp.hits.total;
@@ -343,8 +407,8 @@ searchService.fullTextSearch(from, $scope.pageSize.count, text).then(
 
 Le **[service $locale](http://docs.angularjs.org/guide/i18n)** d’Angular permet de formater les nombres et les dates en fonction des préférences linguistiques de l’utilisateur. Il existe autant de fichiers JavaScript que de combinaisons langue / pays (exemples : _angular-locale\_fr-fr.js_, _angular-locale\_en-us.js_).
 
-Pour charger le fichier adéquat, l’application doit détecter le langage défini par l’utilisateur dans son Navigateur. A première vue, les variables du DOM _window.navigator.userLanguage_ et _window.navigator.language_ auraient dû apporter cette information. Il en aurait été trop simple. L’article [Detecting a Browser’s Language in Javascript](http://blog.dansingerman.com/post/909213798/detecting-a-browsers-language-in-javascript) explique précisément pourquoi.  
-Le header HTPP **_Accept-Language_** ne peut être lue que côté serveur web. Or, l’application était jusque-là full JavaScript. Convertir la page _index.html_ en une page PHP ou JSP aurait été simple. Néanmoins, j’ai préféré m’affranchir de toute installation côté serveur. J’ai donc utilisé le service [http://ajaxhttpheaders.appspot.com](http://ajaxhttpheaders.appspot.com) mis à disposition sur Google App Engine et dont voici un exemple d’utilisation :
+Pour charger le fichier adéquat, l’application doit détecter le langage défini par l’utilisateur dans son Navigateur. A première vue, les variables du DOM _window.navigator.userLanguage_ et _window.navigator.language_ auraient dû apporter cette information. Cela aurait été trop simple. L’article [Detecting a Browser’s Language in Javascript](http://blog.dansingerman.com/post/909213798/detecting-a-browsers-language-in-javascript) explique précisément pourquoi.  
+Le header HTTP **_Accept-Language_** ne peut être lu que côté serveur web. Or, l’application était jusque-là full JavaScript. Convertir la page _index.html_ en une page PHP ou JSP aurait été simple. Néanmoins, j’ai préféré m’affranchir de toute installation côté serveur. J’ai donc utilisé le service [http://ajaxhttpheaders.appspot.com](http://ajaxhttpheaders.appspot.com) mis à disposition sur Google App Engine et dont voici un exemple d’utilisation :
 
 ```js
 $http.jsonp('http://ajaxhttpheaders.appspot.com?callback=JSON_CALLBACK').
@@ -363,7 +427,7 @@ finally(function () {
 
 Une fois la langue de l’utilisateur connue, la fonction [$.getScript](http://api.jquery.com/jquery.getscript/) de JQuery permet de charger dynamiquement le fichier JavaScript Angular correspondant.  
 Afin d’éviter des appels intempestifs au service [http://ajaxhttpheaders.appspot.com](http://ajaxhttpheaders.appspot.com), la langue est conservée dans le **sessionStorage** du navigateur.  
-Dans un souci d’internationalisation, l’application angular-musicbrainz a été traduite en 2 langues : le français et l’anglais. Les libellés affichés à l’écran dépendent donc des préférences utilisateurs. Le système mis en œuvre s’inspire de ce que proposent les articles [Creating multilingual support using AngularJS](http://www.novanet.no/blog/hallstein-brotan/dates/2013/10/creating-multilingual-support-using-angularjs/) et [Traduction des libellés dans les vues AngularJS](http://www.frangular.com/2012/12/traduction-des-libelles-dans-les-vues-angularjs.html). Un **objet translation** contenant la traduction de tous les libellés d’une langue est chargé à partir d’un fichier JSON puis ai mis dans le scope parent ($rootScope). Cet objet peut être accédé à la fois dans les templates HTML que côté JavaScript :
+Dans un souci d’internationalisation, l’application angular-musicbrainz a été traduite en 2 langues : le français et l’anglais. Les libellés affichés à l’écran dépendent donc des préférences utilisateurs. Le système mis en œuvre s’inspire de ce que proposent les articles [Creating multilingual support using AngularJS](http://www.novanet.no/blog/hallstein-brotan/dates/2013/10/creating-multilingual-support-using-angularjs/) et [Traduction des libellés dans les vues AngularJS](http://www.frangular.com/2012/12/traduction-des-libelles-dans-les-vues-angularjs.html). Un **objet translation** contenant la traduction de tous les libellés d’une langue est chargé à partir d’un fichier JSON puis est mis dans le scope parent ($rootScope). Cet objet peut être accédé aussi bien dans les templates HTML que côté JavaScript :
 
 ```default
 <label id="search-input-label" class="col-sm-3 control-label" ng-bind="translation.SEARCH_LABEL">Searching a music album</label>
@@ -377,11 +441,15 @@ $scope.pageSizes = [
 
 ## Widgets graphiques
 
-Le projet [UI Bootstrap](http://angular-ui.github.io/bootstrap/) propose une douzaine de directives Angular basées sur [Boostrap](http://getbootstrap.com/) : sélection de date avec calendrier, accordéon, onglets, barres de progression, fenêtre popup, collapse, carrousel d’images …
+Le projet [UI Bootstrap](http://angular-ui.github.io/bootstrap/) propose une douzaine de directives Angular basées sur [Bootstrap](http://getbootstrap.com/) : sélection de date avec calendrier, accordéon, onglets, barres de progression, fenêtre popup, collapse, carrousel d’images …
 
 Notre web app de recherche utilise 3 de ses directives:
 
-DirectiveVisuelExemple d’utilisation dans les templates HTML**typeahead**[![angular-musicbrainz-typeahead](angular-musicbrainz-typeahead.png)](angular-musicbrainz-typeahead.png)
+Directive, visuel et exemple d’utilisation dans les templates HTML :
+
+**typeahead**
+
+[![angular-musicbrainz-typeahead](angular-musicbrainz-typeahead.png)](angular-musicbrainz-typeahead.png)
 
 ```xhtml
 <input type="text"
@@ -392,7 +460,9 @@ in autocomplete($viewValue)
 | filter:$viewValue" />
 ```
 
-**pagination**[![angular-musicbrainz-pagination](angular-musicbrainz-pagination.png)](angular-musicbrainz-pagination.png)
+**pagination**
+
+[![angular-musicbrainz-pagination](angular-musicbrainz-pagination.png)](angular-musicbrainz-pagination.png)
 
 ```xhtml
 <pagination total-items="totalItems"
@@ -404,7 +474,9 @@ on-select-page="selectPage(page)">
 </pagination>
 ```
 
-**pager**[![angular-musicbrainz-pager](angular-musicbrainz-pager.png)](angular-musicbrainz-pager.png)
+**pager**
+
+[![angular-musicbrainz-pager](angular-musicbrainz-pager.png)](angular-musicbrainz-pager.png)
 
 ```xhtml
 <pager total-items="totalItems"
@@ -413,34 +485,29 @@ on-select-page="selectPage(page)">
 </pager>
 ```
 
-Comme le montre les exemples ci-dessus, les directives UI Boostrap permettent d’étendre le HTML, soit par de nouveaux tags (ex: <pagination/> , soit par des attributs enrichissants des tags standards (ex : typeahead sur <input/> ).
+Comme le montrent les exemples ci-dessus, les directives UI Bootstrap permettent d’étendre le HTML, soit par de nouveaux tags (ex : `<pagination/>`), soit par des attributs enrichissant des tags standards (ex : typeahead sur `<input/>`).
 
 ## Tests unitaires
 
-Avec son **découpage** en modules, la possibilité de créer des **mocks** et l’indépendance du code JavaScript au regard du DOM, Angular permet de tester unitairement chaque contrôleur, service, filtre, route et directive. Qui plus est, l’application blanche [angular-seed](https://github.com/angular/angular-seed)  vient avec toute l’infrastructure de tests : spécifications **[Jasmine](http://pivotal.github.io/jasmine/)** à compléter, configuration **[Karma](http://karma-runner.github.io/)**, scripts batch et shell permettant d’exécuter les tests. Autant dire, le développeur n’a aucune excuse pour ne pas **tester unitairement** son application.  
+Avec son **découpage** en modules, la possibilité de créer des **mocks** et l’indépendance du code JavaScript au regard du DOM, Angular permet de tester unitairement chaque contrôleur, service, filtre, route et directive. Qui plus est, l’application blanche [angular-seed](https://github.com/angular/angular-seed)  vient avec toute l’infrastructure de tests : spécifications **[Jasmine](http://pivotal.github.io/jasmine/)** à compléter, configuration **[Karma](http://karma-runner.github.io/)**, scripts batch et shell permettant d’exécuter les tests. Autant dire que le développeur n’a aucune excuse pour ne pas **tester unitairement** son application.  
 L’application angular-musicbrainz comptabilise **36 tests unitaires**, couvrant ainsi **65%** du code source. Avant de pouvoir exécuter les tests unitaires, il est nécessaire d’installer les quatre modules Karma suivants :
 
+```sh
 npm install -g karma karma-junit-reporter karma-ng-html2js-preprocessor karma-coverage
+```
 
 Les tests unitaires peuvent être exécutés de 2 manières :
 
-1. Par la commande grunt : grunt karma
-1. Ou par un script : scripts\\test.bat
+1. Par la commande grunt : `grunt karma`
+1. Ou par un script : `scripts\test.bat`
 
 Karma exécute les tests puis se met en attente de changements. En effet, tel [infinitest](http://infinitest.github.com/), Karma relance les tests à chaque modification du code source ou des tests. Cela s’avère très pratique pour lever au plus tôt toute régression ou bien travailler en TDD.
 
 Autre aspect de Karma : il permet de faire tourner les tests simultanément dans un ou plusieurs navigateurs. Dans le fichier de configuration [karma.conf.js](https://github.com/arey/angular-musicbrainz/blob/v1.0/config/karma.conf.js), **Google Chrome** et le navigateur headless **[PhantomJS](http://phantomjs.org/)** ont été retenus.
 
-Une fois la structuration d’un cas de test prise en main (mots clés `describe`, `beforeEach` et _it_), l’écriture du code de tests est plus ou moins simple. La difficulté principale vient de la lourdeur de la configuration nécessaire à mettre en place pour bouchonner les adhérences. Voici par exemple comment tester la fonction `fullTextSearch` du contrôleur `SearchCtrl` :
+Une fois la structuration d’un cas de test prise en main (mots clés `describe`, `beforeEach` et `it`), l’écriture du code de tests est plus ou moins simple. La difficulté principale vient de la lourdeur de la configuration nécessaire à mettre en place pour bouchonner les adhérences. Voici par exemple comment tester la fonction `fullTextSearch` du contrôleur `SearchCtrl` :
 
 ```javascript
-it('fullTextSearch should put the searchResp variable into the scope', function () {
-
-            expect(scope.searchResp).toBeUndefined();
-            expect(scope.isAvailableResults()).toBeFalsy();
-            expect(scope.isAtLeastOneResult()).toBeFalsy();
-
-            scope.fullTextSearch('U2', 1);
 it('fullTextSearch should put the searchResp variable into the scope', function () {
 
     expect(scope.searchResp).toBeUndefined();
@@ -462,9 +529,9 @@ it('fullTextSearch should put the searchResp variable into the scope', function 
 ```
 
 Le contrôleur `SearchCtrl`  s’appuie sur le service `searchService` dont la fonction `fullTextSearch` a dû être bouchonnée. Au final, le développeur écrit plus de code de test que de code testé.  
-Espérons que le duo Karma / Jasmine gagnera en maturité avec le temps. En Java, l’utilisation des annotations [`@Mock`](http://docs.mockito.googlecode.com/hg/latest/org/mockito/Mockito.html#mock_annotation) et [`@InjectInto`](http://www.unitils.org/apidocs/org/unitils/inject/annotation/InjectInto.html) permet en effet de réduire drastiquement ce type code.
+Espérons que le duo Karma / Jasmine gagnera en maturité avec le temps. En Java, l’utilisation des annotations [`@Mock`](http://docs.mockito.googlecode.com/hg/latest/org/mockito/Mockito.html#mock_annotation) et [`@InjectInto`](http://www.unitils.org/apidocs/org/unitils/inject/annotation/InjectInto.html) permet en effet de réduire drastiquement ce type de code.
 
-Non des moindre, le dernier point à connaître lors de l’écriture des tests concerne les assertions. Venant avec un nombre de [matchers clés en mains](https://github.com/pivotal/jasmine/wiki/Matchers), Jasmine permet d’écrire ses propres matchers.
+Non des moindres, le dernier point à connaître lors de l’écriture des tests concerne les assertions. Venant avec un certain nombre de [matchers clés en main](https://github.com/pivotal/jasmine/wiki/Matchers), Jasmine permet d’écrire ses propres matchers.
 
 ## Tests end-to-end
 
@@ -472,11 +539,13 @@ A l’instar de ce que propose [Selenium](http://docs.seleniumhq.org/) dans le m
 
 Là encore, l’application blanche [angular-seed](https://github.com/angular/angular-seed)  vient avec toute l’infrastructure de tests e2e nécessaire. Comme prérequis, le module [karma-ng-scenario](https://github.com/karma-runner/karma-ng-scenario) doit être installé via npm :
 
+```sh
 npm install -g karma-ng-scenario
+```
 
-Les tests e2e peuvent être exécutés en ligne de commande: scripts\\e2e-test.bat
+Les tests e2e peuvent être exécutés en ligne de commande : `scripts\e2e-test.bat`
 
-Pour l’écriture des scénarios de tests, le module [angular-scenario](http://docs.angularjs.org/guide/dev_guide.e2e-testing) fournit un DSL permettant de sélectionner des éléments du DOM et de simuler des évènements utilisateurs. A noter que le [framework Protactor](https://github.com/angular/protractor) doit remplacer à termes ce module.  
+Pour l’écriture des scénarios de tests, le module [angular-scenario](http://docs.angularjs.org/guide/dev_guide.e2e-testing) fournit un DSL permettant de sélectionner des éléments du DOM et de simuler des évènements utilisateurs. A noter que le [framework Protractor](https://github.com/angular/protractor) doit remplacer à terme ce module.  
 Comme le montre l’extrait de code ci-dessous, le code reste lisible :
 
 ```javascript
@@ -502,11 +571,11 @@ describe('search', function () {
 });
 ```
 
-Créé par l’un des développeurs d’Angular, Karma a l’avantage de connaître le fonctionnement interne d’Angular. Cette faculté lui permet de résoudre les problèmes de requêtes Ajax souvent rencontrés dans les tests Selenium. Adieux les tempos ou autre  [`waitForElement`](http://agilesoftwaretesting.com/selenium-wait-for-ajax-the-right-way/).
+Créé par l’un des développeurs d’Angular, Karma a l’avantage de connaître le fonctionnement interne d’Angular. Cette faculté lui permet de résoudre les problèmes de requêtes Ajax souvent rencontrés dans les tests Selenium. Adieu les tempos ou autre  [`waitForElement`](http://agilesoftwaretesting.com/selenium-wait-for-ajax-the-right-way/).
+
+Exécution des tests end-to-end dans Chrome :
 
 ![angular-musicbrainz-e2e](angular-musicbrainz-e2e.png)
-
-Exécution des tests end-to-end dans Chrome :  
 
 ## Contrôle qualité avec JSHint
 
@@ -534,7 +603,7 @@ Soit directement depuis IntelliJ IDEA après configuration :
 
 ![angular-musicbrainz-jshint2](angular-musicbrainz-jshint2.png)
 
-JSHint a toute sa place sur un projet de grande taille sur lesquels de nombreux développeurs travaillent puis se relaieront pour sa maintenance. Sur de plus modestes applications comme angular-musicbainz , il a le mérite de former et de mettre en garde des développeurs JavaScript Junior.
+JSHint a toute sa place sur un projet de grande taille sur lequel de nombreux développeurs travaillent puis se relaieront pour sa maintenance. Sur de plus modestes applications comme angular-musicbrainz, il a le mérite de former et de mettre en garde des développeurs JavaScript Junior.
 
 ## Usine de dév JavaScript
 
@@ -564,11 +633,11 @@ On demande à Travis d’installer le client Grunt avant d’exécuter les tests
 ![angular-musicbrainz-travis](angular-musicbrainz-travis.png)
 
 
-En cas d’échec du build, vous pouvez être notifiés par email , IRC, webhook ...
+En cas d’échec du build, vous pouvez être notifié par email, IRC, webhook ...
 
-Outre la génération d’un rapport de couverture de code testé, la commande grunt coverage  envoie ce rapport au service **[Coveralls](https://coveralls.io/)**. Ce dernier historise le taux de couverture et offre une IHM permettant de naviguer parmi les fichiers analysés.
+Outre la génération d’un rapport de couverture de code testé, la commande `grunt coverage` envoie ce rapport au service **[Coveralls](https://coveralls.io/)**. Ce dernier historise le taux de couverture et offre une IHM permettant de naviguer parmi les fichiers analysés.
 
-L’ [historique des builds du projet angular-musicbrainz](https://coveralls.io/r/arey/angular-musicbrainz) est accessible en ligne :
+L’[historique des builds du projet angular-musicbrainz](https://coveralls.io/r/arey/angular-musicbrainz) est accessible en ligne :
 
 ![angular-musicbrainz-coveralls1](angular-musicbrainz-coveralls1.png)
 
@@ -578,7 +647,7 @@ Le [taux de couverture du build n°494581](https://coveralls.io/builds/494581) e
 ![angular-musicbrainz-coveralls1](angular-musicbrainz-coveralls1.png)
 
 
-Autre service en ligne intéressant : pouvoir vérifier rapidement que les dépendances d’une application sont à jour. C’est ce que propose **[David](https://www.david-dm.org/)**. Voici visuellement la synthèse proposée par David pour les [dépendances de dev d’angular-musicbainz](https://david-dm.org/arey/angular-musicbrainz#info=devDependencies) :
+Autre service en ligne intéressant : pouvoir vérifier rapidement que les dépendances d’une application sont à jour. C’est ce que propose **[David](https://www.david-dm.org/)**. Voici visuellement la synthèse proposée par David pour les [dépendances de dev d’angular-musicbrainz](https://david-dm.org/arey/angular-musicbrainz#info=devDependencies) :
 
 ![angular-musicbrainz-david](angular-musicbrainz-david.png)
 
@@ -586,10 +655,11 @@ A noter qu’un service similaire pour les dépendances utilisées par Bower ser
 
 Chacun de ces services propose un **badge** dynamique. Pratique, ces badges peuvent être affichés dans le README.MD :
 
-## [![angular-musicbrainz-build-status](angular-musicbrainz-build-status.png)](angular-musicbrainz-build-status.png)  
-Conclusion
+[![angular-musicbrainz-build-status](angular-musicbrainz-build-status.png)](angular-musicbrainz-build-status.png)
+
+## Conclusion
 
 Ce long billet m’aura permis de vous faire découvrir les différentes facettes du monde JavaScript dont j’ai fait connaissance tout au long du développement de cette petite application web de recherche.  
-**L’utilisation d’Angular est plaisante et me réconcilie avec le développement** **JavaScript** que je ne trouvais jusque-là pas assez industrialisé. Diminuant le nombre de lignes de code JavaScript au profit du HTML, ce framework permet de structurer proprement le code JavaScript. Ceux qui ont connus des applications où chaque page comporte des centaines de lignes jQuery non organisées apprécieront sans aucun doute.
+**L’utilisation d’Angular est plaisante et me réconcilie avec le développement** **JavaScript** que je ne trouvais jusque-là pas assez industrialisé. Diminuant le nombre de lignes de code JavaScript au profit du HTML, ce framework permet de structurer proprement le code JavaScript. Ceux qui ont connu des applications où chaque page comporte des centaines de lignes jQuery non organisées apprécieront sans aucun doute.
 
 En quelques années, je constate avec plaisir que l’écosystème JavaScript a rattrapé son retard sur celui de Java : intégration continue, outils de builds, tests unitaires, tests fonctionnels, qualimétrie,  gestion des dépendances, MVC, data-binding, POJO, templating, injection de dépendances, modularisation, nombre grandissant de frameworks, moteur d’exécution optimisé, support IDE … Chapeau bas.

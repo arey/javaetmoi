@@ -70,7 +70,7 @@ Most of these articles are written in French. Their titles are translated here t
    into Elasticsearch, with Spring AOP intercepting data updates and Spring Integration indexing them in real time.
 1. [DbSetup, an alternative to DbUnit](/2013/09/dbsetup-spring-test-vs-dbunit/): what the DbSetup framework offers to populate
    a database, and how to integrate it with Spring Test, notably by using the rollback pattern.
-1. [JBoss 5 VFS 2 support in Spring 4](/2014/04/support-vfs2-jboss5-spring4/): presentation of the
+1. [JBoss 5 VFS 2 support in Spring 4](/en/2014/04/jboss-5-vfs-2-support-in-spring-4/): presentation of the
    [spring4-vfs2-support](https://github.com/arey/spring4-vfs2-support/) project, which makes it possible to deploy an application
    based on Spring Framework 4.0 to JBoss AS 5 or JBoss EAP 5.x.
 1. [Modern Enterprise Java Architecture with Spring 4.1](/en/2015/04/18-sets-of-notes-from-devoxx-france-2015/): notes from the talk given
