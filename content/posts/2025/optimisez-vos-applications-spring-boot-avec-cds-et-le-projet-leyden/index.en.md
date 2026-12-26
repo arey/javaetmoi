@@ -108,7 +108,7 @@ Command that uses the CDS archive when starting the application:
 java -XX:SharedArchiveFile=spring-petclinic.jsa -jar spring-petclinic.jar
 ```
 
-The **startup gain** is **19%.** Note that using CDS can cause side effects if you do not follow these **best practices**:
+In the demo, the **startup gain** is **19%.** Note that using CDS can cause side effects if you do not follow these **best practices**:
 
 - Ideally, use the **same JVM** to capture the CDS archive and to run the application
 - Specify the **classpath** with the **full list of JARs** and **do not use the \* wildcard**
@@ -168,7 +168,7 @@ Example of Maven configuration:
 
 **Buildpack** performs the **training run** and **adds the jsa archive to the container**.
 
-For a moderate effort, the **startup time of Spring Petclinic** is **reduced from 3 seconds** to 1.8 seconds.
+For a moderate effort, the **startup time of Spring Petclinic** drops, in the demo, **from 3 seconds** to 1.8 seconds.
 
 ## 2\. AOT Cache
 
