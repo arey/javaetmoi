@@ -60,7 +60,7 @@ First option: ask the operations team to regularly run a SQL purge script. Secon
 ## A Tasklet to purge the data
 
 Out of the box, Spring Batch does not offer this feature. And on the SpringSource Jira, I did not find any enhancement requests along these lines.
-In ticket [BATCH-1747](https://jira.springsource.org/browse/BATCH-1747), Lucas Ward, a Spring Batch committer,
+In ticket [BATCH-1747](https://github.com/spring-projects/spring-batch/issues/1844), Lucas Ward, a Spring Batch committer,
 invites those interested to use SQL delete queries after disabling the integrity constraints.
 
 Based on this observation, I set about writing a **tasklet** **that keeps only the last N months of Spring Batch history**.
