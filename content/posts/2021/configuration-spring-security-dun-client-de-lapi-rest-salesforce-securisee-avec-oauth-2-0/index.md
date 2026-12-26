@@ -268,3 +268,8 @@ Cette implémentation n’est pas parfaite dans le sens où Salesforce ne renvoi
 - [OAuth 2.0 Username-Password Flow for Special Scenarios](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_username_password_flow.htm&type=5) (Salesforce documentation)
 - [REST API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm) (Salesforce documentation)
 - [When do Salesforce access tokens expire?](https://xkit.co/post/when-do-salesforce-access-tokens-expire) (Xkit)
+
+**Post-scriptum (décembre 2026)** : cette cinématique est désormais dépassée.
+Salesforce [bloque par défaut le Username-Password Flow](https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-24/maintain-your-identity-and-access-architect-certification-for-winter-24) dans les organisations créées depuis l’été 2023,
+et [Spring Security 7](https://docs.spring.io/spring-security/reference/7.0/whats-new.html) ne supporte plus le password grant.
+Pour un nouveau projet, préférez le Client Credentials Flow ou le JWT Bearer Flow.
