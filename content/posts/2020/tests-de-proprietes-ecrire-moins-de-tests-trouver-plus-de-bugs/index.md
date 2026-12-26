@@ -98,7 +98,8 @@ par Quickcheck pour générer des **jeux de données aléatoires.**
 Par défaut, les tests par propriétés annotés avec l’annotation @com.pholser.junit.quickcheck.Property seront exécutés
 avec 100 jeux de données différents.
 
-Lorsque le test échoue, un nombre aléatoire d’amorce (random seed) est généré afin de pouvoir reproduire le cas de test :
+Lorsque le test échoue (ici volontairement, en exigeant un score d’au moins 1 au lieu de 0),
+un nombre aléatoire d’amorce (random seed) est généré afin de pouvoir reproduire le cas de test :
 
 ```default
 TrollProp > invariance FAILED
