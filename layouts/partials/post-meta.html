@@ -1,10 +1,13 @@
-{{- /* EcoIndex: only render .post_share on single article pages (where showShare=true is passed),
-       avoiding 18 hidden DOM nodes per post card on list/homepage views. */ -}}
+{{- /* Override of hugo-clarity post-meta.html (aligned with upstream #548 opt-out showShare):
+       - Renders the FR/EN Duke language switch (translation-link) on single blog posts.
+       - Uses time.Format instead of .Date.Format so dates are localized (FR/EN). */ -}}
 {{- $page := . }}
-{{- $allowShare := false }}
+{{- $allowShare := true }}
 {{- if reflect.IsMap . }}
   {{- $page = .page }}
-  {{- $allowShare = default false .showShare }}
+  {{- if isset . "showShare" }}
+    {{- $allowShare = .showShare }}
+  {{- end }}
 {{- end }}
 {{- $showShare := and $allowShare (ne ($page.Param "showshare") false) }}
 {{- $showDate := ne ($page.Param "showdate") false }}
