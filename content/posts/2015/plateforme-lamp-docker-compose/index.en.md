@@ -123,6 +123,10 @@ RUN a2enmod rewrite
 ```
 
 The comments are self-explanatory.
+Note that this image ships with Apache 2.4 and not 2.2: the [access rules](https://httpd.apache.org/docs/upgrading.html)
+in the `.htaccess` files have to be adapted (`Require all granted` instead of `Order` / `Allow`).
+As for the `mysql` extension, [deprecated since PHP 5.5](https://www.php.net/manual/en/book.mysql.php),
+it is only installed for existing code: prefer `mysqli` or `pdo_mysql`.
 If needed, the RUN a2enmod command lets you enable other Apache modules.
 
 ## Starting the containers
