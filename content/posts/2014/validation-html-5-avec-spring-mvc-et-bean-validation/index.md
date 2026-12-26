@@ -168,7 +168,7 @@ Dans le [pom.xml](https://github.com/arey/spring-mvc-toolkit/blob/spring-mvc-too
 Voici la démarche à suivre pour tester la page :
 
 1. Récupérer le code hébergé sur GitHub :
-   git clone git://github.com/arey/spring-mvc-toolkit.git
+   git clone https://github.com/arey/spring-mvc-toolkit.git
 1. Construire le projet avec maven :
    cd spring-mvc-tookit mvn clean install
 1. Démarrer Jetty

@@ -49,7 +49,7 @@ Most of these articles are written in French. Their titles are translated here t
 1. [HTML 5 validation with Spring MVC and Bean Validation](/2014/09/validation-html-5-avec-spring-mvc-et-bean-validation/):
    how to extend the Spring MVC _InputTag_ JSP tag so that it generates HTML 5 code for client-side form validation
    from Bean Validation constraints (JSR 330).
-1. [Demystifying the Spring MVC @SessionAttributes annotation](/2014/10/annotation-sessionattributes-modelattribute-spring-mvc/):
+1. [Demystifying the Spring MVC @SessionAttributes annotation](/en/2014/10/demystifying-spring-mvc-sessionattributes-annotation/):
    combined with the _@ModelAttribute_ annotation, _@SessionAttributes_ can simulate a conversation scope.
    Defining a model, unit testing and freeing memory are all explained.
 
@@ -76,9 +76,9 @@ Most of these articles are written in French. Their titles are translated here t
 1. [Modern Enterprise Java Architecture with Spring 4.1](/en/2015/04/18-sets-of-notes-from-devoxx-france-2015/): notes from the talk given
    by Juergen Hoeller at Devoxx France 2015 on the state of the art of Spring-based applications and the new features of
    Spring Framework 4.0 and 4.1.
-1. [Moving off the ehcache-spring-annotations project](/2014/12/migration-projet-ehcache-spring-annotations/): a guide to migrating
+1. [Moving off the ehcache-spring-annotations project](/en/2014/12/migrating-from-ehcache-spring-annotations-to-spring-cache/): a guide to migrating
    from the ehcache-spring-annotations project to the cache support of the Spring Framework.
-1. [The Spring portfolio and the basics](/2014/11/workshop-spring-1-offre-spring-et-bases/): slides from a workshop that explores
+1. [The Spring portfolio and the basics](/en/2014/11/spring-workshop-1-spring-portfolio-and-basics/): slides from a workshop that explores
    the wealth of the [Spring portfolio](http://spring.io/projects) and introduces the fundamentals of the Spring Framework.
 
 ## Spring Petclinic
