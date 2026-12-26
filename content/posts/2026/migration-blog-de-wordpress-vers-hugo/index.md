@@ -258,8 +258,8 @@ le moins de temps possible. Le fait de pouvoir compter à tout moment sur le **m
 m'aider dans les différentes étapes m'a permis de me jeter à l'eau.
 
 En parlant d'eau, je n'ai ni comptabilisé le nombre de requêtes Premium (le mode de facturation alors en vigueur) 
-ni le nombre de tokens. Mais je me demande si les ressources utilisées pour avoir décommissionné mon site WordPress 
-et être passé sur un hébergement plus frugal compenseront l'inférence des LLM employés lors de cette migration ?
+ni le nombre de tokens. Mais je me demande si les ressources économisées en décommissionnant mon site WordPress
+et en passant sur un hébergement plus frugal compenseront l'inférence des LLM employés lors de cette migration ?
 C'est la grande inconnue. 
 
 Vous l'aurez aperçu dans les différentes étapes de migration, Copilot m'a assisté sur 3 axes :
