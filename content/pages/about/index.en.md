@@ -34,7 +34,7 @@ switch to it, even if it means using the git-svn bridge. I hope they will recogn
 
 First of all, because the idea had been on my mind for quite a while. Unfortunately, my company did not offer its engineers
 a public blog to post on. So, after putting a lot of effort into a
-[mock exam for the Core Spring 3 certification](/2012/02/core-spring-3-0-certification-mock-exam/ "Core Spring 3.0 Certification Mock Exam"),
+[mock exam for the Core Spring 3 certification](/en/2012/02/core-spring-3-0-mock-exam-and-feedback/ "Core Spring 3.0 Certification Mock Exam"),
 I needed a place to talk about it on the Net: it was now or never to start my own blog.
 
 The posts focus above all on hands-on experience, presentations of tools and frameworks, and tips and tricks picked up in the

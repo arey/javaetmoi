@@ -9,7 +9,7 @@ usePageBundles: true
 summary: |-
   Being used to maven releases with SVN, I ran into a few difficulties when performing the first release
   of the [Hibernate Hydrate](https://github.com/arey/hibernate-hydrate) \[1\] project,
-  hosted on GitHub and introduced in a [previous post](http://javaetmoi.com/2012/03/hibernate-dites-adieu-aux-lazy-initialization-exception/).
+  hosted on GitHub and introduced in a [previous post](http://javaetmoi.com/en/2012/03/say-goodbye-to-lazyinitializationexception/).
 
   As a reminder, during a release, the maven plugin accesses the source code manager to commit the changes made to the `pom.xml` files and to create a tag.
   It then deploys the artifacts to the remote maven repo.
@@ -38,7 +38,7 @@ url: 2012/04/maven-release-on-windows-of-a-github-project-deployed-on-cloudbees/
 ---
 [![logo_github:right](logo_github.png)](logo_github.png) Being used to maven releases with SVN, I ran into a few difficulties when performing the first release
 of the [Hibernate Hydrate](https://github.com/arey/hibernate-hydrate) \[1\] project,
-hosted on GitHub and introduced in a [previous post](/2012/03/hibernate-dites-adieu-aux-lazy-initialization-exception/).
+hosted on GitHub and introduced in a [previous post](/en/2012/03/say-goodbye-to-lazyinitializationexception/).
 
 As a reminder, during a release, the maven plugin accesses the source code manager to commit the changes made to the `pom.xml` files and to create a tag.
 It then deploys the artifacts to the remote maven repo.
@@ -68,7 +68,7 @@ To allow maven to access your GitHub repo in read and write mode, you must first
 </scm>
 ```
 
-Write access to a GitHub repo requires the use of the **SSH** protocol.
+Write access to a GitHub repo can be done over the **SSH** protocol.
 The URL complies with what is specified in the [maven reference documentation](http://maven.apache.org/scm/git.html) \[3\]:
 
 ```sh
@@ -126,9 +126,9 @@ so that you can authenticate without having to retype your passphrase every time
 1. Use [`PuTTYGen.exe`](http://marc.terrier.free.fr/docputty/Chapter8.html#pubkey-puttygen) \[6\] to **convert**
    **your GitHub RSA key**, generated with open SSH, to the PuTTY format (.ppk).
 1. Run [`pageant.exe`](http://marc.terrier.free.fr/docputty/Chapter9.html#pageant) \[7\], add the key in PuTTY format and enter the passphrase
-   [![Configuring the Git SSH environment variables with PuTTY and Plink](variables-environnement-git-ssh-plink.png)](variables-environnement-git-ssh-plink.png)
 1. Declare the **GIT\_SSH** environment variable, specifying the **path to
    [plink.exe](http://marc.terrier.free.fr/docputty/Chapter7.html#plink)** \[8\], a command-line connection tool used to automate connections.
+   [![Configuring the Git SSH environment variables with PuTTY and Plink](variables-environnement-git-ssh-plink.png)](variables-environnement-git-ssh-plink.png)
 
 To test the configuration, open a new command window and execute the following command:
 
@@ -150,7 +150,7 @@ During the deployment phase of an artifact, 2 repositories are needed, one to de
 
 ```xml
 <distributionManagement>
-    <downloadUrl>https://github.com/arey/maven-config-github-cloudbee</downloadUrl>
+    <downloadUrl>https://github.com/arey/maven-config-github-cloudbees</downloadUrl>
     <repository>
       <id>javaetmoi-cloudbees-release</id>
       <name>javaetmoi-cloudbees-release</name>
@@ -210,7 +210,7 @@ either in the `pom.xml` of your project, or in the global or user-local `setting
 ```
 
 During a remote deployment (e.g. mvn deploy), maven must have the connection settings needed to write to either of the repositories.
-Configure them in the global or user-local setting.xml file:
+Configure them in the global or user-local settings.xml file:
 
 ```xhtml
 <servers>
@@ -223,7 +223,8 @@ Configure them in the global or user-local setting.xml file:
       <id>javaetmoi-cloudbees-release</id>
       <username>javaetmoi</username>
       <password>CloudBees password </password>
-</server>
+    </server>
+</servers>
 ```
 
  [![Configuring the CloudBees WebDAV repository with the username for the Maven deployment](github-webdav-username.png)](github-webdav-username.png)
@@ -241,7 +242,7 @@ To pin its version, the maven release plugin can also be declared in your pom.xm
 </plugin>
 ```
 
-That's it, the whole configuration is in place. Your turn to play:
+That's it, the whole configuration is in place. Now it's your turn:
 
 ```default
 mvn release:prepare release:perform
@@ -254,7 +255,7 @@ In order to have a skeleton at hand for a future project, I started **a GitHub p
 From there you can download the complete **pom.xml** and **settings.xml** described in this article.
 This project has inspired others, since the code has been forked by the [CloudBees-Community](https://github.com/CloudBees-community) \[10\] on Github.
 
-To no longer need to configure PuTTY, one way of improving the release plugin would be to be able to rely on a full-java Git provider,
+To remove the need to configure PuTTY, one way of improving the release plugin would be to be able to rely on a full-java Git provider,
 based for example on [**JGit**](http://eclipse.org/jgit/) \[11\] (the project used by the Eclipse EGit plugin).
 Initiated by Olivier Lamy, the [maven-scm-provider-jgit project](http://code.google.com/a/apache-extras.org/p/maven-scm-provider-jgit) \[12\]
 unfortunately seems to have stopped before jgit moved under the umbrella of the Eclipse foundation. Contributors, take note!!

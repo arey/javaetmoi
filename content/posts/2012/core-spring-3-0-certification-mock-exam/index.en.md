@@ -52,7 +52,7 @@ It did the trick. You will then be able to register with an approved [Pearson Vu
 to schedule an exam date.
 
 So that you can assess your level and/or prepare as well as possible for your certification,
-**I have put together a mock exam with a level of difficulty that I consider similar to the exam leading to the certification**.
+**I have put together a mock exam with a level of difficulty that I consider similar to that of the exam leading to the certification**.
 As the latter is in English, the questions are written in the language of Shakespeare.
 You will find this exam in 2 forms:
 
@@ -102,9 +102,9 @@ Finally, in addition, here is a list of other web resources useful for preparing
 - Paid tests on the Skill Guru website (less than $2):
   - [http://www.skill-guru.com/test/81/core-spring-3.0-certification-mock](http://www.skill-guru.com/test/81/core-spring-3.0-certification-mock)
   - [http://skill-guru.com/test/86/core-spring-3.0-certification-mock-test-2](http://skill-guru.com/test/86/core-spring-3.0-certification-mock-test-2)
-  - Spring 3 Certification Mock on Knowledge Black Belt (formerly JavaBlackBelt).
-    As I did not have the required number of points, I was unfortunately unable to test this mock exam:
-    [http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock](http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock)
+- Spring 3 Certification Mock on Knowledge Black Belt (formerly JavaBlackBelt).
+  As I did not have the required number of points, I was unfortunately unable to test this mock exam:
+  [http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock](http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock)
 
 If you have any remarks/corrections/suggestions to make, or if you would like more information about the certification,
 feel free to leave a comment.

@@ -8,7 +8,7 @@ thumbnail: /logo/logo-spring-framework.svg
 usePageBundles: true
 summary: |-
   In the space of 8 months, I have earned my second Spring certification. After the Spring Core certification, which I told you about
-  in my very [first post](http://javaetmoi.com/2012/02/core-spring-3-0-certification-mock-exam/ "Core Spring 3.0 Certification Mock Exam"),
+  in my very [first post](http://javaetmoi.com/en/2012/02/core-spring-3-0-mock-exam-and-feedback/ "Core Spring 3.0 Certification Mock Exam"),
   I had the opportunity to prepare for the Spring Integration Specialist certification.
 
   As usual with Spring certifications, the
@@ -35,7 +35,7 @@ url: 2012/09/spring-enterprise-integration-specialist-certification-study-notes/
 
 ---
 In the space of 8 months, I have earned my second Spring certification. After the Spring Core certification, which I told you about
-in my very [first post](/2012/02/core-spring-3-0-certification-mock-exam/ "Core Spring 3.0 Certification Mock Exam"),
+in my very [first post](/en/2012/02/core-spring-3-0-mock-exam-and-feedback/ "Core Spring 3.0 Certification Mock Exam"),
 I had the opportunity to prepare for the Spring Integration Specialist certification.
 
 [![Spring Enterprise Integration Specialist certification badge](CertifiedSpring_EnterpriseIntegrationSpecialist.png)](CertifiedSpring_EnterpriseIntegrationSpecialist.png)
@@ -59,7 +59,7 @@ At the end of these 4 days, I left with the
 
 To prepare, following the example of
 [Jeanne Boyarsky's Spring 3.X Certification Study Notes](http://www.javaranch.com/jeanne/Spring_3_Certification_Study_Notes.pdf),
-I wrote some revision notes, much more convenient to carry around than the booklet received during the course.
+I wrote some study notes, much more convenient to carry around than the booklet received during the course.
 Today, I would like to share them with you.
 
 ## About the study notes
@@ -104,7 +104,7 @@ and handles the technical plumbing (connection, exceptions...)
 - HTTPInvoker: Spring's proprietary exchange protocol for serializing Java objects over HTTP
 - Hessian: HTTP-based binary protocol designed by Caucho
 - Burlap: XML alternative to Hessian
-- JAX-RPC: replaced by JAX-RS since Java EE 5 / Java 6
+- JAX-RPC: replaced by JAX-WS since Java EE 5 / Java 6
 - Stateless EJBs
 
 ### RMI-based Spring Remoting
@@ -140,7 +140,7 @@ Choice between the JDK API and Apache Commons HttpClient.
 1. Export the bean using the HttpInvokerServiceExporter
 
    ```xhtml
-   <bean name="/monservice" class="o.s.r.h. HttpInvokerServiceExporter …/>
+   <bean name="/monservice" class="o.s.r.h.HttpInvokerServiceExporter" …/>
    ```
 
 1. Use the Spring MVC DispatcherServlet or declare one servlet per exported service in the web.xml
@@ -177,7 +177,7 @@ To manipulate SOAP requests, Spring WS offers several techniques:
 - Using Object / XML marshalling (OXM)
 - With XPath binding
 
-Spring OXM supports: JAXB 1 and 2 (Java standard), Castor XML, XMLBeans, XStream, JiBX.
+Spring OXM supports: JAXB 2 (Java standard), Castor XML, XMLBeans, XStream, JiBX.
 
 The marshaller can be declared manually:
 
@@ -202,9 +202,9 @@ The call to the Endpoint is indirect: it goes through an Endpoint Adapter which 
 To determine which method of which Endpoint to invoke, Spring WS can use several strategies:
 
 - Name of the root tag of the SOAP message body (Payload)
-- Action tag defined in the SOAP header
+- SOAPAction transport header
 - WS-Addressing (based on the SOAP headers Action, ReplyTo and To)
-- X-Path
+- XPath
 
 **Among these strategies, how exactly does @PayloadRoot work?**
 
@@ -235,7 +235,7 @@ Callback method mechanism for low-level calls (e.g. access to the SOAP headers).
 
 Extensible by adding interceptors, which make it possible, for example, to validate the SOAP response against the XSD
 
-Exception handling is provided by the SoapFautMessageResolver, which wraps the errors in a SoapFaultClientException.
+Exception handling is provided by the SoapFaultMessageResolver, which wraps the errors in a SoapFaultClientException.
 You can provide your own resolver.
 
 Several protocols can be used: HTTP, Mail, JMS, XMPP
@@ -243,7 +243,7 @@ Several protocols can be used: HTTP, Mail, JMS, XMPP
 Usage example:
 
 ```xhtml
-Hello hello = (Hello) webServiceTemplate.marshallSendAndReceive(personne)
+Hello hello = (Hello) webServiceTemplate.marshalSendAndReceive(personne);
 ```
 
 ### Web Services Security
@@ -268,7 +268,7 @@ Most cryptographic operations require a standard java.security.KeyStore. The key
 1. Trusted certificates (X509). WS-Security uses them to validate certificates, verify the signature and the encryption.
 
 The various XWSS classes of Spring WS reference a keystore bean that can be created with the KeyStoreFactoryBean factory.
-This factory has 2 properties: the path to the keystore (e.g. classphath:truststore.jks or keystore.jks) and the keystore password.
+This factory has 2 properties: the path to the keystore (e.g. classpath:truststore.jks or keystore.jks) and the keystore password.
 
 Xwss relies on a KeyStoreCallbackHandler referencing the bean of one of the keystores (the keystore depends on the type of operation).
 
@@ -289,8 +289,8 @@ HTTP is used as an application protocol and not as a mere transport layer as wit
 1. Resources identifiable by their URI (everything is a resource, e.g. a business entity)
 1. A uniform interface for accessing resources: only a few verbs (operations):
    - GET: gives read-only access to the representation of a resource. No side effects.
-     Client-side caching is possible (E-Tag or Last-Modified headers => code 304 Not Modified)
-   - HEAD: similar to a GET, with no body and no possible caching.
+     Client-side caching is possible (ETag or Last-Modified headers => code 304 Not Modified)
+   - HEAD: similar to a GET, with no body. Caching is possible.
    - POST: creates a new resource. Non-idempotent operation.
    - PUT: updates a resource or creates a resource identified by its URI (e.g. PUT /person/123). Idempotent.
    - DELETE: deletes a resource. Idempotent.
@@ -335,12 +335,12 @@ Some properties:
   The extracted value is converted and passed as a method parameter (using @PathVariable).
   The default regex of the template \[^\\.\]\* can be redefined (e.g. /hotels/{hotel:\\d+})
 - method: HTTP verb to map
-- params: HTTP request parameters to map. Examples: myParam=myValue, myParam=!myValue, myParam or !myParam
+- params: HTTP request parameters to map. Examples: myParam=myValue, myParam!=myValue, myParam or !myParam
 - headers: HTTP headers to map to this class / method.
 
 **The @RequestBody and @ResponseBody annotations**
 
-Used with POST or PUT requests, @RequestBody annotates a method.
+Used with POST or PUT requests, @RequestBody annotates a method parameter.
 Spring MVC converts the request body to the type of the parameter. It relies on the Content-Type header.
 
 Placed on a method, @ResponseBody tells Spring MVC to convert the output parameter
@@ -357,10 +357,10 @@ The RestTemplate is used to call RESTful services.
 
 Some methods:
 
-- `getForObject(String url, Class<T> responseType, String urlVariables)`
-- `delete(String url, String... urlVariables)`
-- `postForLocation(String url, Object request, String... urlVariables)`
-- `put(String url, Object request, String... urlVariables)`
+- `getForObject(String url, Class<T> responseType, Object... urlVariables)`
+- `delete(String url, Object... urlVariables)`
+- `postForLocation(String url, Object request, Object... urlVariables)`
+- `put(String url, Object request, Object... urlVariables)`
 
 The RestTemplate can be configured to rely on Apache Commons HTTP.
 
@@ -380,13 +380,13 @@ Spring can therefore access JMS resources in 2 ways:
 1. By obtaining them from the Java EE container via a JNDI lookup
 
    ```xhtml
-   <jee:jndi-lookup id="connectionFactory” jndi-name=”jms/QueueCF"/>
+   <jee:jndi-lookup id="connectionFactory" jndi-name="jms/QueueCF"/>
    ```
 
 1. By declaring a standalone JMS provider:
 
    ```xhtml
-     <bean id="connectionFactory” class=”o.a.a.ActiveMQConnectionFactory">
+     <bean id="connectionFactory" class="o.a.a.ActiveMQConnectionFactory">
          <property name="brokerURL" value="tcp://localhost:4444"/>
     </bean>
    ```
@@ -399,12 +399,12 @@ An alternative to MDBs, which require an EJB container, Spring's JMS listener co
 2 containers are offered:
 
 1. SimpleMessageListenerContainer: low-level approach since the JMS API has to be used. Fixed number of JMS sessions
-1. DefaultMessageListenerContainter: support for transactions, dynamic scaling, support for work managers
+1. DefaultMessageListenerContainer: support for transactions, dynamic scaling, support for work managers
 
 The jms namespace simplifies the declaration of a container holding a list of JMS listeners:
 
 ```xhtml
-<jms:listener-container connection-fatory="jmsCF">
+<jms:listener-container connection-factory="jmsCF">
        <jms:listener destination="queue.order" ref="orderListener"/>
 </jms:listener-container>
 ```
@@ -417,7 +417,7 @@ task-executor, message-converter, concurrency, transaction-manager, acknowledge,
 Transparent when using the jms namespace, the MessageListenerAdapter class lets you declare any class as a Message Driven POJO (MDP):
 
 ```xhtml
-<jms:listener ref="orderService" method="placeOrder”/>
+<jms:listener destination="queue.order" ref="orderService" method="placeOrder"/>
 ```
 
 A MessageConverter is in charge of converting the JMS message into the input parameter of the placeOrder method.
@@ -445,7 +445,7 @@ The JmsTemplate simplifies the use of the JMS 1 API:
 
   ```xhtml
   jmsTemplate.execute(new SessionCallback() {
-        public Object doInJms(Session session) throws JMSException { ...  } }
+        public Object doInJms(Session session) throws JMSException { ...  } });
   ```
 
 ## Transactions
@@ -454,7 +454,7 @@ The JmsTemplate simplifies the use of the JMS 1 API:
 
 **How do you enable local JMS transactions when using Spring's JMS listener container?**
 
-Spring's JMS listener container lets you use one of the 3 JMS acknowledgement modes or a local transaction.
+Spring's JMS listener container lets you use one of the 3 JMS acknowledgment modes or a local transaction.
 
 ```xhtml
 <jms:listener-container acknowledge="transacted">
@@ -465,9 +465,9 @@ Spring's JMS listener container lets you use one of the 3 JMS acknowledgement mo
   If processing fails, the JMS broker is therefore unable to redeliver the message. One-by-one operation that can be slower than other modes.
 - client: the client application is responsible for acknowledging the JMS message.
   The Message.acknowledge() method can be called after several messages have been processed in the same JMS Session.
-  In case of an error, the broker is asked to redeliver the messages by calling Message.recover().
+  In case of an error, the broker is asked to redeliver the messages by calling Session.recover().
   The client may therefore have to process duplicates.
-- dups\_ok: the JMS driver acknowledges the messages in lazy mode, which allows it to perform optimizations.
+- dups-ok: the JMS driver acknowledges the messages in lazy mode, which allows it to perform optimizations.
   The system must be able to handle duplicate JMS messages.
 
 **How is a local JMS transaction made available to the JmsTemplate?**
@@ -475,7 +475,7 @@ Spring's JMS listener container lets you use one of the 3 JMS acknowledgement mo
 Used in a listener in "transacted" mode, the JmsTemplate uses the same JMS session
 and therefore participates in the transaction initiated by the listener.
 
-When declaring a JmsTemplate, you can specify the default transactional mode through the sessionTransacted and sessionAcnowledgeMode properties.
+When declaring a JmsTemplate, you can specify the default transactional mode through the sessionTransacted and sessionAcknowledgeMode properties.
 These parameters are ignored when an active JMS Session is already in progress.
 Internally, JmsTemplate calls the ConnectionFactoryUtils.doGetTransactionalSession(...) method to reuse the current session.
 
@@ -496,7 +496,7 @@ The JmsTransactionManager binds to the current thread a JMS Connection/Session p
 
 The JmsTemplate auto-detects a Session bound to the thread and automatically participates in it.
 
-The JmsTransationManager lets you use a CachingConnectionFactory, which uses a single JMS Connection for all its accesses (performance gains).
+The JmsTransactionManager lets you use a CachingConnectionFactory, which uses a single JMS Connection for all its accesses (performance gains).
 All the Sessions belong to the same Connection.
 
 ### Using JTA and two-phase commits with Spring
@@ -514,7 +514,7 @@ More than JTA, it is the use of XA that:
 The switch is done by reconfiguration. The code does not change.
 
 The JmsTransactionManager has to be replaced with the JtaTransactionManager (or one of its subclasses specific to application servers).
-Both inherit from PlatformTransationManager.
+Both implement PlatformTransactionManager.
 
 JtaTransactionManager does not implement JTA but lets you integrate a third-party JTA transaction manager.
 
@@ -533,7 +533,7 @@ Third-party frameworks such as Hibernate must be configured specifically for JTA
 When the application is deployed in a Java EE server, Spring obtains the server's JTA transaction manager through a JNDI lookup.
 
 The `<tx:jta-transaction-manager />` declaration tells Spring to detect the application server
-and to create the transationManager Spring bean with the best transaction manager (the one most specific to the application server).
+and to create the transactionManager Spring bean with the best transaction manager (the one most specific to the application server).
 
 Each XA transactional resource (dataSource, JMS connectionFactory) can be obtained with a `<jee:jndi-lookup ... />`
 
@@ -598,14 +598,14 @@ The open() and update() methods take an ExecutionContext as a parameter
 **What is a job parameter and how is it used?**
 
 Parameters passed to execute a job (e.g. a file name, today's date).
-Unique for each Job Instance (JobInstanceAlreadyCompletedException exception)
+Unique for each Job Instance (JobInstanceAlreadyCompleteException exception)
 
 To make each Job Instance unique, you can use the JobParametersIncrementer.
 
 When running a batch with the CommandLineJobRunner, you can pass the parameters using the key(type)=value syntax
 with type = string, date or long (e.g. schedule.date(date)=2012/07/26)
 
-Within scope-scoped beans, a SpEL expression can be used to access the value of a parameter (e.g. #{jobParameters\['input.file.name'\]})
+Within step-scoped beans, a SpEL expression can be used to access the value of a parameter (e.g. #{jobParameters\['input.file.name'\]})
 
 **What is a FieldSetMapper and what is it for?**
 
@@ -617,10 +617,11 @@ then it calls the `T mapFieldSet(FieldSet fieldSet) throws BindException;` metho
 A FieldSet is the equivalent of the JDBC ResultSet.
 It gives access to the fields of a flat file line by their names or their indexes, in a strongly typed way (e.g. int readInt(String name))
 
-Spring Batch provides 2 implementations of FieldSetMapper:
+Spring Batch provides 3 implementations of FieldSetMapper:
 
 1. PassThroughFieldSetMapper: returns the FieldSet as is
 1. BeanWrapperFieldSetMapper: uses introspection, based on the names of the bean properties and the names of the FieldSet fields.
+1. ArrayFieldSetMapper: returns the values of the FieldSet as an array of Strings.
 
 ## Spring Integration (SI)
 
@@ -681,7 +682,7 @@ Different types of Endpoints:
    By default, Aggregator and Splitter work together.
 
    ```xhtml
-   <agregator input-channel="input" output-channel="output"
+   <aggregator input-channel="input" output-channel="output"
               ref="agregatorBean" correlation-strategy="correlationBean"
               release-strategy-expression="#this.size() gt 10"/>
    ```
@@ -712,7 +713,7 @@ Different types of Endpoints:
    and outbound for outgoing messages (messages => mail, jms, rest). A Channel Adapter is unidirectional (one-way).
 
    ```xhtml
-   <int-file:inboud-channel-adapter id="filesIn"
+   <int-file:inbound-channel-adapter id="filesIn"
              channel="incomingFiles" directory="file:C:/inputFiles" />
    <int-jdbc:outbound-channel-adapter query="insert into event (id, name)
              values (:headers[id], :payload[name])"

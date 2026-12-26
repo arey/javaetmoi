@@ -64,7 +64,7 @@ Pour permettre à maven d’accéder en lecture et en écriture à votre repo Gi
 </scm>
 ```
 
-L’accès en écriture sur un repo GitHub requiert l’utilisation du protocole **SSH**. L’URL est conforme à ce qui est spécifié dans la [documentation de référence maven](http://maven.apache.org/scm/git.html) \[3\] :
+L’accès en écriture sur un repo GitHub peut se faire par le protocole **SSH**. L’URL est conforme à ce qui est spécifié dans la [documentation de référence maven](http://maven.apache.org/scm/git.html) \[3\] :
 
 ```sh
 scm:git:ssh://server_name[:port]/path_to_repository
@@ -112,8 +112,8 @@ En résumé, vous allez demander à git d’utiliser PuTTY pour communiquer en S
 
 1. Télécharger puis décompresser l’archive **putty.zip** librement téléchargeable depuis le [site de Putty](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) \[5\].
 1. Utiliser [`PuTTYGen.exe`](http://marc.terrier.free.fr/docputty/Chapter8.html#pubkey-puttygen) \[6\] pour **convertir** au format PuTTY (.ppk) **votre clé RSA GitHub** générée avec open SSH.
-1. Exécuter [`pageant.exe`](http://marc.terrier.free.fr/docputty/Chapter9.html#pageant) \[7\], ajouter la clé au format PuTTY et saisir la passphrase [![Configuration des variables d'environnement Git SSH avec PuTTY et Plink](variables-environnement-git-ssh-plink.png)](variables-environnement-git-ssh-plink.png)
-1. Déclarer la variable d’environnement **GIT\_SSH** en spécifiant le **chemin vers [plink.exe](http://marc.terrier.free.fr/docputty/Chapter7.html#plink)** \[8\], outil de connexion en ligne de commande utilisé pour automatiser des connexions.
+1. Exécuter [`pageant.exe`](http://marc.terrier.free.fr/docputty/Chapter9.html#pageant) \[7\], ajouter la clé au format PuTTY et saisir la passphrase
+1. Déclarer la variable d’environnement **GIT\_SSH** en spécifiant le **chemin vers [plink.exe](http://marc.terrier.free.fr/docputty/Chapter7.html#plink)** \[8\], outil de connexion en ligne de commande utilisé pour automatiser des connexions. [![Configuration des variables d'environnement Git SSH avec PuTTY et Plink](variables-environnement-git-ssh-plink.png)](variables-environnement-git-ssh-plink.png)
 
 Pour tester la configuration, ouvrir une nouvelle fenêtre de commande et exécuter la commande suivante :
 
@@ -134,7 +134,7 @@ Lors de la phase de déploiement d’un artefact, 2 repositories sont nécessair
 
 ```xml
 <distributionManagement>
-    <downloadUrl>https://github.com/arey/maven-config-github-cloudbee</downloadUrl>
+    <downloadUrl>https://github.com/arey/maven-config-github-cloudbees</downloadUrl>
     <repository>
       <id>javaetmoi-cloudbees-release</id>
       <name>javaetmoi-cloudbees-release</name>
@@ -191,7 +191,7 @@ Afin que maven puisse accéder à ces repositories pour télécharger les snapsh
   </repositories>
 ```
 
-Lors d’un déploiement distant (ex : mvn deploy), maven doit disposer des paramètres de connexion pour écrire dans l’un ou l’autre des repositories. A configurer dans le fichier setting.xml global ou local de l’utilisateur :
+Lors d’un déploiement distant (ex : mvn deploy), maven doit disposer des paramètres de connexion pour écrire dans l’un ou l’autre des repositories. A configurer dans le fichier settings.xml global ou local de l’utilisateur :
 
 ```xhtml
 <servers>
@@ -204,12 +204,13 @@ Lors d’un déploiement distant (ex : mvn deploy), maven doit disposer des para
       <id>javaetmoi-cloudbees-release</id>
       <username>javaetmoi</username>
       <password>Mot de passe CloudBees </password>
-</server>
+    </server>
+</servers>
 ```
 
  [![Configuration du dépôt WebDAV CloudBees avec le nom d'utilisateur pour le déploiement Maven](github-webdav-username.png)](github-webdav-username.png)
 
-Attention, bien que le mot de passe soit celui que vous utilisez pour vous connecter à votre compte CloudBees, le **username** ne correspond pas à votre adresse email, mais celui spécifié dans la forge CloudBees comme le montre la capture d’écran ci-contre.
+Attention, bien que le mot de passe soit celui que vous utilisez pour vous connecter à votre compte CloudBees, le **username** ne correspond pas à votre adresse email, mais à celui spécifié dans la forge CloudBees comme le montre la capture d’écran ci-contre.
 
 Pour figer sa version, le plugin maven release peut également être déclaré dans votre pom.xml :
 

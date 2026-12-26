@@ -34,7 +34,7 @@ Dans ce deuxième ticket, j’aimerais vous parler du projet [**Hibernate Hydrat
 
 **Origine des lazy exceptions**
 
-En quoi consistent ce projet et cette fameuse fonctionnalité ? Eh bien, sous certaines conditions, résoudre un **problème récurrent** lors de l’utilisation d’Hibernate. En effet, lorsque l’on tente d’accéder à un **objet détaché de la session Hibernate**, ce dernier n’est pas forcément entièrement chargé en mémoire : son proxy ou ses propriétés peuvent ne pas être initialisés, ce qui est par exemple le cas d’une relation déclarée comme **paresseuse** (ou **lazy**). Et c’est à cet instant-là, qu’Hibernate lève la tant redoutée `LazyInitializationException`.  
+En quoi consistent ce projet et cette fameuse fonctionnalité ? Eh bien, sous certaines conditions, résoudre un **problème récurrent** lors de l’utilisation d’Hibernate. En effet, lorsque l’on tente d’accéder à un **objet détaché de la session Hibernate**, ce dernier n’est pas forcément entièrement chargé en mémoire : son proxy ou ses propriétés peuvent ne pas être initialisés, ce qui est par exemple le cas d’une relation déclarée comme **paresseuse** (ou **lazy**). Et c’est à cet instant-là qu’Hibernate lève la tant redoutée `LazyInitializationException`.  
 Par objet détaché, j’entends un objet évincé de la session (retiré du cache de premier niveau par un `session.clear()` ou un `evict()`) ou dont la session est fermée (`session.close()`).  
 Dans une application, ce phénomène est susceptible de se produire à plusieurs niveaux :
 
@@ -48,7 +48,7 @@ La documentation d’Hibernate propose plusieurs solutions pour remédier à ce 
 Pattern Open Session In View
 
 Une première solution consiste à utiliser le pattern [**Open Session In View**](https://community.jboss.org/wiki/OpenSessionInView) \[2\]. Dans une application web, ce pattern peut par exemple être implémenté à l’aide d’un filtre de servlets. L’arrivée d’une requête HTTP initie l’ouverture d’une transaction et de la session Hibernate correspondante. Une fois la vue rendue et prête à être renvoyée au client, la session est fermée et la transaction est validée.  
-Le pattern Open Session In View ne peut pas s’appliquer dans une architecture technique 3 tiers où la couche présentation et la couche métier sont déployées physiquement sur 2 serveurs différents, et donc 2 JVMs. Ce pattern n’est également pas valable dans le cadre d’une application web riche utilisant Ajax et JavaScript pour récupérer puis parcourir le modèle métier.
+Le pattern Open Session In View ne peut pas s’appliquer dans une architecture technique 3 tiers où la couche présentation et la couche métier sont déployées physiquement sur 2 serveurs différents, et donc 2 JVMs. Ce pattern n’est pas non plus valable dans le cadre d’une application web riche utilisant Ajax et JavaScript pour récupérer puis parcourir le modèle métier.
 
 Pré-chargement sur mesure
 
@@ -59,7 +59,7 @@ Pour rappel, le pré-chargement des relations peut être configuré de 2 manièr
 1. **statiquement** au niveau du **mapping** Hibernate (en XML ou par annotations)
 1. **dynamiquement** lors du requêtage en **HQL** (`JOIN FETCH`) ou par l’API **Criteria** (méthode `setFetchMode()`)
 
-Par défaut, dans Hibernate 3.x, les associations vers une autre entité ou une collection d’entités sont chargées tardivement ; c’est-à-dire à la demande, lorsque l’on essaie d’accéder à l’entité ou à la collection (et que la session est ouverte). Qui plus est, les stratégies définies statiquement ne sont pas forcément utilisées lors d’un requêtage HQL.
+Par défaut, dans Hibernate 3.x, les associations vers une autre entité ou une collection d’entités sont chargées tardivement ; c’est-à-dire à la demande, lorsque l’on essaie d’accéder à l’entité ou à la collection (et que la session est ouverte). Attention, avec les annotations, les associations `@ManyToOne` et `@OneToOne` sont au contraire chargées immédiatement par défaut. Qui plus est, les stratégies définies statiquement ne sont pas forcément utilisées lors d’un requêtage HQL.
 
 Une **bonne pratique** issue du [guide de référence d’Hibernate](http://docs.jboss.org/hibernate/orm/3.5/reference/en/html/performance.html#performance-fetching) \[4\] consiste à **conserver le comportement par défaut** d’Hibernate et à redéfinir la stratégie de pré-chargement à chaque usage. Cela permet d’optimiser votre code et de ramener les données dont vous avez strictement besoin.
 
@@ -86,7 +86,7 @@ La classe `TestLazyLoadingUtil` propose des exemples d’utilisation.
 
 Une variante est disponible pour les applications utilisant JPA avec Hibernate pour provider : `JpaLazyLoadingUtil`.
 
-Pour l’essayer, vous avez le choix entre un copier / coller, un git clone ou bien l’ajout d’une dépendance maven et du repo qui va avec :
+Pour l’essayer, vous avez le choix entre un copier / coller, un git clone ou bien l’ajout d’une dépendance maven :
 
 ```xml
 <dependency>

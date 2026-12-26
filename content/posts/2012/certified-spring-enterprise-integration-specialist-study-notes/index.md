@@ -87,7 +87,7 @@ Côté client : un ProxyFactoryBean chargé de créer dynamiquement un proxy mas
 - HTTPInvoker : protocole d’échange propriétaire à Spring permettant de sérialiser des objets java sur HTTP
 - Hessian : protocole binaire basé sur HTTP conçu par Caucho
 - Burlap : alternative XML à Hessian
-- JAX-RPC : remplacé par JAX-RS depuis Java EE 5 / Java 6
+- JAX-RPC : remplacé par JAX-WS depuis Java EE 5 / Java 6
 - EJB sans état
 
 ### RMI-based Spring Remoting
@@ -123,7 +123,7 @@ Utilisation au choix de l’API du JDK ou d’Apache Commons HttpClient.
 1. Exporter le bean en utilisant le HttpInvokerServiceExporter
 
    ```xhtml
-   <bean name="/monservice" class="o.s.r.h. HttpInvokerServiceExporter …/>
+   <bean name="/monservice" class="o.s.r.h.HttpInvokerServiceExporter" …/>
    ```
 
 1. Utiliser la DispatcherServlet de Spring MVC ou déclarer dans le web.xml une servlet par service exporté
@@ -158,7 +158,7 @@ Pour manipuler les requêtes SOAP, Spring WS propose plusieurs techniques :
 - En utilisant le marshalling Object / XML (OXM)
 - Par binding XPath
 
-Spring OXM supporte : JAXB 1 et 2 (standard Java), Castor XML, XMLBeans, XStream, JiBX.
+Spring OXM supporte : JAXB 2 (standard Java), Castor XML, XMLBeans, XStream, JiBX.
 
 Le marshaller peut être déclaré manuellement :
 
@@ -181,9 +181,9 @@ Côté serveur, le point d’entrée d’une requête SOAP est le MessageDispatc
 Pour déterminer quelle méthode de quel Endpoint invoquer, Spring WS peut utiliser plusieurs stratégies :
 
 - Nom de la balise racine du corps du message SOAP (Payload)
-- Balise action définie dans l’en-tête SOAP
+- En-tête de transport SOAPAction
 - WS-Addressing (basé sur les en-têtes SOAP Action, ReplyTo et To)
-- X-Path
+- XPath
 
 **De ces stratégies, comment fonctionne précisément le @PayloadRoot ?**
 
@@ -212,14 +212,14 @@ Mécanisme de méthodes de rappel (callback) pour les appels bas niveau (ex : ac
 
 Extensible par ajout d’intercepteurs permettant par exemple de valider la réponse SOAP au regard de la XSD
 
-Gestion des exceptions assurée par le SoapFautMessageResolver qui encapsule les erreurs dans une SoapFaultClientException. Possibilité de fournir son propre resolver.
+Gestion des exceptions assurée par le SoapFaultMessageResolver qui encapsule les erreurs dans une SoapFaultClientException. Possibilité de fournir son propre resolver.
 
 Permet d’utiliser plusieurs protocoles : HTTP, Mail, JMS, XMPP
 
 Exemple d’utilisation :
 
 ```xhtml
-Hello hello = (Hello) webServiceTemplate.marshallSendAndReceive(personne)
+Hello hello = (Hello) webServiceTemplate.marshalSendAndReceive(personne);
 ```
 
 ### Web Services Security
@@ -242,7 +242,7 @@ La plupart des opérations de cryptographie nécessitent un java.security.KeySto
 1. Clés symétriques (ou clés secrètes) : client et serveur stockent la même clé. Cette dernière est utilisée à la fois pour chiffrer et déchiffrer.
 1. Certificats de confiance (X509). WS-Security les utilise pour valider les certificats, vérifier la signature et le chiffrage.
 
-Les différentes classes XWSS de Spring WS référencent un bean keystore pouvant être créé à l’aide de la fabrique KeyStoreFactoryBean. Cette dernière a 2 propriétés : le chemin vers le keystore (ex : classphath:truststore.jks ou keystore.jks) et le mot de passe du keystore.
+Les différentes classes XWSS de Spring WS référencent un bean keystore pouvant être créé à l’aide de la fabrique KeyStoreFactoryBean. Cette dernière a 2 propriétés : le chemin vers le keystore (ex : classpath:truststore.jks ou keystore.jks) et le mot de passe du keystore.
 
 Xwss repose sur un KeyStoreCallbackHandler référençant le bean d’un des keystores (le keystore dépend du type d’opérations).
 
@@ -262,8 +262,8 @@ HTTP est utilisé comme protocole applicatif et non comme simple couche de trans
 
 1. Des ressources identifiables par leur URI (tout est ressource, ex : une entité métier)
 1. Une interface d’accès aux ressources unifiée : seulement quelques verbes (opérations) :
-   - GET : permet d’accéder en lecture seule à la représentation d’une ressource. Pas d’effets de bord. Mise en cache possible côté client (en-têtes E-Tag ou Last-Modified => code 304 Not Modified)
-   - HEAD : similaire à un GET, sans corps ni mise en cache possible.
+   - GET : permet d’accéder en lecture seule à la représentation d’une ressource. Pas d’effets de bord. Mise en cache possible côté client (en-têtes ETag ou Last-Modified => code 304 Not Modified)
+   - HEAD : similaire à un GET, sans corps. Mise en cache possible.
    - POST : crée une nouvelle ressource. Opération non idempotente.
    - PUT : met à jour une ressource ou crée une ressource identifiée par son URI (ex : PUT /personne/123). Idempotent.
    - DELETE : supprime une ressource. Idempotent.
@@ -305,12 +305,12 @@ Quelques propriétés :
 
 - value : chemin supportant le style ant (ex: "/myPath/\*.do") et pouvant être templatisé avec des {}. La valeur extraite est convertie et passée en paramètre de la méthode (utilisation de @PathVariable). La regex par défaut du template \[^\\.\]\* peut être redéfinie (ex : /hotels/{hotel:\\d+})
 - method : verbe HTTP à mapper
-- params : paramètres de la requête HTTP à mapper. Exemples : myParam=myValue, myParam=!myValue, myParam ou !myParam
+- params : paramètres de la requête HTTP à mapper. Exemples : myParam=myValue, myParam!=myValue, myParam ou !myParam
 - headers : en-têtes HTTP à mapper sur cette classe / méthode.
 
 **Les annotations @RequestBody et @ResponseBody**
 
-Utilisée avec des POST ou des PUT, @RequestBody annote une méthode. Spring MVC convertit le corps de la requête vers le type du paramètre. Il s’aide de l’en-tête Content-Type.
+Utilisée avec des POST ou des PUT, @RequestBody annote un paramètre de méthode. Spring MVC convertit le corps de la requête vers le type du paramètre. Il s’aide de l’en-tête Content-Type.
 
 Positionnée sur une méthode, @ResponseBody indique à Spring MVC de convertir le paramètre de sortie en fonction de l’en-tête Accept de la requête (HTML, XML, JSON)
 
@@ -325,10 +325,10 @@ Le RestTemplate permet de faire appel à des services RESTful.
 
 Quelques méthodes :
 
-- `getForObject(String url, Class<T> responseType, String urlVariables)`
-- `delete(String url, String… urlVariables)`
-- `postForLocation(String url, Object request, String… urlVariables)`
-- `put(String url, Object request, String… urlVariables)`
+- `getForObject(String url, Class<T> responseType, Object... urlVariables)`
+- `delete(String url, Object... urlVariables)`
+- `postForLocation(String url, Object request, Object... urlVariables)`
+- `put(String url, Object request, Object... urlVariables)`
 
 Le RestTemplate peut être configuré pour s’appuyer sur Apache Commons HTTP.
 
@@ -347,13 +347,13 @@ Spring peut donc accéder aux ressources JMS de 2 manières :
 1. En les récupérant auprès du conteneur Java EE via un lookup JNDI
 
    ```xhtml
-   <jee:jndi-lookup id="connectionFactory” jndi-name=”jms/QueueCF"/>
+   <jee:jndi-lookup id="connectionFactory" jndi-name="jms/QueueCF"/>
    ```
 
 1. Par déclaration d’un provider JMS standalone :
 
    ```xhtml
-     <bean id="connectionFactory” class=”o.a.a.ActiveMQConnectionFactory">
+     <bean id="connectionFactory" class="o.a.a.ActiveMQConnectionFactory">
          <property name="brokerURL" value="tcp://localhost:4444"/>
     </bean>
    ```
@@ -365,12 +365,12 @@ Alternative aux MDB nécessitant un conteneur EJB, les conteneurs de listeners J
 2 conteneurs sont proposés :
 
 1. SimpleMessageListenerContainer : approche bas niveau car utilisation requise de l’API JMS. Nombre fixe de sessions JMS
-1. DefaultMessageListenerContainter : support des transactions, scaling dynamique, support des workmanagers
+1. DefaultMessageListenerContainer : support des transactions, scaling dynamique, support des workmanagers
 
 Le namespace jms simplifie la déclaration d’un conteneur contenant une liste de listeners JMS :
 
 ```xhtml
-<jms:listener-container connection-fatory="jmsCF">
+<jms:listener-container connection-factory="jmsCF">
        <jms:listener destination="queue.order" ref="orderListener"/>
 </jms:listener-container>
 ```
@@ -381,7 +381,7 @@ L’élément `<jms:listener-container>` est hautement paramétrable : task-exec
 Transparente lors de l’utilisation du namespace jms, la classe MessageListenerAdapter permet de déclarer n’importe quelle classe en Message Driven POJO (MDP) :
 
 ```xhtml
-<jms:listener ref="orderService" method="placeOrder”/>
+<jms:listener destination="queue.order" ref="orderService" method="placeOrder"/>
 ```
 
 Un MessageConverter est chargé de convertir le message JMS en paramètre d’entrée de la méthode placeOrder.
@@ -404,7 +404,7 @@ Le JmsTemplate simplifie l’utilisation de l’API JMS 1 :
 
   ```xhtml
   jmsTemplate.execute(new SessionCallback() {
-        public Object doInJms(Session session) throws JMSException { ...  } }
+        public Object doInJms(Session session) throws JMSException { ...  } });
   ```
 
 ## Transactions
@@ -421,14 +421,14 @@ Le conteneur de listener JMS de Spring permet d’utiliser l’un des 3 modes d�
 
 - transacted : transaction s’appliquant uniquement à la ressource JMS. La transaction démarre lorsque le message est reçu.
 - auto : dès la réception du message JMS, ce dernier est acquitté (retiré) de la file. En cas d’erreur de traitement, le broker JMS est donc dans l’incapacité de redélivrer le message. Opération unitaire pouvant être plus lente que d’autres modes.
-- client : l’application cliente est responsable de l’acquittement du message JMS. L’appel de la méthode Message.acknowledge() peut être effectué après le traitement dans la même Session JMS de plusieurs messages. En cas d’erreur, on demande au broker de redélivrer les messages par l’appel de Message.recover(). Le client peut donc être amené à traiter des doublons.
-- dups\_ok : le driver JMS assure l’acquittement des messages en mode lazy, ce qui lui permet des optimisations. Le système doit être à même de savoir traiter des messages JMS dupliqués.
+- client : l’application cliente est responsable de l’acquittement du message JMS. L’appel de la méthode Message.acknowledge() peut être effectué après le traitement dans la même Session JMS de plusieurs messages. En cas d’erreur, on demande au broker de redélivrer les messages par l’appel de Session.recover(). Le client peut donc être amené à traiter des doublons.
+- dups-ok : le driver JMS assure l’acquittement des messages en mode lazy, ce qui lui permet des optimisations. Le système doit être à même de savoir traiter des messages JMS dupliqués.
 
 **Comment une transaction JMS locale est-elle rendue disponible au JmsTemplate ?**
 
 Utilisé dans un listener en mode "transacted", le JmsTemplate utilise la même session JMS et participe donc à la transaction initiée par le listener.
 
-Lors de la déclaration d’un JmsTemplate, il est possible de spécifier le mode transactionnel par défaut via les propriétés sessionTransacted et sessionAcnowledgeMode. Ces paramètres sont ignorés lorsqu’une Session JMS active est déjà en cours. En interne, JmsTemplate fait appel à la méthode ConnectionFactoryUtils.doGetTransactionalSession(…) pour réutiliser la session en cours.
+Lors de la déclaration d’un JmsTemplate, il est possible de spécifier le mode transactionnel par défaut via les propriétés sessionTransacted et sessionAcknowledgeMode. Ces paramètres sont ignorés lorsqu’une Session JMS active est déjà en cours. En interne, JmsTemplate fait appel à la méthode ConnectionFactoryUtils.doGetTransactionalSession(…) pour réutiliser la session en cours.
 
 **Comment Spring cherche à synchroniser une transaction JMS locale et une transaction base de données locale ?**
 
@@ -447,7 +447,7 @@ Le JmsTransactionManager attache au thread courant une paire de Connection/Sessi
 
 Le JmsTemplate auto-détecte une Session attachée au thread et y participe automatiquement.
 
-Le JmsTransationManager permet d’utiliser une CachingConnectionFactory qui utilise une unique Connection JMS pour tous ses accès (gains en performance). Toutes les Sessions appartiennent à la même Connection.
+Le JmsTransactionManager permet d’utiliser une CachingConnectionFactory qui utilise une unique Connection JMS pour tous ses accès (gains en performance). Toutes les Sessions appartiennent à la même Connection.
 
 ### L’usage avec Spring de JTA et des commits à 2 phases
 
@@ -463,7 +463,7 @@ Plus que JTA, c’est l’utilisation de XA qui :
 
 La bascule se fait par re-configuration. Le code ne change pas.
 
-Nécessite de remplacer le JmsTransactionManager par le JtaTransactionManager (ou l’une de ses classes filles spécifiques aux serveurs d’applis). Toutes les 2 héritent de PlatformTransationManager.
+Nécessite de remplacer le JmsTransactionManager par le JtaTransactionManager (ou l’une de ses classes filles spécifiques aux serveurs d’applis). Toutes les 2 implémentent PlatformTransactionManager.
 
 JtaTransactionManager n’implémente pas JTA mais permet d’intégrer un gestionnaire de transaction JTA tiers.
 
@@ -481,11 +481,11 @@ Des frameworks tiers comme Hibernate doivent être configurés spécifiquement p
 
 Lorsque l’application est déployée dans un serveur Java EE, Spring récupère le gestionnaire de transaction JTA du serveur par un lookup JNDI.
 
-La déclaration `<tx:jta-transaction-manager />` indique à Spring de détecter le serveur d’application et de créer le bean spring transationManager avec le meilleur gestionnaire de transaction (le plus spécifique au serveur d’application).
+La déclaration `<tx:jta-transaction-manager />` indique à Spring de détecter le serveur d’application et de créer le bean spring transactionManager avec le meilleur gestionnaire de transaction (le plus spécifique au serveur d’application).
 
 Chaque ressource transactionnelle XA (dataSource, connectionFactory JMS) peut être récupérée par un `<jee:jndi-lookup … />`
 
-Pour les applications stand-alone, nécessité de définir manuellement un bean transactionManager et de spécifier ses 2 propriétés transactionManager et userTransaction à l’aide d’implémentation JTA comme Atomikos.
+Pour les applications stand-alone, nécessité de définir manuellement un bean transactionManager et de spécifier ses 2 propriétés transactionManager et userTransaction à l’aide d’une implémentation JTA comme Atomikos.
 
 ## Traitements par lots avec Spring Batch
 
@@ -542,13 +542,13 @@ Les méthodes open() et update() prennent en paramètre un ExecutionContext
 
 **Qu’est-ce qu’un paramètre de job et comment est-il utilisé ?**
 
-Paramètres passés pour exécuter un job (ex : nom d’un fichier, date du jour). Uniques pour chaque Job Instance (exception JobInstanceAlreadyCompletedException)
+Paramètres passés pour exécuter un job (ex : nom d’un fichier, date du jour). Uniques pour chaque Job Instance (exception JobInstanceAlreadyCompleteException)
 
 Pour que chaque Job Instance soit unique, possibilité d’utiliser le JobParametersIncrementer.
 
 Lors de l’exécution d’un batch à l’aide du CommandLineJobRunner, il est possible de passer les paramètres en utilisant la syntaxe key(type)=value avec type = string, date ou long (ex : schedule.date(date)=2012/07/26)
 
-Au sein de beans de portée scope, une SpEL peut être utilisée pour accéder à la valeur d’un paramètre (ex : #{jobParameters\['input.file.name'\]})
+Au sein de beans de portée step, une SpEL peut être utilisée pour accéder à la valeur d’un paramètre (ex : #{jobParameters\['input.file.name'\]})
 
 **Qu’est-ce qu’un FieldSetMapper et à quoi sert-il ?**
 
@@ -558,10 +558,11 @@ Le reader commence par décomposer une ligne en tokens, puis il fait appel à la
 
 Un FieldSet est l’équivalent du ResultSet JDBC. Il permet d’accéder aux champs d’une ligne d’un fichier plat par leurs noms ou leurs index, et cela de manière fortement typée (ex : int readInt(String name))
 
-Spring Batch fournit 2 implémentations de FieldSetMapper :
+Spring Batch fournit 3 implémentations de FieldSetMapper :
 
 1. PassThroughFieldSetMapper : renvoie tel quel le FieldSet
 1. BeanWrapperFieldSetMapper : utilise l’introspection en se basant sur le nom des propriétés du bean et le nom des champs du FieldSet.
+1. ArrayFieldSetMapper : renvoie les valeurs du FieldSet sous forme de tableau de String.
 
 ## Spring Integration (SI)
 
@@ -615,7 +616,7 @@ Différents types de Endpoints :
    Par défaut, Aggregator et Splitter fonctionnent de concert.
 
    ```xhtml
-   <agregator input-channel="input" output-channel="output"
+   <aggregator input-channel="input" output-channel="output"
               ref="agregatorBean" correlation-strategy="correlationBean"
               release-strategy-expression="#this.size() gt 10"/>
    ```
@@ -637,10 +638,10 @@ Différents types de Endpoints :
                 ref="transformerBean" method="transform" />
    ```
 
-1. **Channel Adapter**: connecte un Message Channel avec des systèmes ou des services de transports externes. Il y a 2 types de Channel Adapter : inbound pour les messages entrant dans l’application (mails, soap, fichier => messages) et outbound pour les messages sortant (messages => mail, jms, rest). Un Channel Adapter est uni-directionnel (one-way).
+1. **Channel Adapter**: connecte un Message Channel avec des systèmes ou des services de transports externes. Il y a 2 types de Channel Adapter : inbound pour les messages entrant dans l’application (mails, soap, fichier => messages) et outbound pour les messages sortants (messages => mail, jms, rest). Un Channel Adapter est uni-directionnel (one-way).
 
    ```xhtml
-   <int-file:inboud-channel-adapter id="filesIn"
+   <int-file:inbound-channel-adapter id="filesIn"
              channel="incomingFiles" directory="file:C:/inputFiles" />
    <int-jdbc:outbound-channel-adapter query="insert into event (id, name)
              values (:headers[id], :payload[name])"

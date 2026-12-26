@@ -9,7 +9,7 @@ summary: |-
   In this second post, I would like to tell you about the [**Hibernate Hydrate**](https://github.com/arey/hibernate-hydrate) \[1\] project,
   which I recently published on GitHub.
   At the heart of this project: a single Java class offering **one single feature**.
-  In a few years, this is the second time I have needed to code this kind of feature.
+  This is the second time in a few years that I have needed to code this kind of feature.
   So I thought it would be handy to have it up my sleeve for next time and, along the way, to let you benefit from it.
 tags:
   - cloudbees
@@ -29,7 +29,7 @@ url: 2012/03/say-goodbye-to-lazyinitializationexception/
 
 In this second post, I would like to tell you about the [**Hibernate Hydrate**](https://github.com/arey/hibernate-hydrate) \[1\] project,
 which I recently published on GitHub. At the heart of this project: a single Java class offering **one single feature**.
-In a few years, this is the second time I have needed to code this kind of feature.
+This is the second time in a few years that I have needed to code this kind of feature.
 So I thought it would be handy to have it up my sleeve for next time and, along the way, to let you benefit from it.
 
 **Where lazy exceptions come from**
@@ -75,6 +75,7 @@ As a reminder, the prefetching of relationships can be configured in 2 ways:
 
 By default, in Hibernate 3.x, associations to another entity or to a collection of entities are loaded lazily;
 that is, on demand, when you try to access the entity or the collection (and the session is open).
+Be careful: with annotations, `@ManyToOne` and `@OneToOne` associations are, on the contrary, loaded eagerly by default.
 What's more, strategies defined statically are not necessarily used when querying with HQL.
 
 A **best practice** from the
@@ -110,7 +111,7 @@ The `TestLazyLoadingUtil` class offers usage examples.
 
 A variant is available for applications using JPA with Hibernate as the provider: `JpaLazyLoadingUtil`.
 
-To try it out, you have the choice between a copy / paste, a git clone, or adding a maven dependency and the repo that goes with it:
+To try it out, you have the choice between a copy / paste, a git clone, or adding a maven dependency:
 
 ```xml
 <dependency>
@@ -141,7 +142,7 @@ That last point will in fact be the subject of an upcoming article.
 I was also able to join the CloudBees Free and OpenSource (FOSS) program, which gives you free access
 to the [Hibernate Hydrate Jenkins](https://javaetmoi.ci.cloudbees.com/job/Hibernate-Hydrate/) \[6\].
 
-Finally, if you ever get to use this code, I would be interested to know about it.
+Finally, if you ever happen to use this code, I would be interested to know about it.
 And if you want to contribute (e.g. support for other ORMs, annotation + Spring post-processor ...), the doors are wide open.
 
 References:

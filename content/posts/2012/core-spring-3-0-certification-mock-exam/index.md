@@ -11,9 +11,9 @@ parent_post_id: null
 post_id: "18"
 post_views_count: "53103"
 summary: |-
-  Le **framework Spring** est à l’honneur dans le premier article de ce tout jeune blog. En effet, début février  j’ai eu l’opportunité de passer la **[Certification Core Spring 3.0](http://www.springsource.com/training/certification/springprofessional "SpringSource Certified Spring Professional")**. Et par ce billet, je tenais à faire part de mon **retour d’expérience** mais surtout vous offrir librement un **examen blanc**.
+  Le **framework Spring** est à l’honneur dans le premier article de ce tout jeune blog. En effet, début février j’ai eu l’opportunité de passer la **[Certification Core Spring 3.0](http://www.springsource.com/training/certification/springprofessional "SpringSource Certified Spring Professional")**. Et par ce billet, je tenais à faire part de mon **retour d’expérience** mais surtout à vous offrir librement un **examen blanc**.
 
-  Comme pré-requis pour passer la certification,  sachez tout d’abord qu’il est nécessaire de  suivre la **formation officielle de 4 jours** estampillée SpringSource. En France, elle est exclusivement assurée par le cabinet d’architecture Zenika. Mon formateur fut l’un des co-auteurs du très bon livre Spring par la Pratique.
+  Comme pré-requis pour passer la certification, sachez tout d’abord qu’il est nécessaire de suivre la **formation officielle de 4 jours** estampillée SpringSource. En France, elle est exclusivement assurée par le cabinet d’architecture Zenika. Mon formateur fut l’un des co-auteurs du très bon livre Spring par la Pratique.
 
 tags:
   - aop
@@ -33,9 +33,9 @@ title: Core Spring 3.0 Certification Mock Exam
 url: /2012/02/core-spring-3-0-certification-mock-exam/
 
 ---
-Le **framework Spring** est à l’honneur dans le premier article de ce tout jeune blog. En effet, début février  j’ai eu l’opportunité de passer la **[Certification Core Spring 3.0](http://www.springsource.com/training/certification/springprofessional "SpringSource Certified Spring Professional")**. Et par ce billet, je tenais à faire part de mon **retour d’expérience** mais surtout vous offrir librement un **examen blanc**.
+Le **framework Spring** est à l’honneur dans le premier article de ce tout jeune blog. En effet, début février j’ai eu l’opportunité de passer la **[Certification Core Spring 3.0](http://www.springsource.com/training/certification/springprofessional "SpringSource Certified Spring Professional")**. Et par ce billet, je tenais à faire part de mon **retour d’expérience** mais surtout à vous offrir librement un **examen blanc**.
 
-Comme pré-requis pour passer la certification,  sachez tout d’abord qu’il est nécessaire de  suivre la **formation officielle de 4 jours** estampillée SpringSource. En France, elle est exclusivement assurée par le cabinet d’architecture Zenika. Mon formateur fut l’un des co-auteurs du très bon livre Spring par la Pratique.
+Comme pré-requis pour passer la certification, sachez tout d’abord qu’il est nécessaire de suivre la **formation officielle de 4 jours** estampillée SpringSource. En France, elle est exclusivement assurée par le cabinet d’architecture Zenika. Mon formateur fut l’un des co-auteurs du très bon livre Spring par la Pratique.
 
 A l’issue de cette formation, un **voucher** vous est en principe envoyé par email par VMWare Education. Sans nouvelles 3 semaines après avoir suivi la formation, j’ai dû les relancer par email : [eduoperations@vmware.com](mailto:eduoperations@vmware.com) et [certification@vmware.com](mailto:certification@vmware.com). Ce fut efficace. Vous pourrez alors vous inscrire auprès d’un centre agréé [Pearson Vue](http://www.pearsonvue.com/springsource) afin de planifier une date d’examen.
 
@@ -80,6 +80,6 @@ Enfin, en complément, voici une liste d’autres ressources web utiles à la pr
 - Tests payants sur le site Skill Guru (moins de 2$) :
   - [http://www.skill-guru.com/test/81/core-spring-3.0-certification-mock](http://www.skill-guru.com/test/81/core-spring-3.0-certification-mock)
   - [http://skill-guru.com/test/86/core-spring-3.0-certification-mock-test-2](http://skill-guru.com/test/86/core-spring-3.0-certification-mock-test-2)
-  - Spring 3 Certification Mock sur Knowledge Black Belt (ex: JavaBlackBelt). N’ayant pas le nombre de points nécessaires, je n’ai malheureusement pas pu tester cet examen blanc : [http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock](http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock)
+- Spring 3 Certification Mock sur Knowledge Black Belt (ex: JavaBlackBelt). N’ayant pas le nombre de points nécessaires, je n’ai malheureusement pas pu tester cet examen blanc : [http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock](http://knowledgeblackbelt.com/#!Topic/Spring-3-Certification-Mock)
 
 Si vous avez des remarques/corrections/suggestions à émettre ou si vous souhaitez d’autres informations sur la certification, n’hésitez pas à laisser un commentaire.
