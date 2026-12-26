@@ -54,22 +54,22 @@ Les speakers insistent sur le **service URLFetch** qui permet d’utiliser l’i
 
 **Focus sur le DataStore**
 
-Le DataStore c’est quoi ? C’est la solution NoSQL de Google basée sur BigTable. On peut la voir comme une **grosse HashMap** dans laquelle on stocke des documents dans n’importe quel format: XML, JSON, String, CSV … Charge est au développeur de gérer le marshalling  des données lors de leur persistance.
+Le DataStore c’est quoi ? C’est la solution NoSQL de Google basée sur BigTable. On peut la voir comme une **grosse HashMap** dans laquelle on stocke des documents dans n’importe quel format : XML, JSON, String, CSV … Charge est au développeur de gérer le marshalling  des données lors de leur persistance.
 Chaque document possède un identifiant et peut avoir plusieurs index. Les index sont utilisés pour effectuer des recherches ; ils sont typés et peuvent être multi-valués.
 Comme dans le monde relationnel, la création d’un index a un coût. C’est pourquoi Google les facture.
 
 Le DataStore est optimisé pour être le plus performant en lecture. Il assure la réplication des données, leurs accès simultanés et la montée en charge.
 
 Point d’attention, les clauses where sont limitées à un seul ordre de comparaison. Ceci amène quelques sophistications : système de classification par intervalle, coordonnées géographiques passées de 2D en 1D.
-Le DataStore peut être manipulé à l’aide d’une API Java, simple à prendre en main mais basique. Le projet [Objectify](http://code.google.com/p/objectify-appengine/) \[3\] permet d’apporter une sur-couche ORM utilisant les annotations JPA.
+Le DataStore peut être manipulé à l’aide d’une API Java, simple à prendre en main mais basique. Le projet [Objectify](http://code.google.com/p/objectify-appengine/) \[3\] permet d’apporter une surcouche ORM utilisant les annotations JPA.
 
 **Architecture d’AppEngine**
 
 Les applications hébergées sur Google App Engine sont hébergées dans les mêmes Data Centers et les mêmes serveurs physiques que les applications Google comme Google Search, Google Mail, Google Docs … Les applications déployées sur AppEngine profitent donc de l’infrastructure de Google réputée fiable, robuste et hautement scalable.
 
-A l’origine, l’architecture d’AppEngine était basée sur une **architecture dite « système 2000 »** : sessions utilisateurs en RAM avec des sticky load balancer. De nombreux problèmes en découlaient : arrêt des serveurs, mémoire insuffisante, lenteur du load balancing, problème de scalabilité.
+A l’origine, l’architecture d’AppEngine était basée sur une **architecture dite « système 2000 »** : sessions utilisateurs en RAM avec des sticky load balancers. De nombreux problèmes en découlaient : arrêt des serveurs, mémoire insuffisante, lenteur du load balancing, problème de scalabilité.
 
-L’architecture actuelle résout ces problèmes : instances stateless, état dans un MemCache et persistance dans un DataStore. Comme sur Amazon EC2, les **load balancers** de Google sont configurés le plus simplement possible en **round robin**, ce qui les rend **10x plus performant que les sticky sessions.**
+L’architecture actuelle résout ces problèmes : instances stateless, état dans un MemCache et persistance dans un DataStore. Comme sur Amazon EC2, les **load balancers** de Google sont configurés le plus simplement possible en **round robin**, ce qui les rend **10x plus performants que les sticky sessions.**
 
 **Déroulement des Travaux Pratiques**
 

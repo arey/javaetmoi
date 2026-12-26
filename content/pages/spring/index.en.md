@@ -23,10 +23,10 @@ Most of these articles are written in French. Their titles are translated here t
 
 ## Spring Batch
 
-1. [Parallelizing batch jobs](/2012/12/parallelisation-de-traitements-batchs-spring-batch/): based on experience with a batch job
+1. [Parallelizing batch jobs](/en/2012/12/parallel-processing-with-spring-batch/): based on experience with a batch job
    that indexes data into the Elasticsearch search engine, this article explains step by step how to implement 2 of the
    parallelization and partitioning techniques natively provided by Spring Batch.
-1. [Spring Batch cleans up after itself](/2012/06/sprint-batch-sauto-nettoie/): a tasklet that cleans up the Spring Batch history.
+1. [Spring Batch cleans up after itself](/en/2012/06/spring-batch-cleans-up-after-itself/): a tasklet that cleans up the Spring Batch history.
 1. [Elasticsearch indexing with Spring Batch](/en/2013/11/elasticize-the-musicbrainz-database-on-openshift/): indexing the MusicBrainz
    music database illustrates the use of tasklets to delete, create and configure an Elasticsearch index.
    A JDBC reader, a processor and an Elasticsearch writer are also put to work in a chunk-oriented tasklet.

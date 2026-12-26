@@ -733,7 +733,7 @@ On more modest applications such as angular-musicbrainz, it has the merit of tra
 
 ## JavaScript software factory
 
-In the post [Ma petite usine logicielle](/2012/12/ma-petite-usine-logicielle-github-cloudbees/) (My little software factory),
+In the post [Ma petite usine logicielle](/en/2012/12/my-little-software-factory-with-github-and-cloudbees/) (My little software factory),
 I explained how to use [CloudBees](http://www.cloudbees.com/) and GitHub to industrialize your Java projects.
 As you will have gathered, continuous integration and task automation are close to my heart.
 So I naturally looked at what was available in the JavaScript world, which is not to be outdone.

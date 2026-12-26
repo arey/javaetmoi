@@ -56,7 +56,7 @@ The table below lists the different building blocks of the development factory a
 | Software factory building block | Tool | Platform | Reasons |
 | --- | --- | --- | --- |
 | Source Code Management (SCM) | Git | GitHub | To use the full power of Git, held back until then by the use of the git-svn bridge at work. |
-| Build tool | Maven | Dev machine<br>+ Cloudbees | The inescapable maven. But this could have been an opportunity to try out Gradle. |
+| Build tool | Maven | Dev machine<br>+ Cloudbees | The essential maven. But this could have been an opportunity to try out Gradle. |
 | Continuous Integration | Jenkins | CloudBees | The irony: probably the one I knew the least, compared to Continuum, Bamboo and TeamCity. |
 | Binary repository | Maven Repository | Cloudbees | CloudBees basic offering is sufficient.<br>Access through webdav |
 | Documentation space | Wiki | GitHub | Pages versioned with Git<br>MarkDown syntax<br>The CloudBees XWiki could have been an alternative |
@@ -98,7 +98,7 @@ In particular, you will find out how to configure the different maven tags acros
 
 As proof of its usefulness, the [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) github project
 behind that article was forked by [Ryan Campbell](http://www.cloudbees.com/company-team.cb)
-and is now offered in GitHub's [Cloudbees Community](https://github.com/cloudbees).
+and is now offered in GitHub's [Cloudbees Community](https://github.com/CloudBees-community).
 
 Once the pom.xml is committed to GitHub with the rest of the source code, the corresponding Jenkins build can be configured.
 
@@ -109,28 +109,28 @@ then install the [`GitHub plugin`](https://wiki.jenkins-ci.org/display/JENKINS/G
 
 In the _CloudBees DEV@Cloud Authorization_ section, configure the URL of the path to the Github repository that will be used by the GitHub plugin:
 
-[![cloudbees-build-authorization](cloudbees-build-authorization.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-build-authorization/)
+[![cloudbees-build-authorization](cloudbees-build-authorization.png)](cloudbees-build-authorization.png)
 
 In the _Gestion de code source_ (Source Code Management) section of the Jenkins build, select the _Git Repositories_ option
 then fill in the _Repository URL_.
 The syntax to use is the following: `https://github.com/<username>/<repository name>.git`
 Example: https://github.com/arey/hibernate-hydrate.git
-[![cloudbees-build-git](cloudbees-build-git.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-build-git/)
+[![cloudbees-build-git](cloudbees-build-git.png)](cloudbees-build-git.png)
 
 For Jenkins to start the build when it receives a hook from GitHub, tick the _Build when a change is pushed to GitHub_ box in the panel below:
-[![cloudbees-jenkins-build-trigger](cloudbees-jenkins-build-trigger.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-build-trigger/)
+[![cloudbees-jenkins-build-trigger](cloudbees-jenkins-build-trigger.png)](cloudbees-jenkins-build-trigger.png)
 
 The maven version, the path to the root pom.xml and the goal to execute can be configured in the _Build_ section:
-[![cloudbees-jenkins-maven](cloudbees-jenkins-maven.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-maven/)
-When no goal is specified, Jenkins runs an `install`.
+[![cloudbees-jenkins-maven](cloudbees-jenkins-maven.png)](cloudbees-jenkins-maven.png)
+When no goal is specified and the pom.xml does not define a `defaultGoal`, Jenkins runs an `install`.
 
 At the end of the build, we tell Jenkins to deploy the artifacts to the CloudBees Snapshots repository:
-[![cloudbees-jenkins-deploy](cloudbees-jenkins-deploy.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-deploy/)
+[![cloudbees-jenkins-deploy](cloudbees-jenkins-deploy.png)](cloudbees-jenkins-deploy.png)
 
 To make the most of the Jenkins GitHub plugin and let Jenkins configure the hooks in GitHub,
 you can enter your login / password in the GitHub Web Hook box, accessible from the
 _Administration Jenkins > Configurer le Système_ (Manage Jenkins > Configure System) menu.
-[![cloudbees-jenkins-github-web-hook](cloudbees-jenkins-github-web-hook.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-github-web-hook/)
+[![cloudbees-jenkins-github-web-hook](cloudbees-jenkins-github-web-hook.png)](cloudbees-jenkins-github-web-hook.png)
 
 The last step in setting up our development factory: configuring GitHub.
 
@@ -140,12 +140,12 @@ For Jenkins to be notified on every push to GitHub and thus restart the maven bu
 The _WebHook URL_ must reference your CloudBees software forge.
 Syntax: **`https://<cloudbees username>.ci.cloudbees.com/github-webhook/`**
 Example: https://javaetmoi.ci.cloudbees.com/github-webhook/
-[![github-webhook-cloudbees](github-webhook-cloudbees.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/github-webhook-cloudbees/)
+[![github-webhook-cloudbees](github-webhook-cloudbees.png)](github-webhook-cloudbees.png)
 This configuration should not be necessary if you use the GitHub Jenkins plugin. It takes care of adding the WebHooks for you.
 
 For CloudBees to have the permissions needed to access all your GitHub repositories,
 its **public key** must be added in the _SSH Keys_ section accessible through the GitHub administration menu:
-[![github-ssh-keys](githun-ssh-keys.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/githun-ssh-keys/)
+[![github-ssh-keys](githun-ssh-keys.png)](githun-ssh-keys.png)
 
 In principle, if I haven't forgotten to mention anything in this guide, everything is ready.
 And to check that your development factory is up and running, you can choose between:
@@ -162,8 +162,8 @@ After spending a little time at the start setting up my factory, I am now fully 
 Having used only a tiny part of the services offered by CloudBees, I still have many discoveries ahead of me:
 using the Jenkins release plugin, testing SauceLabs, or even deploying a web application on the RUN@CloudBees platform.
 
-Launched a few months after my debut on DEV@cloud, CloudBees offers the **[BuildHive](http://wiki.cloudbees.com/bin/view/DEV/BuildHive)** product
-to developers who use GitHub and want to set up continuous integration on their project.
+A few months after I started using DEV@cloud, CloudBees launched the **[BuildHive](http://wiki.cloudbees.com/bin/view/DEV/BuildHive)** product
+for developers who use GitHub and want to set up continuous integration on their project.
 Not only is this product free, but it also considerably simplifies the configuration of your build,
 on both the Jenkins and the GitHub side, thanks to the OAuth protocol.
 **Everything is automated**.

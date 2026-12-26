@@ -7,7 +7,7 @@ toc: true
 thumbnail: /logo/logo-elastic.svg
 usePageBundles: true
 summary: |-
-  In [a previous post](http://javaetmoi.com/2012/12/parallelisation-de-traitements-batchs-spring-batch/ "Parallelizing batch processing"),
+  In [a previous post](http://javaetmoi.com/en/2012/12/parallel-processing-with-spring-batch/ "Parallelizing batch processing"),
   I presented the solutions implemented on a project to parallelize an indexing batch feeding an enterprise search engine.
   Used to initialize the search index and then resynchronize it daily, the batch integration technique does not, however, make it possible
   to index data on the fly.
@@ -29,7 +29,7 @@ url: 2013/02/architecture-of-an-elasticsearch-indexing-middleware/
 
 ---
 ![Elasticsearch logo:right](/logo/logo-elastic.svg)In
-[a previous post](/2012/12/parallelisation-de-traitements-batchs-spring-batch/ "Parallelizing batch processing"),
+[a previous post](/en/2012/12/parallel-processing-with-spring-batch/ "Parallelizing batch processing"),
 I presented the solutions implemented on a project to parallelize an indexing batch feeding an enterprise search engine.
 Used to initialize the search index and then resynchronize it daily, the batch integration technique does not, however, make it possible
 to index data on the fly.

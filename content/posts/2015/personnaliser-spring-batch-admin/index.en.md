@@ -145,7 +145,7 @@ batch.job.threadpool.size=10
 
 Note: another way to control the number of tasks run in parallel is to use the `poolTaskExecutor` declared by Spring Batch Admin
 (but not used by it). This is particularly true if your jobs use
-[parallelization techniques](/2012/12/parallelisation-de-traitements-batchs-spring-batch/) such as partitioning or parallel steps.
+[parallelization techniques](/en/2012/12/parallel-processing-with-spring-batch/) such as partitioning or parallel steps.
 Sharing the thread pool between several jobs allows for optimal sizing: server resources are then distributed according to the overall load.
 When a single job is running, it can take advantage of all the threads available to the batch server (600 by default).
 

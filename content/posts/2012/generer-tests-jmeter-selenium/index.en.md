@@ -20,7 +20,7 @@ summary: |-
   A 3rd solution, presented here, is to generate them!
 
   I am lucky enough to work in a team where the [Selenium](https://selenium.dev/) \[2\] UI testing tool has become part of everyday life.
-  The automation of their execution plays an undeniable role in this. Our management got strongly involved; it invested energy and budget.
+  The automated execution of these tests plays an undeniable role in this. Our management got heavily involved; it invested energy and budget.
   A DSL was developed to make them easier to write and maintain. So when you can make them pay off even more, you might as well do it.
   I therefore suggested maintaining only the Selenium tests and **generating the JMeter tests from the Selenium tests**.
 
@@ -49,7 +49,7 @@ If you have already written some, you probably know that maintaining JMeter test
 A 3rd solution, presented here, is to generate them!
 
 I am lucky enough to work in a team where the [Selenium](https://selenium.dev/) \[2\] UI testing tool has become part of everyday life.
-The automation of their execution plays an undeniable role in this. Our management got strongly involved; it invested energy and budget.
+The automated execution of these tests plays an undeniable role in this. Our management got heavily involved; it invested energy and budget.
 A DSL was developed to make them easier to write and maintain. So when you can make them pay off even more, you might as well do it.
 I therefore suggested maintaining only the Selenium tests and **generating the JMeter tests from the Selenium tests**.
 
@@ -77,11 +77,11 @@ But where opting for an open source tool gets interesting is that we will be abl
 And to get a better grasp of the API, access to the source code is invaluable.
 
 When the generator was being developed, the Maven artifacts of version 2.5.1 were not available on the Maven central repository,
-which is no longer the case since version 2.6.
+which has no longer been the case since version 2.6.
 JMeter is split into several modules. For the generator, the Core, HTTP and Components modules were needed.
 Not forgetting **jorphan**, whose `collections` package offers all the APIs needed to navigate the Test Plan tree.
 
-By transitivity, all the required artifacts can be retrieved by declaring the following Maven dependencies:
+All the required artifacts can be retrieved transitively by declaring the following Maven dependencies:
 
 ```xhtml
 <dependency>

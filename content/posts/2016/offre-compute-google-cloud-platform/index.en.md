@@ -168,7 +168,7 @@ Finally, Compute Engine comes with tools:
 
 ## Conclusion
 
-I had already [tested and enjoyed Google App Engine in 2012](/2012/04/devoxx-initiation-google-app-engine/),
+I had already [tested and enjoyed Google App Engine in 2012](/en/2012/04/introduction-to-google-app-engine-at-devoxx/),
 so this training course was mostly a chance for me to discover the other services of the Compute offering.
 Based on Docker, Flexible Machine and Container Engine are my favorites.
 

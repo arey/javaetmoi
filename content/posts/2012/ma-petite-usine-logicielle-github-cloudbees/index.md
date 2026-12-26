@@ -80,7 +80,7 @@ Toute cette configuration est détaillée dans un précédent billet intitulé [
 - `pom.xml` : `<scm>`, `<distributionManagement>`, `<repositories>` et `<extensions>`
 - `settings.xml` : `<servers>`
 
-Gage de son intérêt, le projet github [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) à l’origine de l’article a été forké par [Ryan Campbell](http://www.cloudbees.com/company-team.cb) et est désormais proposé dans la [Cloudbees Community](https://github.com/cloudbees) de GitHub.
+Gage de son intérêt, le projet github [maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees/) à l’origine de l’article a été forké par [Ryan Campbell](http://www.cloudbees.com/company-team.cb) et est désormais proposé dans la [Cloudbees Community](https://github.com/CloudBees-community) de GitHub.
 
 Une fois le pom.xml commité dans GitHub avec le reste du code source, le build Jenkins correspondant peut être configuré.
 
@@ -90,24 +90,24 @@ Depuis la console d’administration de Jenkins, vérifier que le [`Jenkins GIT 
 
 Dans la section _CloudBees DEV@Cloud Authorization_, configurer l’URL du chemin d’accès au repository Github qui sera utilisée par le plugin GitHub:
 
-[![cloudbees-build-authorization](cloudbees-build-authorization.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-build-authorization/)
+[![cloudbees-build-authorization](cloudbees-build-authorization.png)](cloudbees-build-authorization.png)
 
 Dans la section _Gestion de code source_ du build Jenkins, sélectionner l’option _Git Repositories_ puis renseigner le _Repository URL_.
 La syntaxe à utiliser est la suivante : `https://github.com/<username>/<repository name>.git`
 Exemple : https://github.com/arey/hibernate-hydrate.git
-[![cloudbees-build-git](cloudbees-build-git.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-build-git/)
+[![cloudbees-build-git](cloudbees-build-git.png)](cloudbees-build-git.png)
 
 Afin que Jenkins lance le build lors de la réception d’un hook en provenance de GitHub, sélectionner la case _Build when a change is pushed to GitHub_ dans le panneau ci-dessous :
-[![cloudbees-jenkins-build-trigger](cloudbees-jenkins-build-trigger.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-build-trigger/)
+[![cloudbees-jenkins-build-trigger](cloudbees-jenkins-build-trigger.png)](cloudbees-jenkins-build-trigger.png)
 
 La version de maven, le chemin vers le pom.xml racine ainsi que le goal à exécuter peuvent être configurés dans la section _Build_ :
-[![cloudbees-jenkins-maven](cloudbees-jenkins-maven.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-maven/) Lorsqu’aucun goal n’est précisé, Jenkins exécute un `install`.
+[![cloudbees-jenkins-maven](cloudbees-jenkins-maven.png)](cloudbees-jenkins-maven.png) Lorsqu’aucun goal n’est précisé et que le pom.xml ne définit pas de `defaultGoal`, Jenkins exécute un `install`.
 
 A la fin du build, on indique à Jenkins de déployer les artefacts dans le repository CloudBees des Snapshots :
-[![cloudbees-jenkins-deploy](cloudbees-jenkins-deploy.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-deploy/)
+[![cloudbees-jenkins-deploy](cloudbees-jenkins-deploy.png)](cloudbees-jenkins-deploy.png)
 
 Afin d’exploiter au mieux le plugin GitHub de Jenkins et laisser Jenkins configurer les hooks dans GitHub, il est possible de renseigner votre login / mot de passe dans l’encart GitHub Web Hook accessible depuis le menu _Administration Jenkins > Configurer le Système_.
-[![cloudbees-jenkins-github-web-hook](cloudbees-jenkins-github-web-hook.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/cloudbees-jenkins-github-web-hook/)
+[![cloudbees-jenkins-github-web-hook](cloudbees-jenkins-github-web-hook.png)](cloudbees-jenkins-github-web-hook.png)
 
 Dernière étape de la mise en place de notre usine de développement : la configuration de GitHub.
 
@@ -117,10 +117,10 @@ Pour que Jenkins soit notifié à chaque push dans GitHub et relance ainsi le bu
 La _WebHook URL_ doit référencer votre forge  logicielle CloudBees.
 Syntaxe : **`https://<cloudbees username>.ci.cloudbees.com/github-webhook/`**
 Exemple : https://javaetmoi.ci.cloudbees.com/github-webhook/
-[![github-webhook-cloudbees](github-webhook-cloudbees.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/github-webhook-cloudbees/) Cette configuration n’est a priori pas nécessaire si vous utilisez le plugin GitHub Jenkins. Ce dernier se charge en effet d’ajouter les WebHooks pour vous.
+[![github-webhook-cloudbees](github-webhook-cloudbees.png)](github-webhook-cloudbees.png) Cette configuration n’est a priori pas nécessaire si vous utilisez le plugin GitHub Jenkins. Ce dernier se charge en effet d’ajouter les WebHooks pour vous.
 
 Pour que CloudBees ait les habilitations nécessaires pour accéder à l’ensemble de vos repository GitHub, sa **clé publique** doit être ajoutée dans la partie _SSH Keys_ accessible via le menu d’administration de GitHub :
-[![github-ssh-keys](githun-ssh-keys.png)](/2012/12/ma-petite-usine-logicielle-github-cloudbees/githun-ssh-keys/)
+[![github-ssh-keys](githun-ssh-keys.png)](githun-ssh-keys.png)
 
 En principe, si je n’ai rien omis de mentionner dans ce guide, tout est prêt. Et pour vérifier que votre usine de développement est opérationnelle, vous avez le choix entre :
 

@@ -17,7 +17,7 @@ summary: |-
   [appendix B. Meta-Data Schema](http://static.springsource.org/spring-batch/reference/html/metaDataSchema.html "Appendix B. Spring Batch Meta-Data Schema")
   of the [Spring Batch reference manual](http://static.springsource.org/spring-batch/reference/html/ "Spring Batch reference manual in HTML format").
   As SpringSource does things well, the DDL scripts for various solutions on the market (e.g. MySQL, Oracle, DB2, SQL Server, Postgres, H2 ...)
-  are available in the org.springframework.batch.core package of the spring-batch-core-xxx.jar JAR<br>Whoever says database says database **sizing**.
+  are available in the org.springframework.batch.core package of the spring-batch-core-xxx.jar JAR.<br>A database also means database **sizing**.
   The **required disk space** then **depends** on the estimated **number of executions**, the **nature of the persisted contextual information**
   and the **retention period** of the data. This exercise makes perfect sense when a database instance is dedicated to the Spring Batch schema.
   By making a few assumptions (e.g. on the failure rate) and measuring the volume used over several batch executions,
@@ -47,8 +47,8 @@ The schema Spring Batch relies on is made up of **6 tables**. Their physical dat
 [appendix B. Meta-Data Schema](http://static.springsource.org/spring-batch/reference/html/metaDataSchema.html "Appendix B. Spring Batch Meta-Data Schema")
 of the [Spring Batch reference manual](http://static.springsource.org/spring-batch/reference/html/ "Spring Batch reference manual in HTML format").
 As SpringSource does things well, the DDL scripts for various solutions on the market (e.g. MySQL, Oracle, DB2, SQL Server, Postgres, H2 ...)
-are available in the org.springframework.batch.core package of the spring-batch-core-xxx.jar JAR  
-Whoever says database says database **sizing**.
+are available in the org.springframework.batch.core package of the spring-batch-core-xxx.jar JAR.  
+A database also means database **sizing**.
 The **required disk space** then **depends** on the estimated **number of executions**, the **nature of the persisted contextual information**
 and the **retention period** of the data. This exercise makes perfect sense when a database instance is dedicated to the Spring Batch schema.
 By making a few assumptions (e.g. on the failure rate) and measuring the volume used over several batch executions,
@@ -61,7 +61,7 @@ First option: ask the operations team to regularly run a SQL purge script. Secon
 
 Out of the box, Spring Batch does not offer this feature. And on the SpringSource Jira, I did not find any enhancement requests along these lines.
 In ticket [BATCH-1747](https://jira.springsource.org/browse/BATCH-1747), Lucas Ward, a Spring Batch committer,
-invites those interested to go through SQL delete queries after disabling the integrity constraints.
+invites those interested to use SQL delete queries after disabling the integrity constraints.
 
 Based on this observation, I set about writing a **tasklet** **that keeps only the last N months of Spring Batch history**.
 It can surely be improved, but here is the result:
@@ -169,7 +169,7 @@ This tasklet can be used in 2 ways:
 On my project, we went for option no. 2 so as not to multiply the number of batches,
 and because putting a batch into production and scheduling it always prove laborious.
 
-Besides validating the SQL queries and their ordering, the **unit test** guards against a possible **schema migration**
+Besides validating the SQL queries and their ordering, the **unit test** helps you guard against a possible **schema migration**
 following a Spring Batch version upgrade.
 
 ## Conclusion

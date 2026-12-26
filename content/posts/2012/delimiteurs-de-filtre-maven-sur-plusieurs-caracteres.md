@@ -38,7 +38,7 @@ En interne, ce mécanisme repose sur le plugin [maven-resources-plugin](http://m
 ```xhtml
 <delimiters>
  <delimiter>${*}</delimiter>
-  <delimiter>@</delimiter>   <!-- equivalent à @*@ -->
+  <delimiter>@</delimiter>   <!-- équivalent à @*@ -->
 </delimiters>
 ```
 
@@ -61,7 +61,7 @@ Voici un exemple concret de configuration maven :
 
 ```xml
 <build>
-  <!-- Filtres les fichiers de ressources -->
+  <!-- Filtre les fichiers de ressources -->
   <resources>
     <resource>
       <directory>target/generated-resources</directory>
@@ -90,7 +90,7 @@ Voici un exemple concret de configuration maven :
       </executions>
       <!-- Dans tous les fichiers .properties, substitue les @@ par des @ -->
       <configuration>
-        <basedir>src/main</basedir>
+        <basedir>src/main/resources</basedir>
         <outputBasedir>${basedir}/target/generated-resources</outputBasedir>
         <includes>
           <include>configuration/**/*.properties</include>

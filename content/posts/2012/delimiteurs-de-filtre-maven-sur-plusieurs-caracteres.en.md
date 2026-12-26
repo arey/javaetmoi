@@ -121,7 +121,7 @@ Here is a concrete example of Maven configuration:
       </executions>
       <!-- In all .properties files, replaces @@ with @ -->
       <configuration>
-        <basedir>src/main</basedir>
+        <basedir>src/main/resources</basedir>
         <outputBasedir>${basedir}/target/generated-resources</outputBasedir>
         <includes>
           <include>configuration/**/*.properties</include>

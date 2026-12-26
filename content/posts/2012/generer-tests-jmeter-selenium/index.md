@@ -15,13 +15,13 @@ post_views_count: "16653"
 summary: |-
   Chez mon client, des **tests de stress** sont réalisés sur toute nouvelle version d’une application. Outre le fait de **qualifier techniquement** l’environnement de pré-production, ces tirs permettent de **détecter toute** **dégradation** des performances et de **prévenir toute montée en charge** induite, par exemple, par une nouvelle fonctionnalité. Plus encore, ils permettent de  mesurer les gains apportés par d’éventuelles optimisations.  Ces tests de stress sont réalisés à l’aide de l’outil [Apache JMeter](http://jmeter.apache.org/) \[1\].
 
-  Afin de pouvoir **comparer des mesures**, les cas fonctionnels utilisés lors des tests doivent, dans la mesure du possible, être identiques aux précédents tirs, sachant que ces derniers peuvent dater de plusieurs mois. Entre temps, nombre d’évolutions ont été susceptibles de casser vos tests JMeter. A priori, vous avez donc 2 choix : soit vous les réécrivez, soit vous les maintenez à jour. Si vous en avez déjà écrit, vous vous doutez bien que maintenir dans la durée des tests JMeter a un coût non négligeable.  Une 3ème solution présentée ici consiste à les générer !
+  Afin de pouvoir **comparer des mesures**, les cas fonctionnels utilisés lors des tests doivent, dans la mesure du possible, être identiques aux précédents tirs, sachant que ces derniers peuvent dater de plusieurs mois. Entre-temps, nombre d’évolutions ont été susceptibles de casser vos tests JMeter. A priori, vous avez donc 2 choix : soit vous les réécrivez, soit vous les maintenez à jour. Si vous en avez déjà écrit, vous vous doutez bien que maintenir dans la durée des tests JMeter a un coût non négligeable.  Une 3ème solution présentée ici consiste à les générer !
 
   J’ai la chance de travailler dans une équipe où l’outil [Selenium](https://selenium.dev/) \[2\] de tests IHM est rentré dans les mœurs. L’automatisation de leur exécution y joue un rôle indéniable. Notre hiérarchie s’est fortement impliquée ; elle a investi de l’énergie et du budget. Un DSL a été mis au point pour faciliter leur écriture et leur maintenance. Alors quand on peut les rentabiliser encore davantage, autant le faire. J’ai donc proposé de ne maintenir que les tests Selenium et de **générer les tests JMeter à partir de tests Selenium**.
 
   Cet article a pour objectif de vous présenter la démarche adoptée. Si vous êtes intéressés, vous pourrez librement l’adapter en fonction de votre contexte projet.
 
-  ![Extracteur dexpression régulière JMeter](/2012/05/generer-tests-jmeter-selenium/jmeter-viewstate-extractor.png)
+  ![Extracteur d'expression régulière JMeter](/2012/05/generer-tests-jmeter-selenium/jmeter-viewstate-extractor.png)
 tags:
   - jmeter
   - selenium
@@ -32,7 +32,7 @@ url: /2012/05/generer-tests-jmeter-selenium/
 ---
 Chez mon client, des **tests de stress** sont réalisés sur toute nouvelle version d’une application. Outre le fait de **qualifier techniquement** l’environnement de pré-production, ces tirs permettent de **détecter toute** **dégradation** des performances et de **prévenir toute montée en charge** induite, par exemple, par une nouvelle fonctionnalité. Plus encore, ils permettent de  mesurer les gains apportés par d’éventuelles optimisations.  Ces tests de stress sont réalisés à l’aide de l’outil [Apache JMeter](http://jmeter.apache.org/) \[1\].
 
-Afin de pouvoir **comparer des mesures**, les cas fonctionnels utilisés lors des tests doivent, dans la mesure du possible, être identiques aux précédents tirs, sachant que ces derniers peuvent dater de plusieurs mois. Entre temps, nombre d’évolutions ont été susceptibles de casser vos tests JMeter. A priori, vous avez donc 2 choix : soit vous les réécrivez, soit vous les maintenez à jour. Si vous en avez déjà écrit, vous vous doutez bien que maintenir dans la durée des tests JMeter a un coût non négligeable.  Une 3ème solution présentée ici consiste à les générer !
+Afin de pouvoir **comparer des mesures**, les cas fonctionnels utilisés lors des tests doivent, dans la mesure du possible, être identiques aux précédents tirs, sachant que ces derniers peuvent dater de plusieurs mois. Entre-temps, nombre d’évolutions ont été susceptibles de casser vos tests JMeter. A priori, vous avez donc 2 choix : soit vous les réécrivez, soit vous les maintenez à jour. Si vous en avez déjà écrit, vous vous doutez bien que maintenir dans la durée des tests JMeter a un coût non négligeable.  Une 3ème solution présentée ici consiste à les générer !
 
 J’ai la chance de travailler dans une équipe où l’outil [Selenium](https://selenium.dev/) \[2\] de tests IHM est rentré dans les mœurs. L’automatisation de leur exécution y joue un rôle indéniable. Notre hiérarchie s’est fortement impliquée ; elle a investi de l’énergie et du budget. Un DSL a été mis au point pour faciliter leur écriture et leur maintenance. Alors quand on peut les rentabiliser encore davantage, autant le faire. J’ai donc proposé de ne maintenir que les tests Selenium et de **générer les tests JMeter à partir de tests Selenium**.
 
@@ -180,4 +180,4 @@ Ceci réalisé, la génération des tests pourrait alors se faire en **un clic**
 
 1. [Site officiel d’Apache JMeter](http://jmeter.apache.org/)
 1. [Site officiel de Selenium](https://selenium.dev/)
-1. Tutorial [JMeter Proxy step by step](http://jakarta.apache.org/jmeter/usermanual/jmeter_proxy_step_by_step.pdf)
+1. Tutoriel [JMeter Proxy step by step](http://jakarta.apache.org/jmeter/usermanual/jmeter_proxy_step_by_step.pdf)

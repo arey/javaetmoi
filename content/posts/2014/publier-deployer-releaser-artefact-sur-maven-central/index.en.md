@@ -38,7 +38,7 @@ As I recently published artifacts to this repo, this post presents the various s
 
 ## The limits of a personal repository
 
-2 years ago, [I explained how to set up your own Java software factory in the Cloud using GitHub and Cloudbees](/2012/12/ma-petite-usine-logicielle-github-cloudbees/).
+2 years ago, [I explained how to set up your own Java software factory in the Cloud using GitHub and Cloudbees](/en/2012/12/my-little-software-factory-with-github-and-cloudbees/).
 As a Maven repository, I used the Webdav kindly provided free of charge by Cloudbees.
 The main drawback of this hosting is that the artifacts published to this repository are not natively accessible by Maven.
 It is indeed necessary to configure the `repositories` tag of the `pom.xml` that needs these artifacts.

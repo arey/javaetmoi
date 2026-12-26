@@ -147,10 +147,10 @@ The only thing to keep in mind: all the versions share the same data.
 
 **Conclusion**
 
-In a few hours, I was able to put online a working site written in Java.
+In a few hours, I was able to put a working site written in Java online.
 Although I had already tried deploying applications on other platforms (CloudBees and Heroku, to name but two), it is still impressive.
 Thanks to the Cloud, **deploying Java applications** is becoming **disconcertingly easy**, something that was impossible just a few years ago.
-Without being able to rival the PHP world, there are now **many Java hosting providers** and increased competition.
+Although they cannot rival the PHP world, there are now **many Java hosting providers** and increased competition.
 Most of them provide a free environment below a certain load.
 
 This enthusiasm is unfortunately tempered by the **lock-in** observed on AppEngine.

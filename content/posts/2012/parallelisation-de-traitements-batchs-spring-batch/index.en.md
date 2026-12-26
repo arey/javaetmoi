@@ -31,7 +31,7 @@ summary: |-
 
   ## Solutions studied
 
-  The optimizations of a DBA, which consisted in using **temporary tables** and **stored procedures**, were not conclusive:
+  The optimizations of a DBA, which consisted of using **temporary tables** and **stored procedures**, were not conclusive:
   too little gain (10 to 20%) for a partial rewrite of our batch, and with the risk of introducing regressions.
 
   After measurements and calculations, the use of **pagination** over ranges of 100, 1,000 or even 10,000 records was also ruled out.
@@ -74,7 +74,7 @@ reducing the execution time in Oracle and reducing the processing time.
 
 ## Solutions studied
 
-The optimizations of a DBA, which consisted in using **temporary tables** and **stored procedures**, were not conclusive:
+The optimizations of a DBA, which consisted of using **temporary tables** and **stored procedures**, were not conclusive:
 too little gain (10 to 20%) for a partial rewrite of our batch, and with the risk of introducing regressions.
 
 After measurements and calculations, the use of **pagination** over ranges of 100, 1,000 or even 10,000 records was also ruled out.
@@ -99,21 +99,21 @@ So installing several interconnected ones, I dare not imagine it: to be consider
 
 The **Multi-threaded Step** is without doubt the simplest technique to implement. Only a bit of configuration is needed:
 adding a `taskExecutor` to the tasklet to parallelize. The major consequence is that items may be processed out of order.  
-A prerequisite for this technique is that the `ItemReader` and `ItemWiter` be **stateless** or **thread-safe**.
+A prerequisite for this technique is that the `ItemReader` and `ItemWriter` be **stateless** or **thread-safe**.
 Spring Batch's
-[`JdbcCursorItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java)
+[`JdbcCursorItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java)
 class inherits from the
-[`AbstractItemCountingItemStreamItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/support/AbstractItemCountingItemStreamItemReader.java)
+[`AbstractItemCountingItemStreamItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/support/AbstractItemCountingItemStreamItemReader.java)
 class, which is not thread-safe.
 Using a [`synchronized` wrapper](http://static.springsource.org/spring-batch/faq.html#threading-reader) could have been considered if the subclass of
-[`JdbcCursorItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java)
+[`JdbcCursorItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java)
 developed for the needs of the batch did not itself rely on a stateful `RowMapper` that depends on the order in which the items are read.
 
 **Parallel Steps** were implemented from the very beginning of the batch to process data of different types in parallel (e.g. Music and Movies).
 Because of their joins, the SQL queries of each type differed. Before optimization, **9 steps** were already **executed in parallel** this way.
 
 The fourth and last technique, **Partitioning a Step**, is the avenue we explored to reduce the execution time of the 3 longest steps.
-It consists in partitioning the data according to a carefully chosen criterion (e.g. identifier, year, category),
+It consists of partitioning the data according to a carefully chosen criterion (e.g. identifier, year, category),
 the goal being to obtain partitions of equivalent size and therefore with the same processing time.  
 Although it was not perfectly linearly distributed, the **discriminator** chosen for the batch was the business identifier of the data to index.
 The data was split into **3 partitions**.
@@ -135,20 +135,20 @@ I started from the simplest of examples: **a batch in charge of reading masterpi
 
 In the database, there are 2 types of masterpieces: movies and music albums.
 As the physical data model diagram opposite shows, each type of masterpiece has its own table: `MOVIE` and `MUSIC_ALBUM` respectively.
-The common data is normalized in the `MAESTERPIECE` table.
+The common data is normalized in the `MASTERPIECE` table.
 
 As for the design of the batch, the **job** can be **broken down into 2 steps executed in parallel**,
 one in charge of processing the music albums, the other the movies.
 Once these 2 steps are finished, a **last step** displays the **total number of masterpieces processed**.
 
-As the volume of movies is higher than that of albums, **the movie step** **is split into 2 partitions** executed in parallel.
+As the volume of albums is higher than that of movies, **the album step** **is split into 2 partitions** executed in parallel.
 
 The requirement is simple. Let's take a TDD approach and start by writing an integration test.
 
 First of all, let's tackle the **test data**, probably the most tedious part.
 Executed when the embedded database is created, the
-[`TestParallelAndPartitioning.sql`](https://raw.github.com/arey/spring-batch-toolkit/blog-parallelisation/src/test/resources/com/javaetmoi/core/batch/test/TestParallelAndPartitioning.sql "Complete SQL script")
-SQL script contains the DDL statements of the schema below as well as INSERT queries to populate it.
+[`TestParallelAndPartitioning.sql`](https://raw.githubusercontent.com/arey/spring-batch-toolkit/blog-parallelisation/src/test/resources/com/javaetmoi/core/batch/test/TestParallelAndPartitioning.sql "Complete SQL script")
+SQL script contains the DDL statements of the schema above as well as INSERT queries to populate it.
 
 Here is a sample of the test data:
 
@@ -207,16 +207,16 @@ The job execution is followed by assertions:
 
 1. The job completed successfully
 1. The `stepLogMovie` movie step processed the 8 expected movies
-1. The `stepLogMusicAlbum` music album step processed the 11 expected movies
+1. The `stepLogMusicAlbum` music album step processed the 11 expected albums
 1. And looking more closely, the album step was split into two "sub-steps",
    `stepLogMusicAlbumPartition:partition0` and `stepLogMusicAlbumPartition:partition1`, which correspond, as their names suggest, to each of the 2 partitions.
-   The 11 movies were separated into 2 batches of similar size, namely 6 and 5 movies. With 3 partitions, we could have expected a 4-4-3 split.
+   The 11 albums were separated into 2 batches of similar size, namely 6 and 5 albums. With 3 partitions, we could have expected a 4-4-3 split.
 
 The batch configuration starts with the declaration of Spring infrastructure beans that are fairly generic for tests:
 
 - An H2 in-memory database initialized with the schema of the 6 Spring Batch tables
 - The transaction manager used by Spring Batch to manage its chunks
-- The `JobRespository` in which the history and the execution context of the batches will be persisted
+- The `JobRepository` in which the history and the execution context of the batches will be persisted
 - The `SimpleJobLauncher` and `JobLauncherTestUtils` beans used to run the tested job
 
 These beans are declared in the
@@ -301,7 +301,7 @@ The 2 flows `flowMovie` and `flowMusicAlbum` are executed in parallel. Once thes
   </batch:job>
 ```
 
-Made up of a single **step** (without partitions), the declaration of the `flowMusicAlbum` flow in charge of logging the **movies** is the simplest.
+Made up of a single **step** (without partitions), the declaration of the `flowMovie` flow in charge of logging the **movies** is the simplest.
 Of type **chunk**, the step has a reader that uses a **JDBC cursor** to iterate over the list of movies.
 The `BeanPropertyRowMapper` class performs the mapping between the columns of the SQL query's `ResultSet` and the `Movie` Java bean;
 it relies on the column names and on the bean's property names.
@@ -337,7 +337,7 @@ This makes it easier to see how the different threads interleave.
   </batch:flow>
 ```
 
-The flow in charge of processing the movies is also made up of a single step: `stepLogMusicAlbum`.
+The flow in charge of processing the music albums is also made up of a single step: `stepLogMusicAlbum`.
 This one is **partitioned** into 2 (`grid-size="2"` property of the handler). The same thread pool is used to process the 2 partitions.
 The bean in charge of partitioning the data is referenced: `partitionerMusicAlbum`.
 The processing of the partitioned "sub-steps" is entrusted to the `stepLogMusicAlbumPartition` bean.
@@ -394,7 +394,7 @@ Compared to the one in charge of reading the movies, the `readerMusicAlbum` bean
    This query is therefore dynamic. Based on a JDBC `PreparedStatement`, it is executed as many times as there are partitions to process.
 
 1. The 2 **query parameters** (symbolized by a ?) are **evaluated dynamically** from the step's execution context.
-   A Spring Expression Language (SPeL) expression is used in the definition of the anonymous bean based on the `ListPreparedStatementSetter` class.
+   A Spring Expression Language (SpEL) expression is used in the definition of the anonymous bean based on the `ListPreparedStatementSetter` class.
    This is possible thanks to the **scope** of the reader bean, which is of type **step** (scope="step").
 
 ```xml
@@ -427,7 +427,7 @@ Compared to the one in charge of reading the movies, the `readerMusicAlbum` bean
   </bean>
 ```
 
-After trimming the logs and deliberately adding a `Thread.sleep(50)` to the `ConsoleItemWriter` class, here is the result of the batch execution:
+After trimming the logs and adding a `Thread.sleep(50)` to the `ConsoleItemWriter` class, here is the result of the batch execution:
 
 ```diff
 Job: [FlowJob: [name=parallelAndPartitioningJob]] launched with the following parameters: [{timestamp=1354297881856}]

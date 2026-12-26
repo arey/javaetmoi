@@ -82,9 +82,9 @@ Pour optimiser le batch, 2 de ces techniques ont été utilisées.
 Le **Remote Chunking of Step** a été écarté d’office. Dans le contexte client, installer un batch en production est déjà forte affaire. Alors en installer plusieurs interconnectés, je n'ose pas me l’imaginer : à étudier en dernier recours.
 
 Le **Multi-threaded Step** est sans doute la technique la plus simple à mettre en œuvre. Seul un peu de configuration est suffisante : l’ajout d’un `taskExecutor` sur le tasklet à paralléliser. La conséquence majeure est que les items peuvent être traités dans le désordre.  
-Un prérequis à cette technique est que les `ItemReader` et `ItemWiter` soient **stateless** ou **thread-safe**. La classe de [`JdbcCursorItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java) de Spring Batch hérite de la classe [`AbstractItemCountingItemStreamItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/support/AbstractItemCountingItemStreamItemReader.java) qui n'est pas thread-safe. L’utilisation d’un [wrapper `synchronized`](http://static.springsource.org/spring-batch/faq.html#threading-reader) aurait pu être envisagée si la classe fille de [`JdbcCursorItemReader`](https://github.com/SpringSource/spring-batch/blob/master/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java) développée pour les besoins du batch ne s’appuyait pas elle-même sur un `RowMapper` avec état reposant sur l’ordre de lecture des éléments.
+Un prérequis à cette technique est que les `ItemReader` et `ItemWriter` soient **stateless** ou **thread-safe**. La classe de [`JdbcCursorItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java) de Spring Batch hérite de la classe [`AbstractItemCountingItemStreamItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/support/AbstractItemCountingItemStreamItemReader.java) qui n'est pas thread-safe. L’utilisation d’un [wrapper `synchronized`](http://static.springsource.org/spring-batch/faq.html#threading-reader) aurait pu être envisagée si la classe fille de [`JdbcCursorItemReader`](https://github.com/spring-projects/spring-batch/blob/2.1.9.RELEASE/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/database/JdbcCursorItemReader.java) développée pour les besoins du batch ne s’appuyait pas elle-même sur un `RowMapper` avec état reposant sur l’ordre de lecture des éléments.
 
-Les **Parallel Steps** ont été mises en œuvre dès le début du batch pour traiter en parallèle des données de types différents (ex : Musique et Film). De par leurs jointures, les requêtes SQL de chacun différaient. Avant optimisation, **9 steps** étaient déjà **exécutés en parallèle** par ce biais.
+Les **Parallel Steps** ont été mis en œuvre dès le début du batch pour traiter en parallèle des données de types différents (ex : Musique et Film). De par leurs jointures, les requêtes SQL de chacun différaient. Avant optimisation, **9 steps** étaient déjà **exécutés en parallèle** par ce biais.
 
 Quatrième et dernière technique, celle du **Partitioning a Step** est la piste que nous avons étudiée pour diminuer le temps d’exécution des 3 steps les plus longs. Elle consiste à partitionner les données selon un critère pertinemment choisi (ex : identifiant, année, catégorie), le but étant d’obtenir des partitions de taille équivalente et donc de même temps de traitement.  
 Bien qu’il ne fût pas parfaitement linéairement réparti, le **discriminant** retenu pour le batch a été l’identifiant fonctionnel des données à indexer. Les données ont été découpées en **3 partitions**. Comme attendu, bien que le volume de données soit divisé par trois, le temps de mise en place du curseur Oracle ne diminua pas. Par contre, le temps de traitement fut divisé par 3, faisant ainsi passer le temps d’exécution du batch de 3h à 2h.  
@@ -98,15 +98,15 @@ Je suis parti d’un cas d’exemple des plus simples : **un batch chargé de li
 
 ![Modèle physique de données des tables MASTERPIECE, MUSIC\_ALBUM et MOVIE](ParallélisationTraitementsBatch_MPD.jpg)
 
-En base, il existe 2 types de chefs-d’œuvre : les films et les albums de musique. Comme le montre le diagramme du modèle physique de données ci-contre, chaque type de chef-d'oeuvre dispose de sa propre table : respectivement `MOVIE` et `MUSIC_ALBUM`. Les données communes sont normalisées dans la table `MAESTERPIECE`.
+En base, il existe 2 types de chefs-d’œuvre : les films et les albums de musique. Comme le montre le diagramme du modèle physique de données ci-contre, chaque type de chef-d'oeuvre dispose de sa propre table : respectivement `MOVIE` et `MUSIC_ALBUM`. Les données communes sont normalisées dans la table `MASTERPIECE`.
 
 En ce qui concerne le design du batch, le **job** peut être **décomposé en 2 steps exécutés en parallèle**, l’un chargé de traiter les albums de musique, l’autre les films. Une fois les 2 steps terminés, un **dernier step** affiche le **nombre total de chefs-d’œuvre traités**.
 
-Avec une volumétrie de films supérieure à celle des albums, **le step des films** **est décomposé en 2 partitions** exécutées en parallèle.
+Avec une volumétrie d’albums supérieure à celle des films, **le step des albums** **est décomposé en 2 partitions** exécutées en parallèle.
 
 Le besoin est simple. Partons d’une démarche TDD et commençons par l’écriture d’un test d’intégration.
 
-Dans un premier temps, attaquons-nous aux **données de test**, sans doute ce qu’il y a de plus fastidieux. Exécuté au moment de la création de la base de données embarquée, le script SQL [`TestParallelAndPartitioning.sql`](https://raw.github.com/arey/spring-batch-toolkit/blog-parallelisation/src/test/resources/com/javaetmoi/core/batch/test/TestParallelAndPartitioning.sql "Script SQL complet") contient les ordres DDL du schéma ci-dessous ainsi que des requêtes INSERT permettant de l’alimenter.
+Dans un premier temps, attaquons-nous aux **données de test**, sans doute ce qu’il y a de plus fastidieux. Exécuté au moment de la création de la base de données embarquée, le script SQL [`TestParallelAndPartitioning.sql`](https://raw.githubusercontent.com/arey/spring-batch-toolkit/blog-parallelisation/src/test/resources/com/javaetmoi/core/batch/test/TestParallelAndPartitioning.sql "Script SQL complet") contient les ordres DDL du schéma ci-dessus ainsi que des requêtes INSERT permettant de l’alimenter.
 
 Voici un exemple de données de tests :
 
@@ -163,14 +163,14 @@ L’exécution du job est suivie d’assertions :
 
 1. Le job s’est terminé avec succès
 1. Le step des films `stepLogMovie` a traité les 8 films attendus
-1. Le step des albums de musique `stepLogMusicAlbum`  a traité les 11 films attendus
-1. Et en y regardant de plus près, le step des albums a été décomposé en deux « sous-steps », `stepLogMusicAlbumPartition:partition0` et `stepLogMusicAlbumPartition:partition1` qui correspondent, comme leur nom l'indique, à chacune des 2 partitions. Les 11 films ont été séparés en 2 lots de capacités avoisinantes, à savoir de 6 et 5 films. Avec 3 partitions, on aurait pu s'attendre à un découpage de 4-4-3.
+1. Le step des albums de musique `stepLogMusicAlbum`  a traité les 11 albums attendus
+1. Et en y regardant de plus près, le step des albums a été décomposé en deux « sous-steps », `stepLogMusicAlbumPartition:partition0` et `stepLogMusicAlbumPartition:partition1` qui correspondent, comme leur nom l'indique, à chacune des 2 partitions. Les 11 albums ont été séparés en 2 lots de capacités avoisinantes, à savoir de 6 et 5 albums. Avec 3 partitions, on aurait pu s'attendre à un découpage de 4-4-3.
 
 La configuration du batch commence par la déclaration de beans d’infrastructure Spring relativement génériques pour des tests :
 
 - Une base de données en mémoire H2 initialisée avec le schéma des 6 tables de Spring Batch
 - Le gestionnaire de transactions utilisé par Spring Batch pour gérer ses chunks
-- Le `JobRespository` dans lequel seront persistés l'historique et le contexte d'exécution des batchs
+- Le `JobRepository` dans lequel seront persistés l'historique et le contexte d'exécution des batchs
 - Les beans  `SimpleJobLauncher` et `JobLauncherTestUtils` permettant d'exécuter le job testé
 
 Ces beans sont déclarés dans le fichier [`AbstractSpringBatchTest-context.xml`](https://github.com/arey/spring-batch-toolkit/blob/blog-parallelisation/src/test/resources/com/javaetmoi/core/batch/test/AbstractSpringBatchTest-context.xml "Fichier de configuration Spring des beans d'infrastructure du test") :
@@ -248,7 +248,7 @@ Les 2 flows `flowMovie` et `flowMusicAlbum` sont exécutés en parallèle. Une f
   </batch:job>
 ```
 
-Composé d'un seul **step** (sans partition), la déclaration du flow `flowMusicAlbum` chargée de logger les **films** est la plus simple. De type **chunk**, le step a un reader utilisant un **curseur JDBC** pour itérer sur la liste des films. La classe `BeanPropertyRowMapper` permet d'effectuer le mapping entre les colonnes du `ResultSet` de la requête SQL et le bean java `Movie` ; il se base sur le nom des colonnes et le nom des propriétés du bean.
+Composé d'un seul **step** (sans partition), la déclaration du flow `flowMovie` chargé de logger les **films** est la plus simple. De type **chunk**, le step a un reader utilisant un **curseur JDBC** pour itérer sur la liste des films. La classe `BeanPropertyRowMapper` permet d'effectuer le mapping entre les colonnes du `ResultSet` de la requête SQL et le bean java `Movie` ; il se base sur le nom des colonnes et le nom des propriétés du bean.
 
 Le **writer** affiche les propriétés du bean `Movie` à l'aide de la méthode `ToStringBuilder.reflectionToString()` d'Apache Commons Lang.  
 L'attribut `commit-interval` du chunk est fixé volontairement à 2. Ainsi, le writer est appelé tous les 2 films. Cela permet de voir plus facilement l'enchevêtrement des différents threads.
@@ -280,7 +280,7 @@ L'attribut `commit-interval` du chunk est fixé volontairement à 2. Ainsi, le w
   </batch:flow>
 ```
 
-Le flow chargé de traiter les films est lui aussi composé d'un seul step : `stepLogMusicAlbum`. Ce dernier est **partitionné** en 2 (propriété `grid-size="2"` du handler). Le même pool de threads est utilisé pour traiter les 2 partitions. Le bean chargé de partitionner les données est référencé : `partitionerMusicAlbum`. Le traitement des « sous-steps » partitionnés est confié au bean `stepLogMusicAlbumPartition`.
+Le flow chargé de traiter les albums de musique est lui aussi composé d'un seul step : `stepLogMusicAlbum`. Ce dernier est **partitionné** en 2 (propriété `grid-size="2"` du handler). Le même pool de threads est utilisé pour traiter les 2 partitions. Le bean chargé de partitionner les données est référencé : `partitionerMusicAlbum`. Le traitement des « sous-steps » partitionnés est confié au bean `stepLogMusicAlbumPartition`.
 
 ```xml
   <!-- The music flow is composed of a single step which is partitioned -->
@@ -322,7 +322,7 @@ Par rapport à celui en charge de la lecture des films, le bean `readerMusicAlbu
 
 1. La requête SQL filtre non seulement les chefs-d'œuvre par leur genre ( `where genre='Music'`), mais également sur une plage d'identifiants ( `and  b.album_id >= ? and b.album_id <= ?`) relatifs à la clé de partitionnement. Cette requête est donc dynamique. Basée sur un `PreparedStatement` JDBC, elle est exécutée autant de fois qu'il y a de partitions à traiter.
 
-1. Les 2 **paramètres de la requête** (symbolisés par un ?) sont **évalués dynamiquement** à partir du contexte d'exécution du step. Une Spring Expression Language (SPeL) est utilisée dans la définition du bean anonyme basé sur la classe `ListPreparedStatementSetter`. Ceci est permis grâce à la **portée** du bean reader qui est de type **step** (scope="step").
+1. Les 2 **paramètres de la requête** (symbolisés par un ?) sont **évalués dynamiquement** à partir du contexte d'exécution du step. Une Spring Expression Language (SpEL) est utilisée dans la définition du bean anonyme basé sur la classe `ListPreparedStatementSetter`. Ceci est permis grâce à la **portée** du bean reader qui est de type **step** (scope="step").
 
 ```xml
   <!-- JdbcCursorItemReader in charge of selecting music albums by id range -->
@@ -354,7 +354,7 @@ Par rapport à celui en charge de la lecture des films, le bean `readerMusicAlbu
   </bean>
 ```
 
-Après épuration des logs et ajout d'un `Thread.sleep(50)` dans la classe `ConsoleItemWriter` dans le but, voici le résultat de l'exécution du batch :
+Après épuration des logs et ajout d'un `Thread.sleep(50)` dans la classe `ConsoleItemWriter`, voici le résultat de l'exécution du batch :
 
 ```diff
 Job: [FlowJob: [name=parallelAndPartitioningJob]] launched with the following parameters: [{timestamp=1354297881856}]
