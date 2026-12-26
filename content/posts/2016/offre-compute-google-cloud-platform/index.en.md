@@ -95,7 +95,7 @@ Didier started beta testing it in 2008, and mentioned several references:
    (e.g. an exemption is needed for Google Maps).
 5. A customer with a worldwide presence and lots of micro-apps (e.g. expense reports).
    For response time reasons, these applications must be deployed in several data centers.
-   The development cost of the migration to Google Apps is expected to pay for itself within 2 years.
+   The development cost of the migration to App Engine is expected to pay for itself within 2 years.
    The ROI is very high because **28 hours of CPU per day are free**.
 
 Didier points out that it is **difficult to port an existing application to App Engine**.
