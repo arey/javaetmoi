@@ -88,7 +88,7 @@ LoadModule headers_module modules/mod_headers.so
 La ligne suivante a ensuite été ajoutée dans le fichier de configuration de l‘hôte virtuel  `vhost.conf` :
 
 ```apache
-Header edit Location ^(.*);jsessionid=(.*)$ $1
+Header edit Location ^(.*);jsessionid=[^?#]*(.*)$ $1$2
 ```
 
 La réponse précédente réencodée par le mod\_headers donne :

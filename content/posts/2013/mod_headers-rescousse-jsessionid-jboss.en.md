@@ -105,7 +105,7 @@ LoadModule headers_module modules/mod_headers.so
 The following line was then added to the virtual host configuration file `vhost.conf`:
 
 ```apache
-Header edit Location ^(.*);jsessionid=(.*)$ $1
+Header edit Location ^(.*);jsessionid=[^?#]*(.*)$ $1$2
 ```
 
 Once re-encoded by mod\_headers, the previous response becomes:

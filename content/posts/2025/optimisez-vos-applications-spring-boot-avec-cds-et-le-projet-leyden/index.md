@@ -191,7 +191,7 @@ La **2e étape** consiste à générer un fichier `.aot` avec l’option `-XX:AO
 java -XX:AOTMode=create -XX:AOTConfiguration=spring-petclinic.aotconf -XX:AOTCache=spring-petclinic.aot -jar spring-petclinic.jar
 ```
 
-Le **temps de démarrage de Spring Petclinic** **descend à 1,3 seconde** :
+Le **temps de démarrage de Spring Petclinic** **descend à 2,61 secondes**, puis à **2,2 secondes** en ajoutant Spring AOT :
 
 ![Spring Petclinic startup time (seconds)](word-image-2482-8.png)
 

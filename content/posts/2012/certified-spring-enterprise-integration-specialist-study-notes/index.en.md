@@ -776,6 +776,15 @@ and all the endpoints declared inside it no longer have to worry about which Cha
 All the chained Endpoints are linked with DirectChannels.
 When the last Endpoint returns a value, an output-channel or a replyChannel must be specified.
 
+Bridges connect 2 Message Channels or 2 Channel Adapters.
+For example, they can connect a PollableChannel to a SubscribableChannel. Using a poller sets the pace of the messages.
+
+```xhtml
+<bridge input-channel="input" output-channel="output">
+    <poller max-messages-per-poll="5" fixed-rate="200"/>
+</bridge>
+```
+
 **_Channel interceptors, with the Wire Tap pattern as a usage example_**
 
 Interceptors can be placed individually on each Channel or globally
@@ -856,3 +865,28 @@ Pollers can be declared as transactional so that the processing of a message is 
     </poller>
 </service-activator>
 ```
+
+### Advanced mechanisms
+
+**Dispatching point-to-point messages**
+
+Point-to-point Channels (e.g. DirectChannel) can have several subscribers.
+By default, SI uses the round-robin algorithm to distribute the messages in turn among the subscribers.
+When an exception is thrown, it calls the next subscriber. This behavior is configurable:
+
+```xhtml
+<channel id="input">
+    <dispatcher failover="true" load-balancer="none"/>
+</channel>
+```
+
+When load balancing is disabled, the subscribers are always called in the same order,
+which makes it possible to have a first subscriber for the nominal case and a second one for the degraded mode.
+
+Dispatching can also be asynchronous. The sender is then not blocked.
+However, the subscribers are called in another thread, the same one for all of them.
+
+**XML support?**
+
+XPath (splitting, transforming, routing, header enricher, filtering), XSLT (transformation),
+OXM (JAXB 2, JiBX, XMLBeans, XStream, Castor), validation filters

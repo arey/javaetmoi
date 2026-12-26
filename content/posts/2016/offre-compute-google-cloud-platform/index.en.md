@@ -92,7 +92,7 @@ Didier started beta testing it in 2008, and mentioned several references:
    Economically, migrating to GAE was far more cost-effective ($30 a month) than renting 100 machines.
 4. **Google Street Art**: featured on the Google Search home page, the website has to support 50 million visitors in 24 hours.
    For high-traffic applications, Didier points out that you need to check the quotas of all the APIs used
-   (e.g. an exemption is needed for Google Maps, which is limited to 1)
+   (e.g. an exemption is needed for Google Maps).
 5. A customer with a worldwide presence and lots of micro-apps (e.g. expense reports).
    For response time reasons, these applications must be deployed in several data centers.
    The development cost of the migration to Google Apps is expected to pay for itself within 2 years.

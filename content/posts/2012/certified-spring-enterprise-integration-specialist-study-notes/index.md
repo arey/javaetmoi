@@ -699,6 +699,14 @@ Le Chain spécifie un input-channel et un output-channel (optionnel) et tous les
 
 Tous les Endpoints chaînés le sont avec des DirectChannels. Lorsque le dernier Endpoint retourne une valeur, un output-channel ou un replyChannel doivent être spécifiés.
 
+Les Bridges permettent de connecter 2 Message Channels ou 2 Channel Adapters. Ils permettent par exemple de connecter un PollableChannel vers un SubscribableChannel. L’utilisation d’un poller permet de cadencer les messages.
+
+```xhtml
+<bridge input-channel="input" output-channel="output">
+    <poller max-messages-per-poll="5" fixed-rate="200"/>
+</bridge>
+```
+
 **_Les intercepteurs de Channel et le pattern Wire Tap comme exemple d’utilisation_**
 
 Des intercepteurs peuvent être positionnés individuellement sur chaque Channel ou de manière globale (utilisation possible d’un pattern pour sélectionner les channels sur lesquels ils s’appliquent).
@@ -775,3 +783,23 @@ Les pollers peuvent être déclarés comme transactionnels afin que le traitemen
     </poller>
 </service-activator>
 ```
+
+### Mécanismes avancés
+
+**Dispatching des messages point-à-point**
+
+Les Channels de type point-à-point (ex : DirectChannel) peuvent avoir plusieurs abonnés. Par défaut, SI utilise l’algorithme round-robin pour répartir alternativement les messages entre les différents abonnés. Lorsqu’une exception est remontée, il fait appel au prochain abonné. Ce comportement est configurable :
+
+```xhtml
+<channel id="input">
+    <dispatcher failover="true" load-balancer="none"/>
+</channel>
+```
+
+Lorsque le load-balancing est désactivé, les abonnés sont toujours appelés dans le même ordre, ce qui permet d’avoir un premier abonné pour le cas nominal et un second abonné pour le mode dégradé.
+
+Le dispatching peut également fonctionner en asynchrone. L’émetteur n’est alors pas bloqué. Par contre, les abonnés sont appelés dans un autre thread, le même pour tous.
+
+**Support XML ?**
+
+XPath (splitting, transforming, routing, header enricher, filtering), XSLT (transformation), OXM (JAXB 2, JiBX, XMLBeans, XStream, Castor), filtres de validation
