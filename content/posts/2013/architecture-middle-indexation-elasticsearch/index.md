@@ -68,7 +68,7 @@ Le processus d’indexation se déroule en 4 étapes :
 
    1. Autoportante : contient les données nécessaires à l’indexation
    1. Minimale : contient le  type de la donnée, son identifiant et la nature de l’action. Dans la suite de ce billet, c’est de ce type de notification que nous parlerons.
-1. **Lecture des données** : dans le cas d’une création ou d’une modification d’objet métier, les informations véhiculées par la notification autoportante permettent de déterminer quelles données sont nécessaires pour construire le document Lucene. En fonction du Back Office ou du Référentiel interrogé, ces données peuvent être récupérées de différentes manières : SOAP, REST, JDBC (vue base de données), JCA / CICS …  Plusieurs appels peuvent parfois être nécessaires pour agréger l’ensemble des données à indexer.
+1. **Lecture des données** : dans le cas d’une création ou d’une modification d’objet métier, les informations véhiculées par la notification minimale permettent de déterminer quelles données sont nécessaires pour construire le document Lucene. En fonction du Back Office ou du Référentiel interrogé, ces données peuvent être récupérées de différentes manières : SOAP, REST, JDBC (vue base de données), JCA / CICS …  Plusieurs appels peuvent parfois être nécessaires pour agréger l’ensemble des données à indexer.
 1. **Indexation**: construction du document Lucene à indexer, gestion du versionning et utilisation de l’API Java ElasticSearch.
 
 ## Composant de notification

@@ -144,7 +144,7 @@ Here is a rather more realistic scenario:
 1. _Fixes_ -> _Release of version 2.0.2_ -> _deployment to integration_ -> _deployment to UAT_ -> _functional UAT sign-off_
    -> _deployment to pre-production_ -> _technical acceptance sign-off_ -> _deployment to production_
 
-Promoting a version of the application to an environment further up the chain has a name: **build promotion**.
+Promoting a version of the application to an environment further down the chain has a name: **build promotion**.
 And just like release management, the Jenkins continuous integration server can drive it.
 To do so, installing the [Promoted Builds plugin](https://wiki.jenkins-ci.org/display/JENKINS/Promoted+Builds+Plugin) is a prerequisite.
 The application's build must then be configured by selecting the **_Promote builds when_** box as many times as there will be possible promotions.

@@ -55,7 +55,7 @@ Cette typologie de test présente des avantages comme des inconvénients :
 **Avantages**
 
 - Les mêmes tests peuvent être exécutés en parallèle (par des développeurs et/ou builds différents)
-- Diminution des faux négatifs
+- Diminution des faux positifs
 - Exécution plus rapide des tests
 - Feedback immédiat lors d’une migration technique (ex : montée de version de frameworks)
 - Maitrise des jeux de données associés aux scénarios de tests

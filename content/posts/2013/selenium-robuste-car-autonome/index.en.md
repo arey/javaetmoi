@@ -87,7 +87,7 @@ This type of test has advantages as well as drawbacks:
 **Pros**
 
 - The same tests can be run in parallel (by different developers and/or builds)
-- Fewer false negatives
+- Fewer false positives
 - Faster test execution
 - Immediate feedback during a technical migration (e.g. framework version upgrade)
 - Control over the datasets associated with the test scenarios
