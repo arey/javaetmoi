@@ -108,5 +108,5 @@ Just like the upgrade of a framework, an impact analysis must be carried out bas
 the [release notes](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html "Oracle JDBC Driver Downloads page").
 Furthermore, our unit tests on an embedded database were not able to detect this problem.
 The moral: even with maximum coverage, integration tests should never be ruled out.
-One small consolation: the Java engineers at Oracle ran into the same bug.
-The proof is that running a SQL query from the Oracle SQL Developer tool installed on my dev machine does not return the time part of dates.
+Finally, watch out for Oracle SQL Developer: by default, it does not display the time part of dates.
+This is not the same bug but a matter of display format, which can be set in its NLS preferences.
