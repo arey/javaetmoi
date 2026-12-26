@@ -77,7 +77,7 @@ scope.$watch('center', function () { map.setCenter(scope.center); }, true);
 
 L’objet center possédant 2 propriétés, le paramètre booléen `true` précise à Angular qu’il doit surveiller l’objet en profondeur.
 
-Pour terminer sur ce sujet, notre orateur nous laisse rêveurs en nous annonçant que ce mécanisme de dirty-checking est à l’étude au sein du W3C sous le nom de `Object.observe()` et que certaines versions avant-gardistes de navigateurs telles Chrome Canary ou Chromium l’implémentent déjà nativement, multipliant ainsi par 20 les performances actuelles du dirty-checking d’Angular.
+Pour terminer sur ce sujet, notre orateur nous laisse rêveurs en nous annonçant que ce mécanisme de dirty-checking est à l’étude au sein du comité TC39 (ECMAScript) sous le nom de `Object.observe()` et que certaines versions avant-gardistes de navigateurs telles Chrome Canary ou Chromium l’implémentent déjà nativement, multipliant ainsi par 20 les performances actuelles du dirty-checking d’Angular.
 
 ## Les autres concepts
 
