@@ -605,7 +605,7 @@ The unit tests can be run in 2 ways:
 1. Or with a script: `scripts\test.bat`
 
 Karma runs the tests and then waits for changes.
-Indeed, like [infinitest](http://infinitest.github.com/), Karma reruns the tests every time the source code or the tests change.
+Indeed, like [infinitest](https://infinitest.github.io/), Karma reruns the tests every time the source code or the tests change.
 This proves very handy for catching any regression as early as possible, or for working in TDD.
 
 Another aspect of Karma: it can run the tests simultaneously in one or more browsers.
