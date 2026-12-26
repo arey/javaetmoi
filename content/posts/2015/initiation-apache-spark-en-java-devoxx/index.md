@@ -58,8 +58,8 @@ Cette commande affiche 1000 nombres de manière non ordonnée. La fonction `para
 
 Apache Spark est un **framework de calcul distribué** s’inscrivant dans la mouvance BigData. Il s’adresse aussi bien aux datascientists qu’aux développeurs.
 
-Apparu en 2010, Spark est le digne successeur du pattern d’architecture Map/Reduce mis en œuvre dès 2002 chez Google.
-Map/Reduce est conçu comme un batch distribué : pas d’interaction utilisateur, pas de temps réel … Spark permet quant à lui de réaliser des traitements au **fil de l’eau**. Il permet de réaliser des **micro-batchs.** Quitte à perdre des données, Spark met tout en œuvre pour aller le plus rapidement possible en profitant de leur co-localité.
+Apparu en 2010, Spark est le digne successeur du pattern d’architecture Map/Reduce mis en œuvre dès 2003 chez Google.
+Map/Reduce est conçu comme un batch distribué : pas d’interaction utilisateur, pas de temps réel … Spark permet quant à lui de réaliser des traitements au **fil de l’eau**. Il permet de réaliser des **micro-batchs.** Spark met tout en œuvre pour aller le plus rapidement possible en profitant de la co-localité des données. En cas de panne, les partitions perdues sont recalculées.
 Spark inclut la librairie d’algorithmes de Machine Learning MLlib.
 
 Ecrit en Scala, Spark est pensé pour être utilisé en Scala. Néanmoins, Spark propose une API Java. Par rapport à l’API Scala, l’API Java souffre souvent de petits retards.
@@ -80,7 +80,7 @@ Cette structure représente un **graphe acyclique dirigé** (de la même manièr
 Les 2 concepts que sont les **transformations** et les **actions** s’appliquent au RDD.
 Les transformations sont empilables sur les RDD. Les RDD étant immutables, une transformation crée donc un nouveau RDD. Les transformations sont paresseuses. Cela signifie qu’elles ne sont pas évaluées tout de suite.
 
-Pour véritablement lancer le traitement sur un cluster ou les CPU locaux, on passe par une action. **Les actions sont terminales**. Lorsqu’on lance une action, on retourne à la JVM (appelant). Une seule action peut être réalisée par RDD.
+Pour véritablement lancer le traitement sur un cluster ou les CPU locaux, on passe par une action. **Les actions sont terminales**. Lorsqu’on lance une action, on retourne à la JVM (appelant). Une action met fin à la chaîne de transformations, mais on peut lancer plusieurs actions sur un même RDD.
 
 Dans l’API Spark, le nom des méthodes ne permet pas de déterminer si l’on a affaire à une transformation ou à une action. Pour cela, il faut regarder le type de retour : s’il s’agit d’un RDD, la méthode est une transformation, sinon c’est une action.
 

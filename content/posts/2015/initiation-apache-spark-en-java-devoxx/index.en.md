@@ -77,10 +77,10 @@ On a MacBook with 8 cores, 8 partitions are created. Each number is printed to t
 Apache Spark is a **distributed computing framework** that is part of the Big Data movement.
 It is aimed at data scientists as well as developers.
 
-Introduced in 2010, Spark is the worthy successor to the Map/Reduce architecture pattern implemented at Google as early as 2002.
+Introduced in 2010, Spark is the worthy successor to the Map/Reduce architecture pattern implemented at Google as early as 2003.
 Map/Reduce is designed as distributed batch processing: no user interaction, no real time... Spark, on the other hand, can process data **on the fly**.
-It makes it possible to run **micro-batches.** Even if it means losing data, Spark does everything it can to go as fast as possible
-by taking advantage of data locality.
+It makes it possible to run **micro-batches.** Spark does everything it can to go as fast as possible by taking advantage of data locality.
+If a failure occurs, the lost partitions are recomputed.
 Spark includes the MLlib library of Machine Learning algorithms.
 
 Written in Scala, Spark is designed to be used in Scala. Nevertheless, Spark offers a Java API.
@@ -107,7 +107,8 @@ Transformations can be stacked on RDDs. Since RDDs are immutable, a transformati
 Transformations are lazy. This means that they are not evaluated right away.
 
 To actually launch the processing on a cluster or on the local CPUs, you go through an action. **Actions are terminal**.
-When you launch an action, you return to the (calling) JVM. Only one action can be performed per RDD.
+When you launch an action, you return to the (calling) JVM. An action ends the chain of transformations,
+but you can launch several actions on the same RDD.
 
 In the Spark API, method names do not let you determine whether you are dealing with a transformation or an action.
 For that, you have to look at the return type: if it is an RDD, the method is a transformation; otherwise it is an action.
