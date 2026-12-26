@@ -517,3 +517,8 @@ Recommendations:
 - General Availability: final version
 
 Azure updates lets you know when a resource reaches GA
+
+**Postscript (December 2026)**: these notes date from February 2020 and several services have been renamed since then.
+[Azure Active Directory is now called Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/new-name),
+Azure Security Center has become Microsoft Defender for Cloud, and Azure ATP Microsoft Defender for Identity.
+Prices, quotas and SLAs may also have changed: check them in the Azure documentation before taking the exam.
