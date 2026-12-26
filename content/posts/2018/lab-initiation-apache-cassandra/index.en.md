@@ -273,3 +273,6 @@ The Lab ends with a presentation of the compaction mechanism. Compaction merges 
 It also removes Tombstones.
 On write operations, Cassandra writes to the Heap, then flushes to disk in an SSTable (an immutable file).
 On a read operation, Cassandra will try to hit as few SSTables as possible.
+
+**Postscript (December 2026)**: SpeculativeRetry is no longer limited to the Java driver.
+[The C#, C/C++, Go, Node.js and Python drivers offer it too](https://docs.datastax.com/en/dse/5.1/drivers/speculative-execution.html). It is disabled by default.
