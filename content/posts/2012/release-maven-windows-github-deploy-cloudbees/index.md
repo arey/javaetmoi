@@ -230,7 +230,7 @@ mvn release:prepare release:perform
 
 ## Conclusion
 
-Afin d’avoir sous la main un squelette pour un prochain projet, j’ai initié **un projet GitHub regroupant toute la configuration maven nécessaire : [https://github.com/arey/maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees)** \[9\]. Vous pouvez y télécharger l’intégralité du **pom.xml** et du **settings.xml** décrits dans cet article. Ce projet a fait des émules puisque le code a été forké par la [CloudBees-Community](https://github.com/CloudBees-community) \[10\] de Github.
+Afin d’avoir sous la main un squelette pour un prochain projet, j’ai initié **un projet GitHub regroupant toute la configuration maven nécessaire : [https://github.com/arey/maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees)** \[9\]. Vous pouvez y télécharger l’intégralité du **pom.xml** et du **settings.xml** décrits dans cet article. Ce projet a fait des émules puisque le code a été forké par la CloudBees-Community \[10\] de Github.
 
 Pour ne plus avoir besoin de configurer PuTTY, un axe d’amélioration du plugin release serait de pouvoir s’appuyer sur un provider Git en full java, basé par exemple sur [**JGit**](http://eclipse.org/jgit/) \[11\] (projet utilisé par le plugin Eclipse EGit). Initié par Olivier Lamy, le [projet maven-scm-provider-jgit](http://code.google.com/a/apache-extras.org/p/maven-scm-provider-jgit) \[12\] semble malheureusement s’être arrêté avant que jgit ne bascule dans le giron de la fondation Eclipse. Avis aux contributeurs !!
 
@@ -245,6 +245,6 @@ Références :
 1. [Manuel utilisateur de Pageant](http://marc.terrier.free.fr/docputty/Chapter9.html#pageant)
 1. [Manuel utilisateur de plink](http://marc.terrier.free.fr/docputty/Chapter7.html#plink)
 1. [Projet Maven Config pour GitHub & CloudBees](https://github.com/arey/maven-config-github-cloudbees) hébergé sur GitHub
-1. [Communauté CloudBees](https://github.com/CloudBees-community) sur GitHub
+1. Communauté CloudBees sur GitHub
 1. [Site officiel du projet JGit](http://eclipse.org/jgit/) hébergé sur Eclipse.org
 1. [Site officiel du projet maven-scm-provider-jgit](http://code.google.com/a/apache-extras.org/p/maven-scm-provider-jgit) hébergé sur Google Code
