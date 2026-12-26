@@ -121,7 +121,7 @@ Dans sa version 1.0.0, le projet **_JavaBean marshaller_** supporte :
 - Graphe cyclique
 - Nombreux types du JDK :
   - Types primitifs : `boolean`, `short`, `float` …
-  - Types wrappers : `Boolean`, `String`, `BigDecimal`
+  - Types objets courants : `Boolean`, `String`, `BigDecimal`
   - Enumérations
   - Date : `java.util.Date`, `java.sql.Date`, `Calendar`, `XMLGregorianCalendar`
   - Java 8 Date & Time API : `LocalDate`, `Period`, `Instant` …

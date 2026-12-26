@@ -96,7 +96,7 @@ Pour l’essayer, vous avez le choix entre un copier / coller, un git clone ou b
 </dependency>
 ```
 
-Les artefacts du projet Hibernate Hydrate sont [disponibles sur Maven Central](http://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/).
+Les artefacts du projet Hibernate Hydrate sont [disponibles sur Maven Central](http://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/). Cette dépendance vise Hibernate 4. Pour Hibernate 3, utilisez `javaetmoi-hibernate3-hydrate`. Des variantes existent également pour Hibernate 5, 6 et 7.
 
 **Conclusion**
 

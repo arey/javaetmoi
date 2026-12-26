@@ -100,7 +100,7 @@ Clinton moved on to the new features of **Elasticsearch 2.0**, released the prev
 1. Use of the **Java Security Manager** to prevent hackers from exploiting security vulnerabilities.
 1. To reduce network traffic on large clusters, shard states are sent as **deltas**.
 1. Better **index compression** by using the new features of Lucene 5.0.
-1. Reduced **heap usage** in favor of direct memory access (off-heap). Introduction of **doc values**.
+1. Reduced **heap usage** in favor of direct memory access (off-heap). **Doc values** enabled by default.
    Their caching is handled by the filesystem cache (much better than the JVM can do it). Performance gains with a smaller heap.
 1. Automatic **caching** and **segment merging** are smarter.
 1. Simplified **Query DSL**, dropping filters in favor of queries.
@@ -158,7 +158,7 @@ Released on October 28, 2015, **Logstash** **2.0** brings the following new feat
 - Performance and resilience
   - Consistent shutdown across plugins
   - Performance multiplied by 3 on the grok, useragent, geoip and JSON plugins.
-- Logstash 1 used only a single core. Version 2 now takes advantage of the full power of the server.
+- By default, Logstash 1 used only a single core for filters. Version 2 now uses half of the server's cores.
 
 A few announcements were then made about the **future features** of Logstash:
 
@@ -468,7 +468,7 @@ New uses are still possible:
 - Processing security logs
 - Document indexing and search
 - Big Data: data coming from connected vehicles
-- More realistic metrics
+- Metrics closer to real time
 - Building management systems, manufacturing and logistics
 
 The technical architecture is simple. All the projects are hosted on an 8-node cluster.

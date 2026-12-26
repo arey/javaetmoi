@@ -74,7 +74,7 @@ Lucene a permis de motoriser :
 - **Elasticsearch** : moteur de recherche
 - **MongoDB Atlas Search** : moteur de recherche d’entreprise cloud native basé sur MongoDB
 - **OpenSearch** : fork d’Elasticsearch 7 créé par Amazon
-- Les solutions Adelean **a2** et **all**. **site**
+- Les solutions Adelean **a2** et **all.site**
 
 Lucian continue par présenter les notions fondamentales de Lucene.
 
@@ -119,8 +119,8 @@ Ce sujet est complexe si on veut être rapide. Nécessité de structures particu
 ![Illustration de la recherche spatiale dans Lucene (GeoPoint, GeoShape)](word-image-2298-6.jpeg)  
 Lucene est devenu une base de données spatiales, peut-être l’une des plus performantes d’après Lucian ?
 
-Ces dernières années, l'**IA Générative** est arrivée. 
-Cela a poussé Lucene à introduire de la **recherche vectorielle**. La vectorisation permet de représenter des documents sous forme de nombres dans un espace mathématique, ce qui facilite leur analyse et leur traitement par des algorithmes. Chaque élément dans ce vecteur représente une caractéristique du document.   
+Lucene propose de la **recherche vectorielle** depuis la version 9.0, sortie fin 2021.
+L'arrivée de l'**IA Générative** l'a mise sur le devant de la scène. La vectorisation permet de représenter des documents sous forme de nombres dans un espace mathématique, ce qui facilite leur analyse et leur traitement par des algorithmes. Chaque élément dans ce vecteur représente une caractéristique du document.   
 Lucene permet de classer des documents (textes ou images) dans une base vectorielle.   
 ![Illustration de la recherche vectorielle dans Lucene pour l'IA générative](word-image-2298-7.jpeg)
 

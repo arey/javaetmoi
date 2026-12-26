@@ -43,35 +43,35 @@ Les icônes sont obtenues à l’aide d’un style CSS utilisant les pseudo-clas
 <form id="customer" action="/htmlvalidation" method="post">
 	<div>
 		<label>First Name</label>
-		<input id="firstName" type="text" required="required" />
+		<input id="firstName" name="firstName" type="text" required="required" />
 	</div>
 	<div>
 		<label>Last Name</label>
-		<input id="lastName" type="text" required="required" />
+		<input id="lastName" name="lastName" type="text" required="required" />
 	</div>
 	<div>
 		<label>Address</label>
-		<input id="address" type="text" maxlength="20" />
+		<input id="address" name="address" type="text" maxlength="20" />
 	</div>
 	<div>
 		<label>City</label>
-		<input id="city" type="text" required="required" />
+		<input id="city" name="city" type="text" required="required" />
 	</div>
 	<div>
 		<label>Telephone</label>
-		<input id="telephone" type="text" maxlength="10" />
+		<input id="telephone" name="telephone" type="text" maxlength="10" />
 	</div>
 	<div>
 		<label>Email</label>
-		<input id="email" type="email" />
+		<input id="email" name="email" type="email" />
 	</div>
 	<div>
 		<label>Website URL</label>
-		<input id="website" type="url" />
+		<input id="website" name="website" type="url" />
 	</div>
 	<div>
 		<label>Age</label>
-		<input id="age" type="number" max="99" min="18" />
+		<input id="age" name="age" type="number" max="99" min="18" />
 	</div>
 	<div>
 		<button type="submit">Add Customer</button>

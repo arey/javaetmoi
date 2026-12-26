@@ -85,7 +85,7 @@ Clinton enchaine sur les nouveautés apportées par **Elasticsearch 2.0** sorti 
 1. Utilisation du **Java Security Manager** pour empêcher un hacker d’exploiter des failles de sécurité.
 1. Afin de diminuer le trafic réseau sur de gros clusters, les états des shards sont envoyés sous forme de **deltas**.
 1. Meilleure **compression des index** par utilisation des nouveautés apportées par Lucene 5.0.
-1. Réduction de l'**usage de la Heap** au profit de l’accès direct à la mémoire (off-Heap). Introduction des **doc-values**. Leur mise en cache est gérée par le cache du filesystem (bien mieux que ne peut le faire la JVM). Gains en performance pour une Heap réduite.
+1. Réduction de l'**usage de la Heap** au profit de l’accès direct à la mémoire (off-Heap). Activation par défaut des **doc-values**. Leur mise en cache est gérée par le cache du filesystem (bien mieux que ne peut le faire la JVM). Gains en performance pour une Heap réduite.
 1. La mise en **cache** automatique et le **merge des segments** sont plus intelligents.
 1. Simplification du **Query DSL** en supprimant les filter au profit des query.
 
@@ -137,7 +137,7 @@ Sorti le 28 octobre 2015, **Logstash** **2.0** apporte les nouveautés suivantes
 - Performance et résilience
   - Consistance de shutdown entre les plugins
   - Performances multipliées par 3 sur les plugins grok, useragent, geoip et JSON.
-- Logstash 1 n’utilisait qu’un seul cœur. La version 2 profite désormais de toute la puissance du serveur.
+- Par défaut, Logstash 1 n’utilisait qu’un seul cœur pour les filtres. La version 2 utilise désormais la moitié des cœurs du serveur.
 
 Quelques annonces ont ensuite été réalisées au sujet des **futures fonctionnalités** de Logstash :
 
@@ -416,7 +416,7 @@ De nouveaux usages sont encore possibles :
 - Traitements des logs de sécurité
 - Indexation et recherche documentaire
 - Big Data : données venant du véhicule connecté
-- Métrologie davantage plus réelle
+- Métrologie davantage temps réel
 - GTC, monde industriel et logistique
 
 L’architecture technique est simple. Tous les projets sont hébergés sur un cluster de 8 nœuds.

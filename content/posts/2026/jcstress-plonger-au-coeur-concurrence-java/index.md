@@ -118,8 +118,8 @@ car compilateur et CPU sont libres de réordonner les instructions.
   Le comportement de la JVM est indéterminé.
 - Dans l'exemple de **droite avec volatile**, chaque écriture sur la variable `flag` est immédiatement
   flushée vers la RAM et chaque lecture repart bien de la RAM.
-  Le JMM garantit alors que l'écriture de A Happens-Before la lecture de B.
-  Le thread B lit **toujours `1`**.
+  Le JMM garantit alors que l'écriture de A Happens-Before toute lecture de B qui la suit.
+  Une fois `flag = 1` exécuté, le thread B lit **toujours `1`**.
 
 ## JCStress à la rescousse
 

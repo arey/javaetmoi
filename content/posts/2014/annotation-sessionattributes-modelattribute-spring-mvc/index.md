@@ -209,7 +209,7 @@ Extrait de la classe [`OtherController`](https://github.com/arey/spring-mvc-tool
 @SessionAttributes({"myBean1", "myBean3"})
 public class OtherController {
 
-    private static final Logger LOG = LoggerFactory.getLogger(MyController.class);
+    private static final Logger LOG = LoggerFactory.getLogger(OtherController.class);
 
     @ModelAttribute("myBean3")
     public MyBean addMyBean3ToSessionScope() {
@@ -371,7 +371,7 @@ public class SessionAttributesTest {
 
 ## Conclusion
 
-Introduite depuis Spring 2.5, l'**annotation `@SessionAttributes`** n’a pas d’équivalent dans d’autres frameworks MVC. Je pense par exemple à Struts. Son utilisation demande de comprendre son fonctionnement et la « magie » qu’on peut lui prêter. J’espère que cet article vous aura permis de démystifier ces mécanismes. La prochaine fois que vous l’utiliserez, je vous invite à vous référer au diagramme présenté au milieu de ce billet. N’hésitez pas non plus à cloner le projet [spring-mvc-toolkit](https://github.com/arey/spring-mvc-toolkit) et à jouer avec la branche `SessionAttributes`.
+Introduite depuis Spring 2.5, l'**annotation `@SessionAttributes`** a peu d’équivalents aussi souples dans les autres frameworks MVC. Struts 1, par exemple, permet seulement de conserver en session le formulaire d’une action (`scope="session"`). Son utilisation demande de comprendre son fonctionnement et la « magie » qu’on peut lui prêter. J’espère que cet article vous aura permis de démystifier ces mécanismes. La prochaine fois que vous l’utiliserez, je vous invite à vous référer au diagramme présenté au milieu de ce billet. N’hésitez pas non plus à cloner le projet [spring-mvc-toolkit](https://github.com/arey/spring-mvc-toolkit) et à jouer avec la branche `SessionAttributes`.
 
 Références :
 

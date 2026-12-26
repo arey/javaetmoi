@@ -65,4 +65,4 @@ Jusqu’à ce problème, je n’avais jamais prêté attention à la version du 
 
 En conclusion, comme je vous l’ai montré, une montée de version de drivers JDBC n’est pas anodine, surtout avec Oracle. Tout comme la montée de version d’un framework, une analyse d’impacts doit être menée à partir des [notes de livraison](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html "Oracle JDBC Driver Downloads page").
 Par ailleurs, nos tests unitaires sur une base embarquée n’ont pas pu déceler ce problème.  Moralité, même avec un taux de couverture maximum, des tests d’intégration ne sont jamais à exclure.
-Seul petit réconfort : les ingénieurs Java de chez Oracle sont tombés sur le même bug. Preuve en est, l’exécution d’une requête SQL depuis l'outil Oracle SQL Developer installé sur mon poste de dév et qui ne renvoie pas l'heure des dates.
+Attention enfin à Oracle SQL Developer : par défaut, il n’affiche pas l’heure des dates. Ce n’est pas le même bug, mais une question de format d’affichage, réglable dans ses préférences NLS.

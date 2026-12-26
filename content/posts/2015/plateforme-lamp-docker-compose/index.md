@@ -108,6 +108,8 @@ RUN a2enmod rewrite
 ```
 
 Les commentaires sont suffisamment explicites.
+À noter que cette image embarque Apache 2.4 et non 2.2 : [les règles d’accès](https://httpd.apache.org/docs/upgrading.html) des `.htaccess` sont à adapter (`Require all granted` au lieu de `Order` / `Allow`).
+Quant à l’extension `mysql`, [dépréciée depuis PHP 5.5](https://www.php.net/manual/en/book.mysql.php), elle n’est installée que pour le code existant : préférez `mysqli` ou `pdo_mysql`.
 Si besoin, la commande RUN a2enmod permet d’activer d’autres modules Apache.
 
 ## Démarrer les conteneurs

@@ -172,7 +172,7 @@ Avant de se pencher sur les value classes, un rappel sur les deux espaces mémoi
 
 - Utilisé pour le stockage des objets (instances de classes)
 - Chaque `new` alloue de l'espace mémoire pour l'objet et son header
-- Stocke les champs (par multiples de 8 bits)
+- Stocke les champs (la taille de l'objet est arrondie à un multiple de 8 octets)
 
 Les **types primitifs** sont stockés directement sur la stack.
 
@@ -387,7 +387,7 @@ et la scalarisation quand des Value Classes apparaissent dans des signatures.
 Avant de terminer, les speakers reviennent sur la gestion mémoire des tableaux d'objets.
 Chaque objet référencé dans un tableau possède un header, les données de l'objet
 et éventuellement des octets d'alignement (le padding).  
-Dans le schéma ci-dessous, le tableau de 4 objets de type `Orbit` contenant 8 `float` a un surcoût mémoire en heap :
+Dans le schéma ci-dessous, le tableau de 4 objets de type `Orbit` contenant chacun 2 `float` a un surcoût mémoire en heap :
 
 ![Schéma mémoire d'un tableau d'objets Orbit en heap avec headers et padding](gestion-memoire.jpeg)
 

@@ -82,7 +82,7 @@ The indexing process takes place in 4 steps:
    1. Self-contained: contains the data required for indexing
    1. Minimal: contains the type of the data, its identifier and the nature of the action. In the rest of this post, this is the type of notification
       we will be talking about.
-1. **Reading the data**: when a business object is created or modified, the information carried by the self-contained notification makes it possible
+1. **Reading the data**: when a business object is created or modified, the information carried by the minimal notification makes it possible
    to determine which data is needed to build the Lucene document.
    Depending on the Back Office or master data repository being queried, this data can be retrieved in different ways:
    SOAP, REST, JDBC (database view), JCA / CICS... Several calls may sometimes be necessary to aggregate all the data to index.

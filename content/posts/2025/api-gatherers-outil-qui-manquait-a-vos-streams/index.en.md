@@ -64,7 +64,7 @@ As a reminder, a Stream connects to a data source (collections, file, random num
 1. zero, one or more **intermediate operations** that return a Stream
 1. one and only one **terminal operation** that returns a result and closes the Stream.
 
-Viktor likens the Stream API to a **Builder**: you describe a pipeline of operations, then you call the terminal operation to trigger its processing.
+José likens the Stream API to a **Builder**: you describe a pipeline of operations, then you call the terminal operation to trigger its processing.
 
 Examples of **terminal operations** provided by the Stream API:
 
@@ -131,8 +131,8 @@ Gatherer<T, ?, R> gatherer = Gatherer.of(
 The **returned boolean** matters. The way it works is subtle: returning **false** **stops the processing of the following elements**.
 From then on, nothing happens when you push elements to the downStream, which no longer accepts any. No exception is thrown. This can be surprising.
 
-In Gatherer API jargon, when an Integrator directly returns the value of `downstream.push(element)`, it is said to be **Greedy**.
-It will necessarily process all the elements of the `Stream`. Its execution is optimized. Example:
+When an Integrator directly returns the value of `downstream.push(element)`, it never decides on its own to stop the processing:
+it can then be declared **Greedy**. Example of such an Integrator, not yet declared Greedy:
 
 ```java
 Gatherer<T, ?, R> gatherer = Gatherer.of(
@@ -141,7 +141,8 @@ Gatherer<T, ?, R> gatherer = Gatherer.of(
 ```
 
 When an Integrator does not short-circuit, and therefore consumes every element it receives,
-it is recommended to use the `Integrator.ofGreedy()` factory method to instantiate an `Integrator`:
+it is recommended to use the `Integrator.ofGreedy()` factory method to instantiate an `Integrator`.
+Its execution is then optimized:
 
 ```java
 Gatherer<T, ?, R> gatherer = Gatherer.of(

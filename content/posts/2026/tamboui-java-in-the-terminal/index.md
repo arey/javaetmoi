@@ -173,11 +173,11 @@ Au coeur du rendu, on retrouve un modèle inspiré de Ratatui : `Buffer` → `Ce
 sans conserver aucun souvenir de l'état précédent.
 C'est le principe de l'**Immediate Mode**, paradigme utilisé par exemple en 1997 dans le jeu Quake 2 tournant sous
 OpenGL.
-TamboUI ajoute ensuite une couche de **Retained Mode** par-dessus :
+TamboUI ajoute ensuite un **double buffering** par-dessus :
 il calcule un **diff entre le buffer courant et la frame précédente**
 pour ne transmettre au terminal que les cellules qui ont réellement changé, limitant ainsi les I/O.
-Ces deux paradigmes coexistent donc : l'Immediate Mode gouverne la façon dont les widgets écrivent dans le buffer,
-tandis que le Retained Mode gouverne la façon dont ce buffer est transmis au terminal.
+Ces deux mécanismes coexistent donc : l'Immediate Mode gouverne la façon dont les widgets écrivent dans le buffer,
+tandis que le double buffering gouverne la façon dont ce buffer est transmis au terminal.
 
 S'ensuit l'exécution de la **colors-rgb-demo** avec jbang :
 ![Démo colors_rgb tournant à 62 fps dans le terminal](colors-rgb.png)
@@ -219,7 +219,7 @@ prend en charge :
 - la boucle d'événements poll / parse / dispatch,
 - la **gestion du redimensionnement**,
 - les **ticks d'événements** pour les animations (désactivés si on n'en a pas besoin)
-- un **thread de rendu dédié** (comme Swing ou JavaFX) avec un `runOnRenderThread()` thread-safe
+- un **thread de rendu unique** (comme Swing ou JavaFX) avec un `runOnRenderThread()` thread-safe
 
 Voici un code de 17 lignes créant un compteur interactif : les touches haut/bas incrémentent ou décrémentent une valeur
 centrée à l'écran et la touche `q` quitte l'application.
@@ -244,7 +244,8 @@ frame -> frame.renderWidget(
         }
 ```
 
-La méthode `tickRate()` de `TuiConfig.Builder` permet également de configurer le taux de frames par seconde (FPS).
+La méthode `tickRate()` de `TuiConfig.Builder` permet également de configurer l'intervalle entre deux ticks
+(ex : `Duration.ofMillis(16)` pour environ 60 FPS).
 Le `TuiRunner` s'appuie sur la méthode `ScheduledExecutorService::scheduleAtFixedRate` du JDK
 pour rafraîchir le terminal à un délai fixe.
 

@@ -86,7 +86,7 @@ The DataStore is optimized for the best possible read performance. It takes care
 One point to watch: where clauses are limited to a single comparison order.
 This leads to some sophisticated workarounds: interval-based classification systems, geographic coordinates converted from 2D to 1D.
 The DataStore can be manipulated using a Java API that is easy to pick up but basic.
-The [Objectify](http://code.google.com/p/objectify-appengine/) \[3\] project adds an ORM layer on top of it, using the JPA annotations.
+The [Objectify](https://github.com/objectify/objectify) \[3\] project adds an ORM layer on top of it, using the JPA annotations.
 
 **AppEngine architecture**
 
@@ -113,9 +113,9 @@ Code lab participants were required to bring a laptop equipped with the followin
 
 Of course, the organizers were ready for any eventuality: a USB stick containing all these tools was at our disposal.
 It also contained the
-[slides of the hands-on exercises](http://code.google.com/p/devoxx-france-appengine/source/browse/#svn%2Ftrunk%2FLePresidentEst%20presentation) \[5\].
+[slides of the hands-on exercises](https://github.com/patou/devoxx-france-appengine/tree/master/cloudpresident/war) \[5\].
 Oh, surprise: the slides, in **HTML 5 format,** were made with the open source
-[Google HTML5 slides template](http://code.google.com/p/html5slides/) \[6\] project.
+[Google HTML5 slides template](https://code.google.com/archive/p/html5slides/) \[6\] project.
 Impressive, but not quite there yet: navigation that requires mixing keyboard and mouse, display bugs,
 Google Chrome needed to get past the first slide, rendering bugs with the graphics cards of Sony VAIOs...
 
@@ -161,9 +161,9 @@ References:
 1. Presentation of the "Le Président est ..." code lab:
    [http://www.devoxx.com/pages/viewpage.action?pageId=6128177](http://www.devoxx.com/pages/viewpage.action?pageId=6128177)
 1. Sample application for the Devoxx code lab: [http://electionfr2012.appspot.com/](http://electionfr2012.appspot.com/)
-1. Objectify AppEngine website: [http://code.google.com/p/objectify-appengine/](http://code.google.com/p/objectify-appengine/)
+1. Objectify AppEngine website: [https://github.com/objectify/objectify](https://github.com/objectify/objectify)
 1. Google's Eclipse 3.7 plugin repository: [http://dl.google.com/eclipse/plugin/3.7](http://dl.google.com/eclipse/plugin/3.7)
 1. Source code of the sample application and of the presentation:
-   [http://code.google.com/p/devoxx-france-appengine/source/browse/](http://code.google.com/p/devoxx-france-appengine/source/browse/)
-1. Google HTML5 slides template project: [http://code.google.com/p/html5slides/](http://code.google.com/p/html5slides/)
+   [https://github.com/patou/devoxx-france-appengine](https://github.com/patou/devoxx-france-appengine)
+1. Google HTML5 slides template project: [https://code.google.com/archive/p/html5slides/](https://code.google.com/archive/p/html5slides/)
 1. My first Google AppEngine site: [http://lepresidentantoine.appspot.com/](http://lepresidentantoine.appspot.com/)

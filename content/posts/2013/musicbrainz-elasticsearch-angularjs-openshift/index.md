@@ -439,8 +439,7 @@ public class EsDocumentWriter implements ItemWriter<EsDocument> {
 
     private void processResponse(BulkResponse response) {
         if (response.hasFailures()) {
-            String failureMessage = response.getItems()[0].getFailureMessage();
-            throw new ElasticSearchException("Bulk request failed. First failure message: " + failureMessage);
+            throw new ElasticSearchException(response.buildFailureMessage());
         }
         LOG.info("{} documents indexed into ElasticSearch in {} ms", response.getItems().length,
                 response.getTookInMillis());

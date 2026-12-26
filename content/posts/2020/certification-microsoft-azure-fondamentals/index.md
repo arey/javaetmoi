@@ -493,3 +493,8 @@ Recommandations :
 - General Availability : version finale
 
 Azure updates permet de savoir quand une ressource passe en GA
+
+**Post-scriptum (décembre 2026)** : ces notes datent de février 2020 et plusieurs services ont changé de nom depuis.
+[Azure Active Directory s’appelle Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/new-name),
+Azure Security Center est devenu Microsoft Defender for Cloud et Azure ATP Microsoft Defender for Identity.
+Les tarifs, quotas et SLA ont aussi pu évoluer : vérifiez-les dans la documentation Azure avant de passer l’examen.

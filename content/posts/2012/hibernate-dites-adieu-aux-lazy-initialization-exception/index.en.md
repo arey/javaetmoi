@@ -123,6 +123,7 @@ To try it out, you have the choice between a copy / paste, a git clone, or addin
 
 The artifacts of the Hibernate Hydrate project are
 [available on Maven Central](http://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-hibernate4-hydrate/).
+This dependency targets Hibernate 4. For Hibernate 3, use `javaetmoi-hibernate3-hydrate`. Variants also exist for Hibernate 5, 6 and 7.
 
 **Conclusion**
 

@@ -226,3 +226,6 @@ La solution est disponible sur la branche [part2-second-design](https://github.c
 
 Le Lab se termine par une présentation du mécanisme de compaction. La compaction permet de merger les données afin d’avoir des données à jour. Elle permet également de supprimer les Tombstones.
 Lors d’opérations en écriture, Cassandra écrit dans le Heap puis flushe sur disque dans un SSTable (fichier immuable). Lors d’une opération de lecture, Cassandra va essayer d’adresser le moins de SSTables possible.
+
+**Post-scriptum (décembre 2026)** : le SpeculativeRetry n’est plus réservé au driver Java.
+[Les drivers C#, C/C++, Go, Node.js et Python le proposent aussi](https://docs.datastax.com/en/dse/5.1/drivers/speculative-execution.html). Il est désactivé par défaut.

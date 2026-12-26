@@ -95,7 +95,8 @@ by Quickcheck to generate **random data sets.**
 
 By default, property-based tests annotated with @com.pholser.junit.quickcheck.Property are run with 100 different data sets.
 
-When the test fails, a random seed is generated so that the test case can be reproduced:
+When the test fails (here on purpose, by requiring a score of at least 1 instead of 0),
+a random seed is generated so that the test case can be reproduced:
 
 ```default
 TrollProp > invariance FAILED

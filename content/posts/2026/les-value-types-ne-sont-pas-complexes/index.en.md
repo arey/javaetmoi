@@ -174,7 +174,7 @@ Before looking into value classes, here is a reminder about the two memory areas
 
 - Used to store objects (class instances)
 - Each `new` allocates memory for the object and its header
-- Stores the fields (in multiples of 8 bits)
+- Stores the fields (the object size is rounded up to a multiple of 8 bytes)
 
 **Primitive types** are stored directly on the stack.
 
@@ -389,7 +389,7 @@ and scalarization more easily when Value Classes appear in signatures.
 Before wrapping up, the speakers come back to how memory is managed for arrays of objects.
 Each object referenced in an array has a header, the object's data
 and possibly some alignment bytes (padding).  
-In the diagram below, the array of 4 `Orbit` objects, containing 8 `float`s, has a memory overhead on the heap:
+In the diagram below, the array of 4 `Orbit` objects, each containing 2 `float`s, has a memory overhead on the heap:
 
 ![Memory diagram of an array of Orbit objects on the heap with headers and padding](gestion-memoire.jpeg)
 

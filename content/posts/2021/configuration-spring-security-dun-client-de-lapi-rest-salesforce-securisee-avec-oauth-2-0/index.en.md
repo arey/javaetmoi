@@ -328,3 +328,8 @@ that tells you the state of the token and therefore whether it is valid. It woul
   (Salesforce documentation)
 - [REST API Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_rest.htm) (Salesforce documentation)
 - [When do Salesforce access tokens expire?](https://xkit.co/post/when-do-salesforce-access-tokens-expire) (Xkit)
+
+**Postscript (December 2026)**: this flow is now outdated.
+Salesforce [blocks the Username-Password Flow by default](https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-24/maintain-your-identity-and-access-architect-certification-for-winter-24)
+in orgs created in Summer '23 or later, and [Spring Security 7](https://docs.spring.io/spring-security/reference/7.0/whats-new.html) no longer supports the password grant.
+For a new project, prefer the Client Credentials Flow or the JWT Bearer Flow.

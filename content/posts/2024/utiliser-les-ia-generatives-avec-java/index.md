@@ -403,14 +403,14 @@ En maths, il y a plusieurs possibilités de calculer une distance. Un slide est 
 ![Slide illustrant les méthodes de calcul de distance entre vecteurs](word-image-2270-14.png)
 
 La plus connue est la **distance euclidienne**. Elle s’appelle **L2** et nécessite beaucoup de calculs.  
-Cédrick nous fait remarquer que la dimension des vecteurs d’une base vectorielle est multiple de 284.  
+Cédrick nous fait remarquer que la dimension des vecteurs d’une base vectorielle est souvent un multiple de 384.  
 Les bases vectorielles utilisent plus couramment la distance nommée « Angular distance » ou « **cosine** similarity »
 
 Chaque base de données implémente sa propre formule. Le plus important consiste à trouver les vecteurs les plus proches. Le plus simple consiste à travailler sur la sphère unité. Je vous laisse apprécier :
 
 ![Représentation mathématique de la cosine similarity sur la sphère unité](word-image-2270-15.png)
 
-Ces calculs amènent beaucoup de zéros après la virgule. En Java, on arrive facilement aux limites de la précision du type double et il est nécessaire d’utiliser des **BigDecimal**.  
+Ces calculs amènent beaucoup de zéros après la virgule. En pratique, les bases vectorielles travaillent en `float` : cette précision suffit pour classer les vecteurs par proximité.  
 La métrique à utiliser dépend du cas d’utilisation.
 
 Le **k-Nearest Neighbors** (kNN) est une technique fondamentale dans le domaine du **Vector Search**. Elle permet de trouver les k vecteurs les plus proches d'un vecteur requête (query vector) dans un espace vectoriel. Les présentateurs nous invitent à lire l’article [K Nearest Neighbor Classification – Animated Explanation for Beginners](https://machinelearningknowledge.ai/k-nearest-neighbor-classification-simple-explanation-beginners/)

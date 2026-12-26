@@ -177,7 +177,7 @@ Le [plugin Appassembler pour maven](https://github.com/mojohaus/appassembler) pe
 
 1. **bin**: scripts start.sh, start.bat, stop.sh et stop.bat permettant de démarrer / arrêter la webapp. Ces scripts se chargent de trouver le JRE, sont compatibles avec cygwin et positionnent le classpath.
 1. **conf**: facultatif, ce répertoire contient la configuration de l’application (fichiers properties ou YAML, logback.xml …)
-1. **lib**: tous les JARs nécessaires au fonctionnement de l’application
+1. **repo**: tous les JARs nécessaires au fonctionnement de l’application
 
 Activé par défaut, le profil maven `appassembler` regroupe la configuration nécessaire :
 

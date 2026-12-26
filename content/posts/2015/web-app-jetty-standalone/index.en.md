@@ -208,7 +208,7 @@ that you just have to copy/paste to install the application. It contains 3 subdi
 1. **bin**: start.sh, start.bat, stop.sh and stop.bat scripts used to start / stop the webapp.
    These scripts take care of finding the JRE, are compatible with cygwin and set the classpath.
 1. **conf**: optional, this directory contains the application configuration (properties or YAML files, logback.xml...)
-1. **lib**: all the JARs the application needs to work
+1. **repo**: all the JARs the application needs to work
 
 Enabled by default, the `appassembler` Maven profile gathers the necessary configuration:
 

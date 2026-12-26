@@ -332,7 +332,7 @@ L’attribut **filter** du `<file:inbound-channel-adapter>` doit alors être par
 </bean>
 
 <bean id="acceptOnceFilePerJobListFilter" class="com.javaetmoi.core.batch.integration.AcceptOnceFilePerJobListFilter">
-    <property name="fileToJobNameConverter" ref="fileToJobNameConverter"/>
+    <property name="fileToJobNameConverter" ref="csvFileToJobConverter"/>
 </bean>
 
 <bean id="rollbackProcessedCatalogServiceActivator" class="com.javaetmoi.core.batch.integration.RollbackProcessedFileServiceActivator">
@@ -341,6 +341,19 @@ L’attribut **filter** du `<file:inbound-channel-adapter>` doit alors être par
 ```
 
 Une fois l’exécution du job terminée, il est nécessaire de notifier le bean **acceptOnceFilePerJobListFilter** afin qu’il puisse de nouveau laisser passer les fichiers traités par ce job. C’est le rôle de la classe [**RollbackProcessedFileServiceActivator**](https://github.com/arey/spring-batch-toolkit/blob/blog-spring-batch-admin/src/main/java/com/javaetmoi/core/batch/integration/RollbackProcessedFileServiceActivator.java).
+
+Le bean est à relier aux channels `job-success` et `job-error`. Ces derniers transportant un `JobExecution`, le fichier est retrouvé à partir du paramètre `input.file` du job :
+
+```xhtml
+<int:channel id="job-finished"/>
+<int:bridge input-channel="job-success" output-channel="job-finished"/>
+<int:bridge input-channel="job-error" output-channel="job-finished"/>
+
+<int:chain input-channel="job-finished">
+    <int:transformer expression="T(org.springframework.util.ResourceUtils).getFile(payload.jobParameters.getString('input.file'))"/>
+    <int:service-activator ref="rollbackProcessedCatalogServiceActivator"/>
+</int:chain>
+```
 
 ## Attendre la fin du chargement de la configuration XML des Jobs
 

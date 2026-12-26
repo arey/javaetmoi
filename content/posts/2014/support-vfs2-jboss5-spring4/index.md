@@ -120,3 +120,5 @@ Une fois la configuration Maven terminée, il reste à indiquer à Spring quelle
 ## Conclusion
 
 A l’exception de celles basées sur la spécification Servlet 3.0, vous pouvez souhaiter la bienvenue à toutes [les nouveautés de Spring 4](https://spring.io/blog/2013/12/12/announcing-spring-framework-4-0-ga-release).
+
+**Post-scriptum (décembre 2026)** : le repository Maven de CloudBees n’existe plus. La version 1.4.1 de `javaetmoi-spring4-vfs2-support` est disponible sur [Maven Central](https://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-spring4-vfs2-support/), sans déclaration de repository supplémentaire.

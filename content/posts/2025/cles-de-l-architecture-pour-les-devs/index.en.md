@@ -83,7 +83,7 @@ Always up to receive data. Data computed every 15 minutes.
 2nd constraint: **performance**  
 The initial requirement mentioned receiving one file per minute. Questioning the business reveals that there is one file per piece of equipment.
 Given that there are 50 pieces of equipment, that would make 50 files. Not quite, since each piece of equipment has 40,000 sensors.
-In total, the system will have to process **6 billion data points** every 15 minutes.  
+In total, that is 400 million data points per minute, or **6 billion data points** that the system will have to aggregate every 15 minutes.  
 ![Quality Attributes Clusters](word-image-2508-4.png)  
 The aggregation formula is complicated; it is not just simple additions.  
 The business would like the computation to be instantaneous. By playing on the financial cost of such a requirement,
@@ -148,7 +148,7 @@ Chosen approach: solution 2. Architecture is the art of the **tradeoff**.
 
 ![Tradeoff scale between the 3 solutions, with a preference close to the 2 cloud-managed services](word-image-2508-12.png)
 
-The selected solution means the **end of the modular monolith**. We have to move to **microservices**: 2 services, 2 deployments and N services.
+The selected solution means the **end of the modular monolith**. We have to move to **microservices**: 2 services, 2 deployments and N instances.
 
 Let's now think about what could go wrong with an **asynchronous pipe**: messages delivered two or three times, lack of resources, lost messages...  
 ![What could go wrong with pub-sub: quota exceeded, lost, duplicate or out-of-sequence messages](word-image-2508-13.png)  

@@ -70,7 +70,7 @@ Examinons à présent les contraintes du système.
 Toujours Up pour recevoir les données. Calcul de données toutes les 15mn.
 
 2nde contrainte : **performance**  
-Le besoin initial mentionnait la réception d’un fichier par minute. En questionnant le métier, on dénombre un fichier par équipement. Sachant qu’il y a 50 équipements, cela ferait 50 fichiers. Pas tout à fait, puisqu’un équipement compte 40 000 capteurs. Au total, ce sont **6 milliards de données** que le système devra traiter toutes les 15 minutes.   
+Le besoin initial mentionnait la réception d’un fichier par minute. En questionnant le métier, on dénombre un fichier par équipement. Sachant qu’il y a 50 équipements, cela ferait 50 fichiers. Pas tout à fait, puisqu’un équipement compte 40 000 capteurs. Au total, ce sont 400 millions de données par minute, soit **6 milliards de données** que le système devra agréger toutes les 15 minutes.   
 ![Quality Attributes Clusters](word-image-2508-4.png)  
 La formule de calcul de l’agrégation est compliquée ; ce n’est pas de simples additions.   
 Le métier souhaiterait que le calcul soit instantané. Jouant sur le cout financier d’une telle exigence, Eric a réussi à négocier avec le client un temps de traitement de 2 minutes max. Cette durée est acceptable au vu du besoin : anticiper les pannes et remonter des alertes.
@@ -123,7 +123,7 @@ Approche choisie : solution 2. L’architecture est l’art du **tradeoff** (du 
 
 ![Curseur des compromis entre les 3 solutions, avec une préférence proche des 2 services managés dans le Cloud](word-image-2508-12.png)
 
-La solution retenue impose la **fin du modular monolith**. Nécessité de passer en **micro-services** : 2 services, 2 deployments et N services
+La solution retenue impose la **fin du modular monolith**. Nécessité de passer en **micro-services** : 2 services, 2 deployments et N instances
 
 Réfléchissons à présent sur ce qui pourrait mal se passer avec un **tuyau asynchrone** : messages en double ou triple, manque de ressources, messages perdus …   
 ![Ce qui peut mal se passer avec le pub-sub : quota dépassé, messages perdus, en double ou dans le désordre](word-image-2508-13.png)  

@@ -110,7 +110,7 @@ Commande permettant d’utiliser l’archive CDS au démarrage de l’applicatio
 java -XX:SharedArchiveFile=spring-petclinic.jsa -jar spring-petclinic.jar
 ```
 
-Le **gain au démarrage** est de **19%.** À noter que l’utilisation de CDS peut engendrer des effets de bord si l’on ne suit pas les **bonnes pratiques** suivantes :
+Lors de la démo, le **gain au démarrage** est de **19%.** À noter que l’utilisation de CDS peut engendrer des effets de bord si l’on ne suit pas les **bonnes pratiques** suivantes :
 
 - Utiliser idéalement la **même JVM** pour la capture du CDS et le run de l’application
 - Spécifier le **classpath** avec la **liste complète des JAR** et **ne pas utiliser de wildcard \***
@@ -162,7 +162,7 @@ Le support de CDS est prévu dans Buildpacks via l’activation du **flag** [**B
 
 **Buildpack** effectue le **training run** et **ajoute l’archive jsa dans le container**.
 
-Pour un effort mesuré, le **temps de démarrage de Spring Petclinic** est **réduit de 3 secondes** à 1,8 seconde.
+Pour un effort mesuré, le **temps de démarrage de Spring Petclinic** passe, dans la démo, **de 3 secondes** à 1,8 seconde.
 
 ## 2\. AOT Cache
 
