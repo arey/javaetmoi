@@ -421,7 +421,7 @@ Le conteneur de listener JMS de Spring permet d’utiliser l’un des 3 modes d�
 
 - transacted : transaction s’appliquant uniquement à la ressource JMS. La transaction démarre lorsque le message est reçu.
 - auto : dès la réception du message JMS, ce dernier est acquitté (retiré) de la file. En cas d’erreur de traitement, le broker JMS est donc dans l’incapacité de redélivrer le message. Opération unitaire pouvant être plus lente que d’autres modes.
-- client : l’application cliente est responsable de l’acquittement du message JMS. L’appel de la méthode Message.acknowledge() peut être effectué après le traitement dans la même Session JMS de plusieurs messages. En cas d’erreur, on demande au broker de redélivrer les messages par l’appel de Session.recover(). Le client peut donc être amené à traiter des doublons.
+- client : l’application cliente est responsable de l’acquittement du message JMS. L’appel de la méthode Message.acknowledge() peut être effectué après le traitement dans la même Session JMS de plusieurs messages. En cas d’erreur, on demande au broker de redélivrer les messages par l’appel de Session.recover(). Le client peut donc être amené à traiter des doublons. Dans le conteneur de listener de Spring, cet acquittement est automatique après l’exécution réussie du listener.
 - dups-ok : le driver JMS assure l’acquittement des messages en mode lazy, ce qui lui permet des optimisations. Le système doit être à même de savoir traiter des messages JMS dupliqués.
 
 **Comment une transaction JMS locale est-elle rendue disponible au JmsTemplate ?**
@@ -724,7 +724,7 @@ Deux grandes familles de Channel :
 1. Point-to-Point : un seul consommateur
    - DirectChannel : envoi bloquant, synchrone, réception dans le même thread. Possibilité d’avoir plusieurs abonnés en mode failover ou load-balancer (configuration d’un dispatcher).
    - ExecutorChannel : envoi non bloquant, asynchrone, les messages sont consommés par un seul thread
-   - QueueChannel : envoi non bloquant, asynchrone, file FIFO, réception dans un (ou plusieurs) thread(s) séparé(s) à base d’un mécanisme de polling (implémente PollableChannel). Files d’attente spécialisées : PriorityChannel (header priority), Rendezvous Channel
+   - QueueChannel : envoi non bloquant, asynchrone, file FIFO, réception dans un (ou plusieurs) thread(s) séparé(s) à base d’un mécanisme de polling (implémente PollableChannel). Files d’attente spécialisées : PriorityChannel (header priority), Rendezvous Channel (exception : l’émetteur est bloqué jusqu’à la réception du message)
 1. Publish-Subscribe : plusieurs consommateurs (similitudes aux topics JMS)
    - Appels séquentiels dans le même thread (synchrone)
    - Ou utilisation possible d’un TaskExecutor pour paralléliser les notifications (asynchrone)

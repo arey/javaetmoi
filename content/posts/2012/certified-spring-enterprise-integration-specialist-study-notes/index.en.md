@@ -467,6 +467,7 @@ Spring's JMS listener container lets you use one of the 3 JMS acknowledgment mod
   The Message.acknowledge() method can be called after several messages have been processed in the same JMS Session.
   In case of an error, the broker is asked to redeliver the messages by calling Session.recover().
   The client may therefore have to process duplicates.
+  In Spring's listener container, this acknowledgment is automatic after the listener has executed successfully.
 - dups-ok: the JMS driver acknowledges the messages in lazy mode, which allows it to perform optimizations.
   The system must be able to handle duplicate JMS messages.
 
@@ -806,7 +807,8 @@ Two main families of Channel:
      Several subscribers are possible in failover or load-balancer mode (configuration of a dispatcher).
    - ExecutorChannel: non-blocking send, asynchronous, messages are consumed by a single thread
    - QueueChannel: non-blocking send, asynchronous, FIFO queue, received in one (or more) separate thread(s)
-     based on a polling mechanism (implements PollableChannel). Specialized queues: PriorityChannel (priority header), Rendezvous Channel
+     based on a polling mechanism (implements PollableChannel). Specialized queues: PriorityChannel (priority header),
+     Rendezvous Channel (exception: the sender is blocked until the message is received)
 1. Publish-Subscribe: several consumers (similar to JMS topics)
    - Sequential calls in the same thread (synchronous)
    - Or a TaskExecutor can be used to parallelize the notifications (asynchronous)
