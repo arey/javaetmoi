@@ -34,7 +34,8 @@ The **videos of the talks** given at the **2017** edition of the **Devoxx France
 on the [Devoxx FR YouTube channel](https://www.youtube.com/channel/UCsVPQfo5RZErDL41LoWvk0A/videos).
 If you don't have time to watch them all, if you want to form an opinion before watching them,
 or if you want to keep a written record of what you learned there, I am making some of **my notes** freely available. The notes are in French.
-There is something for everyone: hardcore Java, frameworks with Spring, front end with Vue.js, containers with Docker Swarm mode,
+There is something for everyone: hardcore Java, frameworks with Spring, front end with Vue.js
+(see the article [Code the Vue.js lab from Devoxx France 2017](/en/2017/04/code-the-vue-js-lab-from-devoxx-france-2017/)), containers with Docker Swarm mode,
 new development approaches with reactive programming, architecture patterns with microservices, CQRS and Event Sourcing,
 trendy legacy with logs, and Big Data with Elasticsearch.
 
