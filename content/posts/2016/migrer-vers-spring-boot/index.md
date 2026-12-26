@@ -106,6 +106,6 @@ D’autres changements mineurs ont été nécessaires :
 ## Conclusion
 
 Le portage vers Spring Boot n’aura demandé que quelques heures de développement.
-Au final, la configuration Spring est simplifiée à l’extrême. Et mis à part la configuration Maven, Petclinic ne contient plus une seule ligne de XML.
+Au final, la configuration Spring est simplifiée à l’extrême. Et mis à part la configuration Maven et le fichier `ehcache.xml`, Petclinic ne contient plus une seule ligne de configuration XML.
 En bonus, l’application s’est automatiquement vue enrichie d’une API de management accessible à la fois en REST et en JMX.
 Petclinic est packagé sous forme de war auto-exécutable. Une limitation du support des pages JSP par Spring Boot fait qu’il n’est pas (encore ?) possible de le jarjariser.

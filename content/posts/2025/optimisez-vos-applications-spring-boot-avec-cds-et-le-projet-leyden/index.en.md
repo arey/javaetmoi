@@ -203,7 +203,7 @@ The **2nd step** is to generate an `.aot` file with the `-XX:AOTMode=create` opt
 java -XX:AOTMode=create -XX:AOTConfiguration=spring-petclinic.aotconf -XX:AOTCache=spring-petclinic.aot -jar spring-petclinic.jar
 ```
 
-The **startup time of Spring Petclinic** **drops to 1.3 seconds**:
+The **startup time of Spring Petclinic** **drops to 2.61 seconds**, then to **2.2 seconds** when Spring AOT is added:
 
 ![Spring Petclinic startup time (seconds)](word-image-2482-8.png)
 
