@@ -31,7 +31,7 @@ Comme vous pouvez vous en douter, l’outil de déploiement n’est pas utilisé
 
 ## Le maven resources plugin en action
 
-Nativement, maven est capable de filtrer des ressources. La balise `<resources>` spécifiée dans la XSD 4.0.0 de maven permet de déclarer une liste de répertoire contenant les ressources (dont les fichiers de configuration font parties). La balise `<filters>` permet quant à elle de lister les fichiers filtres qui seront utilisés pendant la phase `process-resources` de maven, cette dernière étant chargée de copier et filtrer les fichiers de ressources vers le répertoire cible.
+Nativement, maven est capable de filtrer des ressources. La balise `<resources>` spécifiée dans la XSD 4.0.0 de maven permet de déclarer une liste de répertoires contenant les ressources (dont les fichiers de configuration font partie). La balise `<filters>` permet quant à elle de lister les fichiers filtres qui seront utilisés pendant la phase `process-resources` de maven, cette dernière étant chargée de copier et filtrer les fichiers de ressources vers le répertoire cible.
 
 En interne, ce mécanisme repose sur le plugin [maven-resources-plugin](http://maven.apache.org/plugins/maven-resources-plugin/). Deux délimiteurs sont positionnés par défaut :
 
@@ -129,4 +129,4 @@ Sans prétention, cet article permet de se confronter à la fois à la rigidité
 - **Rigidité** dans le sens où lorsqu’un plugin ne sait pas faire ce qu’on essaie de lui demander,  maven n’offre pas de points d’extension (ex : par scripting, plugins de plugins).
 - **Souplesse** par la possibilité de faire fonctionner de pair plusieurs plugins : la sortie de l’un est l’entrée de l’autre, retrouvant ainsi une certaine similarité avec les pipes sous linux.
 
-Seul regret : le temps passer à rédiger ce billet aurait peut-être dû être employé à debugger la classe `MultiDelimiterInterpolatorFilterReaderLineEnding`.
+Seul regret : le temps passé à rédiger ce billet aurait peut-être dû être employé à debugger la classe `MultiDelimiterInterpolatorFilterReaderLineEnding`.
