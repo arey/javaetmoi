@@ -450,3 +450,9 @@ Just for fun, here are a few souvenirs from another century:
 ![Souvenir of the Soft La Nuit team, creator of the Black Hell game](2019-02-Black-Hell-Soft-La-Nuit-1.png)
 
 ![Souvenir of the Soft La Nuit team, creator of the Black Hell game](2019-02-Black-Hell-Soft-La-Nuit-4.jpg)
+
+## Postscript
+
+December 2026: no need to install DOSBox any more, Black Hell can now be played **[in your browser](https://arey.github.io/black-hell/)**.
+It really is the `BH.EXE` from 1995 that runs, without recompilation, thanks to [js-dos](https://js-dos.com/), a version of DOSBox compiled to **WebAssembly**.
+You will need a keyboard.
