@@ -119,8 +119,8 @@ because the compiler and the CPU are free to reorder instructions.
   The behavior of the JVM is indeterminate.
 - In the example on the **right, with volatile**, every write to the `flag` variable is immediately
   flushed to RAM and every read does go back to RAM.
-  The JMM then guarantees that A's write Happens-Before B's read.
-  Thread B **always reads `1`**.
+  The JMM then guarantees that A's write Happens-Before any subsequent read by B.
+  Once `flag = 1` has been executed, Thread B **always reads `1`**.
 
 ## JCStress to the rescue
 
