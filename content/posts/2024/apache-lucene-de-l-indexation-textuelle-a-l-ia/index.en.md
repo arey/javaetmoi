@@ -85,7 +85,7 @@ Lucene has powered:
 - **Elasticsearch**: search engine
 - **MongoDB Atlas Search**: cloud-native enterprise search engine based on MongoDB
 - **OpenSearch**: fork of Elasticsearch 7 created by Amazon
-- The Adelean solutions **a2** and **all**. **site**
+- The Adelean solutions **a2** and **all.site**
 
 Lucian continues by presenting the fundamental concepts of Lucene.
 
@@ -131,8 +131,8 @@ This is a complex subject if you want to be fast. It requires special structures
 ![Illustration of spatial search in Lucene (GeoPoint, GeoShape)](word-image-2298-6.jpeg)  
 Lucene has become a spatial database, perhaps one of the best-performing ones according to Lucian?
 
-In recent years, **Generative AI** has arrived.
-This pushed Lucene to introduce **vector search**. Vectorization represents documents as numbers in a mathematical space,
+Lucene has offered **vector search** since version 9.0, released in late 2021.
+The arrival of **Generative AI** put it in the spotlight. Vectorization represents documents as numbers in a mathematical space,
 which makes them easier for algorithms to analyze and process. Each element in this vector represents a characteristic of the document.  
 Lucene can classify documents (text or images) in a vector database.  
 ![Illustration of vector search in Lucene for generative AI](word-image-2298-7.jpeg)
