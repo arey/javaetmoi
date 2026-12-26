@@ -253,7 +253,7 @@ mvn release:prepare release:perform
 In order to have a skeleton at hand for a future project, I started **a GitHub project gathering all the necessary maven configuration:
 [https://github.com/arey/maven-config-github-cloudbees](https://github.com/arey/maven-config-github-cloudbees)** \[9\].
 From there you can download the complete **pom.xml** and **settings.xml** described in this article.
-This project has inspired others, since the code has been forked by the [CloudBees-Community](https://github.com/CloudBees-community) \[10\] on Github.
+This project has inspired others, since the code has been forked by the CloudBees-Community \[10\] on Github.
 
 To remove the need to configure PuTTY, one way of improving the release plugin would be to be able to rely on a full-java Git provider,
 based for example on [**JGit**](http://eclipse.org/jgit/) \[11\] (the project used by the Eclipse EGit plugin).
@@ -272,6 +272,6 @@ References:
 1. [Pageant user manual](http://marc.terrier.free.fr/docputty/Chapter9.html#pageant)
 1. [plink user manual](http://marc.terrier.free.fr/docputty/Chapter7.html#plink)
 1. [Maven Config project for GitHub & CloudBees](https://github.com/arey/maven-config-github-cloudbees) hosted on GitHub
-1. [CloudBees community](https://github.com/CloudBees-community) on GitHub
+1. CloudBees community on GitHub
 1. [Official website of the JGit project](http://eclipse.org/jgit/) hosted on Eclipse.org
 1. [Official website of the maven-scm-provider-jgit project](http://code.google.com/a/apache-extras.org/p/maven-scm-provider-jgit) hosted on Google Code
