@@ -152,3 +152,7 @@ Example configuration of the `ContextLoaderListener` listener in the `web.xml`:
 
 With the exception of those based on the Servlet 3.0 specification, you can welcome
 all [the new features of Spring 4](https://spring.io/blog/2013/12/12/announcing-spring-framework-4-0-ga-release).
+
+**Postscript (December 2026)**: the CloudBees Maven repository no longer exists.
+Version 1.4.1 of `javaetmoi-spring4-vfs2-support` is available on
+[Maven Central](https://repo1.maven.org/maven2/com/javaetmoi/core/javaetmoi-spring4-vfs2-support/), with no additional repository to declare.
