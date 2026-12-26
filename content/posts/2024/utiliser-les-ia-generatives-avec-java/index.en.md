@@ -436,7 +436,7 @@ In math, there are several ways to compute a distance. A slide is worth a thousa
 ![Slide showing the methods for computing the distance between vectors](word-image-2270-14.png)
 
 The best known is the **Euclidean distance**. It is called **L2** and requires a lot of computation.  
-Cédrick points out that the dimension of the vectors in a vector database is a multiple of 284.  
+Cédrick points out that the dimension of the vectors in a vector database is often a multiple of 384.  
 Vector databases more commonly use the distance named "Angular distance" or "**cosine** similarity"
 
 Each database implements its own formula. What matters most is finding the closest vectors.
@@ -444,8 +444,8 @@ The simplest approach is to work on the unit sphere. I'll let you enjoy this:
 
 ![Mathematical representation of cosine similarity on the unit sphere](word-image-2270-15.png)
 
-These calculations produce a lot of zeros after the decimal point. In Java, you easily reach the precision limits of the double type
-and it becomes necessary to use **BigDecimal**.  
+These calculations produce a lot of zeros after the decimal point. In practice, vector databases work with `float` values:
+this precision is enough to rank vectors by proximity.  
 The metric to use depends on the use case.
 
 **k-Nearest Neighbors** (kNN) is a fundamental technique in the field of **Vector Search**.
