@@ -60,7 +60,7 @@ To carry out the migration successfully, several options were considered:
 
 ## Configuring the application's classloader
 
-![@Copyright JBoss - Class loaded first from the EAR:right](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff-300x202.png)
+[![@Copyright JBoss - Class loaded first from the EAR:right](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff-300x202.png)](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff.png)
 
 To implement solution no. 3, which consists of "scoping" the application, JBoss class loading has to be configured.
 A detailed description of how it works is available on the [JBossClassLoadingUseCases](https://community.jboss.org/wiki/JBossClassLoadingUseCases) page

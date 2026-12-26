@@ -51,7 +51,7 @@ Pour mener à bien la migration, plusieurs pistes ont été étudiées :
 
 ## Configurer le classloader de l’application
 
-![@Copyright JBoss - Classe chargée en priorité depuis l'EAR:right](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff-300x202.png)
+[![@Copyright JBoss - Classe chargée en priorité depuis l'EAR:right](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff-300x202.png)](JBoss-ClassLoading-Scoped-Java2ParentDelegationOff.png)
 
 Pour mettre en œuvre la solution n°3 consistant à « scoper » l’application, il est nécessaire de configurer le chargement des classes de JBoss. Une description détaillée de son fonctionnement est disponible sur la page [JBossClassLoadingUseCases](https://community.jboss.org/wiki/JBossClassLoadingUseCases) du wiki de JBoss.
 Dans notre cas, la configuration des classloaders nécessaire est **deployment scoped** et `Java2ParentDelegation` **désactivé**. Cette configuration est représentée par la figure ci-contre.
