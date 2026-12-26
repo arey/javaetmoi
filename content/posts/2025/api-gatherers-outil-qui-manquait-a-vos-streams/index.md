@@ -56,7 +56,7 @@ Pour rappel, un Stream se connecte à une source de données (collections, fichi
 1. zéro, une ou plusieurs **opérations intermédiaires** qui retournent un Stream
 1. une seule et unique **opération terminale** qui retourne un résultat et clôture le Stream.
 
-Viktor assimile l’API Stream à celle d’un **Builder** : on décrit un pipeline d’opérations puis on appelle l’opération terminale pour déclencher son traitement.
+José assimile l’API Stream à celle d’un **Builder** : on décrit un pipeline d’opérations puis on appelle l’opération terminale pour déclencher son traitement.
 
 Exemples d'**opérations terminales** proposées par l’API Stream :
 
@@ -121,8 +121,8 @@ Gatherer<T, ?, R> gatherer = Gatherer.of(
 Le **booléen renvoyé** en retour est important. Son fonctionnement est subtil : renvoyer **false** permet l'**arrêt du traitement des éléments suivants**.
 Il ne se passe alors plus rien lorsqu’on pousse des éléments au downStream qui n’en accepte désormais plus. Aucune exception n’est levée. Cela peut surprendre.
 
-Dans le jargon de l’API Gatherer, lorsqu’un Integrator retourne directement la valeur du `downstream.push(element)`, on dit qu’il est **Greedy**.
-Il traitera nécessairement tous les éléments du `Stream`. Son exécution est optimisée. Exemple :
+Lorsqu’un Integrator retourne directement la valeur du `downstream.push(element)`, il ne décide jamais lui-même d’arrêter le traitement : on peut alors le déclarer **Greedy**.
+Exemple d’un tel Integrator, pas encore déclaré Greedy :
 
 ```java
 Gatherer<T, ?, R> gatherer = Gatherer.of(
@@ -130,7 +130,7 @@ Gatherer<T, ?, R> gatherer = Gatherer.of(
 );
 ```
 
-Lorsqu’un Integrator n’utilise pas de coupe-circuit et consomme donc l’intégralité des éléments reçus, il est recommandé d’utiliser la méthode factory `Integrator.ofGreedy()` pour instancier un `Integrator` :
+Lorsqu’un Integrator n’utilise pas de coupe-circuit et consomme donc l’intégralité des éléments reçus, il est recommandé d’utiliser la méthode factory `Integrator.ofGreedy()` pour instancier un `Integrator`. Son exécution est alors optimisée :
 
 ```java
 Gatherer<T, ?, R> gatherer = Gatherer.of(
