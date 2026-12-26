@@ -18,10 +18,10 @@ summary: |-
   Comme de nombreux développeurs venus assister à cette conférence, j’étais curieux de découvrir à mon tour le framework qui avait fait autant parler de lui lors de Devoxx World 2012. Et autant vous l’annoncer dès maintenant : je n’ai pas été déçu.
 
   D’une durée de 3h, cette Université intitulée **[AngularJS, ou le futur du développement Web](http://www.devoxx.com/display/FR13/AngularJS%2C+ou+le+futur+du+developpement+Web)** s’est décomposée en une première partie théorique suivie d’une seconde plus pratique basée sur différents types d’applications : [Last Tweets](http://jsfiddle.net/tchatel/4FNeB/), [directive Google Maps](http://plnkr.co/edit/gn1jVW?p=preview) et [Game Store](https://github.com/tchatel/angular-gamestore). Live coding et démos furent au rendez-vous.
-  Pour la petite anecdote, [les slides de la présentation](http://tchatel.github.com/slides-angularjs/) sont écrits avec la syntaxe Markdown et sont interprétés par l’outil [Angular Showoff](https://github.com/tchatel/angular-showoff) reposant, vous l’aurez deviné, sur Angular. L’intérêt majeur est qu’ils peuvent embarquer du code Angular, pratique pour les démos in-slides telles que :
+  Pour la petite anecdote, [les slides de la présentation](https://tchatel.github.io/slides-angularjs/) sont écrits avec la syntaxe Markdown et sont interprétés par l’outil [Angular Showoff](https://github.com/tchatel/angular-showoff) reposant, vous l’aurez deviné, sur Angular. L’intérêt majeur est qu’ils peuvent embarquer du code Angular, pratique pour les démos in-slides telles que :
 
   ```xhtml
-  Your name:
+  Your name: <input ng-model="me">
   Hello {{me}}!
   ```
 
@@ -42,10 +42,10 @@ Assez parlé de sa personne, lui-même n’en serait que trop gêné.
 Comme de nombreux développeurs venus assister à cette conférence, j’étais curieux de découvrir à mon tour le framework qui avait fait autant parler de lui lors de Devoxx World 2012. Et autant vous l’annoncer dès maintenant : je n’ai pas été déçu.
 
 D’une durée de 3h, cette Université intitulée **[AngularJS, ou le futur du développement Web](http://www.devoxx.com/display/FR13/AngularJS%2C+ou+le+futur+du+developpement+Web)** s’est décomposée en une première partie théorique suivie d’une seconde plus pratique basée sur différents types d’applications : [Last Tweets](http://jsfiddle.net/tchatel/4FNeB/), [directive Google Maps](http://plnkr.co/edit/gn1jVW?p=preview) et [Game Store](https://github.com/tchatel/angular-gamestore). Live coding et démos furent au rendez-vous.
-Pour la petite anecdote, [les slides de la présentation](http://tchatel.github.com/slides-angularjs/) sont écrits avec la syntaxe Markdown et sont interprétés par l’outil [Angular Showoff](https://github.com/tchatel/angular-showoff) reposant, vous l’aurez deviné, sur Angular. L’intérêt majeur est qu’ils peuvent embarquer du code Angular, pratique pour les démos in-slides telles que :
+Pour la petite anecdote, [les slides de la présentation](https://tchatel.github.io/slides-angularjs/) sont écrits avec la syntaxe Markdown et sont interprétés par l’outil [Angular Showoff](https://github.com/tchatel/angular-showoff) reposant, vous l’aurez deviné, sur Angular. L’intérêt majeur est qu’ils peuvent embarquer du code Angular, pratique pour les démos in-slides telles que :
 
 ```xhtml
-Your name:
+Your name: <input ng-model="me">
 Hello {{me}}!
 ```
 
@@ -54,7 +54,7 @@ Hello {{me}}!
 La fonctionnalité phare que recherchait notre speaker dans un framework JavaScript était le **data binding bi-directionnel** entre le modèle et les vues. C’est donc ce qu’il a particulièrement apprécié dans Angular et mis en avant dès le début de sa présentation.
 Par data binding bi-directionnel, on entend qu’une mise à jour du modèle JavaScript soit répercutée sur l’IHM et, inversement, qu’une interaction de l’utilisateur (ex : saisie dans un champ texte) soit aussitôt reflétée dans le modèle. C’est le comportement que l’on retrouve typiquement côté serveur avec des technologies telles JSF entre la vue xhtml et les beans managés.
 La majorité de ses concurrents JavaScript n’assurent le binding que dans un seul sens : des données du modèle vers la vue HTML. En général, l’opération inverse doit être implémentée manuellement en JavaScript en s’abonnant aux évènements du DOM, par exemple à l’aide de JQuery.
-Angular permet de gérer nativement ce binding qui, jusque-là, faisait défaut au HTML. Concrètement, cela se traduit par drastiquement **moins de code JavaScript de manipulation du DOM** et, implicitement, une compréhension du code et une maintenance facilitée. Je confirme que, dans les applications présentées lors de ce show, nous n’avons pas vu une ligne de ce type de code.
+Angular permet de gérer nativement ce binding qui, jusque-là, faisait défaut au HTML. Concrètement, cela se traduit par drastiquement **moins de code JavaScript de manipulation du DOM** et, implicitement, une compréhension du code et une maintenance facilitées. Je confirme que, dans les applications présentées lors de ce show, nous n’avons pas vu une ligne de ce type de code.
 Autre aspect en faveur d’Angular : le modèle JavaScript ainsi que les différents services JS écrits par le développeur ne requièrent aucune adhérence avec Angular. On retrouve le côté POJO de Java et des beans Spring. C’est ce qui donne son petit côté magique au framework.
 
 ## Le mécanisme
@@ -72,19 +72,19 @@ Pour les objets « non managés » par Angular (issus par exemple d’API tierce
 Syntaxe utilisée pour ajouter un watcher :
 
 ```js
-scope.$watches('center', function () { map.setCenter(scope.center); }, true);
+scope.$watch('center', function () { map.setCenter(scope.center); }, true);
 ```
 
 L’objet center possédant 2 propriétés, le paramètre booléen `true` précise à Angular qu’il doit surveiller l’objet en profondeur.
 
-Pour terminer sur ce sujet, notre orateur nous laisse rêveur en nous annonçant que ce mécanisme de dirty-checking est à l’étude au sein du W3C sous le nom de `Object.observe()` et que certaines versions avant-gardistes de navigateurs telles Chrome Canary ou Chromium l’implémentent déjà nativement, multipliant ainsi par 20 les performances actuelles du dirty-checking d’Angular.
+Pour terminer sur ce sujet, notre orateur nous laisse rêveurs en nous annonçant que ce mécanisme de dirty-checking est à l’étude au sein du W3C sous le nom de `Object.observe()` et que certaines versions avant-gardistes de navigateurs telles Chrome Canary ou Chromium l’implémentent déjà nativement, multipliant ainsi par 20 les performances actuelles du dirty-checking d’Angular.
 
 ## Les autres concepts
 
 Bien entendu, la force d’Angular ne se limite pas au seul data binding bi-directionnel. Le framework met à disposition de nombreux concepts bien connus des développeurs Java :
 
 - **MVC** : le pattern Modèle Vue Contrôleur fait partie intégrante d’Angular. Le HTML enrichi représente la vue. Des actions positionnées sur la vue permettent de faire appel à des contrôleurs JavaScript. Ces derniers exécutent le code applicatif puis mettent les données à disposition de la vue par l’intermédiaire d’un **contexte**. Thierry nous explique que les contrôleurs peuvent fonctionner sans la vue, ce qui est intéressant pour les tests. Une mauvaise pratique est donc de manipuler le DOM dans le contrôleur. Il nous rappelle aussi que le pattern MVC permet d’avoir plusieurs vues pour les mêmes contrôleurs / données ; une vue pouvant ainsi être dédiée aux appareils mobiles.
-- **Injection de dépendance** : les amateurs de Spring, de Guice ou de CDI retrouveront avec plaisir ce pattern dans Angular. Lors de l’appel d’une méthode d’un contrôleur, Angular lui injecte en paramètre les services dont il a besoin. Ces services peuvent être fournis par Angular (ex : `$http` pour des appels REST) ou par le développeur qui les aura préalablement configurés à l’aide d’un provider. Pour les curieux, Thierry rentre dans le détail de l’implémentation en expliquant qu’Angular se base sur la signature des méthodes pour déterminer le service à injecter. Le nom des paramètres est interprété comme le nom du service à injecter. Cette approche pose problème lorsque le code JS est minifié. Il devient alors nécessaire de déclarer explicitement le nom des services à injecter en passant par un tableau de chaînes de caractères.
+- **Injection de dépendance** : les amateurs de Spring, de Guice ou de CDI retrouveront avec plaisir ce pattern dans Angular. Lors de l’instanciation d’un contrôleur, Angular lui injecte en paramètre les services dont il a besoin. Ces services peuvent être fournis par Angular (ex : `$http` pour des appels REST) ou par le développeur qui les aura préalablement configurés à l’aide d’un provider. Pour les curieux, Thierry rentre dans le détail de l’implémentation en expliquant qu’Angular se base sur la signature des méthodes pour déterminer le service à injecter. Le nom des paramètres est interprété comme le nom du service à injecter. Cette approche pose problème lorsque le code JS est minifié. Il devient alors nécessaire de déclarer explicitement le nom des services à injecter en passant par un tableau de chaînes de caractères.
 - **Service** : tout objet JS peut être mis à disposition du reste de l’application  en tant que service. Outre le fait de pouvoir mutualiser du code faisant, par exemple, appel à des services REST du backend, les services permettent de conserver des données entre 2 contrôleurs. Thierry prend l’exemple d’un panier d’achat issu de l’application [Game Store](https://github.com/tchatel/angular-gamestore).
 - **Navigation**: la navigation entre les différentes vues s’appuie sur le mécanisme de **routes** bien connu des développeurs PlayFramework. Boutons précédents, suivants et marque-pages sont gérés nativement.
 - **Scope**: en Java, que ce soit en JSF ou avec Spring, les beans ont une portée (un scope). Dans Angular, cette notion prend un autre sens. Il faut le voir comme un contexte d’exécution qui peut être propre à une directive Angular. Les scopes sont utilisés lors de l’évaluation des  {{ expressions }}. Lorsque l’objet référencé n’est pas présent dans le contexte courant, Angular va le chercher dans le contexte englobant, et ainsi de suite, en remontant la hiérarchie dans le DOM. Cela me fait penser aux EL de l’API Servlet qui utilisent dans l’ordre les portées page, request, session et application.
@@ -93,8 +93,8 @@ Bien entendu, la force d’Angular ne se limite pas au seul data binding bi-dire
 ## Les tests
 
 Lors de cette présentation, l’outillage concernant les tests n’a pas été oublié.
-Pour les tests fonctionnels, [Karma](http://karma-runner.github.com/) (ex-Testacular) permet d’exécuter des tests dans les navigateurs connectés à l’outil. Une démo a été réalisée sous nos yeux avec Chrome, Firefox, IE et depuis un Smartphone. Karma présente l’avantage d’utiliser le moteur JavaScript des différents navigateurs connectés.
-Tel [infinitest](http://infinitest.github.com/), Karma relance les tests à chaque sauvegarde du code.
+Pour les tests fonctionnels, [Karma](https://karma-runner.github.io/) (ex-Testacular) permet d’exécuter des tests dans les navigateurs connectés à l’outil. Une démo a été réalisée sous nos yeux avec Chrome, Firefox, IE et depuis un Smartphone. Karma présente l’avantage d’utiliser le moteur JavaScript des différents navigateurs connectés.
+Tel [infinitest](https://infinitest.github.io/), Karma relance les tests à chaque sauvegarde du code.
 Créé par Vojta Jína, développeur principal d’Angular, Karma connait le fonctionnement d’AngularJS. Cela lui permet de résoudre de manière transparente le problème des requêtes Ajax souvent rencontré dans les tests Selenium.
 
 Du point de vue des tests unitaires, Angular permet de tester des contrôleurs et des services JS nécessitant de faire appel à un serveur. Pour ce faire, Angular fournit le mock object `$httpBackend` qui permet de simuler un appel au serveur et de retourner le jeu de données nécessaire au test (ex : au format JSON).
@@ -117,7 +117,7 @@ Encore jeune, très peu d’applications visibles sur le Net reposent sur Angula
 
 Thierry nous parle de la limite des 2000 watches. Limite que l’on peut facilement dépasser si l’on n’y prête pas attention et que l’on dispose d’une machine puissante. Ce seuil est d’autant plus valable sur les mobiles. Une astuce consiste à ne surveiller que les données visibles par l’utilisateur et à désactiver les watches sur les expressions qui ne varieront jamais.
 
-Le framework Angular ne dispose pas de composants UI. Il permet de réutiliser des composants JQuery UI, mais un adaptateur est nécessaire. Des librairies externes telles qu’[AngularUI](http://angular-ui.github.com/) ou [AngularStrap](http://mgcrea.github.com/angular-strap/) commencent à voir le jour.
+Le framework Angular ne dispose pas de composants UI. Il permet de réutiliser des composants JQuery UI, mais un adaptateur est nécessaire. Des librairies externes telles qu’[AngularUI](https://angular-ui.github.io/) ou [AngularStrap](https://mgcrea.github.io/angular-strap/) commencent à voir le jour.
 
 Par ailleurs, en tant que framework, Angular est particulièrement structurant. Simple librairie, JQuery l’est beaucoup moins. Une application basée sur Angular doit donc adhérer complètement à sa philosophie ; il n’est pas intéressant de n’utiliser que certaines briques. A noter tout de même qu’il est possible de n’utiliser Angular que sur une partie de son application web et de ne le positionner, par exemple, que sur un simple div.
 
@@ -134,7 +134,7 @@ D’après Thierry, apprendre correctement le JavaScript est un pré-requis. L�
 
 Références :
 
-- Les slides de l’Université sur AngularJS à Devoxx France 2013 : [http://tchatel.github.com/slides-angularjs/](http://tchatel.github.com/slides-angularjs/)
+- Les slides de l’Université sur AngularJS à Devoxx France 2013 : [https://tchatel.github.io/slides-angularjs/](https://tchatel.github.io/slides-angularjs/)
 - Blog francophone sur le framework AngularJS : [http://www.frangular.com/](http://www.frangular.com/)
 - Tutorial du site d’AngularJS : [http://docs.angularjs.org/tutorial](http://docs.angularjs.org/tutorial)
 - Concepts du framework du site officiel : [http://docs.angularjs.org/guide/concepts](http://docs.angularjs.org/guide/concepts)

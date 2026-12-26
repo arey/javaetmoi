@@ -57,9 +57,9 @@ To meet them, an indexing engine was developed, acting as a middleware in front 
 It was implemented as a Java web application; using a River or a plugin could have been an alternative.
 A few advantages of the solution we implemented:
 
-- Industrialized deliveries on a JEE application server
+- Industrialized releases on a JEE application server
 - Standardized application monitoring
-- Deliveries without interrupting the search services
+- Releases without interrupting the search services
 
 Communicating with both the business applications and Elasticsearch, this middleware embeds the indexing logic
 and handles the search engine's version upgrades along with their API changes.
@@ -76,7 +76,7 @@ The indexing process takes place in 4 steps:
 
 1. **Update action**: aims to create, update or delete one (or more) objects of the business domain;
    this action can be performed by a user (submission of a Struts form, Ajax request) as well as by a web service call (SOAP or REST).
-1. **Notifications**: update information in charge of notifying the indexing middleware that it is probably necessary
+1. **Notifications**: update information whose role is to notify the indexing middleware that it is probably necessary
    to (re)index a document or to delete it from the index. This notification can be of 2 types:
 
    1. Self-contained: contains the data required for indexing
@@ -109,7 +109,7 @@ Technically, it relies on various modules of the Spring Framework:
 - **JMS**: publication of the notification to the EAI by means of the `JmsTemplate`
 
 Interception generally takes place at the level of the transactional business services that perform single or bulk updates of business objects.
-This way, a piece of data is only indexed once its modifications are effective in the source application.
+This way, a piece of data is only indexed once its modifications have taken effect in the source application.
 In the event of a crash, any lost notification is made up for by the nightly batch;
 using a two-phase commit or a replay mechanism is therefore not necessary.
 
@@ -132,7 +132,8 @@ to dynamically retrieve the identifier of the object.
 
 The interception mechanism could be the subject of a second post all on its own.
 Briefly, it relies on a **Spring bean post-processor** that analyzes each Spring bean created by the lightweight container.
-Its implementation is inspired by that of Spring Framework post-processors such as `AsyncAnnotationBeanPostProcessor` and `TransactionProxyFactoryBean`,
+Its implementation is inspired by that of Spring Framework post-processors such as `AsyncAnnotationBeanPostProcessor`
+and `InfrastructureAdvisorAutoProxyCreator`,
 which are responsible for processing the `@Async` and `@Transactional` annotations respectively.
 
 Once the Spring bean has been initialized, the bean post-processor inserts an **AOP proxy** inheriting from the `AdvisedSupport` class.
@@ -153,7 +154,7 @@ The diagram below illustrates how the `DataOperationInterceptor` advice is place
 All the business object modifications identified during a transaction are then assembled into a notification that is sent via JMS to the indexing middleware.
 
 Although it introduces an additional coupling, using Spring's AspectJ support would probably have offered a lighter implementation.
-Be careful, however, to preserve the order of the interceptors: the `DataOperationInterceptor` must be placed before the `TransactionalInterceptor`.
+Be careful, however, to preserve the order of the interceptors: the `DataOperationInterceptor` must be placed before the `TransactionInterceptor`.
 
 ## Indexing middleware
 
@@ -179,7 +180,7 @@ The Message Router EIP can be used here.
 
 ```xhtml
 <!-- Reading the notifications received on the JMS queue using the Channel Adapter EIP -->
-<int-jms:message-driven-channel-adapter "  destination=" inNotificationQueue" channel="notificationChannel" />
+<int-jms:message-driven-channel-adapter destination="inNotificationQueue" channel="notificationChannel" />
 ```
 
 **2\. Building the document**
@@ -200,7 +201,7 @@ So as not to lose notifications in the event of transient errors, the write is p
 Elasticsearch versioning allows the daily batch and on-the-fly indexing to coexist.
 
 On the code side, the Elasticsearch client
-[`org.elasticsearch.client.Client`](https://github.com/elasticsearch/elasticsearch/blob/master/src/main/java/org/elasticsearch/client/Client.java)
+[`org.elasticsearch.client.Client`](https://github.com/elastic/elasticsearch/blob/v0.20.5/src/main/java/org/elasticsearch/client/Client.java)
 is injected into the service in charge of indexing the documents using either a Spring bean factory created for the occasion
 or the one provided by [Dadoonet](https://github.com/dadoonet)
 in the [spring-elasticsearch project](https://github.com/dadoonet/spring-elasticsearch) hosted on GitHub.

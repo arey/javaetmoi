@@ -8,7 +8,7 @@ thumbnail: /logo/logo-angularjs.svg
 usePageBundles: true
 summary: |-
   At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
-  Won over by this framework, I published [a write-up of that University session](http://javaetmoi.com/2013/04/angularjs-devoxx-france-2013/) right here.
+  Won over by this framework, I published [a write-up of that University session](http://javaetmoi.com/en/2013/04/angularjs-at-devoxx-france-2013/) right here.
   Over the past year, I have continued learning it by coding a
   [front end for Elasticsearch with Angular](http://javaetmoi.com/en/2014/02/developing-and-industrializing-a-web-app-with-angularjs/).
   When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the
@@ -37,7 +37,7 @@ url: 2014/04/understanding-angularjs-by-recoding-it-at-devoxx-france-2014/
 
 ---
 At Devoxx France 2013, I discovered AngularJS during the University session on AngularJS led by Thierry Chatel.
-Won over by this framework, I published [a write-up of that University session](/2013/04/angularjs-devoxx-france-2013/) right here.
+Won over by this framework, I published [a write-up of that University session](/en/2013/04/angularjs-at-devoxx-france-2013/) right here.
 Over the past year, I have continued learning it by coding a
 [front end for Elasticsearch with Angular](/en/2014/02/developing-and-industrializing-a-web-app-with-angularjs/).
 When I found out that [Matthieu Lux](http://swiip.github.io/) and [Olivier Huber](https://twitter.com/@olivierhuber) were running the

@@ -7,12 +7,12 @@ toc: true
 thumbnail: /logo/logo-angularjs.svg
 usePageBundles: true
 summary: |-
-  Two weeks before giving a first in-company training course on **AngularJS**, Thierry Chatel held a dress rehearsal in front of 200 developers
+  Two weeks before teaching an in-company course on **AngularJS** for the first time, Thierry Chatel held a dress rehearsal in front of 200 developers
   eager to learn a little more about the latest addition to **Google**'s family of JavaScript frameworks.
   A Java / Swing developer at IBM in the early 2000s, Thierry then moved into architecture consulting before discovering AngularJS in the summer of 2011.
   Since then, Thierry has devoted a lot of energy to it and, in particular, runs [FrAngular.com](http://www.frangular.com/),
   the first French-language blog dedicated to this framework.
-  But enough about our speaker, who would only be too embarrassed by it.
+  But enough about our speaker, who would be only too embarrassed by it.
 
   Like many of the developers who came to this talk, I was curious to discover for myself the framework that had caused such a stir at Devoxx World 2012.
   And I might as well tell you right away: I was not disappointed.
@@ -23,12 +23,12 @@ summary: |-
   based on different types of applications: [Last Tweets](http://jsfiddle.net/tchatel/4FNeB/),
   a [Google Maps directive](http://plnkr.co/edit/gn1jVW?p=preview) and [Game Store](https://github.com/tchatel/angular-gamestore).
   Live coding and demos were on the menu.
-  As a side note, [the slides of the presentation](http://tchatel.github.com/slides-angularjs/) are written in Markdown syntax
+  As a side note, [the slides of the presentation](https://tchatel.github.io/slides-angularjs/) are written in Markdown syntax
   and interpreted by the [Angular Showoff](https://github.com/tchatel/angular-showoff) tool which, as you will have guessed, is built on Angular.
   The main benefit is that they can embed Angular code, which is handy for in-slide demos such as:
 
   ```xhtml
-  Your name:
+  Your name: <input ng-model="me">
   Hello {{me}}!
   ```
 
@@ -44,12 +44,12 @@ url: 2013/04/angularjs-at-devoxx-france-2013/
 ---
 [![University session "AngularJS, or the future of web development" at Devoxx France 2013](devoxxfr-2013-angularjs.jpg)](devoxxfr-2013-angularjs.jpg)
 
-Two weeks before giving a first in-company training course on **AngularJS**, Thierry Chatel held a dress rehearsal in front of 200 developers
+Two weeks before teaching an in-company course on **AngularJS** for the first time, Thierry Chatel held a dress rehearsal in front of 200 developers
 eager to learn a little more about the latest addition to **Google**'s family of JavaScript frameworks.
 A Java / Swing developer at IBM in the early 2000s, Thierry then moved into architecture consulting before discovering AngularJS in the summer of 2011.
 Since then, Thierry has devoted a lot of energy to it and, in particular, runs [FrAngular.com](http://www.frangular.com/),
 the first French-language blog dedicated to this framework.
-But enough about our speaker, who would only be too embarrassed by it.
+But enough about our speaker, who would be only too embarrassed by it.
 
 Like many of the developers who came to this talk, I was curious to discover for myself the framework that had caused such a stir at Devoxx World 2012.
 And I might as well tell you right away: I was not disappointed.
@@ -60,12 +60,12 @@ This 3-hour University session, entitled
 based on different types of applications: [Last Tweets](http://jsfiddle.net/tchatel/4FNeB/),
 a [Google Maps directive](http://plnkr.co/edit/gn1jVW?p=preview) and [Game Store](https://github.com/tchatel/angular-gamestore).
 Live coding and demos were on the menu.
-As a side note, [the slides of the presentation](http://tchatel.github.com/slides-angularjs/) are written in Markdown syntax
+As a side note, [the slides of the presentation](https://tchatel.github.io/slides-angularjs/) are written in Markdown syntax
 and interpreted by the [Angular Showoff](https://github.com/tchatel/angular-showoff) tool which, as you will have guessed, is built on Angular.
 The main benefit is that they can embed Angular code, which is handy for in-slide demos such as:
 
 ```xhtml
-Your name:
+Your name: <input ng-model="me">
 Hello {{me}}!
 ```
 
@@ -82,12 +82,12 @@ Angular natively handles this binding, which HTML had been lacking until then.
 In practice, this means drastically **less JavaScript code manipulating the DOM** and, implicitly, code that is easier to understand and to maintain.
 I can confirm that, in the applications presented during this show, we did not see a single line of this type of code.
 Another point in Angular's favor: neither the JavaScript model nor the various JS services written by the developer require any coupling with Angular.
-We find here the POJO side of Java and of Spring beans. This is what gives the framework its little touch of magic.
+This is reminiscent of the POJO side of Java and Spring beans. This is what gives the framework its little touch of magic.
 
 ## The mechanism
 
 Thierry introduced the mechanism underlying data binding through Angular's slogan: **"HTML enhanced for webapps"**.
-Indeed, AngularJS made the choice of extending HTML, of enriching it with Angular **directives**, namely additional tags and attributes,
+AngularJS chose to extend HTML, to enrich it with Angular **directives**, namely additional tags and attributes,
 as well as expressions between {{double curly braces}}. The HTML page itself acts as the template.
 When the application starts, during a compilation phase, the framework walks through the DOM looking for these tags,
 then instruments the HTML code to provide the binding. From this point on, models and views are continuously synchronized.
@@ -111,10 +111,10 @@ to update the 2 input fields for the latitude and the longitude, fields that can
 Syntax used to add a watcher:
 
 ```js
-scope.$watches('center', function () { map.setCenter(scope.center); }, true);
+scope.$watch('center', function () { map.setCenter(scope.center); }, true);
 ```
 
-As the center object has 2 properties, the boolean parameter `true` tells Angular that it must watch the object in depth.
+As the center object has 2 properties, the boolean parameter `true` tells Angular that it must watch the object deeply.
 
 To finish on this subject, our speaker left us dreaming by announcing that this dirty checking mechanism is being studied at the W3C
 under the name `Object.observe()`, and that some cutting-edge versions of browsers such as Chrome Canary or Chromium already implement it natively,
@@ -128,19 +128,19 @@ The framework provides many concepts that Java developers know well:
 - **MVC**: the Model View Controller pattern is an integral part of Angular. The enriched HTML represents the view.
   Actions placed on the view make it possible to call JavaScript controllers.
   These execute the application code and then make the data available to the view through a **context**.
-  Thierry explained that controllers can work without the view, which is interesting for tests.
+  Thierry explained that controllers can work without the view, which is useful for testing.
   Manipulating the DOM in the controller is therefore a bad practice.
   Thierry also reminded us that the MVC pattern makes it possible to have several views for the same controllers / data;
   one view can thus be dedicated to mobile devices.
 - **Dependency injection**: fans of Spring, Guice or CDI will be pleased to find this pattern in Angular.
-  When a controller method is called, Angular injects the services it needs as parameters.
+  When a controller is instantiated, Angular injects the services it needs as parameters.
   These services can be provided by Angular (e.g. `$http` for REST calls) or by the developer, who will have configured them beforehand using a provider.
   For the curious, Thierry went into the details of the implementation, explaining that Angular relies on the method signature
   to determine which service to inject. The name of a parameter is interpreted as the name of the service to inject.
   This approach is a problem when the JS code is minified.
   It then becomes necessary to explicitly declare the names of the services to inject by means of an array of strings.
 - **Service**: any JS object can be made available to the rest of the application as a service.
-  Besides being able to share code that calls backend REST services, for example, services make it possible to keep data between 2 controllers.
+  Besides making it possible to share code that calls backend REST services, for example, services let you keep data between 2 controllers.
   Thierry took the example of a shopping cart from the [Game Store](https://github.com/tchatel/angular-gamestore) application.
 - **Navigation**: navigation between the different views relies on the **routes** mechanism that PlayFramework developers know well.
   Back buttons, forward buttons and bookmarks are handled natively.
@@ -156,11 +156,11 @@ The framework provides many concepts that Java developers know well:
 ## Tests
 
 Testing tools were not forgotten during this presentation.
-For functional tests, [Karma](http://karma-runner.github.com/) (formerly Testacular) makes it possible to run tests in the browsers connected to the tool.
+For functional tests, [Karma](https://karma-runner.github.io/) (formerly Testacular) makes it possible to run tests in the browsers connected to the tool.
 A demo was performed before our eyes with Chrome, Firefox, IE and from a smartphone.
 Karma has the advantage of using the JavaScript engine of the various connected browsers.
-Like [infinitest](http://infinitest.github.com/), Karma reruns the tests every time the code is saved.
-Created by Vojta Jína, a main developer of Angular, Karma knows how AngularJS works.
+Like [infinitest](https://infinitest.github.io/), Karma reruns the tests every time the code is saved.
+Created by Vojta Jína, a lead developer of Angular, Karma knows how AngularJS works.
 This allows it to transparently solve the problem of Ajax requests often encountered in Selenium tests.
 
 As far as unit tests are concerned, Angular makes it possible to test JS controllers and services that need to call a server.
@@ -184,16 +184,16 @@ As Angular is still young, very few applications visible on the Net are based on
 - Google's "Doubleclick for publisher" site, dedicated to advertising professionals,
 - and the YouTube site for the PS3.
 
-## The limits
+## Limitations
 
 Thierry told us about the limit of 2000 watches. A limit that is easy to exceed if you are not careful and if you have a powerful machine.
 This threshold is all the more relevant on mobile devices.
 One trick is to watch only the data visible to the user and to disable watches on expressions that will never change.
 
 The Angular framework does not have any UI components. It makes it possible to reuse jQuery UI components, but an adapter is required.
-External libraries such as [AngularUI](http://angular-ui.github.com/) or [AngularStrap](http://mgcrea.github.com/angular-strap/) are starting to appear.
+External libraries such as [AngularUI](https://angular-ui.github.io/) or [AngularStrap](https://mgcrea.github.io/angular-strap/) are starting to appear.
 
-Moreover, as a framework, Angular is particularly structuring. jQuery, a simple library, is much less so.
+Moreover, as a framework, Angular imposes a lot of structure. jQuery, a simple library, imposes much less.
 An application based on Angular must therefore fully embrace its philosophy; there is no point in using only some of its building blocks.
 Note, however, that it is possible to use Angular on only one part of your web application and to place it, for example, only on a simple div.
 
@@ -218,7 +218,7 @@ Before tackling the [Angular tutorials](http://docs.angularjs.org/tutorial), I w
 References:
 
 - The slides of the University session on AngularJS at Devoxx France 2013:
-  [http://tchatel.github.com/slides-angularjs/](http://tchatel.github.com/slides-angularjs/)
+  [https://tchatel.github.io/slides-angularjs/](https://tchatel.github.io/slides-angularjs/)
 - French-language blog on the AngularJS framework: [http://www.frangular.com/](http://www.frangular.com/)
 - Tutorial from the AngularJS site: [http://docs.angularjs.org/tutorial](http://docs.angularjs.org/tutorial)
 - Concepts of the framework, from the official site: [http://docs.angularjs.org/guide/concepts](http://docs.angularjs.org/guide/concepts)

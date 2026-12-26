@@ -61,7 +61,7 @@ at org.apache.cxf.transport.http.HTTPConduit$WrappedOutputStream.close(HTTPCondu
 ... 34 more
 ```
 
-According to the source code, the exception is thrown by the `PlainSocketImpl` class during a native call.
+According to the source code, the exception is thrown by the `PlainSocketImpl` class when the IP address of the host could not be resolved.
 
 Although not understood, this problem could have been acceptable had it been limited to running in degraded mode.
 Unfortunately, several weeks after going live ahead of schedule, the problem reappeared at random moments and,
@@ -74,7 +74,7 @@ Several leads were then considered: network outages,
 a problem accessing the DNS servers, an overzealous firewall, a DNS cache problem on the server side as well as on the JVM side, an application bug...
 Possible DNS or firewall problems were quickly ruled out by the systems engineering team.
 
-Ruling out an application bug, the Java program we wrote (see below) allowed us to reproduce the `UnknownHostException` systematically.
+Ruling out an application bug, we wrote the Java program below, which allowed us to reproduce the `UnknownHostException` every time.
 Basic as it is, this program reads in a loop the 1st line of one of the WSDLs exposed by the third-party application.
 Barely two minutes after launching it, `UnknownHostException`s were popping up all over the place.
 
@@ -109,12 +109,12 @@ Adding the IP addresses to the `/etc/hosts` file of the Linux server was the fir
 
 ## **Solution**
 
-The definitive workaround was to use a **Sun / Oracle 1.6.0\_25 JVM** instead of version **1.6.0\_16**, which was initially installed.
-There was no risk of functional regression to fear, since version 1.6.0\_25 was already installed on the integration and acceptance environments.
+The permanent workaround was to use a **Sun / Oracle 1.6.0\_25 JVM** instead of version **1.6.0\_16**, which was initially installed.
+There was no functional regression to fear, since version 1.6.0\_25 was already installed on the integration and acceptance environments.
 New load tests validated this version upgrade from a technical standpoint.
 
 Unfortunately, the [JVM release notes](http://www.oracle.com/technetwork/java/javase/releasenotes-136954.html)
-did not allow us to find the problem fixed between these 2 JVM versions.
-Our hypothesis is that, dating from August 2009, version 1.6.0\_16 of the JRE did not yet support Red Hat 6, from November 2011, on which our application runs.
-As for the fact that the exception appeared more systematically during robustness tests, a plausible explanation is that,
+did not help us find the problem that was fixed between these 2 JVM versions.
+Our hypothesis is that, dating from August 2009, version 1.6.0\_16 of the JRE did not yet support Red Hat 6, from November 2010, on which our application runs.
+As for the fact that the exception appeared more consistently during robustness tests, a plausible explanation is that,
 when the web service is unavailable, it is called more frequently, which increases the load on the system calls that resolve domain names.

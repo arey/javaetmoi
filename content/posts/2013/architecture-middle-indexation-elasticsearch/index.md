@@ -107,7 +107,7 @@ L’annotation _@DataRef_ permet de spécifier le type d’objet métier et offr
 
 ## Technique d’interception
 
-A lui seul, le mécanisme d’interception pourrait faire l’objet d’un second billet. Succinctement, il s’appuie sur un **post-processeur de beans Spring** qui analyse chaque bean Spring créé par le conteneur léger. Son implémentation s’inspire de celle des post-processeurs du Framework Spring tels `AsyncAnnotationBeanPostProcessor` et `TransactionProxyFactoryBean`, tous deux responsables de respectivement traiter les annotations `@Async` et `@Transactional`.
+A lui seul, le mécanisme d’interception pourrait faire l’objet d’un second billet. Succinctement, il s’appuie sur un **post-processeur de beans Spring** qui analyse chaque bean Spring créé par le conteneur léger. Son implémentation s’inspire de celle des post-processeurs du Framework Spring tels `AsyncAnnotationBeanPostProcessor` et `InfrastructureAdvisorAutoProxyCreator`, tous deux responsables de respectivement traiter les annotations `@Async` et `@Transactional`.
 
 Une fois le bean Spring initialisé, le post-processeur de bean intercale un **proxy AOP** héritant de la classe `AdvisedSupport`. Cette étape est facultative si un proxy a déjà été placé par un précédent post-processeur. Un aspect héritant de la classe `AbstractPointcutAdvisor` est ensuite inséré au début de la chaîne d’aspects du proxy.
 
@@ -122,7 +122,7 @@ Le diagramme ci-dessous illustre la mise en place du greffon `DataOperationInter
 
 Toutes les modifications d’objet métier identifiées au cours d’une transaction sont ensuite assemblées au sein d’une notification qui est émise via JMS vers le middle d’indexation.
 
-Bien qu’introduisant une adhérence supplémentaire, l’utilisation du support AspectJ de Spring aurait probablement proposé une implémentation plus légère. Attention toutefois à bien conserver l’ordre des intercepteurs : le `DataOperationInterceptor` doit être placé avant le `TransactionalInterceptor`.
+Bien qu’introduisant une adhérence supplémentaire, l’utilisation du support AspectJ de Spring aurait probablement proposé une implémentation plus légère. Attention toutefois à bien conserver l’ordre des intercepteurs : le `DataOperationInterceptor` doit être placé avant le `TransactionInterceptor`.
 
 ## Middle d’indexation
 
@@ -142,7 +142,7 @@ Les informations de mises à jour portant sur le même type d’objet métier so
 
 ```xhtml
 <!-- Lecture des notifications reçues sur la file JMS à l’aide du pattern EIP Channel Adapter -->
-<int-jms:message-driven-channel-adapter "  destination=" inNotificationQueue" channel="notificationChannel" />
+<int-jms:message-driven-channel-adapter destination="inNotificationQueue" channel="notificationChannel" />
 ```
 
  **2\. Construction du document**
@@ -159,7 +159,7 @@ L’indexation du document Lucene se fait à l’aide de l’API Java ElasticSea
 Afin de ne pas perdre de notifications en cas d’erreurs volatiles, l’écriture est réalisée en synchrone.
 Le versionning ElasticSearch permet de faire cohabiter simultanément batch quotidien et indexation fil de l’eau.
 
-Côté code, le client ElasticSearch [`org.elasticsearch.client.Client`](https://github.com/elasticsearch/elasticsearch/blob/master/src/main/java/org/elasticsearch/client/Client.java) est injecté dans le service chargé d’indexer les documents à l’aide d’une fabrique de beans Spring créée pour l’occasion ou de celle mise à disposition par [Dadoonet](https://github.com/dadoonet) dans le [projet spring-elasticsearch](https://github.com/dadoonet/spring-elasticsearch) hébergé sur Github.
+Côté code, le client ElasticSearch [`org.elasticsearch.client.Client`](https://github.com/elastic/elasticsearch/blob/v0.20.5/src/main/java/org/elasticsearch/client/Client.java) est injecté dans le service chargé d’indexer les documents à l’aide d’une fabrique de beans Spring créée pour l’occasion ou de celle mise à disposition par [Dadoonet](https://github.com/dadoonet) dans le [projet spring-elasticsearch](https://github.com/dadoonet/spring-elasticsearch) hébergé sur Github.
 Une extension Spring Integration pour ElasticSearch pourrait également avoir son intérêt.
 
 ## Conclusion

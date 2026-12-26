@@ -237,7 +237,7 @@ In practice, it is useful to be able to run the application without having to in
 ## Application architecture
 
 In April 2013, I discovered Angular at Devoxx France.
-I [presented its mechanisms and key features right here](/2013/04/angularjs-devoxx-france-2013/).
+I [presented its mechanisms and key features right here](/en/2013/04/angularjs-at-devoxx-france-2013/).
 After teaching myself and running a workshop on this framework, I couldn't wait to use it on a personal project
 (while waiting for a future professional one). And I may as well tell you right away, I was not disappointed:
 I really enjoyed developing the front end of my angular-musicbrainz search application.

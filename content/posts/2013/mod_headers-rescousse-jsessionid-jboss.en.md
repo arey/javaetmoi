@@ -32,7 +32,7 @@ This post recalls the origin of the problem and describes the solution we used t
 The HTTP requests blocked by the firewall at the entrance to the DMZ have the following format:
 
 ```apache
-GET http://www.monapli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
+GET http://www.monappli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
 ```
 
 These requests are sent back by the browser the first time a user tries to access one of the pages of a web application,
@@ -42,7 +42,7 @@ A closer analysis shows that these requests are issued by the browser following 
 The initial request that triggered the redirect looks like this:
 
 ```apache
-POST http://www.monapli.com/index.faces + single-use authentication token
+POST http://www.monappli.com/index.faces + single-use authentication token
 ```
 
 And here is an example of the web server's response:
@@ -51,7 +51,7 @@ And here is an example of the web server's response:
 HTTP/1.1 302 Found
 Date: Wed, 22 May 2013 19:32:24 GMT
 X-Powered-By: Servlet 2.5; JBoss-5.0/JBossWeb-2.1
-Location: http://www.monappli.com/ index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
+Location: http://www.monappli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
 Content-Type: text/plain
 ```
 
@@ -65,7 +65,7 @@ When the client issues a second request, the server checks whether the cookie is
 
 1. When the server detects the JSESSIONID cookie in the request, it disables URL rewriting with `jsessionid`s.
 1. When the `JSESSIONID` cookie is not sent but the request URL contains a `jsessionid`, the server keeps rewriting every URL by appending the `jsessionid`.
-   This behavior applies throughout the whole navigation.
+   This behavior applies throughout the whole browsing session.
 
 Although it started out with good intentions, at a time when not all browsers supported cookies, this session tracking mechanism
 now causes more problems than it solves: search engine indexing, URLs stored in proxy caches, unbalanced clusters...
@@ -96,7 +96,7 @@ Whereas [mod\_rewrite](http://httpd.apache.org/docs/2.2/fr/mod/mod_rewrite.html)
 mod\_headers can **modify the headers of HTTP responses**.
 All Location headers containing a `;jsessionid=` are rewritten without the `;jsessionid=`
 
-To do this, the mod\_headers module was enabled in the Apache configuration file `htppd.conf`:
+To do this, the mod\_headers module was enabled in the Apache configuration file `httpd.conf`:
 
 ```apache
 LoadModule headers_module modules/mod_headers.so
@@ -118,11 +118,11 @@ Location: http://www.monappli.com/index.faces
 Content-Type: text/plain
 ```
 
-The redirect GET http://www.monapli.com/index.faces is no longer blocked by the firewall.
+The redirect GET http://www.monappli.com/index.faces is no longer blocked by the firewall.
 
 ## Conclusion
 
-Quick to deploy, this workaround took care of the vast majority of the applications.
+Quick to deploy, this workaround took care of most of the applications.
 For a handful of them, adding the servlet filter was necessary because no redirect was performed on the first access to the application.
 The HTML page rendered on the server side directly contained links including the infamous jsessionid,
 as the `HttpServletResponse::encodeUrl` method was called by the various tags placed on the page.

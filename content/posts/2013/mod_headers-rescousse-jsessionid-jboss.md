@@ -32,7 +32,7 @@ Ce billet rappelle l’origine du problème et précise quelle solution a été 
 Les requêtes HTTP bloquées par le firewall à l’entrée de la DMZ ont le format suivant :
 
 ```apache
-GET http://www.monapli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
+GET http://www.monappli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
 ```
 
 Ces requêtes sont renvoyées par le navigateur lors de la première tentative d’accès d’un utilisateur à l’une des pages d’une application web, à savoir lorsqu’aucune session web n’était encore créée.
@@ -41,7 +41,7 @@ Une analyse plus fine montre que ces requêtes sont émises par le navigateur su
 La requête initiale ayant déclenché la redirection a la forme suivante :
 
 ```apache
-POST http://www.monapli.com/index.faces + token d’authentification à usage unique
+POST http://www.monappli.com/index.faces + token d’authentification à usage unique
 ```
 
 Et voici un exemple de réponse du serveur web :
@@ -50,7 +50,7 @@ Et voici un exemple de réponse du serveur web :
 HTTP/1.1 302 Found
 Date: Wed, 22 May 2013 19:32:24 GMT
 X-Powered-By: Servlet 2.5; JBoss-5.0/JBossWeb-2.1
-Location: http://www.monappli.com/ index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
+Location: http://www.monappli.com/index.faces;jsessionid=4A3D4C11876FC7B22F98B0E14287BC8E.monappliServer01
 Content-Type: text/plain
 ```
 
@@ -79,7 +79,7 @@ D’autres solutions nécessitent de modifier, releaser puis relivrer l’ensemb
 
 La solution finalement retenue consiste à exploiter le module [mod\_headers](http://httpd.apache.org/docs/2.2/mod/mod_headers.html) du **serveur** **Apache 2.2** situé en frontal des JBoss. Alors que le [mod\_rewrite](http://httpd.apache.org/docs/2.2/fr/mod/mod_rewrite.html) ne peut agir que sur les requêtes HTTP,  le mod\_headers peut **modifier les en-têtes des réponses HTTP**. Tous les en-têtes Location comportant un `;jsessionid=` sont réécrits sans le  `;jsessionid=`
 
-Pour ce faire, le module mod\_headers a été activé dans le fichier de configuration Apache `htppd.conf` :
+Pour ce faire, le module mod\_headers a été activé dans le fichier de configuration Apache `httpd.conf` :
 
 ```apache
 LoadModule headers_module modules/mod_headers.so
@@ -101,7 +101,7 @@ Location: http://www.monappli.com/index.faces
 Content-Type: text/plain
 ```
 
-La redirection GET http://www.monapli.com/index.faces n’est plus bloquée par le firewall.
+La redirection GET http://www.monappli.com/index.faces n’est plus bloquée par le firewall.
 
 ## Conclusion
 

@@ -11,7 +11,7 @@ summary: |-
   This is the case, for example, when an application initially deployed on a Websphere Application Server 6.1
   has to migrate to **JBoss 5.1 EAP** (the commercial version of JBoss AS).
   As a reminder, WAS 6.1 implements J2EE 1.4 and therefore runs on Java 5. As for JBoss 5.1 EAP, it implements the Java EE 5 standard,
-  therefore ships with many implementations of standards such as JPA 1, JSF 1.2 and JAX-WS 1, and runs on Java 6.
+  therefore ships with many implementations of standards such as JPA 1, JSF 1.2 and JAX-WS 2, and runs on Java 6.
 
   ![@Copyright JBoss - Class loaded first from the EAR](/2013/01/isoler-classloader-ear-jboss/JBoss-ClassLoading-Scoped-Java2ParentDelegationOff-300x202.png)
 tags:
@@ -31,15 +31,15 @@ url: 2013/01/isolating-the-classloader-of-your-ear-in-jboss/
 This is the case, for example, when an application initially deployed on a Websphere Application Server 6.1
 has to migrate to **JBoss 5.1 EAP** (the commercial version of JBoss AS).
 As a reminder, WAS 6.1 implements J2EE 1.4 and therefore runs on Java 5. As for JBoss 5.1 EAP, it implements the Java EE 5 standard,
-therefore ships with many implementations of standards such as JPA 1, JSF 1.2 and JAX-WS 1, and runs on Java 6.<!--more-->
+therefore ships with many implementations of standards such as JPA 1, JSF 1.2 and JAX-WS 2, and runs on Java 6.<!--more-->
 
 As an illustration, let's take an application relying on Hibernate 3.6 for its persistence layer and JAXB 2.2 for marshalling when calling web services.
 These 2 libraries are embedded in the lib directory of its EAR and do not cause any particular problem for WAS 6.1.
 On JBoss 5.1 EAP, however, it is a whole different story. Indeed, its JPA implementation relies on version 3.3 of Hibernate.
 What is more, JAXB 2.1 has been integrated into Java 6.
 If you try to deploy such an application on a JBoss installed with the default configuration, chances are you will run into one of the following exceptions:
-`ClassCastException`, `NoSuchMethodException`, `IllegalAccessErrors`, `VerifyError`.
-From what I understood by going through the documentation, but also deduced from my tests, different mechanisms explain these behaviors:
+`ClassCastException`, `NoSuchMethodException`, `IllegalAccessError`, `VerifyError`.
+From what I understood by going through the documentation, but also deduced from my tests, various mechanisms explain these behaviors:
 
 1. By default, when loading a class, the EAR's classloader starts by asking its parent classloader (in this case JBoss's) to find the class.
    So, for example, it is the Session class of Hibernate 3.3 that will be loaded, and not the one from version 3.6 as expected.

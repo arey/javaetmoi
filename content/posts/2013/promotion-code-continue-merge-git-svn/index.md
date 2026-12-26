@@ -40,7 +40,7 @@ Notre stratégie fut de **merger régulièrement dans cette branche le code issu
 
 Comme c’est encore le cas dans de nombreuses entreprises, SVN est l’unique outil de versioning proposé dans l’usine de développement. La plateforme d’intégration continue s’appuie dessus et, installés sur une infrastructure de production, les repos SVN présentent l’intérêt d’être archivés quotidiennement.
 C’est là que la **[passerelle git-svn](http://git-scm.com/book/fr/Git-et-les-autres-syst%C3%A8mes-Git-et-Subversion)** intervient en mettant à la portée des utilisateurs SVN la **puissance** et la **facilité des merges  apportées par Git**. Git-svn permet en effet de maintenir à jour la branche svn avec le trunk.
-Cette facilité a un prix : une vigilance accrue et une grande **rigueur** lors des **opérations en ligne de commande**. En effet, une erreur d’inattention et vous pouvez vous retrouver à commiter le code de la branche de migration sur le `trunk` SVN. C’est pourquoi, au cours de la migration, le mode opératoire  présenté ci-dessus a été scrupuleusement suivi.
+Cette facilité a un prix : une vigilance accrue et une grande **rigueur** lors des **opérations en ligne de commande**. En effet, une erreur d’inattention et vous pouvez vous retrouver à commiter le code de la branche de migration sur le `trunk` SVN. C’est pourquoi, au cours de la migration, le mode opératoire  présenté ci-dessous a été scrupuleusement suivi.
 
 ## Mode opératoire
 
@@ -78,13 +78,13 @@ Avec le pont git-svn, les merges ne fonctionnent que dans un sens. Il faut donc 
 git merge --no-ff master
 ```
 
-Remarque : l'option `--no-ff` (no fast-forward) est très importante : elle force git à créer un commit dit de "merge". Lorsque la branche ou le master n'ont pas bougé, cela évite que la référence `HEAD` de la branche `local-feature-migration` soit déplacée pour pointer sur le dernier commit de la branche master. En résumé, cela permet de conserver 2 branches distinctes, comme dans SVN. La conséquence désastreuse de cet oubli est qu'un `svn dcommit` de la branche `local-feature-migration` pourrait être réalisé sur le `trunk`.
+Remarque : l'option `--no-ff` (no fast-forward) est très importante : elle force git à créer un commit dit de "merge". Lorsque la branche n'a pas bougé, cela évite que la référence `HEAD` de la branche `local-feature-migration` soit déplacée pour pointer sur le dernier commit de la branche master. En résumé, cela permet de conserver 2 branches distinctes, comme dans SVN. La conséquence désastreuse de cet oubli est qu'un `git svn dcommit` de la branche `local-feature-migration` pourrait être réalisé sur le `trunk`.
 
 **4\. Régler les éventuels conflits**
 
 ```sh
 git mergetool
-git rebase --continue
+git commit
 ```
 
 Utiliser son outil de merge préféré, par exemple kdiff3 ou TortoiseMerge.
@@ -103,7 +103,7 @@ Permet de s’assurer que le code compile et que les tests unitaires passent.
 git svn dcommit
 ```
 
-Sous peine de corrompre votre repo git, attention à ne pas effectuer de `git svn rebase` entre le `merge` et le `svn dcommit`.
+Sous peine de corrompre votre repo git, attention à ne pas effectuer de `git svn rebase` entre le `merge` et le `git svn dcommit`.
 
 Clonage d’un repo SVN existant, création d’une branche Git et liaison avec une branche SVN distante sont expliqués dans la [documentation de git-svn](http://git-scm.com/book/fr/Git-et-les-autres-syst%C3%A8mes-Git-et-Subversion).
 

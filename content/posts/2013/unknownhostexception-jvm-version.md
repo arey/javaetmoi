@@ -56,7 +56,7 @@ at org.apache.cxf.transport.http.HTTPConduit$WrappedOutputStream.close(HTTPCondu
 ... 34 more
 ```
 
-D'après le code source, l’exception est levée par la classe `PlainSocketImpl`  lors d’un appel natif.
+D'après le code source, l’exception est levée par la classe `PlainSocketImpl` lorsque l’adresse IP de l’hôte n’a pas pu être résolue.
 
 Bien qu’incompris, ce problème aurait pu être acceptable s’il s’était limité à un fonctionnement en mode dégradé. Malheureusement, plusieurs semaines après une mise en production en avance de phase, ce problème est réapparu de manière intempestive et, plus grave encore, sans aucune interruption de service de l’application tierce.
 
@@ -100,5 +100,5 @@ L’ajout des adresses IP dans le fichier `/etc/hosts` du serveur Linux fut le p
 
 Le contournement définitif consista à utiliser une **JVM Sun / Oracle 1.6.0\_25** à la place de la version **1.6.0\_16** initialement installée. Aucun risque de régression fonctionnelle n’était à craindre puisque la version 1.6.0\_25 équipait déjà les environnements d’intégration et de recette. De nouveaux tests de charge ont validé techniquement cette montée de version.
 
-Malheureusement, les [release notes de la JVM](http://www.oracle.com/technetwork/java/javase/releasenotes-136954.html) ne nous ont pas permis de trouver le problème corrigé entre ces 2 versions de JVM. Notre hypothèse est que, datant d’août 2009, la version 1.6.0\_16 du JRE ne supportait pas encore la Red Hat 6 de novembre 2011 sur laquelle s’exécute notre application.
+Malheureusement, les [release notes de la JVM](http://www.oracle.com/technetwork/java/javase/releasenotes-136954.html) ne nous ont pas permis de trouver le problème corrigé entre ces 2 versions de JVM. Notre hypothèse est que, datant d’août 2009, la version 1.6.0\_16 du JRE ne supportait pas encore la Red Hat 6 de novembre 2010 sur laquelle s’exécute notre application.
 Quant au fait que l’exception soit apparue plus systématiquement lors de tests de robustesse, une explication plausible est que, lorsque le web service est indisponible, sa fréquence d’appel est plus grande, ce qui accroit la sollicitation aux appels système de résolution de nom de domaine.

@@ -39,7 +39,7 @@ It was **as if the time was never taken into account** **in the Java code**.
 ## Reading the DATE column
 
 In the Oracle 9i database being queried, the date and time of the data are stored in a column of type DATE.
-There was no doubt about a possible problem when inserting the data: Toad confirmed that the time was indeed there.
+A problem when inserting the data could be ruled out: Toad confirmed that the time was indeed there.
 The hypothesis of a problem when reading the time was confirmed by debugging the batch,
 and more specifically the Java code in charge of iterating over the `ResultSet` returned by a SQL query.
 Here is the result of the various tests performed:
@@ -53,7 +53,7 @@ res = resultSet.getTimestamp("lastupdate");          // 2013-01-18 19:35:20.0
 
 The SQL standard specifies that the DATE temporal type does not contain any time information. The `java.sql.Date` class reminds us of this.
 The TIMESTAMP temporal type, embodied by the `java.sql.Timestamp` class, does make it possible to store date, time and nanoseconds.
-By forcing the call to the `getTimestanp()` method, we get the expected result. The time stored in the database is indeed returned when the query is executed.
+By forcing the call to the `getTimestamp()` method, we get the expected result. The time stored in the database is indeed returned when the query is executed.
 I would therefore have expected the JDBC metadata to be of type TIMESTAMP instead of DATE,
 and the `getObject()` method used in the application code to handle `java.sql.Timestamp` objects.
 
@@ -70,7 +70,7 @@ Logically, the 9.2 JDBC driver now mapped the DATE type to a `java.sql.Date` and
 This overlooked the databases older than version 9.2, or those that had not followed the recommendations because of technical difficulties or costs.
 This change in the driver's behavior lasted until its version 10.2. Oracle backtracked with version 11.1 of its JDBC driver.
 SQL DATE types were once again mapped to the `java.sql.Timestamp` class.
-Our application code used version 10.2.0.3 of the Oracle driver. The Oracle database being queried, for its part, is a 9.2.0.8.0.
+Our application code used version 10.2.0.3 of the Oracle driver. The Oracle database being queried, for its part, is version 9.2.0.8.0.
 It could therefore theoretically use the TIMESTAMP type; but that is not the case.
 
 ### Possible fixes
@@ -95,7 +95,7 @@ Several solutions make it possible to work around this problem:
 
 ### JDBC driver version
 
-Until this problem, I had never paid attention to the version of the JDBC driver for Oracle used at my client's.
+Until this problem, I had never paid attention to the version of the JDBC driver for Oracle used by my client.
 Indeed, the choice is in the hands of the operations team, which takes care of installing and upgrading the drivers on the application servers.
 The company's application foundation is naturally based on the same version. Moreover, Oracle drivers are unified.
 This means that a driver can communicate with databases of lower, or even higher, versions:
