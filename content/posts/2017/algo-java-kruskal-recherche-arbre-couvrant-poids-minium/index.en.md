@@ -32,7 +32,7 @@ Part of the family of [graph theory algorithms](https://en.wikipedia.org/wiki/Ca
 A practical application of Kruskal's algorithm is connecting all the computers of a local network with an optimal length of optical fiber.
 
 In this post, you will find a Java implementation of this algorithm.
-It helped me solve the [Fibre Optique (optical fiber) problem given in the final of the Meilleur Dev de France 2017 contest](https://www.isograd.com/FR/solutionconcours.php)
+It helped me solve the [Fibre Optique (optical fiber) problem given in the final of the Meilleur Dev de France 2017 contest](https://www.masterdevfrance.com/)
 (Best Developer in France).
 
 ```java
@@ -53,6 +53,11 @@ public class KruskalAlgo {
      * @return edges of the minimum spanning tree of this graph.
      */
     static List<Edge> compute(List<Vertex> vertices) {
+
+        // At first, each vertex forms its own network
+        for (int i = 0; i < vertices.size(); i++) {
+            vertices.get(i).clusterId = i;
+        }
 
         // Computes the edges and their weights
         List<Edge> allEdges = new ArrayList<>();
@@ -88,13 +93,11 @@ public class KruskalAlgo {
 
     static class Vertex {
 
-        static int NEX_ID = 0;
-
         private final int x;
 
         private final int y;
 
-        private int clusterId = NEX_ID++;
+        private int clusterId;
 
         Vertex(int x, int y) {
             this.x = x;

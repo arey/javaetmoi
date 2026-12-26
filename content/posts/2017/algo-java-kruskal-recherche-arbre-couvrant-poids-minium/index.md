@@ -36,7 +36,7 @@ Faisant partie des [algorithmes de la théorie des graphes](https://fr.wikipedia
 
 Une application pratique de l'algorithme de Kruskal consiste à relier tous les ordinateurs d'un même réseau local avec une longueur optimale de fibre optique.
 
-Dans ce billet, vous trouverez une implémentation Java de cet algorithme. Il m'aura permis de résoudre le [problème Fibre Optique donné en finale du concours du Meilleur Dev de France 2017](https://www.isograd.com/FR/solutionconcours.php).
+Dans ce billet, vous trouverez une implémentation Java de cet algorithme. Il m'aura permis de résoudre le [problème Fibre Optique donné en finale du concours du Meilleur Dev de France 2017](https://www.masterdevfrance.com/).
 
 ```java
 import java.io.FileNotFoundException;
@@ -56,6 +56,11 @@ public class KruskalAlgo {
      * @return arêtes de l'arbre couvrant de poids minimum dans ce graphe.
      */
     static List<Edge> compute(List<Vertex> vertices) {
+
+        // Au départ, chaque sommet forme son propre réseau
+        for (int i = 0; i < vertices.size(); i++) {
+            vertices.get(i).clusterId = i;
+        }
 
         // Calcule les arêtes et leur poids
         List<Edge> allEdges = new ArrayList<>();
@@ -91,13 +96,11 @@ public class KruskalAlgo {
 
     static class Vertex {
 
-        static int NEX_ID = 0;
-
         private final int x;
 
         private final int y;
 
-        private int clusterId = NEX_ID++;
+        private int clusterId;
 
         Vertex(int x, int y) {
             this.x = x;
