@@ -28,3 +28,27 @@ pagerSize = 5
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "assets"
+    files = ["**/*.{jpg,jpeg,png,webp,svg,JPG,JPEG,PNG,WEBP,SVG}"]
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"

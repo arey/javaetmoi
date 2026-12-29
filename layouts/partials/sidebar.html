@@ -41,7 +41,7 @@
       </div>
       {{- if ( ne $s.introURL false ) }}
       {{- $r := T "read_more" }}
-      <a href='{{ absLangURL (default "about/" $s.introURL) }}' class="button mt-1" role="button" title='{{ $r }}'>{{ $r }}</a>
+      <a href='{{ absLangURL (default "about/" $s.introURL) }}' class="button mt-1" title='{{ $r }}'>{{ $r }}</a>
       {{- end }}
     {{- end }}
 
@@ -108,7 +108,7 @@
         {{ end }}
         {{ if gt (len $value.ByCount) $tagsLimit }}
         <br>
-        <a href='{{ absLangURL $key }}/' class="post_tags_toggle button" role="button">{{ T (printf "all_%s" (lower $key)) }}</a>
+        <a href='{{ absLangURL $key }}/' class="post_tags_toggle button">{{ T (printf "all_%s" (lower $key)) }}</a>
         {{- end }}
       </nav>
     </div>
