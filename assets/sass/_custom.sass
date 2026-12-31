@@ -253,6 +253,97 @@ html[data-mode="dim"]
 figure figcaption.img_alt
   display: none
 
+// Légende d'une image : ligne en italique placée juste sous l'image dans le Markdown
+.post_body figure:not(.float_left):not(.float_right) + em
+  display: block
+  margin-bottom: 1rem
+  opacity: 0.85
+  font-size: 0.9rem
+
+// Photo légendée à côté du texte : ![Texte alternatif:right](photo.jpg "Légende")
+.post_body figure:is(.float_left, .float_right):has(img[title])
+  max-width: 45%
+  img
+    margin: 0.5rem 0
+  figcaption.img_alt
+    display: block
+    padding-bottom: 0.5rem
+    // la légende s'aligne sur la largeur de l'image, sans élargir le cadre
+    width: 0
+    min-width: 100%
+  @media screen and (min-width: 601px)
+    &:has(img.largeur_300)
+      max-width: min(300px, 45%)
+  @media screen and (max-width: 600px)
+    float: none
+    max-width: none
+    margin: 0
+
+// Un bloc de code proche d'une photo légendée se place à côté d'elle, pas dessous
+.post_body figure:is(.float_left, .float_right):has(img[title]) + p + p + .highlight_wrap
+  display: flow-root
+
+// Image limitée à 300 ou 600 px de large : ![Texte alternatif::largeur_300](image.jpg)
+.post_body img.largeur_300
+  max-width: min(300px, 100%)
+
+.post_body img.largeur_600
+  max-width: min(600px, 100%)
+
+// Image cliquable qui s'ouvre en grand : [![Texte alternatif](image.jpg)](image.jpg)
+.post_body figure a:is([href$=".jpg"], [href$=".jpeg"], [href$=".png"])
+  cursor: zoom-in
+
+// Images côte à côte dans un tableau : pas de cadre, colonnes égales, légendes en italique dessous
+.post_body .scrollable:has(> table th figure)
+  overflow: hidden
+
+.post_body table:has(th figure)
+  --ecart: 1rem
+  table-layout: fixed
+  // les marges négatives compensent l'écart que border-spacing ajoute aux deux bords
+  width: calc(100% + 2 * var(--ecart))
+  max-width: none
+  margin: 1.25rem calc(-1 * var(--ecart)) 1.5rem
+  border: 0
+  border-collapse: separate
+  border-spacing: var(--ecart) 0
+  background: none
+  box-shadow: none
+  thead, tbody, tr, th, td
+    border: 0 !important
+    background: none !important
+  th, td
+    padding: 0 !important
+  th
+    padding: 1px 0 !important
+  td
+    padding-top: 0.5rem !important
+    opacity: 0.85
+    font-size: 0.9rem
+    font-style: italic
+    line-height: 1.4
+    text-align: center
+    vertical-align: top
+  figure
+    margin: 0
+  img
+    display: block
+    width: 100%
+    margin: 0 auto
+    border-radius: 6px
+  img.largeur_300
+    width: min(300px, 100%)
+    box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35)
+  // images de 300 px : rapprochées et alignées à gauche, sur le texte
+  @media screen and (min-width: 601px)
+    &:has(img.largeur_300)
+      width: min(600px + 3 * var(--ecart), 100% + 2 * var(--ecart))
+  @media screen and (max-width: 600px)
+    --ecart: 0.4rem
+    td
+      font-size: 0.75rem
+
 // TOC at top of sidebar (non-sticky)
 .sidebar_toc
   padding: 1rem 1rem 1.5rem
