@@ -253,6 +253,30 @@ html[data-mode="dim"]
 figure figcaption.img_alt
   display: none
 
+// Légende d'une image : ligne en italique placée juste sous l'image dans le Markdown
+.post_body figure:not(.float_left):not(.float_right) + em
+  display: block
+  margin-bottom: 1rem
+  opacity: 0.85
+  font-size: 0.9rem
+
+// Image limitée à 400 px de large : ![Texte alternatif::largeur_400](image.jpg)
+.post_body img.largeur_400
+  max-width: min(400px, 100%)
+
+// Vignettes côte à côte dans un tableau : colonnes égales, marges réduites sur mobile
+.post_body table:has(th figure)
+  table-layout: fixed
+  @media screen and (max-width: 600px)
+    font-size: 0.8rem
+    line-height: 1.35
+    td, th
+      padding: 0.3rem
+      &:not(:first-child)
+        padding-left: 0.3rem
+    img
+      margin: 0.2rem auto
+
 // TOC at top of sidebar (non-sticky)
 .sidebar_toc
   padding: 1rem 1rem 1.5rem
