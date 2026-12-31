@@ -3,8 +3,6 @@
 other = "Blog Java, Spring & Architecture par Antoine Rey"
 [blog_home]
 other = "Accueil"
-[blog_about_more]
-other = "Lire la suite…"
 [blog_devoxx]
 other = "Chaque année, je fais le plein de veille et de retrouvailles à"
 [blog_java_blogs]
