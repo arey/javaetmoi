@@ -271,6 +271,9 @@ figure figcaption.img_alt
     // la légende s'aligne sur la largeur de l'image, sans élargir le cadre
     width: 0
     min-width: 100%
+  @media screen and (min-width: 601px)
+    &:has(img.largeur_300)
+      max-width: min(300px, 45%)
   @media screen and (max-width: 600px)
     float: none
     max-width: none

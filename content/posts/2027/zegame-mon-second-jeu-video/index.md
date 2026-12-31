@@ -131,6 +131,8 @@ _www\.zegame.net_.
 À la fin des années 90, pas d'[Unity](https://unity.com/) ni de [Godot](https://godotengine.org/) :
 développer un jeu vidéo, c'était d'abord développer son moteur. Celui de ZeGame devait savoir :
 
+![Un nain en rouge présente un grand livre de plans, entre un meuble à livres, un établi et un kiosque:right::largeur_300](architecte-nain.png "Un architecte nain, devant ses plans. Dessin de Jojotonic.")
+
 - **Afficher** le monde en 3D isométrique, jusqu'à 33 images par seconde, avec ses ombres et ses transparences.
 - **Animer** les personnages et les objets : le héros court, saute et frappe, les vases se brisent.
 - **Sonoriser** l'atmosphère : diffuser la musique d'ambiance et gérer les bruitages, plus faibles à mesure qu'on s'en éloigne.
