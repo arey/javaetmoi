@@ -6,6 +6,7 @@ url: /2027/01/zegame-mon-second-jeu-video/
 author: Antoine Rey
 categories:
   - retour-d'expérience
+  - c++
 tags:
   - assembleur
   - algorithme
@@ -637,6 +638,8 @@ Le héros marche, court, saute, frappe, meurt. Mais il ne bascule pas d'une anim
 Chaque personnage est en réalité une petite [**machine à états**](https://fr.wikipedia.org/wiki/Automate_fini), et les enchaînements autorisés sont décrits...
 dans un fichier texte.
 
+![Animation du héros qui passe de l'arrêt à la marche, puis à la course:right](enchainement-marche-course-animation.gif "De l'arrêt à la course. L'état courant s'affiche en bas ; le passage marche → course n'a lieu qu'aux images 0 ou 7 du cycle.")
+
 Pour le héros, c'est `Hero.ina` : 13 animations et 103 transitions. Chaque ligne dit « depuis tel état, sur telle image, je peux passer à tel autre » :
 
 ```text
@@ -654,9 +657,6 @@ Les deux animations ont alors presque la même pose, et la transition passe inap
 À chaque tour de boucle, [Fut2PresEtat](https://github.com/arey/zegame/blob/v1.75/sources/ZeGame/Sources/PersoLib.cpp#L491) compare l'état voulu à l'état
 courant et choisit la transition qui convient. Tourner, faire demi-tour, s'arrêter net après une course :
 tout est piloté par ces quelques lignes de données, sans recompiler une seule ligne de C++.
-
-![Animation du héros qui passe de l'arrêt à la marche, puis à la course](enchainement-marche-course-animation.gif)
-_De l'arrêt à la course. L'état courant s'affiche en bas ; le passage marche → course n'a lieu qu'aux images 0 ou 7 du cycle._
 
 ### Moteur de scripts
 

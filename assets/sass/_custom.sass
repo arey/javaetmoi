@@ -268,10 +268,17 @@ figure figcaption.img_alt
   figcaption.img_alt
     display: block
     padding-bottom: 0.5rem
+    // la légende s'aligne sur la largeur de l'image, sans élargir le cadre
+    width: 0
+    min-width: 100%
   @media screen and (max-width: 600px)
     float: none
     max-width: none
     margin: 0
+
+// Un bloc de code proche d'une photo légendée se place à côté d'elle, pas dessous
+.post_body figure:is(.float_left, .float_right):has(img[title]) + p + p + .highlight_wrap
+  display: flow-root
 
 // Image limitée à 300 px de large : ![Texte alternatif::largeur_300](image.jpg)
 .post_body img.largeur_300
