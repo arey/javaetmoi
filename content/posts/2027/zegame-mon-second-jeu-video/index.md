@@ -95,6 +95,8 @@ ZeGame disposait de son propre **nom de domaine** www\.zegame.net visible sur la
 
 ### Reconnaissance
 
+![Antoine Rey devant son stand au salon Milia 2000, à côté d'un PC sur lequel tourne ZeGame:right](stand-milia-2000.jpg "Mon stand au Milia 2000, avec la mention « winner - Joystick Competition ». À l'écran, ZeGame tourne sur un Athlon 700 MHz fourni par AMD.")
+
 En février 2000, le projet gagne une visibilité inattendue :
 je remporte le concours organisé par le défunt [**magazine Joystick**](https://fr.wikipedia.org/wiki/Joystick_%28magazine%29) pour exposer ZeGame au salon
 multimédia [**Milia 2000**](https://www.lesechos.fr/2000/02/les-valeurs-des-jeux-video-a-la-fete-pour-louverture-du-salon-francais-du-multimedia-737811) à
@@ -108,13 +110,12 @@ ce jeu a été l'un des premiers titres PC auxquels je jouais chez mon ami Patri
 Autre clin d'œil : dans les allées, on pouvait jouer aux **_Fourmis_**, le jeu de stratégie de Microïds adapté du roman de Bernard Werber.
 J'y avais travaillé [comme programmeur](https://mobygames.com/game/2784/les-fourmis/credits) pendant un stage durant l'été 1999.
 
-![Antoine Rey devant son stand au salon Milia 2000, à côté d'un PC sur lequel tourne ZeGame](stand-milia-2000.jpg)
-_Mon stand au Milia 2000, avec la mention « winner - Joystick Competition ». À l'écran, ZeGame tourne sur un Athlon 700 MHz fourni par AMD._
-
 Ma victoire au concours Milia est citée dans le numéro 113 de mars 2000 de _Joystick_, page 16 :
 
-![Couverture du magazine Joystick n° 113 de mars 2000::largeur_400](joystick-113-couverture.jpg)
-![Page 16 du magazine Joystick n° 113 : l'article Concours Milia annonce la victoire de ZeGame](joystick-113-page-16.jpg)
+| [![Couverture du magazine Joystick n° 113 de mars 2000::largeur_300](joystick-113-couverture.jpg)](joystick-113-couverture.jpg) | [![Page 16 du magazine Joystick n° 113 : l'article Concours Milia annonce la victoire de ZeGame::largeur_300](joystick-113-page-16.jpg)](joystick-113-page-16.jpg) |
+| :---: | :---: |
+| La couverture | La page 16 (cliquez pour agrandir) |
+
 _Source : [Joystick n° 113, mars 2000, page 16](https://dn790007.ca.archive.org/0/items/joystick113/Joystick%20113_text.pdf) (Internet Archive)_
 
 Dans la foulée du Milia, le 22 février, accompagné de ma cousine, je suis invité sur le plateau de **JVTV**, l'émission de jeux vidéo de la web-TV

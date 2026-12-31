@@ -260,9 +260,26 @@ figure figcaption.img_alt
   opacity: 0.85
   font-size: 0.9rem
 
-// Image limitée à 400 px de large : ![Texte alternatif::largeur_400](image.jpg)
-.post_body img.largeur_400
-  max-width: min(400px, 100%)
+// Photo légendée à côté du texte : ![Texte alternatif:right](photo.jpg "Légende")
+.post_body figure:is(.float_left, .float_right):has(img[title])
+  max-width: 45%
+  img
+    margin: 0.5rem 0
+  figcaption.img_alt
+    display: block
+    padding-bottom: 0.5rem
+  @media screen and (max-width: 600px)
+    float: none
+    max-width: none
+    margin: 0
+
+// Image limitée à 300 px de large : ![Texte alternatif::largeur_300](image.jpg)
+.post_body img.largeur_300
+  max-width: min(300px, 100%)
+
+// Image cliquable qui s'ouvre en grand : [![Texte alternatif](image.jpg)](image.jpg)
+.post_body figure a:is([href$=".jpg"], [href$=".jpeg"], [href$=".png"])
+  cursor: zoom-in
 
 // Vignettes côte à côte dans un tableau : colonnes égales, marges réduites sur mobile
 .post_body table:has(th figure)
