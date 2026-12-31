@@ -207,7 +207,7 @@ As for **inheritance**, the hero, the ogres and the scenery all inherit from the
 [GameObject](https://github.com/arey/zegame/blob/v1.75/sources/MapEditor/GameObject.h#L66). It holds what they have in common:
 an identifier, a memory, states and a script.
 
-![Class diagram: Personnage, DecorsObjet and ScenarioObject inherit from GameObject, Personnage also inherits from PhysicObject, and PersoPNJ inherits from Personnage](diagramme-classes-gameobject.png)
+[![Class diagram: Personnage, DecorsObjet and ScenarioObject inherit from GameObject, Personnage also inherits from PhysicObject, and PersoPNJ inherits from Personnage::largeur_600](diagramme-classes-gameobject.png)](diagramme-classes-gameobject.png)
 
 Where a Java class has only one parent class, C++ accepts several. ZeGame takes advantage of this:
 a [Personnage](https://github.com/arey/zegame/blob/v1.75/sources/ZeGame/Sources/PersoLib.h#L126) (French for "character") is both a game object driven by

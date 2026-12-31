@@ -283,9 +283,12 @@ figure figcaption.img_alt
 .post_body figure:is(.float_left, .float_right):has(img[title]) + p + p + .highlight_wrap
   display: flow-root
 
-// Image limitée à 300 px de large : ![Texte alternatif::largeur_300](image.jpg)
+// Image limitée à 300 ou 600 px de large : ![Texte alternatif::largeur_300](image.jpg)
 .post_body img.largeur_300
   max-width: min(300px, 100%)
+
+.post_body img.largeur_600
+  max-width: min(600px, 100%)
 
 // Image cliquable qui s'ouvre en grand : [![Texte alternatif](image.jpg)](image.jpg)
 .post_body figure a:is([href$=".jpg"], [href$=".jpeg"], [href$=".png"])

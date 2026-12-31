@@ -206,7 +206,7 @@ Côté **héritage**, le héros, les ogres et les décors héritent tous d'une m
 [GameObject](https://github.com/arey/zegame/blob/v1.75/sources/MapEditor/GameObject.h#L66). Elle porte ce qui leur est commun :
 un identifiant, une mémoire, des états et un script.
 
-![Diagramme de classes : Personnage, DecorsObjet et ScenarioObject héritent de GameObject, Personnage hérite aussi de PhysicObject et PersoPNJ hérite de Personnage](diagramme-classes-gameobject.png)
+[![Diagramme de classes : Personnage, DecorsObjet et ScenarioObject héritent de GameObject, Personnage hérite aussi de PhysicObject et PersoPNJ hérite de Personnage::largeur_600](diagramme-classes-gameobject.png)](diagramme-classes-gameobject.png)
 
 Là où une classe Java n'a qu'une seule classe mère, le C++ en accepte plusieurs. ZeGame en profite :
 un [Personnage](https://github.com/arey/zegame/blob/v1.75/sources/ZeGame/Sources/PersoLib.h#L126) est à la fois un objet du jeu piloté par des scripts et un
