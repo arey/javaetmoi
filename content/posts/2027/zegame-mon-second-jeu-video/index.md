@@ -6,8 +6,8 @@ url: /2027/01/zegame-mon-second-jeu-video/
 author: Antoine Rey
 categories:
   - retour-d'expérience
-  - c++
 tags:
+  - c++
   - assembleur
   - algorithme
   - pattern
