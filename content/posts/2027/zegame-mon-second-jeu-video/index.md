@@ -86,8 +86,8 @@ Le 14 octobre 2000, j'ai publié son code source et un kit de développement, su
 Le code source était aussi librement accessible sur **SourceForge** via [**CVS**](https://fr.wikipedia.org/wiki/Concurrent_versions_system).
 Rappelez-vous, à cette époque, pas de Git ni de SVN et encore moins de GitHub.
 
-Afin d'archiver le projet (pour la postérité ?), en 2020, j'ai consigné sur GitHub le code source https://github.com/arey/zegame et son site web d'époque :
-https://arey.github.io/zegame/ (miroir de http://zegame.free.fr/).
+Afin d'archiver le projet (pour la postérité ?), en 2020, j'ai consigné sur GitHub le code source [github.com/arey/zegame](https://github.com/arey/zegame)
+et son site web d'époque : [arey.github.io/zegame](https://arey.github.io/zegame/) (miroir de [zegame.free.fr](http://zegame.free.fr/)).
 
 Petite anecdote : au tout démarrage du jeu, un premier site avait été mis en ligne par Jojotonic.
 Puis, début 2000, il fut hébergé par **BabelOueb**, un portail et hébergeur web gratuit francophone exclusivement dédié aux jeux vidéo.
@@ -840,7 +840,7 @@ Le portage sur **macOS**, **Windows 11**, **Linux**, **Android** et même dans l
 En un après-midi, il a migré le code C++98 et DirectX 6 vers C++20, SDL3 et [CMake](https://cmake.org/).
 Trois jours après le début du chantier, le jeu tournait sur toutes ces plateformes.
 Sans IA générative, je ne me serais jamais lancé dans ce revival laborieux.
-Le résultat est visible sur https://arey.github.io/zegame-reborn/. Je vous invite à tester pour le fun cette version WebAssembly.
+Le résultat est visible sur [arey.github.io/zegame-reborn](https://arey.github.io/zegame-reborn/). Je vous invite à tester pour le fun cette version WebAssembly.
 
 Et pour ceux qui préfèrent regarder, voici le jeu en vidéo :
 
