@@ -40,7 +40,7 @@
         {{ markdownify $introDescription }}
       </div>
       {{- if ( ne $s.introURL false ) }}
-      {{- $r := T "read_more" }}
+      {{- $r := T "blog_about_more" }}
       <a href='{{ absLangURL (default "about/" $s.introURL) }}' class="button mt-1" title='{{ $r }}'>{{ $r }}</a>
       {{- end }}
     {{- end }}
