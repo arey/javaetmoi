@@ -291,18 +291,55 @@ figure figcaption.img_alt
 .post_body figure a:is([href$=".jpg"], [href$=".jpeg"], [href$=".png"])
   cursor: zoom-in
 
-// Vignettes côte à côte dans un tableau : colonnes égales, marges réduites sur mobile
+// Images côte à côte dans un tableau : pas de cadre, colonnes égales, légendes en italique dessous
+.post_body .scrollable:has(> table th figure)
+  overflow: hidden
+
 .post_body table:has(th figure)
+  --ecart: 1rem
   table-layout: fixed
+  // les marges négatives compensent l'écart que border-spacing ajoute aux deux bords
+  width: calc(100% + 2 * var(--ecart))
+  max-width: none
+  margin: 1.25rem calc(-1 * var(--ecart)) 1.5rem
+  border: 0
+  border-collapse: separate
+  border-spacing: var(--ecart) 0
+  background: none
+  box-shadow: none
+  thead, tbody, tr, th, td
+    border: 0 !important
+    background: none !important
+  th, td
+    padding: 0 !important
+  th
+    padding: 1px 0 !important
+  td
+    padding-top: 0.5rem !important
+    opacity: 0.85
+    font-size: 0.9rem
+    font-style: italic
+    line-height: 1.4
+    text-align: center
+    vertical-align: top
+  figure
+    margin: 0
+  img
+    display: block
+    width: 100%
+    margin: 0 auto
+    border-radius: 6px
+  img.largeur_300
+    width: min(300px, 100%)
+    box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35)
+  // images de 300 px : rapprochées et alignées à gauche, sur le texte
+  @media screen and (min-width: 601px)
+    &:has(img.largeur_300)
+      width: min(600px + 3 * var(--ecart), 100% + 2 * var(--ecart))
   @media screen and (max-width: 600px)
-    font-size: 0.8rem
-    line-height: 1.35
-    td, th
-      padding: 0.3rem
-      &:not(:first-child)
-        padding-left: 0.3rem
-    img
-      margin: 0.2rem auto
+    --ecart: 0.4rem
+    td
+      font-size: 0.75rem
 
 // TOC at top of sidebar (non-sticky)
 .sidebar_toc
